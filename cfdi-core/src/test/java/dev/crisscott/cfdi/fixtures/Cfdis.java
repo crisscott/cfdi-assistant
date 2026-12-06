@@ -1,0 +1,189 @@
+package dev.crisscott.cfdi.fixtures;
+
+import static dev.crisscott.cfdi.fixtures.CfdiXml.child;
+
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+
+/**
+ * Builders for fictitious CFDI 4.0 documents, unsigned. Every party is a test RFC published by the
+ * SAT; every amount is invented and adds up.
+ *
+ * <p>Fixtures for specific findings start from one of these documents, change it, and sign it (or
+ * break it after signing).
+ */
+public final class Cfdis {
+
+  static final String EMISOR_RFC = "EKU9003173C9";
+  static final String EMISOR_NOMBRE = "ESCUELA KEMPER URGATE";
+  static final String EMISOR_CP = "42501";
+  static final String RECEPTOR_RFC = "URE180429TM6";
+  static final String RECEPTOR_NOMBRE = "UNIVERSIDAD ROBOTICA ESPAÑOLA";
+  static final String RECEPTOR_CP = "86991";
+
+  private Cfdis() {}
+
+  /**
+   * Ingreso paid in one payment (PUE) with two conceptos, one of them discounted, and 16 % IVA.
+   *
+   * <pre>
+   *   Concepto 1: 1 × 1000.00 = 1000.00              IVA 160.00
+   *   Concepto 2: 2 ×  250.50 =  501.00 − 50.10 desc  IVA  72.14 (base 450.90)
+   *   SubTotal 1501.00 − Descuento 50.10 + IVA 232.14 = Total 1683.04
+   * </pre>
+   */
+  public static Document ingreso() {
+    Document document = CfdiXml.newDocument();
+    Element comprobante =
+        comprobante(
+            document,
+            "Serie", "F",
+            "Folio", "1001",
+            "Fecha", "2026-11-30T10:00:00",
+            "FormaPago", "03",
+            "SubTotal", "1501.00",
+            "Descuento", "50.10",
+            "Moneda", "MXN",
+            "Total", "1683.04",
+            "TipoDeComprobante", "I",
+            "Exportacion", "01",
+            "MetodoPago", "PUE",
+            "LugarExpedicion", EMISOR_CP);
+    emisor(comprobante);
+    receptor(comprobante, "G03");
+
+    Element conceptos = child(comprobante, "Conceptos");
+    concepto(
+        conceptos,
+        new String[] {
+          "ClaveProdServ", "84111506",
+          "Cantidad", "1",
+          "ClaveUnidad", "E48",
+          "Unidad", "Servicio",
+          "Descripcion", "Servicio de consultoría (dato de prueba)",
+          "ValorUnitario", "1000.00",
+          "Importe", "1000.00",
+          "ObjetoImp", "02",
+        },
+        "1000.00",
+        "160.00");
+    concepto(
+        conceptos,
+        new String[] {
+          "ClaveProdServ", "81111500",
+          "Cantidad", "2",
+          "ClaveUnidad", "E48",
+          "Unidad", "Servicio",
+          "Descripcion", "Horas de desarrollo de software (dato de prueba)",
+          "ValorUnitario", "250.50",
+          "Importe", "501.00",
+          "Descuento", "50.10",
+          "ObjetoImp", "02",
+        },
+        "450.90",
+        "72.14");
+
+    impuestos(comprobante, "1450.90", "232.14");
+    return document;
+  }
+
+  /**
+   * Egreso (nota de crédito) for a bonificación on an earlier invoice, related with TipoRelacion 01.
+   *
+   * <pre>
+   *   Concepto: 1 × 100.00 = 100.00   IVA 16.00
+   *   SubTotal 100.00 + IVA 16.00 = Total 116.00
+   * </pre>
+   */
+  public static Document egreso() {
+    Document document = CfdiXml.newDocument();
+    Element comprobante =
+        comprobante(
+            document,
+            "Serie", "NC",
+            "Folio", "1",
+            "Fecha", "2026-11-30T12:00:00",
+            "FormaPago", "03",
+            "SubTotal", "100.00",
+            "Moneda", "MXN",
+            "Total", "116.00",
+            "TipoDeComprobante", "E",
+            "Exportacion", "01",
+            "MetodoPago", "PUE",
+            "LugarExpedicion", EMISOR_CP);
+    Element relacionados = child(comprobante, "CfdiRelacionados", "TipoRelacion", "01");
+    // Fictitious folio fiscal: the related invoice was never stamped.
+    child(relacionados, "CfdiRelacionado", "UUID", "5FB2822E-396D-4725-8521-CDC4BDD20CCF");
+    emisor(comprobante);
+    receptor(comprobante, "G02");
+
+    Element conceptos = child(comprobante, "Conceptos");
+    concepto(
+        conceptos,
+        new String[] {
+          "ClaveProdServ", "84111506",
+          "Cantidad", "1",
+          "ClaveUnidad", "ACT",
+          "Descripcion", "Bonificación sobre la factura F-1001 (dato de prueba)",
+          "ValorUnitario", "100.00",
+          "Importe", "100.00",
+          "ObjetoImp", "02",
+        },
+        "100.00",
+        "16.00");
+
+    impuestos(comprobante, "100.00", "16.00");
+    return document;
+  }
+
+  private static Element comprobante(Document document, String... attributes) {
+    Element comprobante = CfdiXml.element(document, "Comprobante");
+    comprobante.setAttributeNS(
+        "http://www.w3.org/2000/xmlns/", "xmlns:xsi", CfdiXml.XSI_NS);
+    comprobante.setAttributeNS(CfdiXml.XSI_NS, "xsi:schemaLocation", CfdiXml.SCHEMA_LOCATION);
+    comprobante.setAttribute("Version", "4.0");
+    for (int i = 0; i < attributes.length; i += 2) {
+      comprobante.setAttribute(attributes[i], attributes[i + 1]);
+    }
+    document.appendChild(comprobante);
+    return comprobante;
+  }
+
+  private static void emisor(Element comprobante) {
+    child(comprobante, "Emisor", "Rfc", EMISOR_RFC, "Nombre", EMISOR_NOMBRE, "RegimenFiscal", "601");
+  }
+
+  private static void receptor(Element comprobante, String usoCfdi) {
+    child(
+        comprobante,
+        "Receptor",
+        "Rfc", RECEPTOR_RFC,
+        "Nombre", RECEPTOR_NOMBRE,
+        "DomicilioFiscalReceptor", RECEPTOR_CP,
+        "RegimenFiscalReceptor", "601",
+        "UsoCFDI", usoCfdi);
+  }
+
+  /** A concepto with one IVA 16 % traslado. */
+  private static void concepto(Element conceptos, String[] attributes, String base, String iva) {
+    Element concepto = child(conceptos, "Concepto", attributes);
+    Element traslados = child(child(concepto, "Impuestos"), "Traslados");
+    traslado(traslados, base, iva);
+  }
+
+  private static void impuestos(Element comprobante, String base, String iva) {
+    Element impuestos = child(comprobante, "Impuestos", "TotalImpuestosTrasladados", iva);
+    traslado(child(impuestos, "Traslados"), base, iva);
+  }
+
+  private static void traslado(Element traslados, String base, String importe) {
+    child(
+        traslados,
+        "Traslado",
+        "Base", base,
+        "Impuesto", "002",
+        "TipoFactor", "Tasa",
+        "TasaOCuota", "0.160000",
+        "Importe", importe);
+  }
+}
