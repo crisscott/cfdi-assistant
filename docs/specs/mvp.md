@@ -115,7 +115,7 @@ cfdi validate <archivo.xml> [--lang es|en] [--format text|json] [--no-ai]
 - Java 25 LTS, Maven multi-módulo con wrapper (`./mvnw`).
 - Saxon-HE (XSLT 2.0), JAXP para XSD, `java.security` para el sello.
 - SDK oficial de MCP para Java, SDK de Anthropic para Java, picocli.
-- Pruebas: JUnit 5 y AssertJ.
+- Pruebas: JUnit (Jupiter) y AssertJ.
 - Licencia MIT. Los XSD y XSLT del SAT incluidos son documentos públicos del SAT; se registra su origen y fecha de descarga en `NOTICE`.
 
 Cualquier dependencia fuera de esta lista se pregunta antes de agregarla.

@@ -4,11 +4,17 @@ Copyright (c) 2026 Cristopher Scott. Licencia MIT (ver LICENSE).
 Recursos de terceros incluidos
 ------------------------------
 
-Este proyecto incluirá copias de documentos públicos del Servicio de
-Administración Tributaria (SAT) de México: esquemas XSD y hojas de
-transformación XSLT del CFDI 4.0, y certificados de prueba (CSD) publicados
-por el SAT. No son obra de este proyecto ni están cubiertos por la licencia MIT.
+Este proyecto incluye copias de documentos públicos del Servicio de
+Administración Tributaria (SAT) de México. No son obra de este proyecto ni
+están cubiertos por la licencia MIT.
 
-Cada archivo se registrará aquí con su URL de origen y fecha de descarga.
+- Esquemas XSD del CFDI 4.0 (cfdv40.xsd, catCFDI.xsd, tdCFDI.xsd) y hoja de
+  transformación XSLT de la cadena original (cadenaoriginal_4_0.xslt) con
+  todos sus includes.
+  Origen: http://www.sat.gob.mx/sitio_internet/cfd/
+  Descargados: 2026-12-05, sin modificaciones.
+  Ubicación: cfdi-core/src/main/resources/dev/crisscott/cfdi/sat/
+  Lista completa con SHA-256: docs/sat-resources.md
 
-(Ninguno incluido todavía.)
+Los certificados de prueba (CSD) publicados por el SAT se registrarán aquí
+cuando se incluyan.
