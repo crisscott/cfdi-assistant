@@ -1,0 +1,70 @@
+package dev.crisscott.cfdi.fixtures;
+
+import static dev.crisscott.cfdi.fixtures.CfdiXml.child;
+
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+
+/** Fixtures that each provoke one finding code. Built from {@link Cfdis} and signed unless noted. */
+final class BrokenCfdis {
+
+  private static final String LEYENDAS_NS = "http://www.sat.gob.mx/leyendasFiscales";
+
+  private BrokenCfdis() {}
+
+  /** XML-001: the signed ingreso cut in the middle of a tag. */
+  static String truncated() {
+    String xml = signedIngreso();
+    return xml.substring(0, xml.indexOf("<cfdi:Conceptos>") + 10);
+  }
+
+  /**
+   * XML-003: a DOCTYPE with an external entity used inside the Addenda (classic XXE). The entity
+   * points to a reserved {@code .invalid} host, so nothing could be fetched even by a careless
+   * parser.
+   */
+  static String externalEntity() {
+    String xml = signedIngreso();
+    return xml.replaceFirst(
+            "\\?>\n",
+            "?>\n<!DOCTYPE cfdi:Comprobante [\n"
+                + "  <!ENTITY xxe SYSTEM \"http://xxe.invalid/secret\">\n"
+                + "]>\n")
+        .replace(
+            "</cfdi:Comprobante>",
+            "  <cfdi:Addenda><dato>&xxe;</dato></cfdi:Addenda>\n</cfdi:Comprobante>");
+  }
+
+  /** XSD-001: {@code Total} is not a number. */
+  static String totalNotNumeric() {
+    Document document = Cfdis.ingreso();
+    document.getDocumentElement().setAttribute("Total", "mil seiscientos");
+    return CfdiXml.sign(document, TestCsd.EKU9003173C9);
+  }
+
+  /** XSD-001: the required {@code cfdi:Receptor} node is missing. */
+  static String withoutReceptor() {
+    Document document = Cfdis.ingreso();
+    Element receptor =
+        (Element) document.getElementsByTagNameNS(CfdiXml.CFDI_NS, "Receptor").item(0);
+    receptor.getParentNode().removeChild(receptor);
+    return CfdiXml.sign(document, TestCsd.EKU9003173C9);
+  }
+
+  /** XSD-002: an ingreso with the Leyendas Fiscales complement, which v0.1 does not validate. */
+  static String withLeyendasFiscales() {
+    Document document = Cfdis.ingreso();
+    Element complemento = child(document.getDocumentElement(), "Complemento");
+    Element leyendas = document.createElementNS(LEYENDAS_NS, "leyendasFisc:LeyendasFiscales");
+    leyendas.setAttribute("version", "1.0");
+    Element leyenda = document.createElementNS(LEYENDAS_NS, "leyendasFisc:Leyenda");
+    leyenda.setAttribute("textoLeyenda", "Leyenda de prueba (dato ficticio)");
+    leyendas.appendChild(leyenda);
+    complemento.appendChild(leyendas);
+    return CfdiXml.sign(document, TestCsd.EKU9003173C9);
+  }
+
+  private static String signedIngreso() {
+    return CfdiXml.sign(Cfdis.ingreso(), TestCsd.EKU9003173C9);
+  }
+}

@@ -15,7 +15,7 @@ Spec: [`docs/specs/mvp.md`](specs/mvp.md). Cada tarea es un PR desde una rama `f
   - Verifica: prueba de serialización y de que todo código tiene mensaje en ES y EN.
 - [x] **T3 · Fixtures firmados** (`feat/fixtures`). CSD de prueba del SAT y generador de CFDIs ficticios firmados (Ingreso y Egreso válidos).
   - Verifica: los fixtures válidos pasan el XSD.
-- [ ] **T4 · Lectura segura y XSD** (`feat/xsd-validation`). Parseo sin DTD/XXE, límite de tamaño, validación XSD con ruta del nodo, aviso de complementos no validados.
+- [x] **T4 · Lectura segura y XSD** (`feat/xsd-validation`). Parseo sin DTD/XXE, límite de tamaño, validación XSD con ruta del nodo, aviso de complementos no validados.
   - Verifica: fixtures `XSD-*` y prueba de XXE (criterio 7).
 - [ ] **T5 · Cadena original** (`feat/cadena-original`). Transformación con Saxon-HE.
   - Verifica: coincidencia byte a byte con cadenas de referencia (criterio 3).
