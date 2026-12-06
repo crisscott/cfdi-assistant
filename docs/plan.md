@@ -1,0 +1,52 @@
+# Plan: Asistente CFDI v0.1
+
+Spec: [`docs/specs/mvp.md`](specs/mvp.md). Cada tarea es un PR desde una rama `feat/`, `fix/`, `chore/` o `docs/` hacia `main`, y se verifica con `./mvnw verify`.
+
+## Fase 0 · Esqueleto
+
+- [x] **T0 · Esqueleto del repo** (`chore/skeleton`). README, LICENSE (MIT), NOTICE, `AGENTS.md` + `CLAUDE.md`, `.gitignore`, Maven wrapper, `pom.xml` padre con los 4 módulos vacíos, CI (`./mvnw verify` con Java 25) y Dependabot con espera de 7 días.
+  - Verifica: CI en verde en el PR.
+
+## Fase 1 · Validación determinista (`cfdi-core`)
+
+- [ ] **T1 · Recursos del SAT** (`feat/sat-resources`). Copias locales de `cfdv40.xsd`, `catCFDI.xsd`, `tdCFDI.xsd` y `cadenaoriginal_4_0.xslt` con sus includes; resolvedor que nunca sale a la red; origen y fecha en `NOTICE`.
+  - Verifica: prueba que carga el XSD y compila el XSLT sin red.
+- [ ] **T2 · Modelo de reporte** (`feat/report-model`). `Reporte`, `Hallazgo`, severidades, catálogo de códigos con mensajes ES/EN en recursos, serialización JSON con `schemaVersion`.
+  - Verifica: prueba de serialización y de que todo código tiene mensaje en ES y EN.
+- [ ] **T3 · Fixtures firmados** (`feat/fixtures`). CSD de prueba del SAT y generador de CFDIs ficticios firmados (Ingreso y Egreso válidos).
+  - Verifica: los fixtures válidos pasan el XSD.
+- [ ] **T4 · Lectura segura y XSD** (`feat/xsd-validation`). Parseo sin DTD/XXE, límite de tamaño, validación XSD con ruta del nodo, aviso de complementos no validados.
+  - Verifica: fixtures `XSD-*` y prueba de XXE (criterio 7).
+- [ ] **T5 · Cadena original** (`feat/cadena-original`). Transformación con Saxon-HE.
+  - Verifica: coincidencia byte a byte con cadenas de referencia (criterio 3).
+- [ ] **T6 · Sello** (`feat/sello`). Certificado, `NoCertificado`, SHA256withRSA y vigencia.
+  - Verifica: fixtures `SELLO-*`, incluido el sello alterado (criterio 4).
+- [ ] **T7 · Reglas de importes e impuestos** (`feat/rules-totals`). SubTotal, importes, descuentos, impuestos agrupados, Total y decimales por moneda.
+  - Verifica: un fixture por código `TOTAL-*`/`IMP-*`.
+- [ ] **T8 · Reglas de catálogo** (`feat/rules-catalog`). PPD→99, UsoCFDI vs RegimenFiscalReceptor, RFC genérico.
+  - Verifica: un fixture por código `CAT-*`.
+- [ ] **T9 · Extracción de datos** (`feat/extract`). Datos clave a JSON y orquestador `CfdiValidator` que une T4–T8.
+  - Verifica: prueba de extremo a extremo sobre los fixtures (criterio 2).
+
+## Fase 2 · Interfaces
+
+- [ ] **T10 · CLI** (`feat/cli`). `cfdi validate` con picocli, salida `text`/`json`, `--lang`, códigos 0/1/2, jar ejecutable.
+  - Verifica: pruebas de códigos de salida (criterio 8).
+- [ ] **T11 · Servidor MCP** (`feat/mcp-server`). stdio, `validate_cfdi` y `explain_code`, configuración para Claude Code, Claude Desktop y Codex en el README.
+  - Verifica: prueba con cliente MCP en proceso y prueba manual desde Claude Code (criterio 9).
+
+## Fase 3 · IA
+
+- [ ] **T12 · Capa de IA** (`feat/ai-explain`). Cliente de Claude detrás de una interfaz, explicaciones y sugerencias por hallazgo, resumen, `--no-ai`, límite de tiempo, aviso de privacidad, solo fragmentos al LLM.
+  - Verifica: prueba con cliente simulado de que `valido`/`hallazgos` no cambian (criterio 6) y de que sin key no hay llamadas de red (criterio 5).
+- [ ] **T13 · IA en CLI y MCP** (`feat/ai-wiring`). Conectar T12 a la CLI (encendida si hay key) y al MCP (apagada por omisión).
+  - Verifica: prueba manual con una API key real.
+
+## Fase 4 · Publicación
+
+- [ ] **T14 · Release** (`chore/release`). Workflow que publica el jar al crear un tag `v*`.
+  - Verifica: release `v0.1.0-rc.1` de prueba.
+- [ ] **T15 · README y demo** (`docs/readme-demo`). README bilingüe con uso, arquitectura y privacidad; demo grabada desde un agente.
+  - Verifica: criterio 10 y release `v0.1.0`.
+
+Al cerrar T15 se avisa al portafolio para T19 (caso de estudio).

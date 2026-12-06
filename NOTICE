@@ -1,0 +1,14 @@
+Asistente CFDI
+Copyright (c) 2026 Cristopher Scott. Licencia MIT (ver LICENSE).
+
+Recursos de terceros incluidos
+------------------------------
+
+Este proyecto incluirá copias de documentos públicos del Servicio de
+Administración Tributaria (SAT) de México: esquemas XSD y hojas de
+transformación XSLT del CFDI 4.0, y certificados de prueba (CSD) publicados
+por el SAT. No son obra de este proyecto ni están cubiertos por la licencia MIT.
+
+Cada archivo se registrará aquí con su URL de origen y fecha de descarga.
+
+(Ninguno incluido todavía.)
