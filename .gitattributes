@@ -1,0 +1,2 @@
+# Copias del SAT: se guardan byte a byte (CRLF, BOM) para que coincidan los SHA-256.
+cfdi-core/src/main/resources/dev/crisscott/cfdi/sat/** -text
