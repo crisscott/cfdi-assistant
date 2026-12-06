@@ -16,5 +16,14 @@ están cubiertos por la licencia MIT.
   Ubicación: cfdi-core/src/main/resources/dev/crisscott/cfdi/sat/
   Lista completa con SHA-256: docs/sat-resources.md
 
-Los certificados de prueba (CSD) publicados por el SAT se registrarán aquí
-cuando se incluyan.
+- Certificado de sello digital (CSD) de prueba del contribuyente ficticio
+  EKU9003173C9 (Sucursal 1), con su llave privada, tomados del paquete
+  "Certificados de prueba" que el SAT publica para pruebas. La contraseña
+  publicada por el SAT para esas llaves es 12345678a. Solo sirven para firmar
+  datos de prueba.
+  Origen: http://omawww.sat.gob.mx/tramitesyservicios/Paginas/documentos/Certificados_de_prueba.zip
+  Descargado: 2026-12-05 (SHA-256 del zip:
+  23563077528c1fefcf5d57ad5e2eed9fa51956fe821c97a5d4c54f32f2ebeb8a)
+  Ubicación: cfdi-core/src/test/resources/dev/crisscott/cfdi/fixtures/csd/
+  SHA-256: EKU9003173C9.cer 92be3ef448e0fd01467f3b0cbd8e77b568d84ea58f22f5afa400b2ec99bbbb53
+           EKU9003173C9.key 2d6308aeb5bc6ded4930e2cafd6861f8f7f138e7dd0c27fa25d9138ccbe8b049
