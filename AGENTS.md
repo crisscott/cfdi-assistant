@@ -15,6 +15,7 @@ Habla con Cristopher en español. El código, los nombres de clases y los coment
 - Java 25 LTS. Maven multi-módulo con wrapper: usa siempre `./mvnw`, no un `mvn` global.
 - Módulos: `cfdi-core` (validación), `cfdi-ai` (IA opcional), `cfdi-cli` (picocli) y `cfdi-mcp` (SDK oficial de MCP para Java).
 - Saxon-HE para XSLT 2.0, JAXP para XSD, `java.security` para el sello.
+- Jackson 3 (`tools.jackson`) para JSON; es el mismo que usa el SDK de MCP.
 - Pruebas: JUnit (Jupiter) y AssertJ.
 - Licencia MIT. Los recursos del SAT incluidos se registran en `NOTICE`.
 

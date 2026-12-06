@@ -11,7 +11,7 @@ Spec: [`docs/specs/mvp.md`](specs/mvp.md). Cada tarea es un PR desde una rama `f
 
 - [x] **T1 · Recursos del SAT** (`feat/sat-resources`). Copias locales de `cfdv40.xsd`, `catCFDI.xsd`, `tdCFDI.xsd` y `cadenaoriginal_4_0.xslt` con sus includes; resolvedor que nunca sale a la red; origen y fecha en `NOTICE`.
   - Verifica: prueba que carga el XSD y compila el XSLT sin red.
-- [ ] **T2 · Modelo de reporte** (`feat/report-model`). `Reporte`, `Hallazgo`, severidades, catálogo de códigos con mensajes ES/EN en recursos, serialización JSON con `schemaVersion`.
+- [x] **T2 · Modelo de reporte** (`feat/report-model`). `Reporte`, `Hallazgo`, severidades, catálogo de códigos con mensajes ES/EN en recursos, serialización JSON con `schemaVersion`.
   - Verifica: prueba de serialización y de que todo código tiene mensaje en ES y EN.
 - [ ] **T3 · Fixtures firmados** (`feat/fixtures`). CSD de prueba del SAT y generador de CFDIs ficticios firmados (Ingreso y Egreso válidos).
   - Verifica: los fixtures válidos pasan el XSD.
