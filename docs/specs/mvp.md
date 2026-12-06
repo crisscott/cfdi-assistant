@@ -61,8 +61,9 @@ Se ejecuta en este orden; si un paso falla de forma que impide los siguientes (p
 
 Un modelo único que usan la CLI, el servidor MCP y la capa de IA, serializable a JSON con versión de esquema (`"schemaVersion": "1"`):
 
+- `idioma`: `es` o `en`, el idioma de `mensaje` y `referencia`.
 - `valido`: `true` solo si no hay hallazgos de severidad `error`.
-- `hallazgos[]`: `codigo` estable (por ejemplo `XSD-001`, `SELLO-002`, `TOTAL-003`), `severidad` (`error` | `aviso`), `ruta` (XPath del nodo), `mensaje` (texto fijo en ES y EN), `referencia` (sección del Anexo 20 o regla), y los valores involucrados (`esperado`, `encontrado`).
+- `hallazgos[]`: `codigo` estable (por ejemplo `XSD-001`, `SELLO-002`, `TOTAL-003`), `severidad` (`error` | `aviso`), `ruta` (XPath del nodo), `mensaje` (texto fijo en ES y EN), `referencia` (sección del Anexo 20 o regla), los valores involucrados (`esperado`, `encontrado`) y, si aplica, el `detalle` técnico del validador. Los campos sin valor se omiten.
 - `datos`: lo extraído en el paso 6.
 - `explicaciones` (solo con IA): por hallazgo, explicación en lenguaje claro y sugerencia de corrección.
 
@@ -114,6 +115,7 @@ cfdi validate <archivo.xml> [--lang es|en] [--format text|json] [--no-ai]
 
 - Java 25 LTS, Maven multi-módulo con wrapper (`./mvnw`).
 - Saxon-HE (XSLT 2.0), JAXP para XSD, `java.security` para el sello.
+- Jackson 3 (`tools.jackson`) para JSON; es el mismo que usa el SDK de MCP.
 - SDK oficial de MCP para Java, SDK de Anthropic para Java, picocli.
 - Pruebas: JUnit (Jupiter) y AssertJ.
 - Licencia MIT. Los XSD y XSLT del SAT incluidos son documentos públicos del SAT; se registra su origen y fecha de descarga en `NOTICE`.
@@ -150,3 +152,4 @@ Cualquier dependencia fuera de esta lista se pregunta antes de agregarla.
 | 5 | Extracción a JSON | Determinista en `cfdi-core`; la IA solo genera el resumen en lenguaje natural |
 | 6 | Publicación | Solo jar en GitHub Releases en v0.1; Maven Central o JBang después |
 | 7 | Primer commit | Un commit vacío en `main` para crear el repo; todo lo demás entra por PR |
+| 8 | Librería JSON | Jackson 3 en `cfdi-core` (decidido en T2) |
