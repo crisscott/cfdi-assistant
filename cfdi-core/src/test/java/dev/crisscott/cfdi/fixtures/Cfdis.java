@@ -88,6 +88,61 @@ public final class Cfdis {
   }
 
   /**
+   * The {@link #ingreso()} with a 10 % ISR retención on the first concepto.
+   *
+   * <pre>
+   *   Retención ISR: 1000.00 × 10 % = 100.00
+   *   SubTotal 1501.00 − Descuento 50.10 + IVA 232.14 − ISR 100.00 = Total 1583.04
+   * </pre>
+   */
+  public static Document ingresoConRetencion() {
+    Document document = ingreso();
+    Element comprobante = document.getDocumentElement();
+    comprobante.setAttribute("Total", "1583.04");
+
+    Element primerConcepto = element(document, "Concepto", 0);
+    Element impuestosConcepto = firstChild(primerConcepto, "Impuestos");
+    retencion(child(impuestosConcepto, "Retenciones"), "1000.00", "100.00", true);
+
+    Element impuestos = firstChild(comprobante, "Impuestos");
+    impuestos.setAttribute("TotalImpuestosRetenidos", "100.00");
+    Element retenciones = CfdiXml.element(document, "Retenciones");
+    impuestos.insertBefore(retenciones, impuestos.getFirstChild());
+    retencion(retenciones, null, "100.00", false);
+    return document;
+  }
+
+  /** The {@code index}-th {@code cfdi:<name>} of the document. */
+  static Element element(Document document, String name, int index) {
+    return (Element) document.getElementsByTagNameNS(CfdiXml.CFDI_NS, name).item(index);
+  }
+
+  private static Element firstChild(Element parent, String name) {
+    for (var node = parent.getFirstChild(); node != null; node = node.getNextSibling()) {
+      if (node instanceof Element e && name.equals(e.getLocalName())) {
+        return e;
+      }
+    }
+    throw new IllegalStateException("No " + name + " under " + parent.getTagName());
+  }
+
+  /** ISR retención; concepto-level ones carry Base, TipoFactor and TasaOCuota. */
+  private static void retencion(Element retenciones, String base, String importe, boolean concepto) {
+    if (concepto) {
+      child(
+          retenciones,
+          "Retencion",
+          "Base", base,
+          "Impuesto", "001",
+          "TipoFactor", "Tasa",
+          "TasaOCuota", "0.100000",
+          "Importe", importe);
+    } else {
+      child(retenciones, "Retencion", "Impuesto", "001", "Importe", importe);
+    }
+  }
+
+  /**
    * Egreso (nota de crédito) for a bonificación on an earlier invoice, related with TipoRelacion 01.
    *
    * <pre>

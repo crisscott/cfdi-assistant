@@ -25,7 +25,25 @@ public enum FindingCode {
   /** {@code Sello} does not verify against the cadena original with the certificate's key. */
   SELLO_003("SELLO-003", Severity.ERROR),
   /** {@code Fecha} falls outside the validity period of the certificate. */
-  SELLO_004("SELLO-004", Severity.WARNING);
+  SELLO_004("SELLO-004", Severity.WARNING),
+  /** {@code SubTotal} is not the rounded sum of the conceptos' {@code Importe}. */
+  TOTAL_001("TOTAL-001", Severity.ERROR),
+  /** A concepto's {@code Importe} is outside the range allowed for Cantidad × ValorUnitario. */
+  TOTAL_002("TOTAL-002", Severity.ERROR),
+  /** {@code Descuento} is not the rounded sum of the conceptos' {@code Descuento}. */
+  TOTAL_003("TOTAL-003", Severity.ERROR),
+  /** {@code Total} is not SubTotal − Descuento + traslados − retenciones. */
+  TOTAL_004("TOTAL-004", Severity.ERROR),
+  /** An amount of the comprobante has more decimals than the currency allows. */
+  TOTAL_005("TOTAL-005", Severity.ERROR),
+  /** A traslado of the comprobante does not match the sum of the conceptos' traslados. */
+  IMP_001("IMP-001", Severity.ERROR),
+  /** A retención of the comprobante does not match the sum of the conceptos' retenciones. */
+  IMP_002("IMP-002", Severity.ERROR),
+  /** {@code TotalImpuestosTrasladados} is not the sum of the comprobante's traslados. */
+  IMP_003("IMP-003", Severity.ERROR),
+  /** {@code TotalImpuestosRetenidos} is not the sum of the comprobante's retenciones. */
+  IMP_004("IMP-004", Severity.ERROR);
 
   private final String code;
   private final Severity severity;

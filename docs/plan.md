@@ -21,7 +21,7 @@ Spec: [`docs/specs/mvp.md`](specs/mvp.md). Cada tarea es un PR desde una rama `f
   - Verifica: coincidencia byte a byte con cadenas de referencia (criterio 3).
 - [x] **T6 · Sello** (`feat/sello`). Certificado, `NoCertificado`, SHA256withRSA y vigencia.
   - Verifica: fixtures `SELLO-*`, incluido el sello alterado (criterio 4).
-- [ ] **T7 · Reglas de importes e impuestos** (`feat/rules-totals`). SubTotal, importes, descuentos, impuestos agrupados, Total y decimales por moneda.
+- [x] **T7 · Reglas de importes e impuestos** (`feat/rules-totals`). SubTotal, importes, descuentos, impuestos agrupados, Total y decimales por moneda.
   - Verifica: un fixture por código `TOTAL-*`/`IMP-*`.
 - [ ] **T8 · Reglas de catálogo** (`feat/rules-catalog`). PPD→99, UsoCFDI vs RegimenFiscalReceptor, RFC genérico.
   - Verifica: un fixture por código `CAT-*`.
