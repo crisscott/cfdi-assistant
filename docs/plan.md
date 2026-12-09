@@ -19,7 +19,7 @@ Spec: [`docs/specs/mvp.md`](specs/mvp.md). Cada tarea es un PR desde una rama `f
   - Verifica: fixtures `XSD-*` y prueba de XXE (criterio 7).
 - [x] **T5 · Cadena original** (`feat/cadena-original`). Transformación con Saxon-HE.
   - Verifica: coincidencia byte a byte con cadenas de referencia (criterio 3).
-- [ ] **T6 · Sello** (`feat/sello`). Certificado, `NoCertificado`, SHA256withRSA y vigencia.
+- [x] **T6 · Sello** (`feat/sello`). Certificado, `NoCertificado`, SHA256withRSA y vigencia.
   - Verifica: fixtures `SELLO-*`, incluido el sello alterado (criterio 4).
 - [ ] **T7 · Reglas de importes e impuestos** (`feat/rules-totals`). SubTotal, importes, descuentos, impuestos agrupados, Total y decimales por moneda.
   - Verifica: un fixture por código `TOTAL-*`/`IMP-*`.

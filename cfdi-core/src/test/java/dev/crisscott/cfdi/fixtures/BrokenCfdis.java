@@ -64,6 +64,49 @@ final class BrokenCfdis {
     return CfdiXml.sign(document, TestCsd.EKU9003173C9);
   }
 
+  /** SELLO-001: a signed ingreso whose {@code Certificado} is base64 but not a certificate. */
+  static String invalidCertificate() {
+    Document document = Cfdis.ingreso();
+    CfdiXml.sign(document, TestCsd.EKU9003173C9);
+    document.getDocumentElement().setAttribute("Certificado", "QUJDREVGR0g=");
+    return CfdiXml.toXml(document);
+  }
+
+  /**
+   * SELLO-002: signed with the right key but declaring another {@code NoCertificado}. The seal
+   * covers that wrong number, so only SELLO-002 appears.
+   */
+  static String wrongNoCertificado() {
+    return CfdiXml.sign(Cfdis.ingreso(), TestCsd.EKU9003173C9, "30001000000500003417");
+  }
+
+  /** SELLO-003: one character of a valid {@code Sello} changed (acceptance criterion 4). */
+  static String alteredSello() {
+    Document document = Cfdis.ingreso();
+    CfdiXml.sign(document, TestCsd.EKU9003173C9);
+    Element comprobante = document.getDocumentElement();
+    char[] sello = comprobante.getAttribute("Sello").toCharArray();
+    int middle = sello.length / 2;
+    sello[middle] = sello[middle] == 'A' ? 'B' : 'A';
+    comprobante.setAttribute("Sello", new String(sello));
+    return CfdiXml.toXml(document);
+  }
+
+  /** SELLO-003: the {@code Folio} edited after signing, as if someone tampered with the invoice. */
+  static String folioChangedAfterSigning() {
+    Document document = Cfdis.ingreso();
+    CfdiXml.sign(document, TestCsd.EKU9003173C9);
+    document.getDocumentElement().setAttribute("Folio", "1002");
+    return CfdiXml.toXml(document);
+  }
+
+  /** SELLO-004: dated after the test certificate expired (2027-05-18). */
+  static String outsideCertificateValidity() {
+    Document document = Cfdis.ingreso();
+    document.getDocumentElement().setAttribute("Fecha", "2027-06-01T10:00:00");
+    return CfdiXml.sign(document, TestCsd.EKU9003173C9);
+  }
+
   private static String signedIngreso() {
     return CfdiXml.sign(Cfdis.ingreso(), TestCsd.EKU9003173C9);
   }

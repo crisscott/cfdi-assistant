@@ -90,8 +90,13 @@ final class CfdiXml {
    * its cadena original with {@code csd}, and returns the signed XML.
    */
   static String sign(Document document, TestCsd csd) {
+    return sign(document, csd, csd.noCertificado());
+  }
+
+  /** Like {@link #sign(Document, TestCsd)} but with a chosen {@code NoCertificado}. */
+  static String sign(Document document, TestCsd csd, String noCertificado) {
     Element comprobante = document.getDocumentElement();
-    comprobante.setAttribute("NoCertificado", csd.noCertificado());
+    comprobante.setAttribute("NoCertificado", noCertificado);
     comprobante.setAttribute("Certificado", csd.certificadoBase64());
     comprobante.removeAttribute("Sello");
     String sello = csd.sign(cadenaOriginal(toXml(document)));

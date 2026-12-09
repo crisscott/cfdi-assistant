@@ -70,7 +70,10 @@ class FixturesTest {
   }
 
   @ParameterizedTest
-  @EnumSource(Fixture.class)
+  @EnumSource(
+      value = Fixture.class,
+      mode = EnumSource.Mode.EXCLUDE,
+      names = "SELLO_004_FUERA_DE_VIGENCIA")
   void fixturesAreDatedInsideTheTestCertificateValidity(Fixture fixture) {
     var fecha =
         LocalDateTime.parse(attribute(fixture.read(), "Fecha"))

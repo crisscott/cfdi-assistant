@@ -17,7 +17,15 @@ public enum FindingCode {
   /** The document does not satisfy the CFDI 4.0 schema. */
   XSD_001("XSD-001", Severity.ERROR),
   /** A complement is present but is not validated in this version. */
-  XSD_002("XSD-002", Severity.WARNING);
+  XSD_002("XSD-002", Severity.WARNING),
+  /** The {@code Certificado} attribute is not a readable X.509 certificate. */
+  SELLO_001("SELLO-001", Severity.ERROR),
+  /** {@code NoCertificado} does not match the serial number of the certificate. */
+  SELLO_002("SELLO-002", Severity.ERROR),
+  /** {@code Sello} does not verify against the cadena original with the certificate's key. */
+  SELLO_003("SELLO-003", Severity.ERROR),
+  /** {@code Fecha} falls outside the validity period of the certificate. */
+  SELLO_004("SELLO-004", Severity.WARNING);
 
   private final String code;
   private final Severity severity;
