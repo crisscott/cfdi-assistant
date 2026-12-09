@@ -107,6 +107,27 @@ final class BrokenCfdis {
     return CfdiXml.sign(document, TestCsd.EKU9003173C9);
   }
 
+  /**
+   * Changes attributes of a fresh document and signs it, so only the arithmetic rule breaks.
+   * {@code changes} are triples: element, attribute, value. The element is a cfdi local name
+   * (its first occurrence) or {@code Comprobante/<name>} for the comprobante-level node, which is
+   * the last occurrence because the conceptos come first.
+   */
+  static String amounts(Document document, String... changes) {
+    for (int i = 0; i < changes.length; i += 3) {
+      String name = changes[i];
+      Element element;
+      if (name.startsWith("Comprobante/")) {
+        var all = document.getElementsByTagNameNS(CfdiXml.CFDI_NS, name.substring(12));
+        element = (Element) all.item(all.getLength() - 1);
+      } else {
+        element = Cfdis.element(document, name, 0);
+      }
+      element.setAttribute(changes[i + 1], changes[i + 2]);
+    }
+    return CfdiXml.sign(document, TestCsd.EKU9003173C9);
+  }
+
   private static String signedIngreso() {
     return CfdiXml.sign(Cfdis.ingreso(), TestCsd.EKU9003173C9);
   }
