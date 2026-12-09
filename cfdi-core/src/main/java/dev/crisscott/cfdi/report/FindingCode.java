@@ -43,7 +43,17 @@ public enum FindingCode {
   /** {@code TotalImpuestosTrasladados} is not the sum of the comprobante's traslados. */
   IMP_003("IMP-003", Severity.ERROR),
   /** {@code TotalImpuestosRetenidos} is not the sum of the comprobante's retenciones. */
-  IMP_004("IMP-004", Severity.ERROR);
+  IMP_004("IMP-004", Severity.ERROR),
+  /** {@code MetodoPago} PPD with a {@code FormaPago} other than 99. */
+  CAT_001("CAT-001", Severity.ERROR),
+  /** {@code UsoCFDI} does not admit the receptor's {@code RegimenFiscalReceptor}. */
+  CAT_002("CAT-002", Severity.ERROR),
+  /** A régimen fiscal does not apply to the type of person of the RFC (12 or 13 characters). */
+  CAT_003("CAT-003", Severity.ERROR),
+  /** {@code UsoCFDI} does not apply to the type of person of the receptor's RFC. */
+  CAT_004("CAT-004", Severity.ERROR),
+  /** A generic RFC (XAXX010101000, XEXX010101000) with values the Anexo 20 does not allow. */
+  CAT_005("CAT-005", Severity.ERROR);
 
   private final String code;
   private final Severity severity;

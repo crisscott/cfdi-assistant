@@ -108,12 +108,12 @@ final class BrokenCfdis {
   }
 
   /**
-   * Changes attributes of a fresh document and signs it, so only the arithmetic rule breaks.
+   * Changes attributes of a fresh document and signs it, so only the rule under test breaks.
    * {@code changes} are triples: element, attribute, value. The element is a cfdi local name
    * (its first occurrence) or {@code Comprobante/<name>} for the comprobante-level node, which is
    * the last occurrence because the conceptos come first.
    */
-  static String amounts(Document document, String... changes) {
+  static String withChanges(Document document, String... changes) {
     for (int i = 0; i < changes.length; i += 3) {
       String name = changes[i];
       Element element;

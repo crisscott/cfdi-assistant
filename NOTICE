@@ -27,3 +27,12 @@ están cubiertos por la licencia MIT.
   Ubicación: cfdi-core/src/test/resources/dev/crisscott/cfdi/fixtures/csd/
   SHA-256: EKU9003173C9.cer 92be3ef448e0fd01467f3b0cbd8e77b568d84ea58f22f5afa400b2ec99bbbb53
            EKU9003173C9.key 2d6308aeb5bc6ded4930e2cafd6861f8f7f138e7dd0c27fa25d9138ccbe8b049
+
+SAT catalog excerpts
+--------------------
+cfdi-core/src/main/java/dev/crisscott/cfdi/rules/Catalogs.java copies the
+"Aplica para tipo persona" and "Régimen Fiscal Receptor" columns of the sheets
+c_RegimenFiscal and c_UsoCFDI from the public SAT workbook catCFDI_V_4_24082022.xls
+(http://omawww.sat.gob.mx/tramitesyservicios/Paginas/documentos/catCFDI_V_4_24082022.xls),
+downloaded on 2026-12-09. The decimals per currency in Currencies.java come from
+the c_Moneda sheet of the same workbook.

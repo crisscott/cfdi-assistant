@@ -44,7 +44,7 @@ class FixturesTest {
   @ParameterizedTest
   @EnumSource(
       value = Fixture.class,
-      names = {"INGRESO_VALIDO", "EGRESO_VALIDO", "INGRESO_CON_RETENCION_VALIDO"})
+      names = {"INGRESO_VALIDO", "EGRESO_VALIDO", "INGRESO_CON_RETENCION_VALIDO", "RECEPTOR_RFC_GENERICO_VALIDO"})
   void validFixturesPassTheCfdi40Schema(Fixture fixture) throws Exception {
     SatResources.cfdi40Schema()
         .newValidator()
@@ -54,7 +54,7 @@ class FixturesTest {
   @ParameterizedTest
   @EnumSource(
       value = Fixture.class,
-      names = {"INGRESO_VALIDO", "EGRESO_VALIDO", "INGRESO_CON_RETENCION_VALIDO"})
+      names = {"INGRESO_VALIDO", "EGRESO_VALIDO", "INGRESO_CON_RETENCION_VALIDO", "RECEPTOR_RFC_GENERICO_VALIDO"})
   void validFixturesCarryASelloThatVerifiesWithTheirCertificate(Fixture fixture)
       throws GeneralSecurityException {
     String xml = fixture.read();
