@@ -1,6 +1,7 @@
 package dev.crisscott.cfdi.fixtures;
 
-import dev.crisscott.cfdi.sat.SatResources;
+import dev.crisscott.cfdi.cadena.CadenaOriginal;
+import java.io.IOException;
 import java.io.StringReader;
 import java.io.StringWriter;
 import javax.xml.XMLConstants;
@@ -12,10 +13,10 @@ import javax.xml.transform.TransformerException;
 import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
-import javax.xml.transform.stream.StreamSource;
-import net.sf.saxon.s9api.SaxonApiException;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
+import org.xml.sax.InputSource;
+import org.xml.sax.SAXException;
 
 /** Small DOM helpers to build, serialize and sign CFDI fixtures. Test code only. */
 final class CfdiXml {
@@ -71,17 +72,15 @@ final class CfdiXml {
     }
   }
 
-  /** The cadena original of {@code xml}, from the official SAT stylesheet. */
+  /** The cadena original of {@code xml}, from the production code. */
   static String cadenaOriginal(String xml) {
     try {
-      StringWriter out = new StringWriter();
-      SatResources.cadenaOriginal40()
-          .load30()
-          .transform(
-              new StreamSource(new StringReader(xml)),
-              SatResources.processor().newSerializer(out));
-      return out.toString();
-    } catch (SaxonApiException e) {
+      DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+      factory.setNamespaceAware(true);
+      Document document =
+          factory.newDocumentBuilder().parse(new InputSource(new StringReader(xml)));
+      return CadenaOriginal.of(document);
+    } catch (ParserConfigurationException | SAXException | IOException e) {
       throw new IllegalStateException(e);
     }
   }
