@@ -17,7 +17,7 @@ Spec: [`docs/specs/mvp.md`](specs/mvp.md). Cada tarea es un PR desde una rama `f
   - Verifica: los fixtures válidos pasan el XSD.
 - [x] **T4 · Lectura segura y XSD** (`feat/xsd-validation`). Parseo sin DTD/XXE, límite de tamaño, validación XSD con ruta del nodo, aviso de complementos no validados.
   - Verifica: fixtures `XSD-*` y prueba de XXE (criterio 7).
-- [ ] **T5 · Cadena original** (`feat/cadena-original`). Transformación con Saxon-HE.
+- [x] **T5 · Cadena original** (`feat/cadena-original`). Transformación con Saxon-HE.
   - Verifica: coincidencia byte a byte con cadenas de referencia (criterio 3).
 - [ ] **T6 · Sello** (`feat/sello`). Certificado, `NoCertificado`, SHA256withRSA y vigencia.
   - Verifica: fixtures `SELLO-*`, incluido el sello alterado (criterio 4).
