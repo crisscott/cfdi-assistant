@@ -1,5 +1,6 @@
 package dev.crisscott.cfdi.fixtures;
 
+import dev.crisscott.cfdi.sello.Certificates;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
@@ -48,9 +49,7 @@ public final class TestCsd {
 
   /** The 20-digit {@code NoCertificado}: the certificate serial number, read as ASCII digits. */
   public String noCertificado() {
-    byte[] serial = certificate.getSerialNumber().toByteArray();
-    int start = serial.length > 0 && serial[0] == 0 ? 1 : 0;
-    return new String(serial, start, serial.length - start, StandardCharsets.US_ASCII);
+    return Certificates.noCertificado(certificate);
   }
 
   /** The DER certificate in base64, as it goes in the {@code Certificado} attribute. */

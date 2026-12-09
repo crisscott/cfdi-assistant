@@ -14,7 +14,12 @@ public enum Fixture {
   XML_003_ENTIDAD_EXTERNA("xml-003/entidad-externa.xml", BrokenCfdis::externalEntity),
   XSD_001_TOTAL_NO_NUMERICO("xsd-001/total-no-numerico.xml", BrokenCfdis::totalNotNumeric),
   XSD_001_SIN_RECEPTOR("xsd-001/sin-receptor.xml", BrokenCfdis::withoutReceptor),
-  XSD_002_LEYENDAS_FISCALES("xsd-002/leyendas-fiscales.xml", BrokenCfdis::withLeyendasFiscales);
+  XSD_002_LEYENDAS_FISCALES("xsd-002/leyendas-fiscales.xml", BrokenCfdis::withLeyendasFiscales),
+  SELLO_001_CERTIFICADO_INVALIDO("sello-001/certificado-invalido.xml", BrokenCfdis::invalidCertificate),
+  SELLO_002_NO_CERTIFICADO_DISTINTO("sello-002/no-certificado-distinto.xml", BrokenCfdis::wrongNoCertificado),
+  SELLO_003_SELLO_ALTERADO("sello-003/sello-alterado.xml", BrokenCfdis::alteredSello),
+  SELLO_003_FOLIO_MODIFICADO("sello-003/folio-modificado.xml", BrokenCfdis::folioChangedAfterSigning),
+  SELLO_004_FUERA_DE_VIGENCIA("sello-004/fuera-de-vigencia.xml", BrokenCfdis::outsideCertificateValidity);
 
   /** Folder of the fixtures, relative to the classpath and to {@code src/test/resources}. */
   public static final String ROOT = "dev/crisscott/cfdi/fixtures/cfdi/";
