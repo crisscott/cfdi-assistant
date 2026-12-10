@@ -29,6 +29,7 @@ class AmountRulesTest {
         "INGRESO_VALIDO",
         "EGRESO_VALIDO",
         "INGRESO_CON_RETENCION_VALIDO",
+        "RECEPTOR_RFC_GENERICO_VALIDO",
         "XSD_002_LEYENDAS_FISCALES"
       })
   void correctAmountsHaveNoFindings(Fixture fixture) {

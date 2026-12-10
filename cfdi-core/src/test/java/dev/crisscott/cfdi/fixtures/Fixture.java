@@ -13,6 +13,10 @@ public enum Fixture {
   INGRESO_CON_RETENCION_VALIDO(
       "valid/ingreso-con-retencion.xml",
       () -> CfdiXml.sign(Cfdis.ingresoConRetencion(), TestCsd.EKU9003173C9)),
+  /** Receptor with the generic RFC XAXX010101000 and the values the Anexo 20 asks for. */
+  RECEPTOR_RFC_GENERICO_VALIDO(
+      "valid/receptor-rfc-generico.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), Fixture.genericReceptor("42501"))),
   XML_001_TRUNCADO("xml-001/truncado.xml", BrokenCfdis::truncated),
   XML_003_ENTIDAD_EXTERNA("xml-003/entidad-externa.xml", BrokenCfdis::externalEntity),
   XSD_001_TOTAL_NO_NUMERICO("xsd-001/total-no-numerico.xml", BrokenCfdis::totalNotNumeric),
@@ -26,53 +30,87 @@ public enum Fixture {
   /** SubTotal 1500.00 instead of 1501.00 (Total adjusted to match). */
   TOTAL_001_SUBTOTAL(
       "total-001/subtotal.xml",
-      () -> BrokenCfdis.amounts(Cfdis.ingreso(),
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(),
           "Comprobante", "SubTotal", "1500.00", "Comprobante", "Total", "1682.04")),
   /** Cantidad with 6 decimals and ValorUnitario 999.00, but Importe still 1000.00. */
   TOTAL_002_IMPORTE_CONCEPTO(
       "total-002/importe-concepto.xml",
-      () -> BrokenCfdis.amounts(Cfdis.ingreso(),
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(),
           "Concepto", "Cantidad", "1.000000", "Concepto", "ValorUnitario", "999.00")),
   /** Descuento 50.00 instead of 50.10 (Total adjusted to match). */
   TOTAL_003_DESCUENTO(
       "total-003/descuento.xml",
-      () -> BrokenCfdis.amounts(Cfdis.ingreso(),
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(),
           "Comprobante", "Descuento", "50.00", "Comprobante", "Total", "1683.14")),
   /** Total 1700.00 instead of 1683.04. */
   TOTAL_004_TOTAL(
       "total-004/total.xml",
-      () -> BrokenCfdis.amounts(Cfdis.ingreso(), "Comprobante", "Total", "1700.00")),
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), "Comprobante", "Total", "1700.00")),
   /** Total written with 3 decimals in MXN. */
   TOTAL_005_DECIMALES(
       "total-005/decimales.xml",
-      () -> BrokenCfdis.amounts(Cfdis.ingreso(), "Comprobante", "Total", "1683.040")),
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), "Comprobante", "Total", "1683.040")),
   /** IVA of the comprobante 232.15 instead of 232.14 (totals adjusted to match). */
   IMP_001_TRASLADO(
       "imp-001/traslado.xml",
-      () -> BrokenCfdis.amounts(Cfdis.ingreso(),
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(),
           "Comprobante/Traslado", "Importe", "232.15",
           "Comprobante/Impuestos", "TotalImpuestosTrasladados", "232.15",
           "Comprobante", "Total", "1683.05")),
   /** ISR withheld 90.00 instead of 100.00 (totals adjusted to match). */
   IMP_002_RETENCION(
       "imp-002/retencion.xml",
-      () -> BrokenCfdis.amounts(Cfdis.ingresoConRetencion(),
+      () -> BrokenCfdis.withChanges(Cfdis.ingresoConRetencion(),
           "Comprobante/Retencion", "Importe", "90.00",
           "Comprobante/Impuestos", "TotalImpuestosRetenidos", "90.00",
           "Comprobante", "Total", "1593.04")),
   /** TotalImpuestosTrasladados 232.00 while the traslados add up to 232.14. */
   IMP_003_TOTAL_TRASLADADOS(
       "imp-003/total-trasladados.xml",
-      () -> BrokenCfdis.amounts(Cfdis.ingreso(),
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(),
           "Comprobante/Impuestos", "TotalImpuestosTrasladados", "232.00", "Comprobante", "Total", "1682.90")),
   /** TotalImpuestosRetenidos 99.00 while the retenciones add up to 100.00. */
   IMP_004_TOTAL_RETENIDOS(
       "imp-004/total-retenidos.xml",
-      () -> BrokenCfdis.amounts(Cfdis.ingresoConRetencion(),
-          "Comprobante/Impuestos", "TotalImpuestosRetenidos", "99.00", "Comprobante", "Total", "1584.04"));
+      () -> BrokenCfdis.withChanges(Cfdis.ingresoConRetencion(),
+          "Comprobante/Impuestos", "TotalImpuestosRetenidos", "99.00", "Comprobante", "Total", "1584.04")),
+  /** MetodoPago PPD with FormaPago 03 instead of 99. */
+  CAT_001_PPD_FORMA_PAGO(
+      "cat-001/ppd-forma-pago.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), "Comprobante", "MetodoPago", "PPD")),
+  /** UsoCFDI G03 with RegimenFiscalReceptor 610, which c_UsoCFDI does not list for G03. */
+  CAT_002_USO_REGIMEN(
+      "cat-002/uso-regimen.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), "Receptor", "RegimenFiscalReceptor", "610")),
+  /** Emisor with a 12-character RFC (persona moral) and régimen 612 (persona física). */
+  CAT_003_REGIMEN_PERSONA(
+      "cat-003/regimen-persona.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), "Emisor", "RegimenFiscal", "612")),
+  /**
+   * UsoCFDI D01 (personas físicas) for a persona moral. Régimen 601 is not in the D01 list
+   * either, so CAT-002 also appears: no régimen of a persona moral is.
+   */
+  CAT_004_USO_PERSONA(
+      "cat-004/uso-persona.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), "Receptor", "UsoCFDI", "D01")),
+  /** Generic RFC whose DomicilioFiscalReceptor is not the LugarExpedicion. */
+  CAT_005_RFC_GENERICO(
+      "cat-005/rfc-generico.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), Fixture.genericReceptor("86991")));
 
   /** Folder of the fixtures, relative to the classpath and to {@code src/test/resources}. */
   public static final String ROOT = "dev/crisscott/cfdi/fixtures/cfdi/";
+
+  /** Changes that turn the ingreso receptor into one with the generic RFC XAXX010101000. */
+  static String[] genericReceptor(String domicilioFiscal) {
+    return new String[] {
+      "Receptor", "Rfc", "XAXX010101000",
+      "Receptor", "Nombre", "CLIENTE DE PRUEBA",
+      "Receptor", "RegimenFiscalReceptor", "616",
+      "Receptor", "UsoCFDI", "S01",
+      "Receptor", "DomicilioFiscalReceptor", domicilioFiscal
+    };
+  }
 
   private final String path;
   private final Supplier<String> generator;
