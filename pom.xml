@@ -74,11 +74,6 @@
         <version>${project.version}</version>
       </dependency>
       <dependency>
-        <groupId>com.anthropic</groupId>
-        <artifactId>anthropic-java</artifactId>
-        <version>3.16.0</version>
-      </dependency>
-      <dependency>
         <groupId>io.modelcontextprotocol.sdk</groupId>
         <artifactId>mcp</artifactId>
         <version>2.2.0</version>

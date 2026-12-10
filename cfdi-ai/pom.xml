@@ -19,8 +19,8 @@
       <artifactId>cfdi-core</artifactId>
     </dependency>
     <dependency>
-      <groupId>com.anthropic</groupId>
-      <artifactId>anthropic-java</artifactId>
+      <groupId>tools.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
     </dependency>
     <dependency>
       <groupId>dev.crisscott.cfdi</groupId>

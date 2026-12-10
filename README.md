@@ -139,7 +139,7 @@ cfdi-core   Validación determinista. Sin red ni IA.
   extract/    Datos clave del comprobante
   report/     Hallazgos, mensajes ES/EN y reporte JSON
   sat/        XSD y XSLT oficiales del SAT, empaquetados
-cfdi-ai     Explicaciones opcionales con Claude (SDK de Anthropic), detrás de una interfaz
+cfdi-ai     Explicaciones opcionales con Claude (API de Messages por HTTP, sin SDK), detrás de una interfaz
 cfdi-cli    Comando `cfdi validate` (picocli)
 cfdi-mcp    Servidor MCP por stdio (SDK oficial de MCP para Java)
 ```

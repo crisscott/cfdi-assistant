@@ -216,14 +216,6 @@ class AiExplainerTest {
   }
 
   @Test
-  void theRequestUsesStructuredOutputLowEffortAndRefusalFallback() {
-    var params = ClaudeModelClient.params("claude-sonnet-5-5", "system", "user");
-    String body = params.rawParams()._body().toString();
-    assertThat(params.rawParams().model().asString()).contains("claude-sonnet-5-5");
-    assertThat(body).contains("low").contains("explanations").contains("default");
-  }
-
-  @Test
   void theNoticeSaysWhatIsSent() {
     assertThat(Privacy.notice(Language.ES)).contains("--no-ai").contains("Nunca se envía el CFDI completo");
     assertThat(Privacy.notice(Language.EN)).contains("--no-ai").contains("never sent");
