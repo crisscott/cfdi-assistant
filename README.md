@@ -1,50 +1,86 @@
 # Asistente CFDI
 
 [![CI](https://github.com/crisscott/cfdi-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/crisscott/cfdi-assistant/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/crisscott/cfdi-assistant?include_prereleases)](https://github.com/crisscott/cfdi-assistant/releases)
+
+*[English below](#english)*
 
 Valida CFDI 4.0 (facturas electrónicas del SAT de México) y explica los errores en lenguaje claro, en español o inglés. Se usa desde la terminal o como **servidor MCP**, para que agentes como Claude Code, Claude Desktop o Codex lo usen como herramienta.
 
-> **Estado:** en desarrollo, todavía sin versión publicada. Avance en [`docs/plan.md`](docs/plan.md).
+```text
+$ cfdi validate retencion.xml
+retencion.xml: INVÁLIDO (1 error, 0 avisos)
+
+  [error] IMP-002  /cfdi:Comprobante/cfdi:Impuestos/cfdi:Retenciones/cfdi:Retencion/@Importe
+    La retención del comprobante en …/cfdi:Retencion/@Importe (90.00) no es igual a la suma
+    redondeada de las retenciones de los conceptos con el mismo impuesto (100.00).
+    Referencia: Anexo 20, nodo Comprobante/Impuestos/Retenciones/Retencion
+    Explicación (IA): El importe de retención global (90.00, impuesto 001) no coincide con la
+    suma de las retenciones de los conceptos, que da 100.00…
+    Sugerencia (IA): Revise las retenciones de cada concepto… corrija Retencion@Importe y
+    TotalImpuestosRetenidos a 100.00 y recalcule el Total.
+```
 
 ## Cómo funciona
 
-1. **Validación determinista:** estructura contra los XSD oficiales del SAT, cadena original con el XSLT oficial, verificación del sello con el certificado y reglas de negocio (totales, impuestos y catálogos).
-2. **Explicación con IA (opcional):** con una API key de Anthropic, cada error se explica en lenguaje claro y con una sugerencia para corregirlo.
+1. **Validación determinista:** lectura segura del XML, estructura contra los XSD oficiales del SAT, cadena original con el XSLT oficial, verificación del sello con el certificado y reglas de negocio del Anexo 20 (totales, impuestos y catálogos).
+2. **Explicación con IA (opcional):** con una API key de Anthropic, cada hallazgo se explica en lenguaje claro, con una sugerencia de corrección, y se agrega un resumen del comprobante.
 
-La IA **no decide** si un CFDI es válido. Eso lo resuelve la validación determinista; la IA solo explica. Sin API key, la herramienta funciona completa y sin conexión a internet.
+La IA **no decide** si un CFDI es válido. Eso lo resuelve la validación determinista; la IA solo explica, y una prueba garantiza que el veredicto y los hallazgos son idénticos con o sin IA. Sin API key, la herramienta funciona completa y sin conexión a internet.
 
-## Compilar
+## Descargar
 
-Requiere Java 25. Mientras no haya versión publicada, los jars se construyen desde el código:
+Requiere **Java 25** o posterior. Descarga los jars de la [última release](https://github.com/crisscott/cfdi-assistant/releases/latest):
 
-```sh
-./mvnw -B package -DskipTests
-```
+- `cfdi-<versión>.jar`: la CLI.
+- `cfdi-mcp-server-<versión>.jar`: el servidor MCP.
+- `SHA256SUMS`: compruébalos con `shasum -a 256 -c SHA256SUMS` (o `sha256sum -c SHA256SUMS`).
 
-Quedan en `cfdi-cli/target/cfdi-<versión>.jar` (CLI) y `cfdi-mcp/target/cfdi-mcp-server-<versión>.jar` (servidor MCP).
+Para no escribir `java -jar` cada vez, puedes crear un alias: `alias cfdi='java -jar /ruta/cfdi-<versión>.jar'`.
 
 ## CLI
 
 ```sh
-java -jar cfdi-cli/target/cfdi-<versión>.jar validate factura.xml --lang es --format text
+java -jar cfdi-<versión>.jar validate factura.xml [--lang es|en] [--format text|json] [--no-ai]
 ```
 
 - `--format text` (por omisión) muestra el veredicto, cada hallazgo con su referencia al Anexo 20 y un resumen del CFDI; `--format json` imprime el reporte completo.
-- Códigos de salida: `0` válido, `1` inválido, `2` error de uso o de lectura del archivo.
+- Códigos de salida: `0` válido, `1` inválido, `2` error de uso o de lectura del archivo. Sirven para usarlo en scripts o en CI.
+
+### Qué revisa
+
+| Grupo | Códigos | Qué comprueba |
+|---|---|---|
+| XML | `XML-001` a `XML-003` | XML bien formado, tamaño máximo, sin DTD ni entidades externas (XXE) |
+| Esquema | `XSD-001`, `XSD-002` | Estructura contra los XSD oficiales del CFDI 4.0; avisa de complementos que esta versión no valida |
+| Sello | `SELLO-001` a `SELLO-004` | Certificado, NoCertificado, sello sobre la cadena original y vigencia del certificado |
+| Totales | `TOTAL-001` a `TOTAL-005` | SubTotal, importe de cada concepto (Cantidad × ValorUnitario), Descuento, Total y decimales de la moneda |
+| Impuestos | `IMP-001` a `IMP-004` | Traslados y retenciones del comprobante contra los de los conceptos, y sus totales |
+| Catálogos | `CAT-001` a `CAT-005` | Forma y método de pago, uso del CFDI, régimen fiscal y RFC genérico |
+
+El reporte JSON trae `valido`, `hallazgos` (código, severidad, ruta, mensaje, referencia, valores esperado y encontrado) y `datos` (emisor, receptor, totales, impuestos, conceptos y timbre). El detalle está en la [spec](docs/specs/mvp.md#42-reporte).
 
 ### Explicaciones con IA (opcional)
 
-Si defines `ANTHROPIC_API_KEY`, la CLI agrega a cada hallazgo una explicación y una sugerencia de corrección escritas por Claude, más un resumen del comprobante (en JSON: `explicaciones`, `resumen`). El veredicto, los hallazgos y el código de salida son los mismos con o sin IA.
+Si defines `ANTHROPIC_API_KEY`, la CLI agrega a cada hallazgo una explicación y una sugerencia escritas por Claude, más un resumen del comprobante (en JSON: `explicaciones` y `resumen`). El veredicto, los hallazgos y el código de salida son los mismos con o sin IA.
 
 - `--no-ai` la apaga aunque haya key.
 - `CFDI_AI_MODEL` cambia el modelo (por omisión `claude-sonnet-5-5`); `CFDI_AI_TIMEOUT_SECONDS`, el límite de tiempo (30 s).
 - Si la API falla o tarda de más, el reporte sale igual con los mensajes fijos y un aviso (`avisoIa` en JSON).
 
-**Privacidad.** A la API de Claude (Anthropic) solo se envían los hallazgos, sus valores y la etiqueta XML de cada nodo afectado (sin hijos, sin `Sello` ni `Certificado`), más tipo, fecha, moneda, montos y conceptos para el resumen. Nunca el CFDI completo. La primera vez la CLI lo avisa en stderr; el aviso no se repite gracias a un archivo en `~/.config/cfdi-assistant/` (o `$XDG_CONFIG_HOME/cfdi-assistant`, o `CFDI_CONFIG_DIR`).
+## Privacidad
+
+Sin API key no sale nada de tu equipo. Con la IA encendida, a la API de Claude (Anthropic) se envía solo esto:
+
+- Los hallazgos: código, mensaje, referencia y valores esperado y encontrado.
+- La etiqueta XML de cada nodo afectado, con sus atributos y sin sus hijos, `Sello` ni `Certificado`. Si el hallazgo es sobre el Receptor, por ejemplo, su etiqueta incluye el RFC y el nombre del receptor.
+- Para el resumen: tipo, fecha, moneda, método de pago, montos y, de cada concepto, clave, descripción, cantidad e importe.
+
+**Nunca** se envían el CFDI completo, el sello, el certificado ni el timbre. La primera vez que se usa, la CLI lo avisa en stderr; el aviso no se repite gracias a un archivo en `~/.config/cfdi-assistant/` (o `$XDG_CONFIG_HOME/cfdi-assistant`, o `CFDI_CONFIG_DIR`). El uso de la API se rige por los términos de Anthropic de tu cuenta.
 
 ## Servidor MCP
 
-Servidor por stdio con dos herramientas de solo lectura, sin red:
+Servidor por stdio con dos herramientas de solo lectura:
 
 | Herramienta | Entrada | Devuelve |
 |---|---|---|
@@ -53,7 +89,7 @@ Servidor por stdio con dos herramientas de solo lectura, sin red:
 
 Usa rutas absolutas: el jar y los `path` se resuelven desde el directorio en que el cliente lanza el servidor.
 
-La IA está **apagada** por omisión en el servidor: el agente que lo llama ya explica el reporte. Para que `validate_cfdi` agregue `explicaciones` y `resumen`, arráncalo con `--ai` y con `ANTHROPIC_API_KEY` en su entorno (misma política de privacidad que la CLI).
+La IA está **apagada** por omisión en el servidor, porque el agente que lo llama ya explica el reporte y así no se envía nada a la red. Para que `validate_cfdi` agregue `explicaciones` y `resumen`, arráncalo con `--ai` y con `ANTHROPIC_API_KEY` en su entorno. Aplica la misma política de privacidad que en la CLI.
 
 **Claude Code**
 
@@ -86,28 +122,69 @@ args = ["-jar", "/ruta/absoluta/cfdi-mcp-server-<versión>.jar"]
 
 Después pídele al agente, por ejemplo: *"Valida /ruta/factura.xml con validate_cfdi y explícame los errores"*.
 
-## Fuera de alcance
+## Demo
 
-No timbra, no se conecta a PACs ni al SAT y no guarda CFDIs. Solo usa información pública del SAT y datos de prueba.
+Claude Code valida una factura con errores usando el servidor MCP, explica el hallazgo y, al corregir el XML, la herramienta detecta que el sello ya no corresponde. Guion y preparación en [`docs/demo.md`](docs/demo.md).
 
-## Desarrollo
+![Demo del Asistente CFDI desde Claude Code](docs/demo/salida.gif)
 
-```sh
-./mvnw verify
+## Arquitectura
+
+```text
+cfdi-core   Validación determinista. Sin red ni IA.
+  xml/        Lectura segura (sin DTD ni XXE) y validación contra los XSD del SAT
+  cadena/     Cadena original con el XSLT oficial (Saxon-HE)
+  sello/      Certificado, NoCertificado, firma del sello y vigencia
+  rules/      Totales, impuestos y catálogos del Anexo 20
+  extract/    Datos clave del comprobante
+  report/     Hallazgos, mensajes ES/EN y reporte JSON
+  sat/        XSD y XSLT oficiales del SAT, empaquetados
+cfdi-ai     Explicaciones opcionales con Claude (SDK de Anthropic), detrás de una interfaz
+cfdi-cli    Comando `cfdi validate` (picocli)
+cfdi-mcp    Servidor MCP por stdio (SDK oficial de MCP para Java)
 ```
 
-La spec está en [`docs/specs/mvp.md`](docs/specs/mvp.md) y las reglas para contribuir (personas y agentes de IA) en [`AGENTS.md`](AGENTS.md).
+El flujo es siempre el mismo: lectura → esquema → sello → totales e impuestos → catálogos → datos. Si falla la lectura o el esquema, se detiene ahí; si no, junta todos los hallazgos. La capa de IA recibe el reporte terminado y solo puede agregar texto en campos aparte.
+
+Las reglas se verificaron contra fuentes públicas del SAT: el Anexo 20 publicado en el DOF, la guía de llenado del CFDI 4.0 y el catálogo `catCFDI`. Los XSD y el XSLT incluidos se listan con su SHA-256 en [`docs/sat-resources.md`](docs/sat-resources.md). Las pruebas usan el certificado de prueba que publica el SAT y CFDIs generados y firmados en las propias pruebas.
+
+## Fuera de alcance
+
+No timbra, no se conecta a PACs ni al SAT, no consulta el estado de un CFDI y no guarda CFDIs. Solo usa información pública del SAT y datos de prueba.
+
+## Compilar desde el código
+
+```sh
+./mvnw verify                    # compila y corre las pruebas
+./mvnw -B package -DskipTests    # solo los jars
+```
+
+Quedan en `cfdi-cli/target/cfdi-<versión>.jar` y `cfdi-mcp/target/cfdi-mcp-server-<versión>.jar`. Las releases se publican solas al crear un tag `vX.Y.Z` en `main` (`.github/workflows/release.yml`).
+
+La spec está en [`docs/specs/mvp.md`](docs/specs/mvp.md), el plan en [`docs/plan.md`](docs/plan.md) y las reglas para contribuir (personas y agentes de IA) en [`AGENTS.md`](AGENTS.md).
 
 ---
 
 ## English
 
-**CFDI Assistant** validates Mexican CFDI 4.0 e-invoices and explains errors in plain Spanish or English, as a CLI and as an MCP server. Validation is deterministic (official SAT XSD and XSLT, seal verification, business rules); the optional AI layer only explains the findings and never decides whether an invoice is valid. Status: in development, no release yet.
+**CFDI Assistant** validates Mexican CFDI 4.0 e-invoices and explains the errors in plain Spanish or English. It works as a command-line tool and as an **MCP server**, so agents such as Claude Code, Claude Desktop or Codex can use it as a tool.
 
-Build with `./mvnw -B package -DskipTests` (Java 25). Run the CLI with `java -jar cfdi-cli/target/cfdi-<version>.jar validate invoice.xml --lang en` (exit codes: 0 valid, 1 invalid, 2 usage or read error). Add the MCP server to Claude Code with `claude mcp add cfdi -- java -jar /absolute/path/cfdi-mcp-server-<version>.jar`; the Claude Desktop and Codex settings above work the same way. Tools: `validate_cfdi` (`xml` or `path`, `lang`) and `explain_code` (`code`, `lang`).
+**How it works.** Validation is deterministic: secure XML parsing, the official SAT XSD schemas, the cadena original from the official XSLT, seal (sello) verification against the certificate, and Annex 20 business rules for totals, taxes and catalogs. The optional AI layer only explains the findings and never decides whether an invoice is valid; a test guarantees that the verdict and findings are identical with or without AI. Without an API key the tool is fully functional and works offline.
 
-Optional AI: with `ANTHROPIC_API_KEY` set, the CLI adds a Claude explanation and fix suggestion per finding plus a short summary; `--no-ai` turns it off, `CFDI_AI_MODEL` and `CFDI_AI_TIMEOUT_SECONDS` tune it. Only the findings, their values, the XML tag of each affected node (no `Sello` or `Certificado`) and non-identifying amounts and line items are sent, never the full CFDI. The MCP server keeps the AI off unless started with `--ai`.
+**Download.** Java 25 or later. Get `cfdi-<version>.jar` (CLI) and `cfdi-mcp-server-<version>.jar` (MCP server) from the [latest release](https://github.com/crisscott/cfdi-assistant/releases/latest) and check them with `SHA256SUMS`.
 
-## Licencia
+**CLI.** `java -jar cfdi-<version>.jar validate invoice.xml --lang en [--format json] [--no-ai]`. Exit codes: `0` valid, `1` invalid, `2` usage or read error. The JSON report has `valido`, `hallazgos` (code, severity, path, message, Annex 20 reference, expected and found values) and `datos`. Finding codes cover XML safety (`XML-*`), schema (`XSD-*`), seal (`SELLO-*`), totals (`TOTAL-*`), taxes (`IMP-*`) and catalogs (`CAT-*`).
 
-[MIT](LICENSE). Los recursos públicos del SAT incluidos se detallan en [`NOTICE`](NOTICE).
+**Optional AI.** With `ANTHROPIC_API_KEY` set, the CLI adds a Claude explanation and fix suggestion per finding plus a short summary (`explicaciones`, `resumen`). `--no-ai` turns it off; `CFDI_AI_MODEL` (default `claude-sonnet-5-5`) and `CFDI_AI_TIMEOUT_SECONDS` (default 30) tune it. If the API fails, the report is still printed with the fixed messages and a warning.
+
+**Privacy.** Without a key nothing leaves your machine. With the AI on, only the findings, the XML tag of each affected node (attributes only, without children, `Sello` or `Certificado`; a finding about the receiver includes the receiver's tax ID and name) and, for the summary, type, date, currency, amounts and line items are sent to the Claude API. The full CFDI, seal, certificate and stamp are never sent. The CLI shows this notice on first use.
+
+**MCP server.** Tools: `validate_cfdi` (`xml` or `path`, `lang`) and `explain_code` (`code`, `lang`), both read-only. The AI is off by default; start the server with `--ai` and `ANTHROPIC_API_KEY` to add explanations. Add it to Claude Code with `claude mcp add cfdi -- java -jar /absolute/path/cfdi-mcp-server-<version>.jar`; the Claude Desktop and Codex settings above work the same way. A recorded demo is in [`docs/demo.md`](docs/demo.md).
+
+**Out of scope.** It does not stamp invoices, talk to PACs or the SAT, or check an invoice's status, and it stores nothing. It only uses public SAT information and test data.
+
+**Build.** `./mvnw verify` (Java 25). Releases are published automatically from `vX.Y.Z` tags on `main`.
+
+## Licencia / License
+
+[MIT](LICENSE). Los recursos públicos del SAT incluidos se detallan en [`NOTICE`](NOTICE). / The public SAT resources included are listed in `NOTICE`.
