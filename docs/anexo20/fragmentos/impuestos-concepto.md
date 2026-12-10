@@ -33,6 +33,15 @@ Atributo `TipoFactor`:
 
 Atributo `Importe`: el mismo cálculo de límites que en el traslado, con el mismo texto.
 
+## Matriz de errores del CFDI 4.0 (versión 2026-03-25)
+
+| Código | Descripción del SAT |
+|---|---|
+| `CFDI40180` | El valor del campo Importe o que corresponde a Traslado no se encuentra entre el limite inferior y superior permitido. |
+| `CFDI40186` | El valor del campo Importe que corresponde a Retención no se encuentra entre el limite inferior y superior permitido. |
+
+Sin diferencias con el Anexo 20.
+
 ## Notas para implementar
 
 - `NumDecimalesBase` son los decimales escritos en `Base`; el truncado y el redondeo usan los decimales escritos en `Importe`.

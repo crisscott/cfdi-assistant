@@ -29,11 +29,12 @@ están cubiertos por la licencia MIT.
            EKU9003173C9.key 2d6308aeb5bc6ded4930e2cafd6861f8f7f138e7dd0c27fa25d9138ccbe8b049
 
 - Fragmentos del Anexo 20 de la Resolución Miscelánea Fiscal para 2022 (DOF
-  2022-01-13) y de la Guía de llenado del CFDI global 4.0, copiados sin
-  cambios para respaldar reglas de validación.
+  2022-01-13), de la Guía de llenado del CFDI global 4.0 y de la Matriz de
+  errores del CFDI 4.0 (versión 2026-03-25), copiados sin cambios para
+  respaldar reglas de validación.
   Origen: http://omawww.sat.gob.mx/tramitesyservicios/Paginas/anexo_20.htm
   Descargados: 2026-12-10.
-  Ubicación: docs/anexo20/fragmentos/ (fuentes y SHA-256 en docs/anexo20/README.md)
+  Ubicación: docs/anexo20/fragmentos/ y docs/anexo20/cobertura.md (fuentes y SHA-256 en docs/anexo20/README.md)
 
 SAT catalog excerpts
 --------------------

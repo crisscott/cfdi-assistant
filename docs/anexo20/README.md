@@ -27,10 +27,13 @@ Si el SAT publica una versión nueva, actualiza la tabla en el mismo PR que ajus
 
 ## Cómo se usan
 
+Para leer la Matriz de errores (`.xls`) sin Excel: `python3 -m venv /tmp/xls && /tmp/xls/bin/pip install xlrd==2.0.2`.
+
 1. Al escribir o ajustar una spec, busca en los originales el texto de cada regla nueva.
-2. Copia **solo** los párrafos que la respaldan a `fragmentos/<tema>.md`, con el documento, la página y la sección. No copies capítulos completos.
-3. La spec y la `referencia` del mensaje del hallazgo citan ese fragmento.
-4. Una regla sin fragmento que la respalde no se implementa.
+2. Revisa en la Matriz de errores los códigos `CFDI40xxx` de cada regla; si su texto difiere del Anexo 20, manda la matriz (es la que aplican los PAC) y la diferencia se anota.
+3. Copia **solo** los párrafos que la respaldan a `fragmentos/<tema>.md`, con el documento, la página y la sección. No copies capítulos completos.
+4. La spec y la `referencia` del mensaje del hallazgo citan ese fragmento.
+5. Una regla sin fragmento que la respalde no se implementa.
 
 Los fragmentos son texto oficial publicado en el Diario Oficial de la Federación; se copian sin cambios y se registran en `NOTICE`.
 
@@ -38,5 +41,6 @@ Los fragmentos son texto oficial publicado en el Diario Oficial de la Federació
 
 | Archivo | Spec | Reglas |
 |---|---|---|
+| [`cobertura.md`](cobertura.md) | todas | Cada código de la Matriz de errores contra las reglas del proyecto |
 | [`fragmentos/informacion-global.md`](fragmentos/informacion-global.md) | v0.2 §3.2 | `GLOBAL-*` |
 | [`fragmentos/impuestos-concepto.md`](fragmentos/impuestos-concepto.md) | v0.2 §3.3 | `IMP-005`, `IMP-006` |
