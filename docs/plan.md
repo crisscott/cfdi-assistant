@@ -32,7 +32,7 @@ Spec: [`docs/specs/mvp.md`](specs/mvp.md). Cada tarea es un PR desde una rama `f
 
 - [x] **T10 · CLI** (`feat/cli`). `cfdi validate` con picocli, salida `text`/`json`, `--lang`, códigos 0/1/2, jar ejecutable.
   - Verifica: pruebas de códigos de salida (criterio 8).
-- [ ] **T11 · Servidor MCP** (`feat/mcp-server`). stdio, `validate_cfdi` y `explain_code`, configuración para Claude Code, Claude Desktop y Codex en el README.
+- [x] **T11 · Servidor MCP** (`feat/mcp-server`). stdio, `validate_cfdi` y `explain_code`, configuración para Claude Code, Claude Desktop y Codex en el README.
   - Verifica: prueba con cliente MCP en proceso y prueba manual desde Claude Code (criterio 9).
 
 ## Fase 3 · IA

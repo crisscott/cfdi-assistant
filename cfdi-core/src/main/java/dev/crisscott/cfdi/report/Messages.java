@@ -26,6 +26,14 @@ public final class Messages {
         .replace("{encontrado}", orNoValue(finding.found()));
   }
 
+  /**
+   * The message of a code with its placeholders ({@code {ruta}}, {@code {esperado}}, {@code
+   * {encontrado}}) left as they are, to describe the code without a concrete finding.
+   */
+  public static String template(FindingCode code, Language language) {
+    return text(code, "message", language);
+  }
+
   /** Where the rule comes from (Anexo 20 section, XML standard or a limit of this tool). */
   public static String reference(FindingCode code, Language language) {
     return text(code, "reference", language);
