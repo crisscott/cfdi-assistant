@@ -1,0 +1,46 @@
+# Anexo 20 del SAT: copias locales y fragmentos
+
+Las reglas de validación del proyecto se respaldan con el texto oficial del SAT. Los documentos completos son pesados (unos 10 MB), así que **no se suben al repo**: cada quien los descarga en `docs/anexo20/original/`, que está en `.gitignore`.
+
+Lo que sí se sube son los **fragmentos** (`fragmentos/`): solo los párrafos que respaldan una regla que el proyecto implementa, citados con documento y página. Así cualquier revisor o agente puede comprobar una regla sin descargar nada, y el PR que la implementa muestra de dónde sale.
+
+## Descargar los originales
+
+Coloca estos archivos en `docs/anexo20/original/`, sin renombrarlos. Todos vienen de la página oficial del Anexo 20: <http://omawww.sat.gob.mx/tramitesyservicios/Paginas/anexo_20.htm>.
+
+```bash
+mkdir -p docs/anexo20/original && cd docs/anexo20/original
+for f in Anexo20_2022.pdf Anexo_20_Guia_de_llenado_CFDI.pdf Guia_llenado_CFDI_global.pdf MatrizDeErrores_CFDI_v40_20260325.xls; do
+  curl -fSLO "http://omawww.sat.gob.mx/tramitesyservicios/Paginas/documentos/$f"
+done
+shasum -a 256 *
+```
+
+| Archivo | Qué es | SHA-256 (descargado el 2026-12-10) |
+|---|---|---|
+| `Anexo20_2022.pdf` | Anexo 20 de la RMF 2022 (DOF 2022-01-13): estándar técnico y reglas de validación del CFDI 4.0 | `b3b6d63a97c859a31d7aacf0fe17b2d58207280df6f06caff3ceaf79954cf4bd` |
+| `Anexo_20_Guia_de_llenado_CFDI.pdf` | Guía de llenado del CFDI 4.0 | `70e0c92df44b4f36975e4a0a5b1f0609f83c62deb029eda440fe4df6e2265a25` |
+| `Guia_llenado_CFDI_global.pdf` | Guía de llenado del CFDI global 4.0 | `9a85b87d1416f7e61e5726d8103b3b467092033de3b86b3c99fd009441f75042` |
+| `MatrizDeErrores_CFDI_v40_20260325.xls` | Matriz de errores del CFDI 4.0 (versión 2026-03-25) | `bdc350035c7ed720af5be15509e01d0bda7c12cec4ad9797b0c34f889c1140a7` |
+
+Si el SAT publica una versión nueva, actualiza la tabla en el mismo PR que ajuste las reglas afectadas.
+
+## Cómo se usan
+
+Para leer la Matriz de errores (`.xls`) sin Excel: `python3 -m venv /tmp/xls && /tmp/xls/bin/pip install xlrd==2.0.2`.
+
+1. Al escribir o ajustar una spec, busca en los originales el texto de cada regla nueva.
+2. Revisa en la Matriz de errores los códigos `CFDI40xxx` de cada regla; si su texto difiere del Anexo 20, manda la matriz (es la que aplican los PAC) y la diferencia se anota.
+3. Copia **solo** los párrafos que la respaldan a `fragmentos/<tema>.md`, con el documento, la página y la sección. No copies capítulos completos.
+4. La spec y la `referencia` del mensaje del hallazgo citan ese fragmento.
+5. Una regla sin fragmento que la respalde no se implementa.
+
+Los fragmentos son texto oficial publicado en el Diario Oficial de la Federación; se copian sin cambios y se registran en `NOTICE`.
+
+## Fragmentos
+
+| Archivo | Spec | Reglas |
+|---|---|---|
+| [`cobertura.md`](cobertura.md) | todas | Cada código de la Matriz de errores contra las reglas del proyecto |
+| [`fragmentos/informacion-global.md`](fragmentos/informacion-global.md) | v0.2 §3.2 | `GLOBAL-*` |
+| [`fragmentos/impuestos-concepto.md`](fragmentos/impuestos-concepto.md) | v0.2 §3.3 | `IMP-005`, `IMP-006` |

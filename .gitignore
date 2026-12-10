@@ -5,3 +5,6 @@ target/
 .DS_Store
 .env
 *.log
+
+# Copias locales del Anexo 20 del SAT (ver docs/anexo20/README.md)
+docs/anexo20/original/
