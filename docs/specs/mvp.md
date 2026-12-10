@@ -65,7 +65,9 @@ Un modelo único que usan la CLI, el servidor MCP y la capa de IA, serializable 
 - `valido`: `true` solo si no hay hallazgos de severidad `error`.
 - `hallazgos[]`: `codigo` estable (por ejemplo `XSD-001`, `SELLO-002`, `TOTAL-003`), `severidad` (`error` | `aviso`), `ruta` (XPath del nodo), `mensaje` (texto fijo en ES y EN), `referencia` (sección del Anexo 20 o regla), los valores involucrados (`esperado`, `encontrado`) y, si aplica, el `detalle` técnico del validador. Los campos sin valor se omiten.
 - `datos`: lo extraído en el paso 6, con los nombres de atributo del Anexo 20 en camelCase (`emisor`, `receptor`, `totales`, `impuestos`, `conceptos`, `complementos`, `timbre`…). Los valores se copian tal como vienen en el XML, como texto, sin recalcular ni cambiar el formato. Se omite si el XML no se pudo leer como CFDI 4.0.
-- `explicaciones` (solo con IA): por hallazgo, explicación en lenguaje claro y sugerencia de corrección.
+- `explicaciones` (solo con IA): por hallazgo, `indice` (su posición en `hallazgos`), `codigo`, `explicacion` en lenguaje claro y `sugerencia` de corrección.
+- `resumen` (solo con IA): una o dos oraciones sobre el comprobante.
+- `avisoIa` (solo si la IA falló): por qué no hay explicaciones.
 
 Los mensajes fijos de cada código viven en archivos de recursos ES/EN, no dentro del código de validación.
 
@@ -74,8 +76,9 @@ Los mensajes fijos de cada código viven en archivos de recursos ES/EN, no dentr
 - Se activa si existe `ANTHROPIC_API_KEY`; se puede apagar con `--no-ai`. Sin ella, todo funciona y la salida trae los mensajes fijos.
 - Por cada hallazgo genera: explicación en el idioma pedido (`--lang es|en`) y sugerencia de corrección.
 - Genera un resumen breve del comprobante en lenguaje natural.
-- **Privacidad:** al LLM solo se envían los hallazgos, sus valores y el fragmento XML del nodo afectado; nunca el CFDI completo. La CLI lo avisa la primera vez y el README lo documenta.
-- Modelo configurable con `CFDI_AI_MODEL` (por omisión, el Sonnet vigente de Claude).
+- **Privacidad:** al LLM solo se envían los hallazgos, sus valores y el fragmento XML del nodo afectado (la etiqueta con sus atributos, sin hijos, sin `Sello` ni `Certificado`); nunca el CFDI completo. Para el resumen se agregan datos que no identifican a nadie: tipo, fecha, moneda, método de pago, montos, y de cada concepto su clave, descripción, cantidad e importe. No se envían RFC, nombres ni domicilios fuera del fragmento del nodo afectado. La CLI lo avisa la primera vez y el README lo documenta.
+- Modelo configurable con `CFDI_AI_MODEL` (por omisión, el Sonnet vigente de Claude: `claude-sonnet-5-5`). Límite de tiempo con `CFDI_AI_TIMEOUT_SECONDS` (30 s por omisión).
+- La respuesta del modelo es una salida estructurada (esquema JSON fijo), con esfuerzo `low` y respaldo del lado del servidor si el modelo rechaza la petición.
 - Si la API falla o tarda más del límite, el reporte se entrega igual, con los mensajes fijos y un aviso.
 - La IA no modifica `valido` ni los hallazgos. Una prueba lo garantiza.
 
