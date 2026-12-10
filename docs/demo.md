@@ -2,7 +2,9 @@
 
 *[English below](#english)*
 
-> **Grabación:** pendiente. Cuando exista, va aquí (`docs/demo/demo.gif` o un enlace al video).
+![Claude Code valida dos CFDIs con el servidor MCP, explica el IMP-002 y al corregir el XML aparece SELLO-003](demo/salida.gif)
+
+*Grabada con Claude Code y el servidor MCP (57 s).*
 
 La demo muestra a Claude Code usando el servidor MCP para validar una factura con errores, explicarlos y proponer la corrección. Dura menos de dos minutos.
 
@@ -33,13 +35,13 @@ El punto que debe quedar claro es que el veredicto y los códigos vienen de la v
 
 - Usa una terminal con letra grande y el tema oscuro, sin rutas personales (por ejemplo, la carpeta `/tmp/demo`).
 - Cualquier grabador sirve: QuickTime o la captura de pantalla de macOS (`Cmd+Shift+5`). Para GIF, convierte el video con la herramienta que prefieras; procura que pese menos de 10 MB.
-- Guarda el archivo en `docs/demo/` y reemplaza la línea "Grabación: pendiente" de arriba.
+- Guarda el archivo en `docs/demo/` y actualiza la imagen de arriba.
 
 ---
 
 ## English
 
-The demo shows Claude Code using the MCP server to validate an invoice with errors, explain them and propose a fix, in under two minutes. Setup:
+The recording above shows Claude Code using the MCP server to validate an invoice with errors, explain them and propose a fix, in under two minutes. Setup:
 
 1. Download the MCP server jar from the latest release and add it with `claude mcp add cfdi -- java -jar /absolute/path/cfdi-mcp-server-<version>.jar`.
 2. Copy `valid/ingreso.xml` and `imp-002/retencion.xml` from `cfdi-core/src/test/resources/dev/crisscott/cfdi/fixtures/cfdi/`. They are signed with the SAT test certificate and contain fictitious data.

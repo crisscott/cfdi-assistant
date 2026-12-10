@@ -124,7 +124,9 @@ Después pídele al agente, por ejemplo: *"Valida /ruta/factura.xml con validate
 
 ## Demo
 
-Validación de una factura con errores desde Claude Code, usando el servidor MCP: ver [`docs/demo.md`](docs/demo.md).
+Claude Code valida una factura con errores usando el servidor MCP, explica el hallazgo y, al corregir el XML, la herramienta detecta que el sello ya no corresponde. Guion y preparación en [`docs/demo.md`](docs/demo.md).
+
+![Demo del Asistente CFDI desde Claude Code](docs/demo/salida.gif)
 
 ## Arquitectura
 
