@@ -1,5 +1,7 @@
 package dev.crisscott.cfdi.mcp;
 
+import dev.crisscott.cfdi.ai.AiExplainer;
+import java.util.Optional;
 import io.modelcontextprotocol.server.McpSyncServer;
 import java.io.FilterInputStream;
 import java.io.IOException;
@@ -10,6 +12,9 @@ import java.util.concurrent.CountDownLatch;
  * Starts the MCP server on stdin/stdout. Stdout carries only JSON-RPC messages; anything else
  * (logs, warnings) goes to stderr. The process ends when the client closes stdin, as the MCP stdio
  * transport expects.
+ *
+ * <p>Arguments: none, or {@code --ai} to add Claude explanations when {@code ANTHROPIC_API_KEY} is
+ * set. The AI is off by default: the calling agent can already explain the deterministic report.
  */
 public final class Main {
 
@@ -18,10 +23,23 @@ public final class Main {
   public static void main(String[] args) throws InterruptedException {
     // The SDK logs through SLF4J and the jar ships no provider: keep its startup notice quiet.
     System.setProperty("slf4j.internal.verbosity", "ERROR");
+    Optional<AiExplainer> explainer = Optional.empty();
+    for (String arg : args) {
+      if (!arg.equals("--ai")) {
+        System.err.println("Unknown argument " + arg + ". Usage: cfdi-mcp-server [--ai]");
+        System.exit(2);
+      }
+      explainer = AiExplainer.fromEnvironment();
+      if (explainer.isEmpty()) {
+        System.err.println("--ai needs ANTHROPIC_API_KEY; starting without AI.");
+      }
+    }
     CountDownLatch endOfInput = new CountDownLatch(1);
-    McpSyncServer server = CfdiMcpServer.start(new EndAware(System.in, endOfInput), System.out);
+    McpSyncServer server =
+        CfdiMcpServer.start(new EndAware(System.in, endOfInput), System.out, explainer);
     endOfInput.await();
     server.close();
+    explainer.ifPresent(AiExplainer::close);
     System.exit(0);
   }
 

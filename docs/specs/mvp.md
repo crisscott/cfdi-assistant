@@ -97,7 +97,7 @@ cfdi validate <archivo.xml> [--lang es|en] [--format text|json] [--no-ai]
 - Transporte stdio, con el SDK oficial de MCP para Java.
 - Herramienta `validate_cfdi`: recibe el XML como texto (o una ruta local) y `lang`; devuelve el reporte de §4.2.
 - Herramienta `explain_code`: recibe un código de hallazgo y devuelve su descripción fija y la referencia del Anexo 20.
-- Por omisión la IA está **apagada** en MCP: el agente que llama ya es un LLM y explica con el reporte. Se puede encender por configuración.
+- Por omisión la IA está **apagada** en MCP: el agente que llama ya es un LLM y explica con el reporte. Se enciende arrancando el servidor con `--ai` (y `ANTHROPIC_API_KEY`).
 - README con la configuración para Claude Code, Claude Desktop y Codex.
 
 ### 4.6 Datos de prueba

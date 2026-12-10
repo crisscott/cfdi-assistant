@@ -40,8 +40,8 @@ Spec: [`docs/specs/mvp.md`](specs/mvp.md). Cada tarea es un PR desde una rama `f
 - [x] **T12 · Capa de IA** (`feat/ai-explain`). Cliente de Claude detrás de una interfaz, explicaciones y sugerencias por hallazgo, resumen, `--no-ai`, límite de tiempo, aviso de privacidad, solo fragmentos al LLM.
   - Verifica: prueba con cliente simulado de que `valido`/`hallazgos` no cambian (criterio 6) y de que sin key no hay llamadas de red (criterio 5).
   - Nota: el módulo trae el aviso de privacidad y la configuración; la opción `--no-ai` y la conexión con la CLI y el MCP quedan en T13.
-- [ ] **T13 · IA en CLI y MCP** (`feat/ai-wiring`). Conectar T12 a la CLI (encendida si hay key) y al MCP (apagada por omisión).
-  - Verifica: prueba manual con una API key real.
+- [x] **T13 · IA en CLI y MCP** (`feat/ai-wiring`). Conectar T12 a la CLI (encendida si hay key) y al MCP (apagada por omisión).
+  - Verifica: prueba manual con una API key real (pendiente: la hace Cristopher con su key). Automatizado: pruebas con modelo simulado en CLI (`--no-ai`, aviso una vez, JSON y texto) y MCP (apagada por omisión, `--ai`).
 
 ## Fase 4 · Publicación
 

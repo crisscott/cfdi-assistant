@@ -32,6 +32,16 @@ java -jar cfdi-cli/target/cfdi-<versión>.jar validate factura.xml --lang es --f
 - `--format text` (por omisión) muestra el veredicto, cada hallazgo con su referencia al Anexo 20 y un resumen del CFDI; `--format json` imprime el reporte completo.
 - Códigos de salida: `0` válido, `1` inválido, `2` error de uso o de lectura del archivo.
 
+### Explicaciones con IA (opcional)
+
+Si defines `ANTHROPIC_API_KEY`, la CLI agrega a cada hallazgo una explicación y una sugerencia de corrección escritas por Claude, más un resumen del comprobante (en JSON: `explicaciones`, `resumen`). El veredicto, los hallazgos y el código de salida son los mismos con o sin IA.
+
+- `--no-ai` la apaga aunque haya key.
+- `CFDI_AI_MODEL` cambia el modelo (por omisión `claude-sonnet-5-5`); `CFDI_AI_TIMEOUT_SECONDS`, el límite de tiempo (30 s).
+- Si la API falla o tarda de más, el reporte sale igual con los mensajes fijos y un aviso (`avisoIa` en JSON).
+
+**Privacidad.** A la API de Claude (Anthropic) solo se envían los hallazgos, sus valores y la etiqueta XML de cada nodo afectado (sin hijos, sin `Sello` ni `Certificado`), más tipo, fecha, moneda, montos y conceptos para el resumen. Nunca el CFDI completo. La primera vez la CLI lo avisa en stderr; el aviso no se repite gracias a un archivo en `~/.config/cfdi-assistant/` (o `$XDG_CONFIG_HOME/cfdi-assistant`, o `CFDI_CONFIG_DIR`).
+
 ## Servidor MCP
 
 Servidor por stdio con dos herramientas de solo lectura, sin red:
@@ -42,6 +52,8 @@ Servidor por stdio con dos herramientas de solo lectura, sin red:
 | `explain_code` | `code` (por ejemplo `TOTAL-004`), `lang` | Severidad, mensaje fijo y referencia del Anexo 20 |
 
 Usa rutas absolutas: el jar y los `path` se resuelven desde el directorio en que el cliente lanza el servidor.
+
+La IA está **apagada** por omisión en el servidor: el agente que lo llama ya explica el reporte. Para que `validate_cfdi` agregue `explicaciones` y `resumen`, arráncalo con `--ai` y con `ANTHROPIC_API_KEY` en su entorno (misma política de privacidad que la CLI).
 
 **Claude Code**
 
@@ -93,6 +105,8 @@ La spec está en [`docs/specs/mvp.md`](docs/specs/mvp.md) y las reglas para cont
 **CFDI Assistant** validates Mexican CFDI 4.0 e-invoices and explains errors in plain Spanish or English, as a CLI and as an MCP server. Validation is deterministic (official SAT XSD and XSLT, seal verification, business rules); the optional AI layer only explains the findings and never decides whether an invoice is valid. Status: in development, no release yet.
 
 Build with `./mvnw -B package -DskipTests` (Java 25). Run the CLI with `java -jar cfdi-cli/target/cfdi-<version>.jar validate invoice.xml --lang en` (exit codes: 0 valid, 1 invalid, 2 usage or read error). Add the MCP server to Claude Code with `claude mcp add cfdi -- java -jar /absolute/path/cfdi-mcp-server-<version>.jar`; the Claude Desktop and Codex settings above work the same way. Tools: `validate_cfdi` (`xml` or `path`, `lang`) and `explain_code` (`code`, `lang`).
+
+Optional AI: with `ANTHROPIC_API_KEY` set, the CLI adds a Claude explanation and fix suggestion per finding plus a short summary; `--no-ai` turns it off, `CFDI_AI_MODEL` and `CFDI_AI_TIMEOUT_SECONDS` tune it. Only the findings, their values, the XML tag of each affected node (no `Sello` or `Certificado`) and non-identifying amounts and line items are sent, never the full CFDI. The MCP server keeps the AI off unless started with `--ai`.
 
 ## Licencia
 

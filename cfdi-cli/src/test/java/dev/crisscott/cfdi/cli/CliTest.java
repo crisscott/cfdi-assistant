@@ -25,7 +25,9 @@ class CliTest {
   private final StringWriter err = new StringWriter();
 
   private int run(String... args) {
-    CommandLine commandLine = Cli.commandLine();
+    // No AI here, whatever the environment has: these tests never reach the network.
+    CommandLine commandLine =
+        Cli.commandLine(new AiSetup(java.util.Optional::empty, dir.resolve("notice")));
     commandLine.setOut(new PrintWriter(out, true));
     commandLine.setErr(new PrintWriter(err, true));
     return commandLine.execute(args);

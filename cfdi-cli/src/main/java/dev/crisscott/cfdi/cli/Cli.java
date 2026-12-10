@@ -13,8 +13,21 @@ public final class Cli {
 
   private Cli() {}
 
+  /** The command line with the AI configured from the environment. */
   public static CommandLine commandLine() {
-    CommandLine commandLine = new CommandLine(new CfdiCommand());
+    return commandLine(AiSetup.fromEnvironment());
+  }
+
+  static CommandLine commandLine(AiSetup ai) {
+    CommandLine.IFactory defaults = CommandLine.defaultFactory();
+    CommandLine.IFactory factory =
+        new CommandLine.IFactory() {
+          @Override
+          public <K> K create(Class<K> type) throws Exception {
+            return type == ValidateCommand.class ? type.cast(new ValidateCommand(ai)) : defaults.create(type);
+          }
+        };
+    CommandLine commandLine = new CommandLine(new CfdiCommand(), factory);
     commandLine.registerConverter(Language.class, Cli::language);
     commandLine.setCaseInsensitiveEnumValuesAllowed(true);
     // picocli already exits with 2 (ExitCode.USAGE) on invalid input; an unexpected failure while

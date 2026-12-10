@@ -1,6 +1,8 @@
 package dev.crisscott.cfdi.mcp;
 
 import dev.crisscott.cfdi.CfdiValidator;
+import dev.crisscott.cfdi.ai.AiExplainer;
+import dev.crisscott.cfdi.ai.AiReportJson;
 import dev.crisscott.cfdi.report.FindingCode;
 import dev.crisscott.cfdi.report.Language;
 import dev.crisscott.cfdi.report.Messages;
@@ -18,6 +20,7 @@ import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.ObjectNode;
@@ -63,26 +66,41 @@ final class Tools {
 
   private final McpJsonMapper jsonMapper;
   private final CfdiValidator validator = new CfdiValidator();
+  private final Optional<AiExplainer> explainer;
 
-  Tools(McpJsonMapper jsonMapper) {
+  /**
+   * @param explainer present only when the server was started with {@code --ai} and an API key
+   */
+  Tools(McpJsonMapper jsonMapper, Optional<AiExplainer> explainer) {
     this.jsonMapper = jsonMapper;
+    this.explainer = explainer;
   }
 
   SyncToolSpecification validateCfdi() {
     McpSchema.Tool tool =
         McpSchema.Tool.builder("validate_cfdi", jsonMapper, VALIDATE_SCHEMA)
             .title("Validate CFDI 4.0")
-            .description(
-                "Validates a CFDI 4.0 XML offline: secure parsing, SAT schema, cadena original and"
-                    + " sello, amounts, taxes and catalog rules. Returns the JSON report: valido,"
-                    + " hallazgos (code, severity, path, message, Annex 20 reference, expected and"
-                    + " found values) and datos (key data of the CFDI). Deterministic; no AI.")
+            .description(validateDescription())
             .annotations(READ_ONLY)
             .build();
     return SyncToolSpecification.builder()
         .tool(tool)
         .callHandler((exchange, request) -> validate(request.arguments()))
         .build();
+  }
+
+  private String validateDescription() {
+    String base =
+        "Validates a CFDI 4.0 XML offline: secure parsing, SAT schema, cadena original and"
+            + " sello, amounts, taxes and catalog rules. Returns the JSON report: valido,"
+            + " hallazgos (code, severity, path, message, Annex 20 reference, expected and"
+            + " found values) and datos (key data of the CFDI).";
+    return explainer.isEmpty()
+        ? base + " Deterministic; no AI."
+        : base
+            + " The verdict and findings are deterministic. This server also sends the findings"
+            + " and the affected XML nodes to the Claude API and adds explicaciones (one per"
+            + " finding), resumen, or avisoIa if that call failed.";
   }
 
   SyncToolSpecification explainCode() {
@@ -128,7 +146,10 @@ final class Tools {
       }
     }
     Report report = validator.validate(bytes);
-    ObjectNode json = ReportJson.toTree(report, language);
+    ObjectNode json =
+        explainer.isPresent()
+            ? AiReportJson.toTree(report, language, explainer.get().explain(report, bytes, language))
+            : ReportJson.toTree(report, language);
     return CallToolResult.builder()
         .addTextContent(JSON.writerWithDefaultPrettyPrinter().writeValueAsString(json))
         .structuredContent(JSON.convertValue(json, Map.class))
