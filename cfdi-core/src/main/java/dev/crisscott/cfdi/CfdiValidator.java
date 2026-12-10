@@ -1,0 +1,69 @@
+package dev.crisscott.cfdi;
+
+import dev.crisscott.cfdi.cadena.CadenaOriginal;
+import dev.crisscott.cfdi.extract.DataExtractor;
+import dev.crisscott.cfdi.report.Finding;
+import dev.crisscott.cfdi.report.Report;
+import dev.crisscott.cfdi.rules.AmountRules;
+import dev.crisscott.cfdi.rules.CatalogRules;
+import dev.crisscott.cfdi.sello.SelloVerifier;
+import dev.crisscott.cfdi.xml.ReadOptions;
+import dev.crisscott.cfdi.xml.ReadResult;
+import dev.crisscott.cfdi.xml.SchemaValidator;
+import dev.crisscott.cfdi.xml.SecureXmlReader;
+import java.util.ArrayList;
+import java.util.List;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+
+/**
+ * Entry point of {@code cfdi-core}: runs the deterministic validation of {@code docs/specs/mvp.md}
+ * §4.1 in order and returns one {@link Report}.
+ *
+ * <ol>
+ *   <li>Secure reading. A rejected XML stops here with its {@code XML-*} finding.
+ *   <li>Schema ({@code XSD-*}). If the root is not a CFDI 4.0 {@code cfdi:Comprobante}, nothing
+ *       after this step applies and it stops here.
+ *   <li>Cadena original and sello ({@code SELLO-*}).
+ *   <li>Business rules ({@code TOTAL-*}, {@code IMP-*}, {@code CAT-*}). They skip values the
+ *       schema already rejected, so a schema error does not repeat as a rule error.
+ *   <li>Key data, added to the report as {@code datos}.
+ * </ol>
+ *
+ * <p>Instances are immutable and thread-safe; each call uses its own parser.
+ */
+public final class CfdiValidator {
+
+  private final ReadOptions options;
+  private final SchemaValidator schema = new SchemaValidator();
+  private final SelloVerifier sello = new SelloVerifier();
+  private final AmountRules amounts = new AmountRules();
+  private final CatalogRules catalogs = new CatalogRules();
+
+  public CfdiValidator() {
+    this(ReadOptions.DEFAULTS);
+  }
+
+  public CfdiValidator(ReadOptions options) {
+    this.options = options;
+  }
+
+  public Report validate(byte[] xml) {
+    ReadResult read = new SecureXmlReader(options).read(xml);
+    if (read instanceof ReadResult.Rejected rejected) {
+      return new Report(List.of(rejected.finding()));
+    }
+    Document document = ((ReadResult.Parsed) read).document();
+    List<Finding> findings = new ArrayList<>(schema.validate(document));
+
+    Element comprobante = document.getDocumentElement();
+    if (!SchemaValidator.CFDI_NS.equals(comprobante.getNamespaceURI())
+        || !"Comprobante".equals(comprobante.getLocalName())) {
+      return new Report(findings);
+    }
+    findings.addAll(sello.verify(comprobante, CadenaOriginal.of(document)));
+    findings.addAll(amounts.check(comprobante));
+    findings.addAll(catalogs.check(comprobante));
+    return new Report(findings, DataExtractor.extract(comprobante));
+  }
+}

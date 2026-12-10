@@ -2,6 +2,7 @@ package dev.crisscott.cfdi.rules;
 
 import dev.crisscott.cfdi.report.Finding;
 import dev.crisscott.cfdi.report.FindingCode;
+import dev.crisscott.cfdi.xml.CfdiElements;
 import dev.crisscott.cfdi.xml.NodePaths;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -12,7 +13,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.OptionalInt;
 import org.w3c.dom.Element;
-import org.w3c.dom.Node;
 
 /**
  * Arithmetic rules of the Anexo 20 (CFDI 4.0, DOF 2022-01-13): conceptos, discounts, taxes and
@@ -23,7 +23,6 @@ import org.w3c.dom.Node;
  */
 public final class AmountRules {
 
-  static final String CFDI_NS = "http://www.sat.gob.mx/cfd/4";
   static final String IMPLOCAL_NS = "http://www.sat.gob.mx/implocal";
 
   /** 10^-12: the Anexo 20 subtracts it so the upper limit of a concepto stays exclusive. */
@@ -132,14 +131,14 @@ public final class AmountRules {
     // Traslados grouped by Impuesto, TipoFactor and TasaOCuota.
     Map<String, BigDecimal[]> conceptTraslados = new LinkedHashMap<>();
     for (Element concepto : conceptos) {
-      for (Element traslado : descendants(concepto, "Impuestos", "Traslados", "Traslado")) {
+      for (Element traslado : CfdiElements.path(concepto, "Impuestos", "Traslados", "Traslado")) {
         BigDecimal[] totals = conceptTraslados.computeIfAbsent(trasladoKey(traslado), k -> zeros());
         totals[0] = totals[0].add(amount(traslado, "Base").orElse(BigDecimal.ZERO));
         totals[1] = totals[1].add(amount(traslado, "Importe").orElse(BigDecimal.ZERO));
       }
     }
     BigDecimal transferred = BigDecimal.ZERO;
-    for (Element traslado : descendants(node, "Traslados", "Traslado")) {
+    for (Element traslado : CfdiElements.path(node, "Traslados", "Traslado")) {
       BigDecimal[] expected = conceptTraslados.getOrDefault(trasladoKey(traslado), zeros());
       mismatch(traslado, "Base", expected[0], currencyDecimals, FindingCode.IMP_001).ifPresent(findings::add);
       if (traslado.hasAttribute("Importe")) {
@@ -152,7 +151,7 @@ public final class AmountRules {
     // Retenciones grouped by Impuesto.
     Map<String, BigDecimal> conceptRetenciones = new LinkedHashMap<>();
     for (Element concepto : conceptos) {
-      for (Element retencion : descendants(concepto, "Impuestos", "Retenciones", "Retencion")) {
+      for (Element retencion : CfdiElements.path(concepto, "Impuestos", "Retenciones", "Retencion")) {
         conceptRetenciones.merge(
             retencion.getAttribute("Impuesto"),
             amount(retencion, "Importe").orElse(BigDecimal.ZERO),
@@ -160,7 +159,7 @@ public final class AmountRules {
       }
     }
     BigDecimal withheld = BigDecimal.ZERO;
-    for (Element retencion : descendants(node, "Retenciones", "Retencion")) {
+    for (Element retencion : CfdiElements.path(node, "Retenciones", "Retencion")) {
       BigDecimal expected = conceptRetenciones.getOrDefault(retencion.getAttribute("Impuesto"), BigDecimal.ZERO);
       mismatch(retencion, "Importe", expected, currencyDecimals, FindingCode.IMP_002).ifPresent(findings::add);
       withheld = withheld.add(amount(retencion, "Importe").orElse(BigDecimal.ZERO));
@@ -246,35 +245,10 @@ public final class AmountRules {
   }
 
   private static List<Element> conceptos(Element comprobante) {
-    return descendants(comprobante, "Conceptos", "Concepto");
+    return CfdiElements.path(comprobante, "Conceptos", "Concepto");
   }
 
   private static Optional<Element> impuestos(Element comprobante) {
-    return children(comprobante, "Impuestos").stream().findFirst();
-  }
-
-  /** Elements reached from {@code parent} by the given chain of cfdi child names. */
-  static List<Element> descendants(Element parent, String... path) {
-    List<Element> current = List.of(parent);
-    for (String name : path) {
-      List<Element> next = new ArrayList<>();
-      for (Element element : current) {
-        next.addAll(children(element, name));
-      }
-      current = next;
-    }
-    return current;
-  }
-
-  private static List<Element> children(Element parent, String name) {
-    List<Element> result = new ArrayList<>();
-    for (Node child = parent.getFirstChild(); child != null; child = child.getNextSibling()) {
-      if (child instanceof Element element
-          && CFDI_NS.equals(element.getNamespaceURI())
-          && name.equals(element.getLocalName())) {
-        result.add(element);
-      }
-    }
-    return result;
+    return CfdiElements.path(comprobante, "Impuestos").stream().findFirst();
   }
 }

@@ -2,6 +2,7 @@ package dev.crisscott.cfdi.rules;
 
 import dev.crisscott.cfdi.report.Finding;
 import dev.crisscott.cfdi.report.FindingCode;
+import dev.crisscott.cfdi.xml.CfdiElements;
 import dev.crisscott.cfdi.xml.NodePaths;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,9 +21,9 @@ public final class CatalogRules {
   public List<Finding> check(Element comprobante) {
     List<Finding> findings = new ArrayList<>();
     formaPago(comprobante, findings);
-    AmountRules.descendants(comprobante, "Emisor")
+    CfdiElements.path(comprobante, "Emisor")
         .forEach(emisor -> regimen(emisor, "RegimenFiscal", findings));
-    for (Element receptor : AmountRules.descendants(comprobante, "Receptor")) {
+    for (Element receptor : CfdiElements.path(comprobante, "Receptor")) {
       regimen(receptor, "RegimenFiscalReceptor", findings);
       usoCfdi(receptor, findings);
       genericRfc(comprobante, receptor, findings);

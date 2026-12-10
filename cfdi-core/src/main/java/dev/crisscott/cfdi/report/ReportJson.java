@@ -1,5 +1,6 @@
 package dev.crisscott.cfdi.report;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.ArrayNode;
 import tools.jackson.databind.node.ObjectNode;
@@ -14,7 +15,13 @@ public final class ReportJson {
 
   public static final String SCHEMA_VERSION = "1";
 
-  private static final JsonMapper MAPPER = JsonMapper.builder().build();
+  private static final JsonMapper MAPPER =
+      JsonMapper.builder()
+          .changeDefaultPropertyInclusion(
+              inclusion ->
+                  JsonInclude.Value.construct(
+                      JsonInclude.Include.NON_EMPTY, JsonInclude.Include.NON_EMPTY))
+          .build();
 
   private ReportJson() {}
 
@@ -35,6 +42,9 @@ public final class ReportJson {
       putIfPresent(node, "esperado", finding.expected());
       putIfPresent(node, "encontrado", finding.found());
       putIfPresent(node, "detalle", finding.detail());
+    }
+    if (report.data() != null) {
+      root.set("datos", MAPPER.valueToTree(report.data()));
     }
     return root;
   }
