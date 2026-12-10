@@ -27,3 +27,12 @@ jobs:
           cache: maven
       - name: Build y pruebas
         run: ./mvnw -B -ntp verify
+      - name: Prueba de humo del jar ejecutable
+        run: |
+          FIX=cfdi-core/src/test/resources/dev/crisscott/cfdi/fixtures/cfdi
+          JAR=$(ls cfdi-cli/target/cfdi-*.jar)
+          java -jar "$JAR" --version
+          java -jar "$JAR" validate "$FIX/valid/ingreso.xml"
+          set +e
+          java -jar "$JAR" validate "$FIX/total-004/total.xml" --format json > /dev/null; test $? -eq 1 || exit 1
+          java -jar "$JAR" validate no-existe.xml 2> /dev/null; test $? -eq 2 || exit 1
