@@ -30,7 +30,7 @@ jobs:
       - name: Prueba de humo del jar ejecutable
         run: |
           FIX=cfdi-core/src/test/resources/dev/crisscott/cfdi/fixtures/cfdi
-          JAR=$(ls cfdi-cli/target/cfdi-*.jar)
+          JAR=$(ls cfdi-cli/target/cfdi-[0-9]*.jar)
           java -jar "$JAR" --version
           java -jar "$JAR" validate "$FIX/valid/ingreso.xml"
           set +e
