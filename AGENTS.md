@@ -4,7 +4,7 @@ Valida CFDI 4.0 del SAT y explica los errores en lenguaje claro. Se usa como CLI
 
 > **Este archivo es la fuente única de instrucciones para cualquier agente de IA** (Claude Code, Codex, etc.). `CLAUDE.md` solo lo importa; no dupliques reglas ahí.
 
-Habla con Cristopher en español. El código, los nombres de clases y los comentarios van en inglés; los textos para el usuario, en ES y EN.
+Habla con Cristopher en español. El código, los nombres de clases y los comentarios van en inglés; los textos para el usuario, en ES y EN. Todo texto en español que pueda ver un usuario (mensajes, salida de la CLI, README, docs) se escribe en **español de México**.
 
 ## Principio central
 
