@@ -47,6 +47,7 @@ Spec: [`docs/specs/mvp.md`](specs/mvp.md). Cada tarea es un PR desde una rama `f
 
 - [ ] **T14 · Release** (`chore/release`). Workflow que publica el jar al crear un tag `v*`.
   - Verifica: release `v0.1.0-rc.1` de prueba.
+  - Hecho: `.github/workflows/release.yml` y `scripts/set-release-version.sh` (probados en local con 0.1.0-rc.1). Falta crear el tag `v0.1.0-rc.1` en main.
 - [ ] **T15 · README y demo** (`docs/readme-demo`). README bilingüe con uso, arquitectura y privacidad; demo grabada desde un agente.
   - Verifica: criterio 10 y release `v0.1.0`.
 
