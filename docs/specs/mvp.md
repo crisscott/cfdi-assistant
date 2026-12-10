@@ -25,7 +25,7 @@ Además, es el caso de estudio destacado del portafolio (T19): necesita una vers
 | Módulo Maven | Qué hace | Depende de |
 |---|---|---|
 | `cfdi-core` | Parseo seguro, XSD, cadena original, sello, reglas de negocio, extracción de datos y reporte | Saxon-HE |
-| `cfdi-ai` | Explicaciones y sugerencias con la API de Claude (opcional) | `cfdi-core`, SDK de Anthropic para Java |
+| `cfdi-ai` | Explicaciones y sugerencias con la API de Claude (opcional) | `cfdi-core`, Jackson 3 (cliente HTTP propio desde v0.2) |
 | `cfdi-cli` | Comando `cfdi validate` | `cfdi-core`, `cfdi-ai`, picocli |
 | `cfdi-mcp` | Servidor MCP por stdio | `cfdi-core`, `cfdi-ai`, SDK oficial de MCP para Java |
 
@@ -119,7 +119,7 @@ cfdi validate <archivo.xml> [--lang es|en] [--format text|json] [--no-ai]
 - Java 25 LTS, Maven multi-módulo con wrapper (`./mvnw`).
 - Saxon-HE (XSLT 2.0), JAXP para XSD, `java.security` para el sello.
 - Jackson 3 (`tools.jackson`) para JSON; es el mismo que usa el SDK de MCP.
-- SDK oficial de MCP para Java, SDK de Anthropic para Java, picocli.
+- SDK oficial de MCP para Java y picocli. (El SDK de Anthropic para Java se usó en v0.1; desde v0.2 la API de Claude se llama con `java.net.http`, ver `v0.2.md` §3.1.)
 - Pruebas: JUnit (Jupiter) y AssertJ.
 - Licencia MIT. Los XSD y XSLT del SAT incluidos son documentos públicos del SAT; se registra su origen y fecha de descarga en `NOTICE`.
 

@@ -62,7 +62,7 @@ Spec: [`docs/specs/v0.2.md`](specs/v0.2.md). Mismas reglas que v0.1: un PR por t
 
 - [ ] **T16 · Spec v0.2** (`docs/spec-v0.2`). Spec, este plan, la regla de español de México en `AGENTS.md` y `docs/anexo20/` con los fragmentos que respaldan las reglas.
   - Verifica: spec aprobada por Cristopher; reglas de §3.2 y §3.3 confirmadas contra el Anexo 20.
-- [ ] **T17 · Cliente HTTP para Claude** (`feat/ai-http-client`). Cliente con `java.net.http` y Jackson 3 detrás de `ModelClient`; se quita el SDK de Anthropic del `pom.xml` y de `docs/specs/mvp.md` §6.
+- [x] **T17 · Cliente HTTP para Claude** (`feat/ai-http-client`). Cliente con `java.net.http` y Jackson 3 detrás de `ModelClient`; se quita el SDK de Anthropic del `pom.xml` y de `docs/specs/mvp.md` §6.
   - Verifica: criterios 3 y 4 de la spec.
 - [ ] **T18 · Tamaño de los jars** (`chore/jar-size`). Filtros del shade, revisión de `reactor-core` y tamaño de cada jar en las notas de la release.
   - Verifica: criterio 2 con una release `rc` de prueba.
