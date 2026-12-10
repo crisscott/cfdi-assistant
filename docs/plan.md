@@ -64,6 +64,7 @@ Spec: [`docs/specs/v0.2.md`](specs/v0.2.md). Mismas reglas que v0.1: un PR por t
   - Verifica: spec aprobada por Cristopher; reglas de §3.2 y §3.3 confirmadas contra el Anexo 20.
 - [x] **T17 · Cliente HTTP para Claude** (`feat/ai-http-client`). Cliente con `java.net.http` y Jackson 3 detrás de `ModelClient`; se quita el SDK de Anthropic del `pom.xml` y de `docs/specs/mvp.md` §6.
   - Verifica: criterios 3 y 4 de la spec.
+  - Hecho: prueba manual con una API key real hecha por Cristopher el 2026-12-10 (explicación, sugerencia y resumen correctos).
 - [ ] **T18 · Tamaño de los jars** (`chore/jar-size`). Filtros del shade, revisión de `reactor-core` y tamaño de cada jar en las notas de la release.
   - Verifica: criterio 2 con una release `rc` de prueba.
 
