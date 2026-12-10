@@ -1,0 +1,166 @@
+package dev.crisscott.cfdi;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import dev.crisscott.cfdi.fixtures.Fixture;
+import dev.crisscott.cfdi.report.Finding;
+import dev.crisscott.cfdi.report.FindingCode;
+import dev.crisscott.cfdi.report.Language;
+import dev.crisscott.cfdi.report.Report;
+import dev.crisscott.cfdi.report.ReportJson;
+import dev.crisscott.cfdi.report.Severity;
+import dev.crisscott.cfdi.xml.ReadOptions;
+import java.nio.charset.StandardCharsets;
+import java.util.EnumMap;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
+import tools.jackson.databind.JsonNode;
+
+/** End-to-end: every fixture through the whole validation (criterion 2 of the spec). */
+class CfdiValidatorTest {
+
+  /** The exact codes each fixture produces, in report order. Valid fixtures produce none. */
+  private static final Map<Fixture, List<FindingCode>> EXPECTED = new EnumMap<>(Fixture.class);
+
+  static {
+    for (Fixture valid :
+        List.of(
+            Fixture.INGRESO_VALIDO,
+            Fixture.EGRESO_VALIDO,
+            Fixture.INGRESO_CON_RETENCION_VALIDO,
+            Fixture.RECEPTOR_RFC_GENERICO_VALIDO)) {
+      EXPECTED.put(valid, List.of());
+    }
+    EXPECTED.put(Fixture.XML_001_TRUNCADO, List.of(FindingCode.XML_001));
+    EXPECTED.put(Fixture.XML_003_ENTIDAD_EXTERNA, List.of(FindingCode.XML_003));
+    // The schema reports a non-numeric Total twice (pattern and type); the rules add nothing.
+    EXPECTED.put(
+        Fixture.XSD_001_TOTAL_NO_NUMERICO, List.of(FindingCode.XSD_001, FindingCode.XSD_001));
+    EXPECTED.put(Fixture.XSD_001_SIN_RECEPTOR, List.of(FindingCode.XSD_001));
+    EXPECTED.put(Fixture.XSD_002_LEYENDAS_FISCALES, List.of(FindingCode.XSD_002));
+    EXPECTED.put(Fixture.SELLO_001_CERTIFICADO_INVALIDO, List.of(FindingCode.SELLO_001));
+    EXPECTED.put(Fixture.SELLO_002_NO_CERTIFICADO_DISTINTO, List.of(FindingCode.SELLO_002));
+    EXPECTED.put(Fixture.SELLO_003_SELLO_ALTERADO, List.of(FindingCode.SELLO_003));
+    EXPECTED.put(Fixture.SELLO_003_FOLIO_MODIFICADO, List.of(FindingCode.SELLO_003));
+    EXPECTED.put(Fixture.SELLO_004_FUERA_DE_VIGENCIA, List.of(FindingCode.SELLO_004));
+    EXPECTED.put(Fixture.TOTAL_001_SUBTOTAL, List.of(FindingCode.TOTAL_001));
+    EXPECTED.put(Fixture.TOTAL_002_IMPORTE_CONCEPTO, List.of(FindingCode.TOTAL_002));
+    EXPECTED.put(Fixture.TOTAL_003_DESCUENTO, List.of(FindingCode.TOTAL_003));
+    EXPECTED.put(Fixture.TOTAL_004_TOTAL, List.of(FindingCode.TOTAL_004));
+    EXPECTED.put(Fixture.TOTAL_005_DECIMALES, List.of(FindingCode.TOTAL_005));
+    EXPECTED.put(Fixture.IMP_001_TRASLADO, List.of(FindingCode.IMP_001));
+    EXPECTED.put(Fixture.IMP_002_RETENCION, List.of(FindingCode.IMP_002));
+    EXPECTED.put(Fixture.IMP_003_TOTAL_TRASLADADOS, List.of(FindingCode.IMP_003));
+    EXPECTED.put(Fixture.IMP_004_TOTAL_RETENIDOS, List.of(FindingCode.IMP_004));
+    EXPECTED.put(Fixture.CAT_001_PPD_FORMA_PAGO, List.of(FindingCode.CAT_001));
+    EXPECTED.put(Fixture.CAT_002_USO_REGIMEN, List.of(FindingCode.CAT_002));
+    EXPECTED.put(Fixture.CAT_003_REGIMEN_PERSONA, List.of(FindingCode.CAT_003));
+    EXPECTED.put(Fixture.CAT_004_USO_PERSONA, List.of(FindingCode.CAT_004, FindingCode.CAT_002));
+    EXPECTED.put(Fixture.CAT_005_RFC_GENERICO, List.of(FindingCode.CAT_005));
+  }
+
+  private final CfdiValidator validator = new CfdiValidator();
+
+  @ParameterizedTest
+  @EnumSource(Fixture.class)
+  void eachFixtureProducesExactlyItsCodes(Fixture fixture) {
+    assertThat(EXPECTED).as("expected codes for %s", fixture).containsKey(fixture);
+
+    Report report = validator.validate(fixture.bytes());
+
+    assertThat(report.findings())
+        .extracting(Finding::code)
+        .containsExactlyElementsOf(EXPECTED.get(fixture));
+    boolean anyError = EXPECTED.get(fixture).stream().anyMatch(c -> c.severity() == Severity.ERROR);
+    assertThat(report.valid()).isEqualTo(!anyError);
+  }
+
+  @Test
+  void anXmlOverTheSizeLimitIsRejectedWithXml002() {
+    Report report =
+        new CfdiValidator(new ReadOptions(1024)).validate(Fixture.INGRESO_VALIDO.bytes());
+
+    assertThat(report.findings()).extracting(Finding::code).containsExactly(FindingCode.XML_002);
+    assertThat(report.data()).isNull();
+  }
+
+  @Test
+  void everyFindingCodeIsProducedByAFixtureOrTheSizeLimit() {
+    Set<FindingCode> covered =
+        EXPECTED.values().stream()
+            .flatMap(List::stream)
+            .collect(Collectors.toCollection(() -> EnumSet.noneOf(FindingCode.class)));
+    covered.add(FindingCode.XML_002);
+
+    assertThat(covered).containsExactlyInAnyOrder(FindingCode.values());
+  }
+
+  @Test
+  void aDocumentThatIsNotACfdiStopsAfterTheSchema() {
+    Report report =
+        validator.validate("<factura total=\"10\"/>".getBytes(StandardCharsets.UTF_8));
+
+    assertThat(report.findings()).extracting(Finding::code).containsExactly(FindingCode.XSD_001);
+    assertThat(report.data()).isNull();
+  }
+
+  @Test
+  void readErrorsCarryNoData() {
+    assertThat(validator.validate(Fixture.XML_001_TRUNCADO.bytes()).data()).isNull();
+  }
+
+  @Test
+  void theReportJsonCarriesTheKeyData() {
+    Report report = validator.validate(Fixture.INGRESO_CON_RETENCION_VALIDO.bytes());
+    JsonNode datos = ReportJson.toTree(report, Language.ES).get("datos");
+
+    assertThat(datos.get("version").asString()).isEqualTo("4.0");
+    assertThat(datos.get("tipoDeComprobante").asString()).isEqualTo("I");
+    assertThat(datos.get("moneda").asString()).isEqualTo("MXN");
+    assertThat(datos.get("emisor").get("rfc").asString()).isEqualTo("EKU9003173C9");
+    assertThat(datos.get("receptor").get("rfc").asString()).isEqualTo("URE180429TM6");
+    assertThat(datos.get("receptor").get("usoCFDI").asString()).isEqualTo("G03");
+    JsonNode totales = datos.get("totales");
+    assertThat(totales.get("subTotal").asString()).isEqualTo("1501.00");
+    assertThat(totales.get("descuento").asString()).isEqualTo("50.10");
+    assertThat(totales.get("total").asString()).isEqualTo("1583.04");
+    assertThat(totales.get("totalImpuestosTrasladados").asString()).isEqualTo("232.14");
+    assertThat(totales.get("totalImpuestosRetenidos").asString()).isEqualTo("100.00");
+    assertThat(datos.get("impuestos").get("retenciones").get(0).get("importe").asString())
+        .isEqualTo("100.00");
+    assertThat(datos.get("conceptos")).hasSize(2);
+    JsonNode primero = datos.get("conceptos").get(0);
+    assertThat(primero.get("claveProdServ").asString()).isEqualTo("84111506");
+    assertThat(primero.get("impuestos").get("traslados").get(0).get("importe").asString())
+        .isEqualTo("160.00");
+    // Missing values and empty lists are left out.
+    assertThat(datos.has("tipoCambio")).isFalse();
+    assertThat(datos.has("complementos")).isFalse();
+    assertThat(datos.has("timbre")).isFalse();
+  }
+
+  @Test
+  void complementsAndTheStampAreListed() {
+    String xml =
+        Fixture.INGRESO_VALIDO.read()
+            .replace(
+                "</cfdi:Comprobante>",
+                "<cfdi:Complemento><tfd:TimbreFiscalDigital"
+                    + " xmlns:tfd=\"http://www.sat.gob.mx/TimbreFiscalDigital\" Version=\"1.1\""
+                    + " UUID=\"5FB2822E-396D-4725-8521-CDC4BDD20CCF\""
+                    + " FechaTimbrado=\"2026-01-15T10:00:00\" RfcProvCertif=\"SPR190613I52\""
+                    + " NoCertificadoSAT=\"30001000000500003456\"/></cfdi:Complemento>"
+                    + "</cfdi:Comprobante>");
+
+    Report report = validator.validate(xml.getBytes(StandardCharsets.UTF_8));
+
+    assertThat(report.data().complementos()).containsExactly("tfd:TimbreFiscalDigital");
+    assertThat(report.data().timbre().uuid()).isEqualTo("5FB2822E-396D-4725-8521-CDC4BDD20CCF");
+  }
+}

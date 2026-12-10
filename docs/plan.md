@@ -25,7 +25,7 @@ Spec: [`docs/specs/mvp.md`](specs/mvp.md). Cada tarea es un PR desde una rama `f
   - Verifica: un fixture por código `TOTAL-*`/`IMP-*`.
 - [x] **T8 · Reglas de catálogo** (`feat/rules-catalog`). PPD→99, UsoCFDI vs RegimenFiscalReceptor, RFC genérico.
   - Verifica: un fixture por código `CAT-*`.
-- [ ] **T9 · Extracción de datos** (`feat/extract`). Datos clave a JSON y orquestador `CfdiValidator` que une T4–T8.
+- [x] **T9 · Extracción de datos** (`feat/extract`). Datos clave a JSON y orquestador `CfdiValidator` que une T4–T8.
   - Verifica: prueba de extremo a extremo sobre los fixtures (criterio 2).
 
 ## Fase 2 · Interfaces

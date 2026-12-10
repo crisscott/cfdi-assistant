@@ -64,7 +64,7 @@ Un modelo único que usan la CLI, el servidor MCP y la capa de IA, serializable 
 - `idioma`: `es` o `en`, el idioma de `mensaje` y `referencia`.
 - `valido`: `true` solo si no hay hallazgos de severidad `error`.
 - `hallazgos[]`: `codigo` estable (por ejemplo `XSD-001`, `SELLO-002`, `TOTAL-003`), `severidad` (`error` | `aviso`), `ruta` (XPath del nodo), `mensaje` (texto fijo en ES y EN), `referencia` (sección del Anexo 20 o regla), los valores involucrados (`esperado`, `encontrado`) y, si aplica, el `detalle` técnico del validador. Los campos sin valor se omiten.
-- `datos`: lo extraído en el paso 6.
+- `datos`: lo extraído en el paso 6, con los nombres de atributo del Anexo 20 en camelCase (`emisor`, `receptor`, `totales`, `impuestos`, `conceptos`, `complementos`, `timbre`…). Los valores se copian tal como vienen en el XML, como texto, sin recalcular ni cambiar el formato. Se omite si el XML no se pudo leer como CFDI 4.0.
 - `explicaciones` (solo con IA): por hallazgo, explicación en lenguaje claro y sugerencia de corrección.
 
 Los mensajes fijos de cada código viven en archivos de recursos ES/EN, no dentro del código de validación.
