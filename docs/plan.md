@@ -41,7 +41,7 @@ Spec: [`docs/specs/mvp.md`](specs/mvp.md). Cada tarea es un PR desde una rama `f
   - Verifica: prueba con cliente simulado de que `valido`/`hallazgos` no cambian (criterio 6) y de que sin key no hay llamadas de red (criterio 5).
   - Nota: el módulo trae el aviso de privacidad y la configuración; la opción `--no-ai` y la conexión con la CLI y el MCP quedan en T13.
 - [x] **T13 · IA en CLI y MCP** (`feat/ai-wiring`). Conectar T12 a la CLI (encendida si hay key) y al MCP (apagada por omisión).
-  - Verifica: prueba manual con una API key real (pendiente: la hace Cristopher con su key). Automatizado: pruebas con modelo simulado en CLI (`--no-ai`, aviso una vez, JSON y texto) y MCP (apagada por omisión, `--ai`).
+  - Verifica: prueba manual con una API key real (hecha por Cristopher el 2026-12-10 con IMP-002: explicación, sugerencia y resumen correctos). Automatizado: pruebas con modelo simulado en CLI (`--no-ai`, aviso una vez, JSON y texto) y MCP (apagada por omisión, `--ai`).
 
 ## Fase 4 · Publicación
 
