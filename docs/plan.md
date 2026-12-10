@@ -65,8 +65,9 @@ Spec: [`docs/specs/v0.2.md`](specs/v0.2.md). Mismas reglas que v0.1: un PR por t
 - [x] **T17 · Cliente HTTP para Claude** (`feat/ai-http-client`). Cliente con `java.net.http` y Jackson 3 detrás de `ModelClient`; se quita el SDK de Anthropic del `pom.xml` y de `docs/specs/mvp.md` §6.
   - Verifica: criterios 3 y 4 de la spec.
   - Hecho: prueba manual con una API key real hecha por Cristopher el 2026-12-10 (explicación, sugerencia y resumen correctos).
-- [ ] **T18 · Tamaño de los jars** (`chore/jar-size`). Filtros del shade, revisión de `reactor-core` y tamaño de cada jar en las notas de la release.
+- [x] **T18 · Tamaño de los jars** (`chore/jar-size`). Filtros del shade, revisión de `reactor-core` y tamaño de cada jar en las notas de la release.
   - Verifica: criterio 2 con una release `rc` de prueba.
+  - Hecho: se excluyen del shade los DTD de W3C de `xmlresolver` (artefacto `data`) y se fija `reactor-core` 3.9.0 estable (el SDK de MCP pedía `3.9.0-RC1`). Jars: CLI 9.8 MB, MCP 13.6 MB. `scripts/jar-sizes.sh` falla en CI y en la release si un jar pasa de 20 MB y escribe los tamaños en las notas. La release `rc` de prueba queda para T21.
 
 ## Fase 6 · Reglas nuevas
 

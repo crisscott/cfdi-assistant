@@ -2,7 +2,8 @@ name: Release
 
 # Al crear un tag vX.Y.Z (o vX.Y.Z-rc.N) sobre un commit de main: compila con esa versión,
 # corre las pruebas y las pruebas de humo, y publica los dos jars ejecutables con sus SHA-256
-# en una GitHub Release. Los tags con guion (rc) salen como prerelease.
+# en una GitHub Release, con el tamaño de cada jar en las notas (falla si alguno pasa de
+# 20 MB). Los tags con guion (rc) salen como prerelease.
 
 on:
   push:
@@ -51,10 +52,13 @@ jobs:
           mkdir dist
           cp "cfdi-cli/target/cfdi-$VERSION.jar" "cfdi-mcp/target/cfdi-mcp-server-$VERSION.jar" dist/
           (cd dist && sha256sum *.jar > SHA256SUMS)
+          # Fuera de dist/ para que no se suba como archivo de la release.
+          { echo "## Tamaño de los jars"; echo; scripts/jar-sizes.sh dist/*.jar; } > release-notes.md
           prerelease=()
           [[ "$VERSION" == *-* ]] && prerelease=(--prerelease)
           gh release create "$GITHUB_REF_NAME" dist/* \
             --verify-tag \
             --title "Asistente CFDI $VERSION" \
+            --notes-file release-notes.md \
             --generate-notes \
             "${prerelease[@]}"
