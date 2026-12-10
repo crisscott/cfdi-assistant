@@ -79,6 +79,12 @@
         <version>2.2.0</version>
       </dependency>
       <dependency>
+        <!-- The MCP SDK 2.2.0 asks for 3.9.0-RC1; pin the stable release of the same line. -->
+        <groupId>io.projectreactor</groupId>
+        <artifactId>reactor-core</artifactId>
+        <version>3.9.0</version>
+      </dependency>
+      <dependency>
         <groupId>info.picocli</groupId>
         <artifactId>picocli</artifactId>
         <version>4.7.7</version>
@@ -125,6 +131,13 @@
               <configuration>
                 <finalName>${cfdi.jarName}-${project.version}</finalName>
                 <createDependencyReducedPom>false</createDependencyReducedPom>
+                <artifactSet>
+                  <excludes>
+                    <!-- W3C DTDs and catalogs for xmlresolver (~1 MB). Never used: DTDs are refused
+                         and the SAT files resolve against local copies (SatResources). -->
+                    <exclude>org.xmlresolver:xmlresolver:jar:data</exclude>
+                  </excludes>
+                </artifactSet>
                 <transformers>
                   <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
                     <mainClass>${cfdi.mainClass}</mainClass>
