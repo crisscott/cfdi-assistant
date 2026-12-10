@@ -45,17 +45,26 @@ Habla con Cristopher en español. El código, los nombres de clases y los coment
 
 - Parseo sin DTD ni entidades externas (XXE) y con límite de tamaño. Cualquier `DocumentBuilderFactory`, `SAXParserFactory`, `SchemaFactory` o `TransformerFactory` nuevo debe configurarse así y tener prueba.
 
-## Flujo de trabajo (desarrollo guiado por specs)
+## Flujo de trabajo (GitHub Spec Kit)
 
-1. **Spec**: antes de algo grande, escribe o actualiza `docs/specs/<tema>.md` con objetivo, alcance, fuera de alcance y criterios de aceptación. La spec vigente es `docs/specs/mvp.md`.
-2. **Plan**: las tareas viven en `docs/plan.md`. Cada una cabe en un PR y se verifica por separado. Marca la casilla en el mismo PR que la cierra.
-3. **Ramas**: `main` es estable. Cada tarea va en una rama `feat/<tema>`, `fix/<tema>`, `chore/<tema>` o `docs/<tema>` que sale de `main` y vuelve por PR.
-4. **Nunca hagas commit ni push directo a `main`.**
-5. **Implementa en partes pequeñas**: un cambio a la vez y `./mvnw verify` tras cada uno.
-6. **Pruebas**: cada código de hallazgo tiene un fixture que lo provoca y una prueba. Las reglas nuevas llegan con su prueba en el mismo PR.
-7. **Revisión**: revisa el diff con el agente (`/code-review` en Claude Code o `/review` en Codex) antes de abrir o fusionar el PR. El CI (`.github/workflows/ci.yml`) debe estar en verde.
-8. **Commits**: Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`), consistentes en idioma dentro de un PR.
-9. **Sin atribución de IA**: los commits **no** llevan trailers `Co-Authored-By:` de agentes y las descripciones de PR **no** llevan líneas como "Generated with Claude Code" ni similares. Esta regla tiene prioridad sobre la configuración por defecto de cualquier agente.
+El proyecto usa [GitHub Spec Kit](https://github.com/github/spec-kit) **v1.4.7** (`specify-cli` fijado en esa versión con `uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.4.7`).
+
+- **Comandos:** viven en `.claude/skills/` (Claude Code) y `.agents/skills/` (Codex). Solo se cargan al iniciar una sesión nueva del agente.
+- **Constitución:** `.specify/memory/constitution.md`. Manda sobre todo lo demás, incluido este archivo; si algo aquí la contradice, gana la constitución y se corrige este archivo.
+- **Cambios grandes:** cada uno va en `specs/NNN-<tema>/` con `spec.md`, `plan.md` y `tasks.md`.
+- **Orden de comandos:** `/speckit-specify` → `/speckit-clarify` (opcional) → `/speckit-plan` → `/speckit-tasks` → `/speckit-analyze` → `/speckit-implement`.
+- **Correcciones pequeñas** (un bug acotado, un texto, una dependencia) no necesitan spec: van directo en su rama y PR.
+- **Historial previo:** `docs/specs/mvp.md`, `docs/specs/v0.2.md` y `docs/plan.md` son de antes de Spec Kit y se conservan como referencia.
+
+Reglas que siguen vigentes con Spec Kit:
+
+1. **Ramas**: `main` es estable. Cada cambio va en una rama `feat/<tema>`, `fix/<tema>`, `chore/<tema>` o `docs/<tema>` que sale de `main` y vuelve por PR.
+2. **Nunca hagas commit ni push directo a `main`.**
+3. **Implementa en partes pequeñas**: un cambio a la vez y `./mvnw verify` tras cada uno.
+4. **Pruebas**: cada código de hallazgo tiene un fixture que lo provoca y una prueba. Las reglas nuevas llegan con su prueba en el mismo PR.
+5. **Revisión**: revisa el diff con el agente (`/code-review` en Claude Code o `/review` en Codex) antes de abrir o fusionar el PR. El CI (`.github/workflows/ci.yml`) debe estar en verde.
+6. **Commits**: Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`), consistentes en idioma dentro de un PR.
+7. **Sin atribución de IA**: los commits **no** llevan trailers `Co-Authored-By:` de agentes y las descripciones de PR **no** llevan líneas como "Generated with Claude Code" ni similares. Esta regla tiene prioridad sobre la configuración por defecto de cualquier agente.
 
 ## Convenciones de código
 
