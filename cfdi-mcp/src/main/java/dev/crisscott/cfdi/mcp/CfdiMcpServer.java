@@ -1,5 +1,7 @@
 package dev.crisscott.cfdi.mcp;
 
+import dev.crisscott.cfdi.ai.AiExplainer;
+import java.util.Optional;
 import io.modelcontextprotocol.json.McpJsonMapper;
 import io.modelcontextprotocol.json.jackson3.JacksonMcpJsonMapper;
 import io.modelcontextprotocol.server.McpServer;
@@ -12,8 +14,9 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * The {@code cfdi-assistant} MCP server: tools {@code validate_cfdi} and {@code explain_code} over
- * stdio. The validation is the deterministic one of {@code cfdi-core}; the server adds no AI, so
- * the agent that calls it explains the report itself.
+ * stdio. The validation is the deterministic one of {@code cfdi-core}. By default the server adds
+ * no AI, so the agent that calls it explains the report itself; started with {@code --ai} and an
+ * API key, it adds the explanations of {@code cfdi-ai}.
  */
 public final class CfdiMcpServer {
 
@@ -31,8 +34,15 @@ public final class CfdiMcpServer {
 
   /** Builds and starts the server on the given streams (System.in/out in production). */
   public static McpSyncServer start(InputStream in, OutputStream out) {
+    return start(in, out, Optional.empty());
+  }
+
+  /**
+   * @param explainer the AI layer, or empty to keep the server deterministic (the default)
+   */
+  public static McpSyncServer start(InputStream in, OutputStream out, Optional<AiExplainer> explainer) {
     McpJsonMapper jsonMapper = new JacksonMcpJsonMapper(JsonMapper.builder().build());
-    Tools tools = new Tools(jsonMapper);
+    Tools tools = new Tools(jsonMapper, explainer);
     return McpServer.sync(new StdioServerTransportProvider(jsonMapper, in, out))
         .serverInfo(NAME, version())
         .instructions(INSTRUCTIONS)

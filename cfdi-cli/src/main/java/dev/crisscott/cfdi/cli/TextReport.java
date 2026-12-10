@@ -1,17 +1,30 @@
 package dev.crisscott.cfdi.cli;
 
+import dev.crisscott.cfdi.ai.AiResult;
 import dev.crisscott.cfdi.extract.CfdiData;
 import dev.crisscott.cfdi.report.Finding;
 import dev.crisscott.cfdi.report.Messages;
 import dev.crisscott.cfdi.report.Report;
 import dev.crisscott.cfdi.report.Severity;
+import java.util.List;
 
-/** The report as plain text for a terminal: verdict, findings, then a short summary of the data. */
+/**
+ * The report as plain text for a terminal: verdict, findings (with the AI explanation and
+ * suggestion when there are any), then a short summary of the data.
+ */
 final class TextReport {
 
   private TextReport() {}
 
   static String write(String fileName, Report report, Texts texts) {
+    return write(fileName, report, texts, null);
+  }
+
+  /**
+   * @param ai what the AI added, or {@code null} when it was not used
+   */
+  static String write(String fileName, Report report, Texts texts, AiResult ai) {
+    List<AiResult.Explanation> explanations = ai == null ? List.of() : ai.explanations();
     StringBuilder text = new StringBuilder();
     long errors = report.findings().stream().filter(f -> f.severity() == Severity.ERROR).count();
     long warnings = report.findings().size() - errors;
@@ -23,7 +36,9 @@ final class TextReport {
         .append(texts.get("count", errors, warnings))
         .append(")\n");
 
-    for (Finding finding : report.findings()) {
+    List<Finding> findings = report.findings();
+    for (int i = 0; i < findings.size(); i++) {
+      Finding finding = findings.get(i);
       text.append('\n')
           .append("  [")
           .append(texts.get("severity." + finding.severity().jsonValue()))
@@ -44,6 +59,21 @@ final class TextReport {
       if (finding.detail() != null) {
         text.append("    ").append(texts.get("detail")).append(": ").append(finding.detail()).append('\n');
       }
+      int index = i;
+      explanations.stream()
+          .filter(explanation -> explanation.index() == index)
+          .findFirst()
+          .ifPresent(
+              explanation -> {
+                if (explanation.explanation() != null) {
+                  text.append("    ").append(texts.get("ai.explanation")).append(": ")
+                      .append(explanation.explanation()).append('\n');
+                }
+                if (explanation.suggestion() != null) {
+                  text.append("    ").append(texts.get("ai.suggestion")).append(": ")
+                      .append(explanation.suggestion()).append('\n');
+                }
+              });
     }
 
     CfdiData data = report.data();
@@ -62,6 +92,12 @@ final class TextReport {
       if (data.timbre() != null && data.timbre().uuid() != null) {
         line(text, "UUID", data.timbre().uuid(), null);
       }
+    }
+    if (ai != null && ai.summary() != null) {
+      text.append('\n').append("  ").append(texts.get("ai.summary")).append(": ").append(ai.summary()).append('\n');
+    }
+    if (ai != null && ai.warning() != null) {
+      text.append('\n').append("  ").append(texts.get("ai.warning", ai.warning())).append('\n');
     }
     return text.toString();
   }

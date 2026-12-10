@@ -24,6 +24,10 @@
       <artifactId>cfdi-core</artifactId>
     </dependency>
     <dependency>
+      <groupId>dev.crisscott.cfdi</groupId>
+      <artifactId>cfdi-ai</artifactId>
+    </dependency>
+    <dependency>
       <groupId>io.modelcontextprotocol.sdk</groupId>
       <artifactId>mcp</artifactId>
     </dependency>
