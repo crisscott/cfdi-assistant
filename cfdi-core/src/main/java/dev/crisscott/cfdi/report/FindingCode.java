@@ -72,4 +72,18 @@ public enum FindingCode {
   public Severity severity() {
     return severity;
   }
+
+  /** The code written as in the report ({@code "TOTAL-004"}, any case), if it exists. */
+  public static java.util.Optional<FindingCode> fromCode(String code) {
+    if (code == null) {
+      return java.util.Optional.empty();
+    }
+    String wanted = code.strip();
+    for (FindingCode candidate : values()) {
+      if (candidate.code.equalsIgnoreCase(wanted)) {
+        return java.util.Optional.of(candidate);
+      }
+    }
+    return java.util.Optional.empty();
+  }
 }

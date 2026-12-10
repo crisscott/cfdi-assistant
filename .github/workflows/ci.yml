@@ -36,3 +36,9 @@ jobs:
           set +e
           java -jar "$JAR" validate "$FIX/total-004/total.xml" --format json > /dev/null; test $? -eq 1 || exit 1
           java -jar "$JAR" validate no-existe.xml 2> /dev/null; test $? -eq 2 || exit 1
+      - name: Prueba de humo del servidor MCP por stdio
+        run: |
+          FIX=$PWD/cfdi-core/src/test/resources/dev/crisscott/cfdi/fixtures/cfdi
+          JAR=$(ls cfdi-mcp/target/cfdi-mcp-server-[0-9]*.jar)
+          python3 scripts/mcp-smoke.py "$JAR" "$FIX/valid/ingreso.xml" VALID
+          python3 scripts/mcp-smoke.py "$JAR" "$FIX/imp-002/retencion.xml" IMP-002
