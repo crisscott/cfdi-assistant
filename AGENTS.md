@@ -34,6 +34,7 @@ Habla con Cristopher en español. El código, los nombres de clases y los coment
 ## Datos y privacidad
 
 - Solo información pública del SAT (Anexo 20, XSD, XSLT, catálogos y CSD de prueba) y datos ficticios.
+- **Anexo 20:** los documentos completos se descargan en `docs/anexo20/original/` (no se versiona; instrucciones en `docs/anexo20/README.md`). Toda regla nueva se respalda con un fragmento del texto oficial en `docs/anexo20/fragmentos/`, citado en la spec. Sin fragmento, no se implementa.
 - **Nunca** uses código, nombres internos ni datos de empleadores actuales o anteriores de Cristopher.
 - Ningún RFC, nombre, CFDI ni certificado real en el repo, en pruebas ni en ejemplos.
 - No publiques el teléfono ni la ubicación de Cristopher.
