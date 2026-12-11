@@ -98,7 +98,11 @@ public enum Fixture {
   /** Generic RFC whose DomicilioFiscalReceptor is not the LugarExpedicion. */
   CAT_005_RFC_GENERICO(
       "cat-005/rfc-generico.xml",
-      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), Fixture.genericReceptor("86991")));
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), Fixture.genericReceptor("86991"))),
+  /** Ingreso to "PUBLICO EN GENERAL" without the InformacionGlobal node. */
+  GLOBAL_001_SIN_NODO(
+      "global-001/sin-nodo.xml",
+      () -> CfdiXml.sign(Cfdis.publicoEnGeneral(), TestCsd.EKU9003173C9));
 
   /** Folder of the fixtures, relative to the classpath and to {@code src/test/resources}. */
   public static final String ROOT = "dev/crisscott/cfdi/fixtures/cfdi/";

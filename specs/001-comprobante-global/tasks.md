@@ -67,16 +67,16 @@ usan las tres historias.
 
 ### Tests for User Story 1
 
-- [ ] T008 [P] [US1] Agregar el fixture `GLOBAL_001_SIN_NODO` (`global-001/sin-nodo.xml`: ingreso con el receptor público en general y sin `InformacionGlobal`; puede reutilizar `genericReceptor` con `Nombre=PUBLICO EN GENERAL`) en core-test `fixtures/Fixture.java` y generar su XML en fixtures-xml `global-001/sin-nodo.xml`
-- [ ] T009 [US1] En core-test `rules/GlobalRulesTest.java`, probar que `GLOBAL_001_SIN_NODO` produce exactamente `GLOBAL-001` con ruta `/cfdi:Comprobante`, esperado `InformacionGlobal` y encontrado `null` (research.md §3), y que el mismo DOM con `TipoDeComprobante="E"` o con `Nombre` distinto no produce hallazgos
-- [ ] T010 [US1] Agregar `GLOBAL_001_SIN_NODO → [GLOBAL_001]` al mapa `EXPECTED` de core-test `CfdiValidatorTest.java`
+- [X] T008 [P] [US1] Agregar el fixture `GLOBAL_001_SIN_NODO` (`global-001/sin-nodo.xml`: ingreso con el receptor público en general y sin `InformacionGlobal`; puede reutilizar `genericReceptor` con `Nombre=PUBLICO EN GENERAL`) en core-test `fixtures/Fixture.java` y generar su XML en fixtures-xml `global-001/sin-nodo.xml`
+- [X] T009 [US1] En core-test `rules/GlobalRulesTest.java`, probar que `GLOBAL_001_SIN_NODO` produce exactamente `GLOBAL-001` con ruta `/cfdi:Comprobante`, esperado `InformacionGlobal` y encontrado `null` (research.md §3), y que el mismo DOM con `TipoDeComprobante="E"` o con `Nombre` distinto no produce hallazgos
+- [X] T010 [US1] Agregar `GLOBAL_001_SIN_NODO → [GLOBAL_001]` al mapa `EXPECTED` de core-test `CfdiValidatorTest.java`
 
 ### Implementation for User Story 1
 
-- [ ] T011 [P] [US1] Agregar la constante `GLOBAL_001("GLOBAL-001", Severity.ERROR)` con javadoc en inglés al final de core-main `report/FindingCode.java` (data-model.md, Catálogo de códigos: `GLOBAL_001`)
-- [ ] T012 [P] [US1] Agregar `GLOBAL-001.message` y `GLOBAL-001.reference` en español de México en core-res `messages_es.properties` y en inglés en core-res `messages_en.properties`, con los marcadores `{ruta}`, `{esperado}` y `{encontrado}` (referencia: Anexo 20, nodo InformacionGlobal)
-- [ ] T013 [US1] Implementar `GLOBAL-001` en core-main `rules/GlobalRules.java` según data-model.md (Catálogo de códigos: `GLOBAL_001`; Entradas: `Comprobante.TipoDeComprobante`, `Receptor.Rfc`, `Receptor.Nombre`; Receptor público en general) con comparación exacta (FR-006)
-- [ ] T014 [US1] Correr `./mvnw verify`
+- [X] T011 [P] [US1] Agregar la constante `GLOBAL_001("GLOBAL-001", Severity.ERROR)` con javadoc en inglés al final de core-main `report/FindingCode.java` (data-model.md, Catálogo de códigos: `GLOBAL_001`)
+- [X] T012 [P] [US1] Agregar `GLOBAL-001.message` y `GLOBAL-001.reference` en español de México en core-res `messages_es.properties` y en inglés en core-res `messages_en.properties`, con los marcadores `{ruta}`, `{esperado}` y `{encontrado}` (referencia: Anexo 20, nodo InformacionGlobal)
+- [X] T013 [US1] Implementar `GLOBAL-001` en core-main `rules/GlobalRules.java` según data-model.md (Catálogo de códigos: `GLOBAL_001`; Entradas: `Comprobante.TipoDeComprobante`, `Receptor.Rfc`, `Receptor.Nombre`; Receptor público en general) con comparación exacta (FR-006)
+- [X] T014 [US1] Correr `./mvnw verify`
 
 **Checkpoint**: US1 completa y entregable por sí sola.
 

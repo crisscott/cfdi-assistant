@@ -53,7 +53,9 @@ public enum FindingCode {
   /** {@code UsoCFDI} does not apply to the type of person of the receptor's RFC. */
   CAT_004("CAT-004", Severity.ERROR),
   /** A generic RFC (XAXX010101000, XEXX010101000) with values the Anexo 20 does not allow. */
-  CAT_005("CAT-005", Severity.ERROR);
+  CAT_005("CAT-005", Severity.ERROR),
+  /** An ingreso to "PUBLICO EN GENERAL" (XAXX010101000) without the InformacionGlobal node. */
+  GLOBAL_001("GLOBAL-001", Severity.ERROR);
 
   private final String code;
   private final Severity severity;

@@ -8,11 +8,14 @@ import dev.crisscott.cfdi.report.FindingCode;
 import dev.crisscott.cfdi.xml.ReadResult;
 import dev.crisscott.cfdi.xml.SecureXmlReader;
 import java.nio.charset.StandardCharsets;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.w3c.dom.Element;
 
 class GlobalRulesTest {
+
+  private static final String COMPROBANTE = "/cfdi:Comprobante";
 
   private final GlobalRules rules = new GlobalRules();
 
@@ -28,6 +31,30 @@ class GlobalRulesTest {
       })
   void validFixturesHaveNoFindings(Fixture fixture) {
     assertThat(rules.check(comprobante(fixture.read()))).isEmpty();
+  }
+
+  @Test
+  void anIngresoToPublicoEnGeneralWithoutTheNodeIsGlobal001() {
+    assertThat(rules.check(comprobante(Fixture.GLOBAL_001_SIN_NODO.read())))
+        .containsExactly(finding(FindingCode.GLOBAL_001, COMPROBANTE, "InformacionGlobal", null));
+  }
+
+  @Test
+  void anEgresoToPublicoEnGeneralDoesNotNeedTheNode() {
+    String xml =
+        Fixture.GLOBAL_001_SIN_NODO.read()
+            .replace("TipoDeComprobante=\"I\"", "TipoDeComprobante=\"E\"");
+
+    assertThat(rules.check(comprobante(xml))).isEmpty();
+  }
+
+  @Test
+  void anotherNameWithTheGenericRfcDoesNotNeedTheNode() {
+    String xml =
+        Fixture.GLOBAL_001_SIN_NODO.read()
+            .replace("Nombre=\"PUBLICO EN GENERAL\"", "Nombre=\"CLIENTE DE PRUEBA\"");
+
+    assertThat(rules.check(comprobante(xml))).isEmpty();
   }
 
   static Finding finding(FindingCode code, String path, String expected, String found) {
