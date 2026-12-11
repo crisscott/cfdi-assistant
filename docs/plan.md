@@ -73,7 +73,7 @@ Spec: [`docs/specs/v0.2.md`](specs/v0.2.md). Mismas reglas que v0.1: un PR por t
 
 - [x] **T19 · Comprobante global** (`feat/rules-global`). Reglas confirmadas contra el Anexo 20 y códigos `GLOBAL-*`.
   - Verifica: criterio 5 para `GLOBAL-*` y criterio 7.
-- [ ] **T20 · Límites de impuestos por concepto** (`feat/rules-tax-limits`). `IMP-005` e `IMP-006`.
+- [x] **T20 · Límites de impuestos por concepto** (`feat/rules-tax-limits`). `IMP-005` e `IMP-006`.
   - Verifica: criterios 5 y 6 para `IMP-005`/`IMP-006` y criterio 7.
 
 ## Fase 7 · Publicación

@@ -175,6 +175,17 @@ class CfdiMcpServerTest {
   }
 
   @Test
+  void explainsATaxLimitCodeInSpanish() throws IOException {
+    JsonNode result = call("explain_code", Map.of("code", "imp-005", "lang", "es"));
+
+    JsonNode description = result.get("structuredContent");
+    assertThat(description.get("codigo").asString()).isEqualTo("IMP-005");
+    assertThat(description.get("severidad").asString()).isEqualTo("error");
+    assertThat(description.get("mensaje").asString()).contains("TasaOCuota");
+    assertThat(description.get("referencia").asString()).contains("CFDI40180");
+  }
+
+  @Test
   void anUnknownCodeListsTheKnownOnes() throws IOException {
     JsonNode result = call("explain_code", Map.of("code", "FOO-1"));
 

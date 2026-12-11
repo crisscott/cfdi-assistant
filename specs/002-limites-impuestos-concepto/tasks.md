@@ -106,11 +106,11 @@ reportar todavía.
 
 ## Phase 5: Polish & Cross-Cutting Concerns
 
-- [ ] T020 [P] En core-test `rules/AmountRulesTest.java`, probar que un CFDI con dos traslados fuera de rango en conceptos distintos produce dos `IMP-005` con rutas distintas
-- [ ] T021 [P] Cambiar `CFDI40180` y `CFDI40186` de "v0.2" a "Cubierto: IMP-005" y "Cubierto: IMP-006", subir "Cubierto" de 26 a 28 y quitar la fila "v0.2" del resumen, que queda en 0, en `docs/anexo20/cobertura.md`
-- [ ] T022 [P] Marcar T20 como hecha en `docs/plan.md`
-- [ ] T023 [P] Agregar a `cfdi-mcp/src/test/java/dev/crisscott/cfdi/mcp/CfdiMcpServerTest.java` una prueba de `explain_code` con `imp-005` y `lang=es` que devuelva código `IMP-005`, severidad error y mensaje y referencia no vacíos (FR-008)
-- [ ] T024 Correr la prueba manual de la CLI de `specs/002-limites-impuestos-concepto/quickstart.md` con `imp-005/traslado.xml` e `imp-006/retencion.xml` y comprobar el código de salida `1` y los valores esperados
+- [X] T020 [P] En core-test `rules/AmountRulesTest.java`, probar que un CFDI con dos traslados fuera de rango en conceptos distintos produce dos `IMP-005` con rutas distintas
+- [X] T021 [P] Cambiar `CFDI40180` y `CFDI40186` de "v0.2" a "Cubierto: IMP-005" y "Cubierto: IMP-006", subir "Cubierto" de 26 a 28 y quitar la fila "v0.2" del resumen, que queda en 0, en `docs/anexo20/cobertura.md`
+- [X] T022 [P] Marcar T20 como hecha en `docs/plan.md`
+- [X] T023 [P] Agregar a `cfdi-mcp/src/test/java/dev/crisscott/cfdi/mcp/CfdiMcpServerTest.java` una prueba de `explain_code` con `imp-005` y `lang=es` que devuelva código `IMP-005`, severidad error y mensaje y referencia no vacíos (FR-008)
+- [X] T024 Correr la prueba manual de la CLI de `specs/002-limites-impuestos-concepto/quickstart.md` con `imp-005/traslado.xml` e `imp-006/retencion.xml` y comprobar el código de salida `1` y los valores esperados
 - [ ] T025 Correr `./mvnw verify` final y revisar el diff con `/code-review` antes de abrir el PR
 
 ---
