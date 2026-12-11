@@ -65,6 +65,9 @@ class CfdiValidatorTest {
     EXPECTED.put(Fixture.CAT_004_USO_PERSONA, List.of(FindingCode.CAT_004, FindingCode.CAT_002));
     EXPECTED.put(Fixture.CAT_005_RFC_GENERICO, List.of(FindingCode.CAT_005));
     EXPECTED.put(Fixture.GLOBAL_001_SIN_NODO, List.of(FindingCode.GLOBAL_001));
+    EXPECTED.put(Fixture.GLOBAL_002_MESES, List.of(FindingCode.GLOBAL_002));
+    EXPECTED.put(Fixture.GLOBAL_003_ANIO, List.of(FindingCode.GLOBAL_003));
+    EXPECTED.put(Fixture.GLOBAL_004_REGIMEN, List.of(FindingCode.GLOBAL_004));
   }
 
   private final CfdiValidator validator = new CfdiValidator();

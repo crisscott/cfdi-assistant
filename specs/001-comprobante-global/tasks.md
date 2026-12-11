@@ -92,17 +92,17 @@ código; los casos en memoria cubren los límites.
 
 ### Tests for User Story 2
 
-- [ ] T015 [P] [US2] Agregar los fixtures `GLOBAL_002_MESES` (`ingresoGlobal("04", "14", "2026")`), `GLOBAL_003_ANIO` (`ingresoGlobal("01", "11", "2027")`) y `GLOBAL_004_REGIMEN` (`ingresoGlobal("05", "17", "2026")`, emisor `601`) en core-test `fixtures/Fixture.java` y generar sus XML en fixtures-xml `global-002/meses.xml`, `global-003/anio.xml` y `global-004/regimen.xml` (research.md §4)
-- [ ] T016 [US2] En core-test `rules/GlobalRulesTest.java`, probar que cada fixture produce exactamente su código con la ruta, el esperado y el encontrado de research.md §3 (`13–18`/`01–12`, `2021–2026`, `621`)
-- [ ] T017 [US2] En core-test `rules/GlobalRulesTest.java`, probar en memoria: `05`+`03` da `GLOBAL-002` y `GLOBAL-004`; `05`+`13` y `05`+`18` no dan `GLOBAL-002`; `01`+`12` no da `GLOBAL-002`; `Año` `2021` y `2026` no dan `GLOBAL-003` y `2020` sí; `Fecha` o `Año` ilegibles omiten `GLOBAL-003`; con `Fecha` de 2022, `Año` `2017` y `2022` no dan `GLOBAL-003` y `2016` sí (el rango sale de `Fecha`, SC-005); `InformacionGlobal` con un receptor no genérico sigue evaluando `GLOBAL-002` a `GLOBAL-004`. Y las condiciones de omisión de data-model.md (FR-009): `Meses="99"`, `Periodicidad="09"`, `Meses` o `Periodicidad` ausentes no dan `GLOBAL-002`; `Año="2018"` no da `GLOBAL-003`; `05` con `RegimenFiscal="999"` no da `GLOBAL-004`
-- [ ] T018 [US2] Agregar los tres fixtures con su código al mapa `EXPECTED` de core-test `CfdiValidatorTest.java`
+- [X] T015 [P] [US2] Agregar los fixtures `GLOBAL_002_MESES` (`ingresoGlobal("04", "14", "2026")`), `GLOBAL_003_ANIO` (`ingresoGlobal("01", "11", "2027")`) y `GLOBAL_004_REGIMEN` (`ingresoGlobal("05", "17", "2026")`, emisor `601`) en core-test `fixtures/Fixture.java` y generar sus XML en fixtures-xml `global-002/meses.xml`, `global-003/anio.xml` y `global-004/regimen.xml` (research.md §4)
+- [X] T016 [US2] En core-test `rules/GlobalRulesTest.java`, probar que cada fixture produce exactamente su código con la ruta, el esperado y el encontrado de research.md §3 (`13–18`/`01–12`, `2021–2026`, `621`)
+- [X] T017 [US2] En core-test `rules/GlobalRulesTest.java`, probar en memoria: `05`+`03` da `GLOBAL-002` y `GLOBAL-004`; `05`+`13` y `05`+`18` no dan `GLOBAL-002`; `01`+`12` no da `GLOBAL-002`; `Año` `2021` y `2026` no dan `GLOBAL-003` y `2020` sí; `Fecha` o `Año` ilegibles omiten `GLOBAL-003`; con `Fecha` de 2025, `Año` `2020` y `2025` no dan `GLOBAL-003` y `2019` sí (por debajo de 2019 lo rechaza el XSD) (el rango sale de `Fecha`, SC-005); `InformacionGlobal` con un receptor no genérico sigue evaluando `GLOBAL-002` a `GLOBAL-004`. Y las condiciones de omisión de data-model.md (FR-009): `Meses="99"`, `Periodicidad="09"`, `Meses` o `Periodicidad` ausentes no dan `GLOBAL-002`; `Año="2018"` no da `GLOBAL-003`; `05` con `RegimenFiscal="999"` no da `GLOBAL-004`
+- [X] T018 [US2] Agregar los tres fixtures con su código al mapa `EXPECTED` de core-test `CfdiValidatorTest.java`
 
 ### Implementation for User Story 2
 
-- [ ] T019 [P] [US2] Agregar `GLOBAL_002`, `GLOBAL_003` y `GLOBAL_004` (severidad error) con javadoc en core-main `report/FindingCode.java` (data-model.md, Catálogo de códigos: `GLOBAL_002`, `GLOBAL_003`, `GLOBAL_004`)
-- [ ] T020 [P] [US2] Agregar mensaje y referencia de `GLOBAL-002` a `GLOBAL-004` en core-res `messages_es.properties` (español de México) y core-res `messages_en.properties`; el de `GLOBAL-004` menciona la periodicidad bimestral
-- [ ] T021 [US2] Implementar `GLOBAL-002`, `GLOBAL-003` y `GLOBAL-004` en core-main `rules/GlobalRules.java` según data-model.md (Catálogo de códigos: `GLOBAL_002`, `GLOBAL_003`, `GLOBAL_004`; Entradas: `Comprobante.Fecha`, `InformacionGlobal.Periodicidad`, `InformacionGlobal.Meses`, `InformacionGlobal.Año`, `Emisor.RegimenFiscal`; Condiciones de omisión); el año sale de `Fecha`, nunca del reloj (FR-003, SC-005)
-- [ ] T022 [US2] Correr `./mvnw verify`
+- [X] T019 [P] [US2] Agregar `GLOBAL_002`, `GLOBAL_003` y `GLOBAL_004` (severidad error) con javadoc en core-main `report/FindingCode.java` (data-model.md, Catálogo de códigos: `GLOBAL_002`, `GLOBAL_003`, `GLOBAL_004`)
+- [X] T020 [P] [US2] Agregar mensaje y referencia de `GLOBAL-002` a `GLOBAL-004` en core-res `messages_es.properties` (español de México) y core-res `messages_en.properties`; el de `GLOBAL-004` menciona la periodicidad bimestral
+- [X] T021 [US2] Implementar `GLOBAL-002`, `GLOBAL-003` y `GLOBAL-004` en core-main `rules/GlobalRules.java` según data-model.md (Catálogo de códigos: `GLOBAL_002`, `GLOBAL_003`, `GLOBAL_004`; Entradas: `Comprobante.Fecha`, `InformacionGlobal.Periodicidad`, `InformacionGlobal.Meses`, `InformacionGlobal.Año`, `Emisor.RegimenFiscal`; Condiciones de omisión); el año sale de `Fecha`, nunca del reloj (FR-003, SC-005)
+- [X] T022 [US2] Correr `./mvnw verify`
 
 **Checkpoint**: US1 y US2 funcionan de forma independiente.
 

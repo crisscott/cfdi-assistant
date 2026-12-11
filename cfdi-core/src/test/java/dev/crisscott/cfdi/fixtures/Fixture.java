@@ -102,7 +102,16 @@ public enum Fixture {
   /** Ingreso to "PUBLICO EN GENERAL" without the InformacionGlobal node. */
   GLOBAL_001_SIN_NODO(
       "global-001/sin-nodo.xml",
-      () -> CfdiXml.sign(Cfdis.publicoEnGeneral(), TestCsd.EKU9003173C9));
+      () -> CfdiXml.sign(Cfdis.publicoEnGeneral(), TestCsd.EKU9003173C9)),
+  /** Quarterly periodicity (04) with Meses 14, a bimonthly key. */
+  GLOBAL_002_MESES("global-002/meses.xml", () -> Fixture.global("04", "14", "2026")),
+  /** Año 2027 in a comprobante dated 2026. */
+  GLOBAL_003_ANIO("global-003/anio.xml", () -> Fixture.global("01", "11", "2027")),
+  /**
+   * Bimonthly periodicity (05) with a valid bimonthly Meses, but the emisor's régimen is 601: the
+   * test CSD is a persona moral, which cannot have régimen 621.
+   */
+  GLOBAL_004_REGIMEN("global-004/regimen.xml", () -> Fixture.global("05", "17", "2026"));
 
   /** Folder of the fixtures, relative to the classpath and to {@code src/test/resources}. */
   public static final String ROOT = "dev/crisscott/cfdi/fixtures/cfdi/";
