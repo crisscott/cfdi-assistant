@@ -89,16 +89,16 @@ reportar todavía.
 
 ### Tests for User Story 2
 
-- [ ] T013 [P] [US2] Agregar el fixture `IMP_006_RETENCION` (`imp-006/retencion.xml`, desde `Cfdis.ingresoConRetencion()`: `Retencion` `Importe` `100.02`, `Comprobante/Retencion` `Importe` `100.02`, `Comprobante/Impuestos` `TotalImpuestosRetenidos` `100.02`, `Comprobante` `Total` `1583.02`) en core-test `fixtures/Fixture.java` y generar su XML en fixtures-xml `imp-006/retencion.xml` (research.md §6)
-- [ ] T014 [US2] En core-test `rules/AmountRulesTest.java`, agregar `IMP_006_RETENCION` a `brokenFixtures()` con `IMP-006`, ruta `.../cfdi:Concepto[1]/cfdi:Impuestos/cfdi:Retenciones/cfdi:Retencion/@Importe`, esperado `99.99 – 100.01` y encontrado `100.02`; y pruebas de borde en memoria: `99.99` y `100.01` pasan, `99.98` y `100.02` no; una retención `Exento` no da `IMP-006`
-- [ ] T015 [US2] Agregar `IMP_006_RETENCION → [IMP_006]` al mapa `EXPECTED` de core-test `CfdiValidatorTest.java`
+- [X] T013 [P] [US2] Agregar el fixture `IMP_006_RETENCION` (`imp-006/retencion.xml`, desde `Cfdis.ingresoConRetencion()`: `Retencion` `Importe` `100.02`, `Comprobante/Retencion` `Importe` `100.02`, `Comprobante/Impuestos` `TotalImpuestosRetenidos` `100.02`, `Comprobante` `Total` `1583.02`) en core-test `fixtures/Fixture.java` y generar su XML en fixtures-xml `imp-006/retencion.xml` (research.md §6)
+- [X] T014 [US2] En core-test `rules/AmountRulesTest.java`, agregar `IMP_006_RETENCION` a `brokenFixtures()` con `IMP-006`, ruta `.../cfdi:Concepto[1]/cfdi:Impuestos/cfdi:Retenciones/cfdi:Retencion/@Importe`, esperado `99.99 – 100.01` y encontrado `100.02`; y pruebas de borde en memoria: `99.99` y `100.01` pasan, `99.98` y `100.02` no; una retención `Exento` no da `IMP-006`
+- [X] T015 [US2] Agregar `IMP_006_RETENCION → [IMP_006]` al mapa `EXPECTED` de core-test `CfdiValidatorTest.java`
 
 ### Implementation for User Story 2
 
-- [ ] T016 [P] [US2] Agregar `IMP_006("IMP-006", Severity.ERROR)` con javadoc después de `IMP_005` en core-main `report/FindingCode.java` (data-model.md, Hallazgo: `IMP-006`)
-- [ ] T017 [P] [US2] Agregar mensaje y referencia de `IMP-006` en core-res `messages_es.properties` (español de México) y core-res `messages_en.properties` (referencia: Anexo 20, atributo Importe de la Retencion del Concepto)
-- [ ] T018 [US2] En core-main `rules/AmountRules.java`, recorrer `Concepto/Impuestos/Retenciones/Retencion` y reportar `IMP-006` con el mismo ayudante
-- [ ] T019 [US2] Correr `./mvnw verify`
+- [X] T016 [P] [US2] Agregar `IMP_006("IMP-006", Severity.ERROR)` con javadoc después de `IMP_005` en core-main `report/FindingCode.java` (data-model.md, Hallazgo: `IMP-006`)
+- [X] T017 [P] [US2] Agregar mensaje y referencia de `IMP-006` en core-res `messages_es.properties` (español de México) y core-res `messages_en.properties` (referencia: Anexo 20, atributo Importe de la Retencion del Concepto)
+- [X] T018 [US2] En core-main `rules/AmountRules.java`, recorrer `Concepto/Impuestos/Retenciones/Retencion` y reportar `IMP-006` con el mismo ayudante
+- [X] T019 [US2] Correr `./mvnw verify`
 
 **Checkpoint**: las dos historias funcionan de forma independiente.
 

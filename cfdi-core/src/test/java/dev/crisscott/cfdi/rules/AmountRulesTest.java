@@ -25,7 +25,7 @@ class AmountRulesTest {
   private static final String IMPUESTOS = "/cfdi:Comprobante/cfdi:Impuestos";
   private static final String CONCEPTO_1 = "/cfdi:Comprobante/cfdi:Conceptos/cfdi:Concepto[1]";
   private static final String CFDI_NS = "http://www.sat.gob.mx/cfd/4";
-  private static final Set<FindingCode> TAX_LIMITS = EnumSet.of(FindingCode.IMP_005);
+  private static final Set<FindingCode> TAX_LIMITS = EnumSet.of(FindingCode.IMP_005, FindingCode.IMP_006);
 
   private final AmountRules rules = new AmountRules();
 
@@ -73,7 +73,11 @@ class AmountRulesTest {
         Arguments.of(Fixture.IMP_005_TRASLADO,
             finding(FindingCode.IMP_005,
                 CONCEPTO_1 + "/cfdi:Impuestos/cfdi:Traslados/cfdi:Traslado/@Importe",
-                "159.99 – 160.01", "160.02")));
+                "159.99 – 160.01", "160.02")),
+        Arguments.of(Fixture.IMP_006_RETENCION,
+            finding(FindingCode.IMP_006,
+                CONCEPTO_1 + "/cfdi:Impuestos/cfdi:Retenciones/cfdi:Retencion/@Importe",
+                "99.99 – 100.01", "100.02")));
   }
 
   @ParameterizedTest
@@ -157,6 +161,28 @@ class AmountRulesTest {
     } else {
       assertThat(findings).extracting(Finding::code).containsExactly(FindingCode.IMP_005);
     }
+  }
+
+  @ParameterizedTest
+  @CsvSource({"99.99, true", "100.01, true", "99.98, false", "100.02, false"})
+  void aRetencionImporteMustBeWithinTheAnexo20Limits(String importe, boolean accepted) {
+    // Base 1000.00 × 0.10: limits 99.9995 → 99.99 and 100.0004999… → 100.01.
+    List<Finding> findings =
+        taxFindings(Fixture.INGRESO_CON_RETENCION_VALIDO, "Retencion", "Importe", importe);
+
+    if (accepted) {
+      assertThat(findings).isEmpty();
+    } else {
+      assertThat(findings).extracting(Finding::code).containsExactly(FindingCode.IMP_006);
+    }
+  }
+
+  @Test
+  void anExentoRetencionIsLeftToAnotherRule() {
+    // CFDI40184 forbids it; IMP-006 only checks Tasa and Cuota.
+    assertThat(taxFindings(Fixture.INGRESO_CON_RETENCION_VALIDO, "Retencion",
+            "TipoFactor", "Exento", "Importe", "999.99"))
+        .isEmpty();
   }
 
   @Test

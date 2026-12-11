@@ -84,6 +84,14 @@ public enum Fixture {
           "Comprobante/Traslado", "Importe", "232.16",
           "Comprobante/Impuestos", "TotalImpuestosTrasladados", "232.16",
           "Comprobante", "Total", "1683.06")),
+  /** ISR withheld in the concepto 100.02, outside 99.99 – 100.01 (comprobante totals adjusted to match). */
+  IMP_006_RETENCION(
+      "imp-006/retencion.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingresoConRetencion(),
+          "Retencion", "Importe", "100.02",
+          "Comprobante/Retencion", "Importe", "100.02",
+          "Comprobante/Impuestos", "TotalImpuestosRetenidos", "100.02",
+          "Comprobante", "Total", "1583.02")),
   /** MetodoPago PPD with FormaPago 03 instead of 99. */
   CAT_001_PPD_FORMA_PAGO(
       "cat-001/ppd-forma-pago.xml",

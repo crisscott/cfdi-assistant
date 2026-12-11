@@ -117,11 +117,14 @@ public final class AmountRules {
             .withValues(new Range(lower, upper).toString(), concepto.getAttribute("Importe")));
   }
 
-  /** IMP-005: each Traslado of the concepto within the Anexo 20 limits. */
+  /** IMP-005 and IMP-006: each Traslado and Retencion of the concepto within the Anexo 20 limits. */
   private static List<Finding> conceptoTaxes(Element concepto) {
     List<Finding> findings = new ArrayList<>();
     for (Element traslado : CfdiElements.path(concepto, "Impuestos", "Traslados", "Traslado")) {
       taxImporte(traslado, FindingCode.IMP_005).ifPresent(findings::add);
+    }
+    for (Element retencion : CfdiElements.path(concepto, "Impuestos", "Retenciones", "Retencion")) {
+      taxImporte(retencion, FindingCode.IMP_006).ifPresent(findings::add);
     }
     return findings;
   }
