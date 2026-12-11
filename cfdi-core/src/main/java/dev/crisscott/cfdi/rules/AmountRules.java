@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.OptionalInt;
+import java.util.regex.Pattern;
 import org.w3c.dom.Element;
 
 /**
@@ -28,6 +29,9 @@ public final class AmountRules {
   /** 10^-12: the Anexo 20 subtracts it so the upper limit of a concepto stays exclusive. */
   private static final BigDecimal EPSILON = new BigDecimal("1E-12");
   private static final BigDecimal TWO = BigDecimal.valueOf(2);
+
+  /** Lexical form of a non-negative {@code xs:decimal}: no exponent and no minus sign. */
+  private static final Pattern XSD_DECIMAL = Pattern.compile("\\+?(\\d+(\\.\\d*)?|\\.\\d+)");
 
   public List<Finding> check(Element comprobante) {
     List<Finding> findings = new ArrayList<>();
@@ -109,7 +113,53 @@ public final class AmountRules {
     }
     return Optional.of(
         Finding.at(FindingCode.TOTAL_002, NodePaths.attribute(concepto, "Importe"))
-            .withValues(lower.toPlainString() + " – " + upper.toPlainString(), concepto.getAttribute("Importe")));
+            .withValues(new Range(lower, upper).toString(), concepto.getAttribute("Importe")));
+  }
+
+  /** An allowed range with inclusive limits, shown as {@code lower – upper}. */
+  private record Range(BigDecimal lower, BigDecimal upper) {
+    boolean contains(BigDecimal value) {
+      return value.compareTo(lower) >= 0 && value.compareTo(upper) <= 0;
+    }
+
+    @Override
+    public String toString() {
+      return lower.toPlainString() + " – " + upper.toPlainString();
+    }
+  }
+
+  /**
+   * The Anexo 20 limits for the Importe of a Traslado or Retencion of a concepto:
+   * {@code (Base ± 10^-d/2) × TasaOCuota}, with 10^-12 subtracted from the upper base, the lower
+   * limit truncated and the upper one rounded up to the decimals of Importe. Empty when the tax
+   * has no computable Importe (TipoFactor other than Tasa or Cuota) or a value the schema rejects.
+   */
+  private static Optional<Range> taxRange(Element impuesto) {
+    String tipoFactor = impuesto.getAttribute("TipoFactor").strip();
+    if (!tipoFactor.equals("Tasa") && !tipoFactor.equals("Cuota")) {
+      return Optional.empty();
+    }
+    Optional<BigDecimal> base = schemaDecimal(impuesto, "Base");
+    Optional<BigDecimal> tasaOCuota = schemaDecimal(impuesto, "TasaOCuota");
+    Optional<BigDecimal> importe = schemaDecimal(impuesto, "Importe");
+    if (base.isEmpty() || tasaOCuota.isEmpty() || importe.isEmpty() || base.get().signum() == 0) {
+      return Optional.empty();
+    }
+    BigDecimal b = base.get();
+    BigDecimal half = halfUnit(b);
+    int scale = Math.max(importe.get().scale(), 0);
+    BigDecimal lower = b.subtract(half).multiply(tasaOCuota.get()).setScale(scale, RoundingMode.DOWN);
+    BigDecimal upper =
+        b.add(half).subtract(EPSILON).multiply(tasaOCuota.get()).setScale(scale, RoundingMode.CEILING);
+    return Optional.of(new Range(lower, upper));
+  }
+
+  /** Like {@link #amount}, but empty for exponents and negatives, which the schema rejects. */
+  private static Optional<BigDecimal> schemaDecimal(Element element, String attribute) {
+    if (!XSD_DECIMAL.matcher(element.getAttribute(attribute).strip()).matches()) {
+      return Optional.empty();
+    }
+    return amount(element, attribute);
   }
 
   /** 10^-decimals / 2 for the decimals written in {@code value}. */
