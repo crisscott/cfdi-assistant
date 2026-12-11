@@ -133,11 +133,11 @@ código; los casos en memoria cubren los límites.
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T030 [P] Cambiar `CFDI40130`, `CFDI40132`, `CFDI40134`, `CFDI40135`, `CFDI40136` y `CFDI40146` de "v0.2" a "Cubierto: GLOBAL-00N" y ajustar los conteos del resumen en `docs/anexo20/cobertura.md`
-- [ ] T031 [P] Marcar T19 como hecha en `docs/plan.md`
-- [ ] T032 Correr la prueba manual de la CLI de `specs/001-comprobante-global/quickstart.md` con `global-001/sin-nodo.xml` y `valid/global.xml`, y comprobar los códigos de salida `1` y `0`
-- [ ] T033 [P] Agregar a `cfdi-mcp/src/test/java/dev/crisscott/cfdi/mcp/CfdiMcpServerTest.java` una prueba de `explain_code` con `global-001` y `lang=es` que devuelva código `GLOBAL-001`, severidad error y mensaje y referencia no vacíos (FR-008)
-- [ ] T034 Correr `./mvnw verify` final y revisar el diff con `/code-review` antes de abrir el PR
+- [X] T030 [P] Cambiar `CFDI40130`, `CFDI40132`, `CFDI40134`, `CFDI40135`, `CFDI40136` y `CFDI40146` de "v0.2" a "Cubierto: GLOBAL-00N" y ajustar los conteos del resumen en `docs/anexo20/cobertura.md`
+- [X] T031 [P] Marcar T19 como hecha en `docs/plan.md`
+- [X] T032 Correr la prueba manual de la CLI de `specs/001-comprobante-global/quickstart.md` con `global-001/sin-nodo.xml` y `valid/global.xml`, y comprobar los códigos de salida `1` y `0`
+- [X] T033 [P] Agregar a `cfdi-mcp/src/test/java/dev/crisscott/cfdi/mcp/CfdiMcpServerTest.java` una prueba de `explain_code` con `global-001` y `lang=es` que devuelva código `GLOBAL-001`, severidad error y mensaje y referencia no vacíos (FR-008)
+- [X] T034 Correr `./mvnw verify` final y revisar el diff con `/code-review` antes de abrir el PR
 
 ---
 

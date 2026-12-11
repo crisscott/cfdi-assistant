@@ -8,8 +8,8 @@ La tabla se generó desde el `.xls` original (leído con `xlrd`); la descripció
 
 | Estado | Códigos | Qué significa |
 |---|---|---|
-| Cubierto | 20 | Una regla de v0.1 lo revisa (código del proyecto entre paréntesis) |
-| v0.2 | 8 | Lo cubre la spec v0.2 |
+| Cubierto | 26 | Una regla del proyecto lo revisa (código del proyecto entre paréntesis) |
+| v0.2 | 2 | Lo cubre la spec v0.2 y aún no está implementado |
 | XSD | 28 | Lo revisa el esquema (`XSD-001`): catálogos de `catCFDI.xsd`, patrones y atributos requeridos |
 | Parcial | 1 | Una regla lo cubre solo en parte |
 | Candidato | 53 | Se puede validar sin red; candidato para versiones futuras |
@@ -59,13 +59,13 @@ Los candidatos más directos para v0.3, porque solo cruzan atributos del mismo C
 | `CFDI40127` | Comprobante | Confirmacion | El campo Confirmacion no debe existir cuando los campos TipoCambio y/o Total están dentro del rango permitido. | Fuera de alcance: requiere servicios o listas del SAT |
 | `CFDI40128` | Comprobante | Confirmacion | Número de confirmación inválido. | Fuera de alcance: requiere servicios o listas del SAT |
 | `CFDI40129` | Comprobante | Confirmacion | Número de confirmación utilizado previamente. | Fuera de alcance: requiere servicios o listas del SAT |
-| `CFDI40130` | InformacionGlobal |  | Cuando el tipo de comprobante sea Ingreso y el campo Rfc del nodo receptor corresponda al valor "XAXX010101000" y el campo Nombre del nodo Receptor contenga la descripción “PUBLICO EN GENERAL”, el nodo Información Global debe existir. | v0.2: GLOBAL-001 |
+| `CFDI40130` | InformacionGlobal |  | Cuando el tipo de comprobante sea Ingreso y el campo Rfc del nodo receptor corresponda al valor "XAXX010101000" y el campo Nombre del nodo Receptor contenga la descripción “PUBLICO EN GENERAL”, el nodo Información Global debe existir. | Cubierto: GLOBAL-001 |
 | `CFDI40131` | InformacionGlobal | Periodicidad | El campo Periodicidad, no contiene un valor del catálogo c_Periodicidad. | XSD (catálogo o patrón) |
-| `CFDI40132` | InformacionGlobal | Periodicidad | El campo RegimenFiscal, no contiene el valor 621 | v0.2: GLOBAL-004 |
+| `CFDI40132` | InformacionGlobal | Periodicidad | El campo RegimenFiscal, no contiene el valor 621 | Cubierto: GLOBAL-004 |
 | `CFDI40133` | InformacionGlobal | Meses | El campo Meses, no contiene un valor del catálogo c_Meses. | XSD (catálogo o patrón) |
-| `CFDI40134` | InformacionGlobal | Meses | El campo Meses, no contiene alguno de los valores “01”, “02”, “03”, “04”, “05”, “06”, “07”, “08”, “09”, “10”, “11” o "12". | v0.2: GLOBAL-002 |
-| `CFDI40135` | InformacionGlobal | Meses | El campo Meses, no contiene alguno de los valores “13”, “14”, “15”, “16”, “17” o “18”. | v0.2: GLOBAL-002 |
-| `CFDI40136` | InformacionGlobal | Año | El valor registrado en el campo Año, no es igual al año en curso o no contiene un valor de hasta 5 ejercicios anteriores. | v0.2: GLOBAL-003 |
+| `CFDI40134` | InformacionGlobal | Meses | El campo Meses, no contiene alguno de los valores “01”, “02”, “03”, “04”, “05”, “06”, “07”, “08”, “09”, “10”, “11” o "12". | Cubierto: GLOBAL-002 |
+| `CFDI40135` | InformacionGlobal | Meses | El campo Meses, no contiene alguno de los valores “13”, “14”, “15”, “16”, “17” o “18”. | Cubierto: GLOBAL-002 |
+| `CFDI40136` | InformacionGlobal | Año | El valor registrado en el campo Año, no es igual al año en curso o no contiene un valor de hasta 5 ejercicios anteriores. | Cubierto: GLOBAL-003 |
 | `CFDI40137` | CfdiRelacionados | TipoRelacion | El campo TipoRelacion, no contiene un valor del catálogo c_TipoRelacion. | XSD (catálogo o patrón) |
 | `CFDI40138` | Emisor | Nombre | El campo Nombre del emisor, debe encontrarse en la lista de RFC inscritos no cancelados en el SAT. | Fuera de alcance: requiere servicios o listas del SAT |
 | `CFDI40139` | Emisor | Nombre | El campo Nombre del emisor, debe pertenecer al nombre asociado al RFC registrado en el campo Rfc del Emisor. | Fuera de alcance: requiere servicios o listas del SAT |
@@ -75,7 +75,7 @@ Los candidatos más directos para v0.3, porque solo cruzan atributos del mismo C
 | `CFDI40143` | Receptor | Rfc | Este RFC del receptor no existe en la lista de RFC inscritos no cancelados del SAT. | Fuera de alcance: requiere servicios o listas del SAT |
 | `CFDI40144` | Receptor | Nombre | El campo Nombre del receptor, debe encontrarse en la lista de RFC inscritos no cancelados en el SAT. | Fuera de alcance: requiere servicios o listas del SAT |
 | `CFDI40145` | Receptor | Nombre | El campo Nombre del receptor, debe pertenecer al nombre asociado al RFC registrado en el campo Rfc del Receptor. | Fuera de alcance: requiere servicios o listas del SAT |
-| `CFDI40146` | Receptor | Nombre | El campo RFC del receptor debe contener el valor "XAXX010101000". | v0.2: GLOBAL-005 |
+| `CFDI40146` | Receptor | Nombre | El campo RFC del receptor debe contener el valor "XAXX010101000". | Cubierto: GLOBAL-005 |
 | `CFDI40147` | Receptor | DomicilioFiscalReceptor | El campo DomicilioFiscalReceptor del receptor, debe encontrarse en la lista de RFC inscritos no cancelados en el SAT. | Fuera de alcance: requiere servicios o listas del SAT |
 | `CFDI40148` | Receptor | DomicilioFiscalReceptor | El campo DomicilioFiscalReceptor del receptor, debe pertenecer al nombre asociado al RFC registrado en el campo Rfc del Receptor. | Fuera de alcance: requiere servicios o listas del SAT |
 | `CFDI40149` | Receptor | DomicilioFiscalReceptor | El campo DomicilioFiscalReceptor, no es igual al valor del campo LugarExpedicion. | Cubierto: CAT-005 |
