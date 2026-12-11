@@ -8,10 +8,14 @@ import dev.crisscott.cfdi.report.FindingCode;
 import dev.crisscott.cfdi.xml.ReadResult;
 import dev.crisscott.cfdi.xml.SecureXmlReader;
 import java.nio.charset.StandardCharsets;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Set;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.w3c.dom.Element;
@@ -19,6 +23,9 @@ import org.w3c.dom.Element;
 class AmountRulesTest {
 
   private static final String IMPUESTOS = "/cfdi:Comprobante/cfdi:Impuestos";
+  private static final String CONCEPTO_1 = "/cfdi:Comprobante/cfdi:Conceptos/cfdi:Concepto[1]";
+  private static final String CFDI_NS = "http://www.sat.gob.mx/cfd/4";
+  private static final Set<FindingCode> TAX_LIMITS = EnumSet.of(FindingCode.IMP_005);
 
   private final AmountRules rules = new AmountRules();
 
@@ -62,7 +69,11 @@ class AmountRulesTest {
                 IMPUESTOS + "/@TotalImpuestosTrasladados", "232.14", "232.00")),
         Arguments.of(Fixture.IMP_004_TOTAL_RETENIDOS,
             finding(FindingCode.IMP_004,
-                IMPUESTOS + "/@TotalImpuestosRetenidos", "100.00", "99.00")));
+                IMPUESTOS + "/@TotalImpuestosRetenidos", "100.00", "99.00")),
+        Arguments.of(Fixture.IMP_005_TRASLADO,
+            finding(FindingCode.IMP_005,
+                CONCEPTO_1 + "/cfdi:Impuestos/cfdi:Traslados/cfdi:Traslado/@Importe",
+                "159.99 – 160.01", "160.02")));
   }
 
   @ParameterizedTest
@@ -115,6 +126,123 @@ class AmountRulesTest {
   @Test
   void skipsAmountsThatAreNotNumbers() {
     assertThat(rules.check(comprobante(Fixture.XSD_001_TOTAL_NO_NUMERICO.read()))).isEmpty();
+  }
+
+  @ParameterizedTest
+  @CsvSource({
+    // Base 1000.00 × 0.16: limits 159.9992 → 159.99 and 160.0007999… → 160.01.
+    "1000.00, 0.160000, 159.99, true",
+    "1000.00, 0.160000, 160.01, true",
+    "1000.00, 0.160000, 159.98, false",
+    "1000.00, 0.160000, 160.02, false",
+    // Anexo 20 example: Base × TasaOCuota = 924.224956, limits 924.22 and 924.23.
+    "5776.405975, 0.160000, 924.22, true",
+    "5776.405975, 0.160000, 924.23, true",
+    "5776.405975, 0.160000, 924.21, false",
+    "5776.405975, 0.160000, 924.24, false",
+    // A Base without decimals allows ± 0.5: 159.92 – 160.08.
+    "1000, 0.160000, 159.92, true",
+    "1000, 0.160000, 160.08, true",
+    "1000, 0.160000, 159.91, false",
+    "1000, 0.160000, 160.09, false"
+  })
+  void aTrasladoImporteMustBeWithinTheAnexo20Limits(
+      String base, String tasaOCuota, String importe, boolean accepted) {
+    List<Finding> findings =
+        taxFindings(Fixture.INGRESO_VALIDO, "Traslado",
+            "Base", base, "TasaOCuota", tasaOCuota, "Importe", importe);
+
+    if (accepted) {
+      assertThat(findings).isEmpty();
+    } else {
+      assertThat(findings).extracting(Finding::code).containsExactly(FindingCode.IMP_005);
+    }
+  }
+
+  @Test
+  void theFindingShowsTheRangeLikeTotal002() {
+    assertThat(taxFindings(Fixture.INGRESO_VALIDO, "Traslado", "Base", "1000", "Importe", "160.09"))
+        .containsExactly(
+            finding(FindingCode.IMP_005,
+                CONCEPTO_1 + "/cfdi:Impuestos/cfdi:Traslados/cfdi:Traslado/@Importe",
+                "159.92 – 160.08", "160.09"));
+  }
+
+  @Test
+  void aCuotaIsCheckedLikeATasa() {
+    assertThat(taxFindings(Fixture.INGRESO_VALIDO, "Traslado",
+            "TipoFactor", "Cuota", "Base", "100.00", "TasaOCuota", "1.500000", "Importe", "151.00"))
+        .extracting(Finding::code)
+        .containsExactly(FindingCode.IMP_005);
+    assertThat(taxFindings(Fixture.INGRESO_VALIDO, "Traslado",
+            "TipoFactor", "Cuota", "Base", "100.00", "TasaOCuota", "1.500000", "Importe", "150.00"))
+        .isEmpty();
+  }
+
+  @Test
+  void anExentoTrasladoIsNotChecked() {
+    assertThat(taxFindings(Fixture.INGRESO_VALIDO, "Traslado",
+            "TipoFactor", "Exento", "TasaOCuota", null, "Importe", null))
+        .isEmpty();
+  }
+
+  @ParameterizedTest
+  @CsvSource(
+      nullValues = "NULL",
+      value = {
+        "Base, NULL",
+        "TasaOCuota, NULL",
+        "Importe, NULL",
+        "Importe, abc",
+        "Importe, 1.6E2",
+        "Importe, -160.00",
+        "Base, 0",
+        "Base, 0.00",
+        "TipoFactor, Otro"
+      })
+  void skipsTaxesWithValuesTheSchemaRejects(String attribute, String value) {
+    assertThat(taxFindings(Fixture.INGRESO_VALIDO, "Traslado",
+            "Importe", "999.99", attribute, value))
+        .isEmpty();
+  }
+
+  @Test
+  void valuesAreReadWithoutSurroundingSpaces() {
+    assertThat(taxFindings(Fixture.INGRESO_VALIDO, "Traslado",
+            "TipoFactor", " Tasa ", "Base", " 1000.00 ", "Importe", " 160.01 "))
+        .isEmpty();
+  }
+
+  @Test
+  void eachTaxOutsideItsRangeIsReported() {
+    Element comprobante = comprobante(Fixture.INGRESO_VALIDO.read());
+    var traslados = comprobante.getElementsByTagNameNS(CFDI_NS, "Traslado");
+    ((Element) traslados.item(0)).setAttribute("Importe", "161.00");
+    ((Element) traslados.item(1)).setAttribute("Importe", "73.00");
+
+    assertThat(rules.check(comprobante))
+        .filteredOn(f -> TAX_LIMITS.contains(f.code()))
+        .extracting(Finding::path)
+        .containsExactly(
+            CONCEPTO_1 + "/cfdi:Impuestos/cfdi:Traslados/cfdi:Traslado/@Importe",
+            "/cfdi:Comprobante/cfdi:Conceptos/cfdi:Concepto[2]/cfdi:Impuestos/cfdi:Traslados/cfdi:Traslado/@Importe");
+  }
+
+  /**
+   * The IMP-005/IMP-006 findings after changing the first {@code node} of the fixture (the one of
+   * the first concepto) with name/value pairs; a null value removes the attribute.
+   */
+  private List<Finding> taxFindings(Fixture fixture, String node, String... changes) {
+    Element comprobante = comprobante(fixture.read());
+    Element impuesto = (Element) comprobante.getElementsByTagNameNS(CFDI_NS, node).item(0);
+    for (int i = 0; i < changes.length; i += 2) {
+      if (changes[i + 1] == null) {
+        impuesto.removeAttribute(changes[i]);
+      } else {
+        impuesto.setAttribute(changes[i], changes[i + 1]);
+      }
+    }
+    return rules.check(comprobante).stream().filter(f -> TAX_LIMITS.contains(f.code())).toList();
   }
 
   private static Finding finding(FindingCode code, String path, String expected, String found) {

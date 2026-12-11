@@ -40,6 +40,7 @@ public final class AmountRules {
 
     findings.addAll(decimals(comprobante, currencyDecimals));
     conceptos.forEach(concepto -> conceptoImporte(concepto).ifPresent(findings::add));
+    conceptos.forEach(concepto -> findings.addAll(conceptoTaxes(concepto)));
 
     Optional<BigDecimal> subTotal = amount(comprobante, "SubTotal");
     sum(conceptos, "Importe")
@@ -114,6 +115,23 @@ public final class AmountRules {
     return Optional.of(
         Finding.at(FindingCode.TOTAL_002, NodePaths.attribute(concepto, "Importe"))
             .withValues(new Range(lower, upper).toString(), concepto.getAttribute("Importe")));
+  }
+
+  /** IMP-005: each Traslado of the concepto within the Anexo 20 limits. */
+  private static List<Finding> conceptoTaxes(Element concepto) {
+    List<Finding> findings = new ArrayList<>();
+    for (Element traslado : CfdiElements.path(concepto, "Impuestos", "Traslados", "Traslado")) {
+      taxImporte(traslado, FindingCode.IMP_005).ifPresent(findings::add);
+    }
+    return findings;
+  }
+
+  private static Optional<Finding> taxImporte(Element impuesto, FindingCode code) {
+    return taxRange(impuesto)
+        .filter(range -> !range.contains(amount(impuesto, "Importe").orElseThrow()))
+        .map(range ->
+            Finding.at(code, NodePaths.attribute(impuesto, "Importe"))
+                .withValues(range.toString(), impuesto.getAttribute("Importe")));
   }
 
   /** An allowed range with inclusive limits, shown as {@code lower – upper}. */

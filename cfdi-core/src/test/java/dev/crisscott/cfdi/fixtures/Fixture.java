@@ -76,6 +76,14 @@ public enum Fixture {
       "imp-004/total-retenidos.xml",
       () -> BrokenCfdis.withChanges(Cfdis.ingresoConRetencion(),
           "Comprobante/Impuestos", "TotalImpuestosRetenidos", "99.00", "Comprobante", "Total", "1584.04")),
+  /** IVA of the first concepto 160.02, outside 159.99 – 160.01 (comprobante totals adjusted to match). */
+  IMP_005_TRASLADO(
+      "imp-005/traslado.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(),
+          "Traslado", "Importe", "160.02",
+          "Comprobante/Traslado", "Importe", "232.16",
+          "Comprobante/Impuestos", "TotalImpuestosTrasladados", "232.16",
+          "Comprobante", "Total", "1683.06")),
   /** MetodoPago PPD with FormaPago 03 instead of 99. */
   CAT_001_PPD_FORMA_PAGO(
       "cat-001/ppd-forma-pago.xml",

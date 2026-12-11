@@ -46,9 +46,9 @@ reportar todavía.
 
 **⚠️ CRITICAL**: ninguna historia empieza antes de cerrar esta fase.
 
-- [ ] T001 En core-main `rules/AmountRules.java`, extraer de `conceptoImporte` un ayudante `range(lower, upper)` que arme el texto `inferior – superior` con `toPlainString()`, sin cambiar el comportamiento de `TOTAL-002` (research.md §1, §5)
-- [ ] T002 En core-main `rules/AmountRules.java`, agregar un ayudante que calcule el rango permitido de un impuesto según data-model.md (`Rango.inferior`, `Rango.superior`, a partir de `ImpuestoConcepto.Base`, `ImpuestoConcepto.TasaOCuota` e `ImpuestoConcepto.Importe`) y devuelva vacío en las condiciones de omisión de data-model.md (`ImpuestoConcepto.TipoFactor` distinto de `Tasa`/`Cuota`, valores ausentes, no numéricos, con exponente o negativos, `Base` cero); `BigDecimal` exacto con `RoundingMode.DOWN` y `RoundingMode.CEILING` (research.md §2, §4)
-- [ ] T003 Correr `./mvnw verify` y confirmar que no cambia ningún hallazgo ni el formato del reporte de los fixtures existentes (FR-009, SC-003)
+- [X] T001 En core-main `rules/AmountRules.java`, extraer de `conceptoImporte` un ayudante `range(lower, upper)` que arme el texto `inferior – superior` con `toPlainString()`, sin cambiar el comportamiento de `TOTAL-002` (research.md §1, §5)
+- [X] T002 En core-main `rules/AmountRules.java`, agregar un ayudante que calcule el rango permitido de un impuesto según data-model.md (`Rango.inferior`, `Rango.superior`, a partir de `ImpuestoConcepto.Base`, `ImpuestoConcepto.TasaOCuota` e `ImpuestoConcepto.Importe`) y devuelva vacío en las condiciones de omisión de data-model.md (`ImpuestoConcepto.TipoFactor` distinto de `Tasa`/`Cuota`, valores ausentes, no numéricos, con exponente o negativos, `Base` cero); `BigDecimal` exacto con `RoundingMode.DOWN` y `RoundingMode.CEILING` (research.md §2, §4)
+- [X] T003 Correr `./mvnw verify` y confirmar que no cambia ningún hallazgo ni el formato del reporte de los fixtures existentes (FR-009, SC-003)
 
 **Checkpoint**: el cálculo existe y `TOTAL-002` sigue igual; aún no hay códigos nuevos.
 
@@ -63,18 +63,18 @@ reportar todavía.
 
 ### Tests for User Story 1
 
-- [ ] T004 [P] [US1] Agregar el fixture `IMP_005_TRASLADO` (`imp-005/traslado.xml`, desde `Cfdis.ingreso()` con `BrokenCfdis.withChanges`: `Traslado` `Importe` `160.02`, `Comprobante/Traslado` `Importe` `232.16`, `Comprobante/Impuestos` `TotalImpuestosTrasladados` `232.16`, `Comprobante` `Total` `1683.06`) en core-test `fixtures/Fixture.java` y generar su XML con `./mvnw -pl cfdi-core test -Dtest=FixturesTest -Dcfdi.fixtures.write=true` en fixtures-xml `imp-005/traslado.xml` (research.md §6)
-- [ ] T005 [US1] En core-test `rules/AmountRulesTest.java`, agregar `IMP_005_TRASLADO` a `brokenFixtures()` con `IMP-005`, ruta `/cfdi:Comprobante/cfdi:Conceptos/cfdi:Concepto[1]/cfdi:Impuestos/cfdi:Traslados/cfdi:Traslado/@Importe`, esperado `159.99 – 160.01` y encontrado `160.02`
-- [ ] T006 [US1] En core-test `rules/AmountRulesTest.java`, pruebas de borde en memoria para traslados: con `Base="1000.00"` y tasa `0.160000`, `159.99` y `160.01` no dan hallazgo y `159.98` y `160.02` sí; el ejemplo del Anexo 20 (`Base="5776.405975"`: `924.22` y `924.23` pasan, `924.21` y `924.24` no, SC-005); `Base="1000"` sin decimales da rango `159.92 – 160.08`; `TipoFactor="Cuota"` se revisa; `Exento` sin `Importe` no da hallazgo; y las condiciones de omisión de data-model.md (`Base` ausente, `Importe="abc"`, `Importe="1.6E2"`, `Base="0"`) no dan `IMP-005`
-- [ ] T007 [US1] Agregar `IMP_005_TRASLADO → [IMP_005]` al mapa `EXPECTED` de core-test `CfdiValidatorTest.java`
+- [X] T004 [P] [US1] Agregar el fixture `IMP_005_TRASLADO` (`imp-005/traslado.xml`, desde `Cfdis.ingreso()` con `BrokenCfdis.withChanges`: `Traslado` `Importe` `160.02`, `Comprobante/Traslado` `Importe` `232.16`, `Comprobante/Impuestos` `TotalImpuestosTrasladados` `232.16`, `Comprobante` `Total` `1683.06`) en core-test `fixtures/Fixture.java` y generar su XML con `./mvnw -pl cfdi-core test -Dtest=FixturesTest -Dcfdi.fixtures.write=true` en fixtures-xml `imp-005/traslado.xml` (research.md §6)
+- [X] T005 [US1] En core-test `rules/AmountRulesTest.java`, agregar `IMP_005_TRASLADO` a `brokenFixtures()` con `IMP-005`, ruta `/cfdi:Comprobante/cfdi:Conceptos/cfdi:Concepto[1]/cfdi:Impuestos/cfdi:Traslados/cfdi:Traslado/@Importe`, esperado `159.99 – 160.01` y encontrado `160.02`
+- [X] T006 [US1] En core-test `rules/AmountRulesTest.java`, pruebas de borde en memoria para traslados: con `Base="1000.00"` y tasa `0.160000`, `159.99` y `160.01` no dan hallazgo y `159.98` y `160.02` sí; el ejemplo del Anexo 20 (`Base="5776.405975"`: `924.22` y `924.23` pasan, `924.21` y `924.24` no, SC-005); `Base="1000"` sin decimales da rango `159.92 – 160.08`; `TipoFactor="Cuota"` se revisa; `Exento` sin `Importe` no da hallazgo; y las condiciones de omisión de data-model.md (`Base` ausente, `Importe="abc"`, `Importe="1.6E2"`, `Base="0"`) no dan `IMP-005`
+- [X] T007 [US1] Agregar `IMP_005_TRASLADO → [IMP_005]` al mapa `EXPECTED` de core-test `CfdiValidatorTest.java`
 
 ### Implementation for User Story 1
 
-- [ ] T008 [P] [US1] Agregar la constante `IMP_005("IMP-005", Severity.ERROR)` con javadoc en inglés después de `IMP_004` en core-main `report/FindingCode.java` (data-model.md, Hallazgo: `IMP-005`)
-- [ ] T009 [P] [US1] Agregar `IMP-005.message` y `IMP-005.reference` en español de México en core-res `messages_es.properties` y en inglés en core-res `messages_en.properties`, con `{encontrado}` y `{esperado}` como `TOTAL-002` (referencia: Anexo 20, atributo Importe del Traslado del Concepto)
-- [ ] T010 [US1] En core-main `rules/AmountRules.java`, recorrer `Concepto/Impuestos/Traslados/Traslado` de cada concepto en `check()` justo después de `TOTAL-002` y reportar `IMP-005` con el ayudante de T002 (ruta `NodePaths.attribute(traslado, "Importe")`, valores de data-model.md, Hallazgo); un hallazgo por impuesto fuera de rango
-- [ ] T011 [US1] Confirmar que el javadoc de core-main `CfdiValidator.java` ya cubre la regla con `{@code IMP-*}` (no requiere cambio; si alguien lo cambió a una lista por código, agregar `IMP-005`)
-- [ ] T012 [US1] Correr `./mvnw verify`
+- [X] T008 [P] [US1] Agregar la constante `IMP_005("IMP-005", Severity.ERROR)` con javadoc en inglés después de `IMP_004` en core-main `report/FindingCode.java` (data-model.md, Hallazgo: `IMP-005`)
+- [X] T009 [P] [US1] Agregar `IMP-005.message` y `IMP-005.reference` en español de México en core-res `messages_es.properties` y en inglés en core-res `messages_en.properties`, con `{encontrado}` y `{esperado}` como `TOTAL-002` (referencia: Anexo 20, atributo Importe del Traslado del Concepto)
+- [X] T010 [US1] En core-main `rules/AmountRules.java`, recorrer `Concepto/Impuestos/Traslados/Traslado` de cada concepto en `check()` justo después de `TOTAL-002` y reportar `IMP-005` con el ayudante de T002 (ruta `NodePaths.attribute(traslado, "Importe")`, valores de data-model.md, Hallazgo); un hallazgo por impuesto fuera de rango
+- [X] T011 [US1] Confirmar que el javadoc de core-main `CfdiValidator.java` ya cubre la regla con `{@code IMP-*}` (no requiere cambio; si alguien lo cambió a una lista por código, agregar `IMP-005`)
+- [X] T012 [US1] Correr `./mvnw verify`
 
 **Checkpoint**: US1 completa y entregable por sí sola.
 

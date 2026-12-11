@@ -44,6 +44,8 @@ public enum FindingCode {
   IMP_003("IMP-003", Severity.ERROR),
   /** {@code TotalImpuestosRetenidos} is not the sum of the comprobante's retenciones. */
   IMP_004("IMP-004", Severity.ERROR),
+  /** The {@code Importe} of a concepto's traslado is outside the Anexo 20 limits for Base × TasaOCuota. */
+  IMP_005("IMP-005", Severity.ERROR),
   /** {@code MetodoPago} PPD with a {@code FormaPago} other than 99. */
   CAT_001("CAT-001", Severity.ERROR),
   /** {@code UsoCFDI} does not admit the receptor's {@code RegimenFiscalReceptor}. */
