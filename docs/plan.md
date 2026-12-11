@@ -78,5 +78,6 @@ Spec: [`docs/specs/v0.2.md`](specs/v0.2.md). Mismas reglas que v0.1: un PR por t
 
 ## Fase 7 · Publicación
 
-- [ ] **T21 · Release v0.2.0** (`chore/release-v0.2`). README con los códigos nuevos y la IA sin SDK; notas de la release.
+- [x] **T21 · Release v0.2.0** (`chore/release-v0.2`). README con los códigos nuevos y la IA sin SDK; notas de la release.
   - Verifica: criterio 8.
+  - Hecho: release [`v0.2.0`](https://github.com/crisscott/cfdi-assistant/releases/tag/v0.2.0) del 2026-12-11 con notas que listan los 7 códigos nuevos (`docs/releases/v0.2.0.md`). La `rc` de prueba de T18 es `v0.2.0-rc.2` (CLI 9.8 MB, MCP 13.6 MB); `v0.2.0-rc.1` falló porque el `pom.xml` seguía en `0.1.0-SNAPSHOT` (corregido en #25). La versión en desarrollo pasa a `0.3.0-SNAPSHOT`.
