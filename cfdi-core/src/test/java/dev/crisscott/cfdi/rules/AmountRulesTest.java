@@ -224,12 +224,24 @@ class AmountRulesTest {
         "Importe, -160.00",
         "Base, 0",
         "Base, 0.00",
+        "Base, 0.0000001",
+        "Base, 1000.0000001",
+        "Importe, 160.0200001",
+        "TasaOCuota, 0.1600001",
         "TipoFactor, Otro"
       })
   void skipsTaxesWithValuesTheSchemaRejects(String attribute, String value) {
     assertThat(taxFindings(Fixture.INGRESO_VALIDO, "Traslado",
             "Importe", "999.99", attribute, value))
         .isEmpty();
+  }
+
+  @Test
+  void trailingZerosDoNotCountAsDecimals() {
+    // fractionDigits ignores trailing zeros: 160.020000000 has 2 significant decimals.
+    assertThat(taxFindings(Fixture.INGRESO_VALIDO, "Traslado", "Importe", "160.020000000"))
+        .extracting(Finding::code)
+        .containsExactly(FindingCode.IMP_005);
   }
 
   @Test

@@ -30,6 +30,9 @@ public final class AmountRules {
   private static final BigDecimal EPSILON = new BigDecimal("1E-12");
   private static final BigDecimal TWO = BigDecimal.valueOf(2);
 
+  /** {@code fractionDigits} of Base, TasaOCuota and Importe in the schema. */
+  private static final int MAX_DECIMALS = 6;
+
   /** Lexical form of a non-negative {@code xs:decimal}: no exponent and no minus sign. */
   private static final Pattern XSD_DECIMAL = Pattern.compile("\\+?(\\d+(\\.\\d*)?|\\.\\d+)");
 
@@ -104,17 +107,18 @@ public final class AmountRules {
     BigDecimal halfC = halfUnit(c);
     BigDecimal halfV = halfUnit(v);
     int scale = Math.max(importe.get().scale(), 0);
-    BigDecimal lower = c.subtract(halfC).multiply(v.subtract(halfV)).setScale(scale, RoundingMode.DOWN);
-    BigDecimal upper =
-        c.add(halfC).subtract(EPSILON)
-            .multiply(v.add(halfV).subtract(EPSILON))
-            .setScale(scale, RoundingMode.CEILING);
-    if (importe.get().compareTo(lower) >= 0 && importe.get().compareTo(upper) <= 0) {
+    Range range =
+        new Range(
+            c.subtract(halfC).multiply(v.subtract(halfV)).setScale(scale, RoundingMode.DOWN),
+            c.add(halfC).subtract(EPSILON)
+                .multiply(v.add(halfV).subtract(EPSILON))
+                .setScale(scale, RoundingMode.CEILING));
+    if (range.contains(importe.get())) {
       return Optional.empty();
     }
     return Optional.of(
         Finding.at(FindingCode.TOTAL_002, NodePaths.attribute(concepto, "Importe"))
-            .withValues(new Range(lower, upper).toString(), concepto.getAttribute("Importe")));
+            .withValues(range.toString(), concepto.getAttribute("Importe")));
   }
 
   /** IMP-005 and IMP-006: each Traslado and Retencion of the concepto within the Anexo 20 limits. */
@@ -175,12 +179,17 @@ public final class AmountRules {
     return Optional.of(new Range(lower, upper));
   }
 
-  /** Like {@link #amount}, but empty for exponents and negatives, which the schema rejects. */
+  /**
+   * Like {@link #amount}, but empty for what the schema rejects in these attributes: exponents,
+   * negatives and more than 6 significant decimals ({@code fractionDigits} ignores trailing zeros).
+   * With at most 6 decimals, a positive Base is also at least the schema's 0.000001.
+   */
   private static Optional<BigDecimal> schemaDecimal(Element element, String attribute) {
     if (!XSD_DECIMAL.matcher(element.getAttribute(attribute).strip()).matches()) {
       return Optional.empty();
     }
-    return amount(element, attribute);
+    return amount(element, attribute)
+        .filter(value -> value.stripTrailingZeros().scale() <= MAX_DECIMALS);
   }
 
   /** 10^-decimals / 2 for the decimals written in {@code value}. */

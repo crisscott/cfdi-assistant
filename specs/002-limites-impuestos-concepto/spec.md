@@ -86,7 +86,7 @@ comprobar `IMP-006`.
 - `Importe` con más o menos decimales que la moneda: los límites usan los decimales escritos en
   `Importe`, no los de la moneda.
 - `Base`, `TasaOCuota` o `Importe` ausente, que no se puede leer como número, escrito con
-  exponente o negativo, o `Base` igual a cero: la regla se omite para ese impuesto, porque ya lo
+  exponente, negativo o con más de 6 decimales, o `Base` igual a cero: la regla se omite para ese impuesto, porque ya lo
   reporta el XSD (las condiciones exactas están en `data-model.md`).
 - Casos que T20 no revisa y quedan como candidatos para v0.3 en `docs/anexo20/cobertura.md`:
   `Tasa` o `Cuota` sin `TasaOCuota` o sin `Importe` (`CFDI40178`), `Exento` con `TasaOCuota` o
@@ -110,8 +110,8 @@ comprobar `IMP-006`.
   límites no produce hallazgo.
 - **FR-005**: Un traslado `Exento` NO DEBE revisarse.
 - **FR-006**: El sistema NO DEBE repetir validaciones del XSD: si `Base`, `TasaOCuota` o
-  `Importe` falta, no es un número válido, está escrito con exponente o es negativo, o si `Base`
-  es cero, la regla se omite para ese impuesto.
+  `Importe` falta, no es un número válido, está escrito con exponente, es negativo o tiene más
+  de 6 decimales significativos, o si `Base` es cero, la regla se omite para ese impuesto.
 - **FR-007**: Cada hallazgo DEBE incluir la ruta del atributo `Importe` afectado, el rango
   esperado con el formato `inferior – superior` (igual que `TOTAL-002`), el importe encontrado y
   la referencia al Anexo 20.

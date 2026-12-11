@@ -38,14 +38,15 @@ No quedaron `NEEDS CLARIFICATION` en el contexto técnico. Estas son las decisio
     fuera de catálogo, que ya reporta el XSD. Una retención `Exento` la prohíbe otra regla del
     SAT, no esta.
   - `Base`, `TasaOCuota` o `Importe` falta, no se puede leer como número, usa notación
-    exponencial o es negativo.
+    exponencial, es negativo o tiene más de 6 decimales significativos (`fractionDigits` 6 del
+    XSD; en XSD 1.0 los ceros finales no cuentan, así que se compara la escala sin ellos).
   - `Base` es cero (el XSD exige al menos `0.000001`).
 - **Rationale**: FR-006 y el criterio de la constitución de no duplicar hallazgos del esquema.
   `amount()` acepta `1E3`, que el XSD rechaza; por eso esta regla revisa además que no haya
   exponente.
-- **Alternatives considered**: revisar también `fractionDigits` (máximo 6 decimales). Se
-  descartó: en XSD 1.0 los ceros finales no cuentan, así que replicarlo exactamente agrega
-  complejidad sin beneficio; con más decimales el cálculo sigue siendo correcto.
+- **Alternatives considered**: no revisar `fractionDigits` y calcular con cualquier cantidad de
+  decimales. Se descartó en la revisión del código: un valor con 7 decimales daba `XSD-001` y
+  también `IMP-005`, el mismo error dos veces.
 
 ## 5. Ruta y valores del hallazgo
 

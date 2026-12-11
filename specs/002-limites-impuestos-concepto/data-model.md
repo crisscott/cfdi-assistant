@@ -35,8 +35,8 @@ Regla de validación: `Rango.inferior ≤ Importe ≤ Rango.superior` (límites 
 |---|---|
 | `TipoFactor` distinto de `Tasa` y `Cuota` (incluye `Exento`) | No lleva importe calculable o el XSD ya lo rechaza |
 | `Base`, `TasaOCuota` o `Importe` ausente | Lo reporta el XSD u otra regla del SAT |
-| Valor que no se lee como número, con exponente o negativo | Lo reporta el XSD |
-| `Base` igual a cero | El XSD exige `Base ≥ 0.000001` |
+| Valor que no se lee como número, con exponente, negativo o con más de 6 decimales significativos | Lo reporta el XSD (`fractionDigits` 6, sin contar ceros finales) |
+| `Base` igual a cero | El XSD exige `Base ≥ 0.000001`; con 6 decimales como máximo, toda `Base` positiva lo cumple |
 
 ## Hallazgo (salida)
 
