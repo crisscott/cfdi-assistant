@@ -17,6 +17,8 @@ public enum Fixture {
   RECEPTOR_RFC_GENERICO_VALIDO(
       "valid/receptor-rfc-generico.xml",
       () -> BrokenCfdis.withChanges(Cfdis.ingreso(), Fixture.genericReceptor("42501"))),
+  /** Comprobante global: daily periodicity, November 2026. */
+  GLOBAL_VALIDO("valid/global.xml", () -> Fixture.global("01", "11", "2026")),
   XML_001_TRUNCADO("xml-001/truncado.xml", BrokenCfdis::truncated),
   XML_003_ENTIDAD_EXTERNA("xml-003/entidad-externa.xml", BrokenCfdis::externalEntity),
   XSD_001_TOTAL_NO_NUMERICO("xsd-001/total-no-numerico.xml", BrokenCfdis::totalNotNumeric),
@@ -110,6 +112,11 @@ public enum Fixture {
       "Receptor", "UsoCFDI", "S01",
       "Receptor", "DomicilioFiscalReceptor", domicilioFiscal
     };
+  }
+
+  /** A signed comprobante global with the given {@code InformacionGlobal} values. */
+  static String global(String periodicidad, String meses, String anio) {
+    return CfdiXml.sign(Cfdis.ingresoGlobal(periodicidad, meses, anio), TestCsd.EKU9003173C9);
   }
 
   private final String path;

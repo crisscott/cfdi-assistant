@@ -46,13 +46,13 @@ usan las tres historias.
 
 **⚠️ CRITICAL**: ninguna historia empieza antes de cerrar esta fase.
 
-- [ ] T001 Crear `GlobalRules` con `public List<Finding> check(Element comprobante)` que por ahora devuelve una lista vacía, con javadoc en inglés que remita a `docs/anexo20/fragmentos/informacion-global.md`, en core-main `rules/GlobalRules.java` (patrón de `rules/CatalogRules.java`; research.md §1)
-- [ ] T002 Llamar a `GlobalRules` en `CfdiValidator.validate` después de `catalogs.check(...)` y agregar `GLOBAL-*` a la lista de reglas de negocio del javadoc, en core-main `CfdiValidator.java`
-- [ ] T003 [P] Agregar a `Cfdis` un generador `ingresoGlobal(String periodicidad, String meses, String anio)` que parte de `ingreso()`, pone el receptor de data-model.md (Receptor público en general: `Rfc`, `Nombre`) con los valores que exige `CAT-005` (`616`, `S01`, `DomicilioFiscalReceptor` = `LugarExpedicion`) e inserta `cfdi:InformacionGlobal` como primer hijo de `Comprobante` (orden del XSD), en core-test `fixtures/Cfdis.java` (research.md §4)
-- [ ] T004 Agregar el fixture `GLOBAL_VALIDO` (`valid/global.xml`, `() -> CfdiXml.sign(Cfdis.ingresoGlobal("01", "11", "2026"), TestCsd.EKU9003173C9)`; los demás fixtures globales se firman igual) en core-test `fixtures/Fixture.java` y generar el XML con `./mvnw -pl cfdi-core test -Dtest=FixturesTest -Dcfdi.fixtures.write=true` en fixtures-xml `valid/global.xml`
-- [ ] T005 Agregar `GLOBAL_VALIDO` a la lista de fixtures válidos de core-test `CfdiValidatorTest.java`, core-test `rules/CatalogRulesTest.java` y core-test `rules/AmountRulesTest.java`
-- [ ] T006 Crear core-test `rules/GlobalRulesTest.java` con `validFixturesHaveNoFindings` parametrizado sobre los cinco fixtures válidos y un helper que lee un fixture a DOM sin firmar para los casos en memoria
-- [ ] T007 Correr `./mvnw verify` y confirmar que pasa sin hallazgos nuevos en los fixtures existentes (SC-003)
+- [X] T001 Crear `GlobalRules` con `public List<Finding> check(Element comprobante)` que por ahora devuelve una lista vacía, con javadoc en inglés que remita a `docs/anexo20/fragmentos/informacion-global.md`, en core-main `rules/GlobalRules.java` (patrón de `rules/CatalogRules.java`; research.md §1)
+- [X] T002 Llamar a `GlobalRules` en `CfdiValidator.validate` después de `catalogs.check(...)` y agregar `GLOBAL-*` a la lista de reglas de negocio del javadoc, en core-main `CfdiValidator.java`
+- [X] T003 [P] Agregar a `Cfdis` un generador `ingresoGlobal(String periodicidad, String meses, String anio)` que parte de `ingreso()`, pone el receptor de data-model.md (Receptor público en general: `Rfc`, `Nombre`) con los valores que exige `CAT-005` (`616`, `S01`, `DomicilioFiscalReceptor` = `LugarExpedicion`) e inserta `cfdi:InformacionGlobal` como primer hijo de `Comprobante` (orden del XSD), en core-test `fixtures/Cfdis.java` (research.md §4)
+- [X] T004 Agregar el fixture `GLOBAL_VALIDO` (`valid/global.xml`, `() -> CfdiXml.sign(Cfdis.ingresoGlobal("01", "11", "2026"), TestCsd.EKU9003173C9)`; los demás fixtures globales se firman igual) en core-test `fixtures/Fixture.java` y generar el XML con `./mvnw -pl cfdi-core test -Dtest=FixturesTest -Dcfdi.fixtures.write=true` en fixtures-xml `valid/global.xml`
+- [X] T005 Agregar `GLOBAL_VALIDO` a la lista de fixtures válidos de core-test `CfdiValidatorTest.java`, core-test `rules/CatalogRulesTest.java` y core-test `rules/AmountRulesTest.java`
+- [X] T006 Crear core-test `rules/GlobalRulesTest.java` con `validFixturesHaveNoFindings` parametrizado sobre los cinco fixtures válidos y un helper que lee un fixture a DOM sin firmar para los casos en memoria
+- [X] T007 Correr `./mvnw verify` y confirmar que pasa sin hallazgos nuevos en los fixtures existentes (SC-003)
 
 **Checkpoint**: la base está lista; `GlobalRules` corre en cada validación y no reporta nada.
 

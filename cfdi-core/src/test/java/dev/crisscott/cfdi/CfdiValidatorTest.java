@@ -34,7 +34,8 @@ class CfdiValidatorTest {
             Fixture.INGRESO_VALIDO,
             Fixture.EGRESO_VALIDO,
             Fixture.INGRESO_CON_RETENCION_VALIDO,
-            Fixture.RECEPTOR_RFC_GENERICO_VALIDO)) {
+            Fixture.RECEPTOR_RFC_GENERICO_VALIDO,
+            Fixture.GLOBAL_VALIDO)) {
       EXPECTED.put(valid, List.of());
     }
     EXPECTED.put(Fixture.XML_001_TRUNCADO, List.of(FindingCode.XML_001));
