@@ -33,7 +33,10 @@ jobs:
           java-version: '25'
           cache: maven
       - name: Versión desde el tag
-        run: echo "VERSION=$(scripts/set-release-version.sh "$GITHUB_REF_NAME")" >> "$GITHUB_ENV"
+        # En dos líneas: dentro de `echo "...$(...)"` el error del script no detiene el paso.
+        run: |
+          version=$(scripts/set-release-version.sh "$GITHUB_REF_NAME")
+          echo "VERSION=$version" >> "$GITHUB_ENV"
       - name: Build y pruebas
         run: ./mvnw -B -ntp verify
       - name: Pruebas de humo
