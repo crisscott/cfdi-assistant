@@ -2,8 +2,8 @@ name: Release
 
 # Al crear un tag vX.Y.Z (o vX.Y.Z-rc.N) sobre un commit de main: compila con esa versión,
 # corre las pruebas y las pruebas de humo, y publica los dos jars ejecutables con sus SHA-256
-# en una GitHub Release, con el tamaño de cada jar en las notas (falla si alguno pasa de
-# 20 MB). Los tags con guion (rc) salen como prerelease.
+# en una GitHub Release, con las notas de docs/releases/ (si existen) y el tamaño de cada jar
+# (falla si alguno pasa de 20 MB). Los tags con guion (rc) salen como prerelease.
 
 on:
   push:
@@ -45,6 +45,7 @@ jobs:
           env -u ANTHROPIC_API_KEY java -jar "$CLI" validate "$FIX/valid/ingreso.xml" --no-ai
           python3 scripts/mcp-smoke.py "$MCP" "$FIX/valid/ingreso.xml" VALID
           python3 scripts/mcp-smoke.py "$MCP" "$FIX/imp-002/retencion.xml" IMP-002
+          python3 scripts/mcp-smoke.py "$MCP" "$FIX/global-001/sin-nodo.xml" GLOBAL-001
       - name: Publicar la release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -52,8 +53,13 @@ jobs:
           mkdir dist
           cp "cfdi-cli/target/cfdi-$VERSION.jar" "cfdi-mcp/target/cfdi-mcp-server-$VERSION.jar" dist/
           (cd dist && sha256sum *.jar > SHA256SUMS)
-          # Fuera de dist/ para que no se suba como archivo de la release.
-          { echo "## Tamaño de los jars"; echo; scripts/jar-sizes.sh dist/*.jar; } > release-notes.md
+          # Fuera de dist/ para que no se suba como archivo de la release. Las notas escritas a
+          # mano (docs/releases/vX.Y.Z.md, compartidas con sus rc) van antes de los tamaños.
+          notes="docs/releases/v${VERSION%%-*}.md"
+          {
+            if [[ -f "$notes" ]]; then cat "$notes"; echo; fi
+            echo "## Tamaño de los jars"; echo; scripts/jar-sizes.sh dist/*.jar
+          } > release-notes.md
           prerelease=()
           [[ "$VERSION" == *-* ]] && prerelease=(--prerelease)
           gh release create "$GITHUB_REF_NAME" dist/* \
