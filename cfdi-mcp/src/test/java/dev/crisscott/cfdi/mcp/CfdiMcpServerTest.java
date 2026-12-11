@@ -164,6 +164,17 @@ class CfdiMcpServerTest {
   }
 
   @Test
+  void explainsAComprobanteGlobalCodeInSpanish() throws IOException {
+    JsonNode result = call("explain_code", Map.of("code", "global-001", "lang", "es"));
+
+    JsonNode description = result.get("structuredContent");
+    assertThat(description.get("codigo").asString()).isEqualTo("GLOBAL-001");
+    assertThat(description.get("severidad").asString()).isEqualTo("error");
+    assertThat(description.get("mensaje").asString()).contains("InformacionGlobal");
+    assertThat(description.get("referencia").asString()).contains("Anexo 20");
+  }
+
+  @Test
   void anUnknownCodeListsTheKnownOnes() throws IOException {
     JsonNode result = call("explain_code", Map.of("code", "FOO-1"));
 

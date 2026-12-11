@@ -112,6 +112,35 @@ public final class Cfdis {
     return document;
   }
 
+  /**
+   * The {@link #ingreso()} issued to "público en general" (RFC XAXX010101000) with the receptor
+   * values the Anexo 20 asks for, and without the {@code InformacionGlobal} node.
+   */
+  public static Document publicoEnGeneral() {
+    Document document = ingreso();
+    Element receptor = element(document, "Receptor", 0);
+    receptor.setAttribute("Rfc", "XAXX010101000");
+    receptor.setAttribute("Nombre", "PUBLICO EN GENERAL");
+    receptor.setAttribute("DomicilioFiscalReceptor", EMISOR_CP);
+    receptor.setAttribute("RegimenFiscalReceptor", "616");
+    receptor.setAttribute("UsoCFDI", "S01");
+    return document;
+  }
+
+  /**
+   * A comprobante global: {@link #publicoEnGeneral()} with an {@code InformacionGlobal} node, which
+   * the schema puts before every other child of the comprobante.
+   */
+  public static Document ingresoGlobal(String periodicidad, String meses, String anio) {
+    Document document = publicoEnGeneral();
+    Element comprobante = document.getDocumentElement();
+    Element global =
+        CfdiXml.element(
+            document, "InformacionGlobal", "Periodicidad", periodicidad, "Meses", meses, "Año", anio);
+    comprobante.insertBefore(global, firstChild(comprobante, "Emisor"));
+    return document;
+  }
+
   /** The {@code index}-th {@code cfdi:<name>} of the document. */
   static Element element(Document document, String name, int index) {
     return (Element) document.getElementsByTagNameNS(CfdiXml.CFDI_NS, name).item(index);

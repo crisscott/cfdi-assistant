@@ -17,6 +17,8 @@ public enum Fixture {
   RECEPTOR_RFC_GENERICO_VALIDO(
       "valid/receptor-rfc-generico.xml",
       () -> BrokenCfdis.withChanges(Cfdis.ingreso(), Fixture.genericReceptor("42501"))),
+  /** Comprobante global: daily periodicity, November 2026. */
+  GLOBAL_VALIDO("valid/global.xml", () -> Fixture.global("01", "11", "2026")),
   XML_001_TRUNCADO("xml-001/truncado.xml", BrokenCfdis::truncated),
   XML_003_ENTIDAD_EXTERNA("xml-003/entidad-externa.xml", BrokenCfdis::externalEntity),
   XSD_001_TOTAL_NO_NUMERICO("xsd-001/total-no-numerico.xml", BrokenCfdis::totalNotNumeric),
@@ -96,7 +98,24 @@ public enum Fixture {
   /** Generic RFC whose DomicilioFiscalReceptor is not the LugarExpedicion. */
   CAT_005_RFC_GENERICO(
       "cat-005/rfc-generico.xml",
-      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), Fixture.genericReceptor("86991")));
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), Fixture.genericReceptor("86991"))),
+  /** Ingreso to "PUBLICO EN GENERAL" without the InformacionGlobal node. */
+  GLOBAL_001_SIN_NODO(
+      "global-001/sin-nodo.xml",
+      () -> CfdiXml.sign(Cfdis.publicoEnGeneral(), TestCsd.EKU9003173C9)),
+  /** Quarterly periodicity (04) with Meses 14, a bimonthly key. */
+  GLOBAL_002_MESES("global-002/meses.xml", () -> Fixture.global("04", "14", "2026")),
+  /** Año 2027 in a comprobante dated 2026. */
+  GLOBAL_003_ANIO("global-003/anio.xml", () -> Fixture.global("01", "11", "2027")),
+  /**
+   * Bimonthly periodicity (05) with a valid bimonthly Meses, but the emisor's régimen is 601: the
+   * test CSD is a persona moral, which cannot have régimen 621.
+   */
+  GLOBAL_004_REGIMEN("global-004/regimen.xml", () -> Fixture.global("05", "17", "2026")),
+  /** Receptor named "PUBLICO EN GENERAL" with the SAT test RFC URE180429TM6. */
+  GLOBAL_005_NOMBRE(
+      "global-005/nombre.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), "Receptor", "Nombre", "PUBLICO EN GENERAL"));
 
   /** Folder of the fixtures, relative to the classpath and to {@code src/test/resources}. */
   public static final String ROOT = "dev/crisscott/cfdi/fixtures/cfdi/";
@@ -110,6 +129,11 @@ public enum Fixture {
       "Receptor", "UsoCFDI", "S01",
       "Receptor", "DomicilioFiscalReceptor", domicilioFiscal
     };
+  }
+
+  /** A signed comprobante global with the given {@code InformacionGlobal} values. */
+  static String global(String periodicidad, String meses, String anio) {
+    return CfdiXml.sign(Cfdis.ingresoGlobal(periodicidad, meses, anio), TestCsd.EKU9003173C9);
   }
 
   private final String path;

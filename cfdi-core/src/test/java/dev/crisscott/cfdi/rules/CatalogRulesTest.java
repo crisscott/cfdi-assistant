@@ -31,7 +31,8 @@ class CatalogRulesTest {
         "INGRESO_VALIDO",
         "EGRESO_VALIDO",
         "INGRESO_CON_RETENCION_VALIDO",
-        "RECEPTOR_RFC_GENERICO_VALIDO"
+        "RECEPTOR_RFC_GENERICO_VALIDO",
+        "GLOBAL_VALIDO"
       })
   void validFixturesHaveNoFindings(Fixture fixture) {
     assertThat(rules.check(comprobante(fixture.read()))).isEmpty();

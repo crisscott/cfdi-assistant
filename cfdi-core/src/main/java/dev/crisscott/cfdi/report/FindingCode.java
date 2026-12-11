@@ -53,7 +53,17 @@ public enum FindingCode {
   /** {@code UsoCFDI} does not apply to the type of person of the receptor's RFC. */
   CAT_004("CAT-004", Severity.ERROR),
   /** A generic RFC (XAXX010101000, XEXX010101000) with values the Anexo 20 does not allow. */
-  CAT_005("CAT-005", Severity.ERROR);
+  CAT_005("CAT-005", Severity.ERROR),
+  /** An ingreso to "PUBLICO EN GENERAL" (XAXX010101000) without the InformacionGlobal node. */
+  GLOBAL_001("GLOBAL-001", Severity.ERROR),
+  /** {@code Meses} does not match {@code Periodicidad}: 13–18 for bimonthly (05), else 01–12. */
+  GLOBAL_002("GLOBAL-002", Severity.ERROR),
+  /** {@code Año} is after the year of {@code Fecha} or more than five years before it. */
+  GLOBAL_003("GLOBAL-003", Severity.ERROR),
+  /** Bimonthly {@code Periodicidad} (05) with an emisor {@code RegimenFiscal} other than 621. */
+  GLOBAL_004("GLOBAL-004", Severity.ERROR),
+  /** A receptor named "PUBLICO EN GENERAL" with an RFC other than XAXX010101000. */
+  GLOBAL_005("GLOBAL-005", Severity.ERROR);
 
   private final String code;
   private final Severity severity;

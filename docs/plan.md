@@ -60,7 +60,7 @@ Spec: [`docs/specs/v0.2.md`](specs/v0.2.md). Mismas reglas que v0.1: un PR por t
 
 ## Fase 5 · Jar ligero
 
-- [ ] **T16 · Spec v0.2** (`docs/spec-v0.2`). Spec, este plan, la regla de español de México en `AGENTS.md` y `docs/anexo20/` con los fragmentos que respaldan las reglas.
+- [x] **T16 · Spec v0.2** (`docs/spec-v0.2`). Spec, este plan, la regla de español de México en `AGENTS.md` y `docs/anexo20/` con los fragmentos que respaldan las reglas.
   - Verifica: spec aprobada por Cristopher; reglas de §3.2 y §3.3 confirmadas contra el Anexo 20.
 - [x] **T17 · Cliente HTTP para Claude** (`feat/ai-http-client`). Cliente con `java.net.http` y Jackson 3 detrás de `ModelClient`; se quita el SDK de Anthropic del `pom.xml` y de `docs/specs/mvp.md` §6.
   - Verifica: criterios 3 y 4 de la spec.
@@ -71,7 +71,7 @@ Spec: [`docs/specs/v0.2.md`](specs/v0.2.md). Mismas reglas que v0.1: un PR por t
 
 ## Fase 6 · Reglas nuevas
 
-- [ ] **T19 · Comprobante global** (`feat/rules-global`). Reglas confirmadas contra el Anexo 20 y códigos `GLOBAL-*`.
+- [x] **T19 · Comprobante global** (`feat/rules-global`). Reglas confirmadas contra el Anexo 20 y códigos `GLOBAL-*`.
   - Verifica: criterio 5 para `GLOBAL-*` y criterio 7.
 - [ ] **T20 · Límites de impuestos por concepto** (`feat/rules-tax-limits`). `IMP-005` e `IMP-006`.
   - Verifica: criterios 5 y 6 para `IMP-005`/`IMP-006` y criterio 7.

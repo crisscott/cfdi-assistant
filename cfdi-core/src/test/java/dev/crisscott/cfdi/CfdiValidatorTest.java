@@ -34,7 +34,8 @@ class CfdiValidatorTest {
             Fixture.INGRESO_VALIDO,
             Fixture.EGRESO_VALIDO,
             Fixture.INGRESO_CON_RETENCION_VALIDO,
-            Fixture.RECEPTOR_RFC_GENERICO_VALIDO)) {
+            Fixture.RECEPTOR_RFC_GENERICO_VALIDO,
+            Fixture.GLOBAL_VALIDO)) {
       EXPECTED.put(valid, List.of());
     }
     EXPECTED.put(Fixture.XML_001_TRUNCADO, List.of(FindingCode.XML_001));
@@ -63,6 +64,11 @@ class CfdiValidatorTest {
     EXPECTED.put(Fixture.CAT_003_REGIMEN_PERSONA, List.of(FindingCode.CAT_003));
     EXPECTED.put(Fixture.CAT_004_USO_PERSONA, List.of(FindingCode.CAT_004, FindingCode.CAT_002));
     EXPECTED.put(Fixture.CAT_005_RFC_GENERICO, List.of(FindingCode.CAT_005));
+    EXPECTED.put(Fixture.GLOBAL_001_SIN_NODO, List.of(FindingCode.GLOBAL_001));
+    EXPECTED.put(Fixture.GLOBAL_002_MESES, List.of(FindingCode.GLOBAL_002));
+    EXPECTED.put(Fixture.GLOBAL_003_ANIO, List.of(FindingCode.GLOBAL_003));
+    EXPECTED.put(Fixture.GLOBAL_004_REGIMEN, List.of(FindingCode.GLOBAL_004));
+    EXPECTED.put(Fixture.GLOBAL_005_NOMBRE, List.of(FindingCode.GLOBAL_005));
   }
 
   private final CfdiValidator validator = new CfdiValidator();
