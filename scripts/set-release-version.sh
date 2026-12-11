@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Cambia la versión -SNAPSHOT de todos los pom.xml por la del tag (v0.1.0 -> 0.1.0).
 # Uso: scripts/set-release-version.sh v0.1.0-rc.1
-# Falla si el tag no es semver o no corresponde a la versión en desarrollo (0.2.0-SNAPSHOT
-# acepta v0.2.0 y v0.2.0-rc.N). Imprime la versión final.
+# Falla si el tag no es semver o no corresponde a la versión en desarrollo (0.3.0-SNAPSHOT
+# acepta v0.3.0 y v0.3.0-rc.N). Imprime la versión final.
 set -euo pipefail
 
 tag="${1:?falta el tag, por ejemplo v0.1.0}"
