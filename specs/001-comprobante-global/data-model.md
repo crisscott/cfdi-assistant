@@ -32,10 +32,15 @@ regla; mismo criterio que `CatalogRules` y `AmountRules`):
 |---|---|
 | `GLOBAL-002` | falta `Periodicidad` o `Meses`, `Periodicidad ∉ 01..05` o `Meses ∉ 01..18` |
 | `GLOBAL-003` | falta `Año` o `Fecha`, alguno no es entero legible, o `Año < 2019` (`minInclusive` del XSD) |
-| `GLOBAL-004` | falta `Periodicidad`, o `Emisor.RegimenFiscal` no es una clave de `Catalogs.REGIMENES` |
+| `GLOBAL-004` | falta `Periodicidad`, o `Emisor.RegimenFiscal` no es una clave de `c_RegimenFiscal` (las 23 de `catCFDI.xsd`, incluidas 609, 628, 629 y 630) |
+| `GLOBAL-005` | falta `Receptor.Rfc` (es obligatorio; lo reporta el XSD) |
 
-`GLOBAL-001` y `GLOBAL-005` no tienen condición de omisión: comparan valores exactos y un
-atributo ausente simplemente no coincide.
+`GLOBAL-001` no tiene condición de omisión: compara valores exactos y un atributo ausente no
+coincide.
+
+`Periodicidad`, `Meses`, `Año`, `Fecha` y `RegimenFiscal` se leen sin espacios alrededor, como los
+lee el XSD (`whiteSpace collapse`): `Meses=" 03"` es `03`. `Rfc` y `Nombre` se comparan tal
+cual (FR-006).
 
 Reglas de independencia:
 

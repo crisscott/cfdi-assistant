@@ -15,7 +15,8 @@ import org.w3c.dom.Element;
  * already rejects are skipped, so a schema error does not repeat as a rule error.
  *
  * <p>Values are compared exactly, as the Anexo 20 writes them: a name with an accent or in lower
- * case is not "PUBLICO EN GENERAL".
+ * case is not "PUBLICO EN GENERAL". Catalog keys and Año are read as the schema reads them, with
+ * surrounding spaces removed ({@code whiteSpace collapse}).
  */
 public final class GlobalRules {
 
@@ -31,6 +32,11 @@ public final class GlobalRules {
       Set.of("01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12");
   /** Keys of c_Meses for a pair of months (Enero-Febrero … Noviembre-Diciembre). */
   private static final Set<String> BIMONTHS = Set.of("13", "14", "15", "16", "17", "18");
+  /** Every key of c_RegimenFiscal in catCFDI.xsd; others are left to the schema. */
+  private static final Set<String> REGIMENES =
+      Set.of(
+          "601", "603", "605", "606", "607", "608", "609", "610", "611", "612", "614", "615",
+          "616", "620", "621", "622", "623", "624", "625", "626", "628", "629", "630");
   /** The schema's minInclusive for Año; lower values are left to it. */
   private static final int MIN_ANIO = 2019;
   private static final int YEARS_BACK = 5;
@@ -54,6 +60,9 @@ public final class GlobalRules {
   /** GLOBAL-005: the name "PUBLICO EN GENERAL" goes only with the generic RFC (CFDI40146). */
   private static void nameWithoutGenericRfc(Element receptor, List<Finding> findings) {
     String rfc = receptor.getAttribute("Rfc");
+    if (rfc.isBlank()) {
+      return; // Rfc is required: the schema reports it.
+    }
     if (PUBLICO_EN_GENERAL.equals(receptor.getAttribute("Nombre")) && !GENERIC_RFC.equals(rfc)) {
       findings.add(
           Finding.at(FindingCode.GLOBAL_005, NodePaths.attribute(receptor, "Rfc"))
@@ -63,8 +72,8 @@ public final class GlobalRules {
 
   /** GLOBAL-002: bimonthly (05) uses Meses 13–18; any other periodicity, 01–12. */
   private static void meses(Element global, List<Finding> findings) {
-    String periodicidad = global.getAttribute("Periodicidad");
-    String meses = global.getAttribute("Meses");
+    String periodicidad = global.getAttribute("Periodicidad").strip();
+    String meses = global.getAttribute("Meses").strip();
     boolean knownMeses = MONTHS.contains(meses) || BIMONTHS.contains(meses);
     if (!PERIODICIDADES.contains(periodicidad) || !knownMeses) {
       return;
@@ -73,7 +82,7 @@ public final class GlobalRules {
     if (!(bimonthly ? BIMONTHS : MONTHS).contains(meses)) {
       findings.add(
           Finding.at(FindingCode.GLOBAL_002, NodePaths.attribute(global, "Meses"))
-              .withValues(bimonthly ? "13–18" : "01–12", meses));
+              .withValues(bimonthly ? "13 – 18" : "01 – 12", meses));
     }
   }
 
@@ -82,23 +91,23 @@ public final class GlobalRules {
    * from Fecha, never from the clock, so the result does not depend on the day it is validated.
    */
   private static void anio(Element comprobante, Element global, List<Finding> findings) {
-    Integer fecha = year(comprobante.getAttribute("Fecha"));
-    Integer anio = integer(global.getAttribute("Año"));
+    Integer fecha = year(comprobante.getAttribute("Fecha").strip());
+    Integer anio = integer(global.getAttribute("Año").strip());
     if (fecha == null || anio == null || anio < MIN_ANIO) {
       return;
     }
     if (anio > fecha || anio < fecha - YEARS_BACK) {
       findings.add(
           Finding.at(FindingCode.GLOBAL_003, NodePaths.attribute(global, "Año"))
-              .withValues((fecha - YEARS_BACK) + "–" + fecha, global.getAttribute("Año")));
+              .withValues((fecha - YEARS_BACK) + " – " + fecha, String.valueOf(anio)));
     }
   }
 
   /** GLOBAL-004: bimonthly periodicity is only for the Régimen de Incorporación Fiscal (621). */
   private static void regimen(Element global, Element emisor, List<Finding> findings) {
-    String regimen = emisor.getAttribute("RegimenFiscal");
-    if (BIMESTRAL.equals(global.getAttribute("Periodicidad"))
-        && Catalogs.REGIMENES.containsKey(regimen)
+    String regimen = emisor.getAttribute("RegimenFiscal").strip();
+    if (BIMESTRAL.equals(global.getAttribute("Periodicidad").strip())
+        && REGIMENES.contains(regimen)
         && !INCORPORACION_FISCAL.equals(regimen)) {
       findings.add(
           Finding.at(FindingCode.GLOBAL_004, NodePaths.attribute(emisor, "RegimenFiscal"))

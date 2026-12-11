@@ -32,8 +32,8 @@ diseño que salen de revisar el código actual.
   | Código | Ruta | `esperado` | `encontrado` |
   |---|---|---|---|
   | `GLOBAL-001` | `/cfdi:Comprobante` | `InformacionGlobal` | `null` |
-  | `GLOBAL-002` | `…/cfdi:InformacionGlobal/@Meses` | `13–18` o `01–12` | valor de `Meses` |
-  | `GLOBAL-003` | `…/cfdi:InformacionGlobal/@Año` | `<añoFecha−5>–<añoFecha>` | valor de `Año` |
+  | `GLOBAL-002` | `…/cfdi:InformacionGlobal/@Meses` | `13 – 18` o `01 – 12` | valor de `Meses` |
+  | `GLOBAL-003` | `…/cfdi:InformacionGlobal/@Año` | `<añoFecha−5> – <añoFecha>` | valor de `Año` |
   | `GLOBAL-004` | `/cfdi:Comprobante/cfdi:Emisor/@RegimenFiscal` | `621` | régimen del emisor |
   | `GLOBAL-005` | `/cfdi:Comprobante/cfdi:Receptor/@Rfc` | `XAXX010101000` | RFC del receptor |
 

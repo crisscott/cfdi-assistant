@@ -68,9 +68,9 @@ class GlobalRulesTest {
   static Stream<Arguments> periodFixtures() {
     return Stream.of(
         Arguments.of(Fixture.GLOBAL_002_MESES,
-            finding(FindingCode.GLOBAL_002, GLOBAL + "/@Meses", "01–12", "14")),
+            finding(FindingCode.GLOBAL_002, GLOBAL + "/@Meses", "01 – 12", "14")),
         Arguments.of(Fixture.GLOBAL_003_ANIO,
-            finding(FindingCode.GLOBAL_003, GLOBAL + "/@Año", "2021–2026", "2027")),
+            finding(FindingCode.GLOBAL_003, GLOBAL + "/@Año", "2021 – 2026", "2027")),
         Arguments.of(Fixture.GLOBAL_004_REGIMEN,
             finding(FindingCode.GLOBAL_004, EMISOR + "/@RegimenFiscal", "621", "601")));
   }
@@ -85,7 +85,7 @@ class GlobalRulesTest {
   void bimonthlyWithAMonthKeyIsGlobal002AndNeedsRegime621() {
     assertThat(rules.check(comprobante(global("05", "03", "2026"))))
         .containsExactly(
-            finding(FindingCode.GLOBAL_002, GLOBAL + "/@Meses", "13–18", "03"),
+            finding(FindingCode.GLOBAL_002, GLOBAL + "/@Meses", "13 – 18", "03"),
             finding(FindingCode.GLOBAL_004, EMISOR + "/@RegimenFiscal", "621", "601"));
   }
 
@@ -110,7 +110,8 @@ class GlobalRulesTest {
   @Test
   void sixYearsBeforeFechaIsGlobal003() {
     assertThat(rules.check(comprobante(global("01", "11", "2020"))))
-        .containsExactly(finding(FindingCode.GLOBAL_003, GLOBAL + "/@Año", "2021–2026", "2020"));
+        .containsExactly(
+            finding(FindingCode.GLOBAL_003, GLOBAL + "/@Año", "2021 – 2026", "2020"));
   }
 
   @Test
@@ -122,7 +123,8 @@ class GlobalRulesTest {
     assertThat(rules.check(comprobante(withFecha(global("01", "11", "2025"), dated2025))))
         .isEmpty();
     assertThat(rules.check(comprobante(withFecha(global("01", "11", "2019"), dated2025))))
-        .containsExactly(finding(FindingCode.GLOBAL_003, GLOBAL + "/@Año", "2020–2025", "2019"));
+        .containsExactly(
+            finding(FindingCode.GLOBAL_003, GLOBAL + "/@Año", "2020 – 2025", "2019"));
   }
 
   @Test
@@ -153,6 +155,38 @@ class GlobalRulesTest {
     String xml =
         Fixture.GLOBAL_005_NOMBRE.read()
             .replace("Nombre=\"PUBLICO EN GENERAL\"", "Nombre=\"PÚBLICO EN GENERAL\"");
+
+    assertThat(rules.check(comprobante(xml))).isEmpty();
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"609", "628", "629", "630"})
+  void bimonthlyChecksEveryRegimeOfTheCatalog(String regimen) {
+    String xml =
+        global("05", "17", "2026")
+            .replace("RegimenFiscal=\"601\"", "RegimenFiscal=\"" + regimen + "\"");
+
+    assertThat(rules.check(comprobante(xml)))
+        .containsExactly(
+            finding(FindingCode.GLOBAL_004, EMISOR + "/@RegimenFiscal", "621", regimen));
+  }
+
+  @Test
+  void valuesWithSurroundingSpacesAreCheckedAsTheSchemaReadsThem() {
+    String xml =
+        global(" 05", " 03 ", " 2027 ")
+            .replace("RegimenFiscal=\"601\"", "RegimenFiscal=\" 601\"");
+
+    assertThat(rules.check(comprobante(xml)))
+        .containsExactly(
+            finding(FindingCode.GLOBAL_002, GLOBAL + "/@Meses", "13 – 18", "03"),
+            finding(FindingCode.GLOBAL_003, GLOBAL + "/@Año", "2021 – 2026", "2027"),
+            finding(FindingCode.GLOBAL_004, EMISOR + "/@RegimenFiscal", "621", "601"));
+  }
+
+  @Test
+  void publicoEnGeneralWithoutRfcIsLeftToTheSchema() {
+    String xml = Fixture.GLOBAL_005_NOMBRE.read().replace(" Rfc=\"URE180429TM6\"", "");
 
     assertThat(rules.check(comprobante(xml))).isEmpty();
   }

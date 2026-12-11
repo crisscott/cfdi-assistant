@@ -12,7 +12,7 @@ Los códigos nuevos se exponen por las interfaces que ya existen; no cambia ning
   "codigo": "GLOBAL-003",
   "severidad": "error",
   "ruta": "/cfdi:Comprobante/cfdi:InformacionGlobal/@Año",
-  "esperado": "2021–2026",
+  "esperado": "2021 – 2026",
   "encontrado": "2027",
   "mensaje": "…",
   "referencia": "…"
