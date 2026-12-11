@@ -8,8 +8,7 @@ La tabla se generó desde el `.xls` original (leído con `xlrd`); la descripció
 
 | Estado | Códigos | Qué significa |
 |---|---|---|
-| Cubierto | 26 | Una regla del proyecto lo revisa (código del proyecto entre paréntesis) |
-| v0.2 | 2 | Lo cubre la spec v0.2 y aún no está implementado |
+| Cubierto | 28 | Una regla del proyecto lo revisa (código del proyecto entre paréntesis) |
 | XSD | 28 | Lo revisa el esquema (`XSD-001`): catálogos de `catCFDI.xsd`, patrones y atributos requeridos |
 | Parcial | 1 | Una regla lo cubre solo en parte |
 | Candidato | 53 | Se puede validar sin red; candidato para versiones futuras |
@@ -109,13 +108,13 @@ Los candidatos más directos para v0.3, porque solo cruzan atributos del mismo C
 | `CFDI40177` | Conceptos/Concepto:Impuestos:Traslados/Traslado | TipoFactor | Si el valor registrado en el campo TipoFactor que corresponde a Traslado es Exento no se deben registrar los campos TasaOCuota ni Importe. | Candidato |
 | `CFDI40178` | Conceptos/Concepto:Impuestos:Traslados/Traslado | TipoFactor | Si el valor registrado en el campo TipoFactor que corresponde a Traslado es Tasa o Cuota, se deben registrar los campos TasaOCuota e Importe. | Candidato |
 | `CFDI40179` | Conceptos/Concepto:Impuestos:Traslados/Traslado | TasaOCuota | El valor del campo TasaOCuota que corresponde a Traslado no contiene un valor del catálogo c_TasaOcuota o se encuentra fuera de rango. | Candidato |
-| `CFDI40180` | Conceptos/Concepto:Impuestos:Traslados/Traslado | Importe | El valor del campo Importe o que corresponde a Traslado no se encuentra entre el limite inferior y superior permitido. | v0.2: IMP-005 |
+| `CFDI40180` | Conceptos/Concepto:Impuestos:Traslados/Traslado | Importe | El valor del campo Importe o que corresponde a Traslado no se encuentra entre el limite inferior y superior permitido. | Cubierto: IMP-005 |
 | `CFDI40181` | Conceptos/Concepto:Impuestos:Retenciones/Retencion | Base | El valor del campo Base que corresponde a Retención debe ser mayor que cero. | XSD (catálogo o patrón) |
 | `CFDI40182` | Conceptos/Concepto:Impuestos:Retenciones/Retencion | Impuesto | El valor del campo Impuesto que corresponde a Retención no contiene un valor del catálogo c_Impuesto. | XSD (catálogo o patrón) |
 | `CFDI40183` | Conceptos/Concepto:Impuestos:Retenciones/Retencion | TipoFactor | El valor del campo TipoFactor que corresponde a Retención no contiene un valor del catálogo c_TipoFactor. | XSD (catálogo o patrón) |
 | `CFDI40184` | Conceptos/Concepto:Impuestos:Retenciones/Retencion | TipoFactor | Si el valor registrado en el campo TipoFactor que corresponde a Retención debe ser distinto de Exento. | Candidato |
 | `CFDI40185` | Conceptos/Concepto:Impuestos:Retenciones/Retencion | TasaOCuota | El valor del campo TasaOCuota que corresponde a Retención, no contiene un valor del catálogo c_TasaOcuota o se encuentra fuera de rango. | Candidato |
-| `CFDI40186` | Conceptos/Concepto:Impuestos:Retenciones/Retencion | Importe | El valor del campo Importe que corresponde a Retención no se encuentra entre el limite inferior y superior permitido. | v0.2: IMP-006 |
+| `CFDI40186` | Conceptos/Concepto:Impuestos:Retenciones/Retencion | Importe | El valor del campo Importe que corresponde a Retención no se encuentra entre el limite inferior y superior permitido. | Cubierto: IMP-006 |
 | `CFDI40187` | Conceptos/Concepto:ACuentaTerceros | RfcACuentaTerceros | El valor registrado en el campo RfcACuentaTerceros, no se encuentra en la lista l_LCO. | Fuera de alcance: requiere servicios o listas del SAT |
 | `CFDI40188` | Conceptos/Concepto:ACuentaTerceros | RfcACuentaTerceros | El valor del campo RfcACuentaTerceros, debe ser diferente de los valores de los campos Rfc del Emisor y Receptor. | Candidato |
 | `CFDI40189` | Conceptos/Concepto:ACuentaTerceros | NombreACuentaTerceros | El valor registrado debe encontrarse en la lista de RFC inscritos no cancelados en el SAT, en otro caso debe contener la descripción “EXPEDICIÓN DE CFDI POR RESIDENTES EN MÉXICO QUE PRESTAN SERVICIOS DE INTERMEDIACIÓN ENTRE TERCEROS A OFERENTES DE BIENES Y SERVICIOS RESIDENTES EN EL EXTRANJERO”. | Fuera de alcance: requiere servicios o listas del SAT |
