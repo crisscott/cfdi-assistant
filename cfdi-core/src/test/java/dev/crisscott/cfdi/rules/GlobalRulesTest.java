@@ -23,6 +23,7 @@ class GlobalRulesTest {
   private static final String COMPROBANTE = "/cfdi:Comprobante";
   private static final String GLOBAL = COMPROBANTE + "/cfdi:InformacionGlobal";
   private static final String EMISOR = COMPROBANTE + "/cfdi:Emisor";
+  private static final String RECEPTOR = COMPROBANTE + "/cfdi:Receptor";
 
   private final GlobalRules rules = new GlobalRules();
 
@@ -132,6 +133,28 @@ class GlobalRulesTest {
             .replace("Nombre=\"PUBLICO EN GENERAL\"", "Nombre=\"CLIENTE DE PRUEBA\"");
 
     assertThat(codes(xml)).containsExactly(FindingCode.GLOBAL_002);
+  }
+
+  @Test
+  void publicoEnGeneralWithAnotherRfcIsGlobal005() {
+    assertThat(rules.check(comprobante(Fixture.GLOBAL_005_NOMBRE.read())))
+        .containsExactly(
+            finding(FindingCode.GLOBAL_005, RECEPTOR + "/@Rfc", "XAXX010101000", "URE180429TM6"));
+  }
+
+  @Test
+  void theGenericRfcWithAnotherNameIsNotGlobal005() {
+    assertThat(codes(Fixture.RECEPTOR_RFC_GENERICO_VALIDO.read()))
+        .doesNotContain(FindingCode.GLOBAL_005);
+  }
+
+  @Test
+  void aNameWithAnAccentIsNotPublicoEnGeneral() {
+    String xml =
+        Fixture.GLOBAL_005_NOMBRE.read()
+            .replace("Nombre=\"PUBLICO EN GENERAL\"", "Nombre=\"PÚBLICO EN GENERAL\"");
+
+    assertThat(rules.check(comprobante(xml))).isEmpty();
   }
 
   static Stream<Arguments> valuesTheSchemaRejects() {

@@ -61,7 +61,9 @@ public enum FindingCode {
   /** {@code Año} is after the year of {@code Fecha} or more than five years before it. */
   GLOBAL_003("GLOBAL-003", Severity.ERROR),
   /** Bimonthly {@code Periodicidad} (05) with an emisor {@code RegimenFiscal} other than 621. */
-  GLOBAL_004("GLOBAL-004", Severity.ERROR);
+  GLOBAL_004("GLOBAL-004", Severity.ERROR),
+  /** A receptor named "PUBLICO EN GENERAL" with an RFC other than XAXX010101000. */
+  GLOBAL_005("GLOBAL-005", Severity.ERROR);
 
   private final String code;
   private final Severity severity;

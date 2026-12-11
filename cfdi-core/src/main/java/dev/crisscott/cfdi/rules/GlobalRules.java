@@ -41,6 +41,7 @@ public final class GlobalRules {
     List<Element> globales = CfdiElements.path(comprobante, "InformacionGlobal");
     for (Element receptor : receptores) {
       missingNode(comprobante, receptor, globales, findings);
+      nameWithoutGenericRfc(receptor, findings);
     }
     for (Element global : globales) {
       meses(global, findings);
@@ -48,6 +49,16 @@ public final class GlobalRules {
       CfdiElements.path(comprobante, "Emisor").forEach(emisor -> regimen(global, emisor, findings));
     }
     return findings;
+  }
+
+  /** GLOBAL-005: the name "PUBLICO EN GENERAL" goes only with the generic RFC (CFDI40146). */
+  private static void nameWithoutGenericRfc(Element receptor, List<Finding> findings) {
+    String rfc = receptor.getAttribute("Rfc");
+    if (PUBLICO_EN_GENERAL.equals(receptor.getAttribute("Nombre")) && !GENERIC_RFC.equals(rfc)) {
+      findings.add(
+          Finding.at(FindingCode.GLOBAL_005, NodePaths.attribute(receptor, "Rfc"))
+              .withValues(GENERIC_RFC, rfc));
+    }
   }
 
   /** GLOBAL-002: bimonthly (05) uses Meses 13–18; any other periodicity, 01–12. */

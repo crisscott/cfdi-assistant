@@ -116,16 +116,16 @@ código; los casos en memoria cubren los límites.
 
 ### Tests for User Story 3
 
-- [ ] T023 [P] [US3] Agregar el fixture `GLOBAL_005_NOMBRE` (`global-005/nombre.xml`: ingreso con el receptor de prueba `URE180429TM6` y `Nombre=PUBLICO EN GENERAL`) en core-test `fixtures/Fixture.java` y generar su XML en fixtures-xml
-- [ ] T024 [US3] En core-test `rules/GlobalRulesTest.java`, probar que `GLOBAL_005_NOMBRE` produce exactamente `GLOBAL-005` (ruta `/cfdi:Comprobante/cfdi:Receptor/@Rfc`, esperado `XAXX010101000`) y que un receptor `XAXX010101000` con otro nombre o `"PÚBLICO EN GENERAL"` con acento no lo produce
-- [ ] T025 [US3] Agregar `GLOBAL_005_NOMBRE → [GLOBAL_005]` al mapa `EXPECTED` de core-test `CfdiValidatorTest.java`
+- [X] T023 [P] [US3] Agregar el fixture `GLOBAL_005_NOMBRE` (`global-005/nombre.xml`: ingreso con el receptor de prueba `URE180429TM6` y `Nombre=PUBLICO EN GENERAL`) en core-test `fixtures/Fixture.java` y generar su XML en fixtures-xml
+- [X] T024 [US3] En core-test `rules/GlobalRulesTest.java`, probar que `GLOBAL_005_NOMBRE` produce exactamente `GLOBAL-005` (ruta `/cfdi:Comprobante/cfdi:Receptor/@Rfc`, esperado `XAXX010101000`) y que un receptor `XAXX010101000` con otro nombre o `"PÚBLICO EN GENERAL"` con acento no lo produce
+- [X] T025 [US3] Agregar `GLOBAL_005_NOMBRE → [GLOBAL_005]` al mapa `EXPECTED` de core-test `CfdiValidatorTest.java`
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Agregar `GLOBAL_005` (severidad error) con javadoc en core-main `report/FindingCode.java` (data-model.md, Catálogo de códigos: `GLOBAL_005`)
-- [ ] T027 [P] [US3] Agregar mensaje y referencia de `GLOBAL-005` en core-res `messages_es.properties` (español de México) y core-res `messages_en.properties`
-- [ ] T028 [US3] Implementar `GLOBAL-005` en core-main `rules/GlobalRules.java` según data-model.md (Catálogo de códigos: `GLOBAL_005`; Entradas: `Receptor.Rfc`, `Receptor.Nombre`)
-- [ ] T029 [US3] Correr `./mvnw verify`
+- [X] T026 [P] [US3] Agregar `GLOBAL_005` (severidad error) con javadoc en core-main `report/FindingCode.java` (data-model.md, Catálogo de códigos: `GLOBAL_005`)
+- [X] T027 [P] [US3] Agregar mensaje y referencia de `GLOBAL-005` en core-res `messages_es.properties` (español de México) y core-res `messages_en.properties`
+- [X] T028 [US3] Implementar `GLOBAL-005` en core-main `rules/GlobalRules.java` según data-model.md (Catálogo de códigos: `GLOBAL_005`; Entradas: `Receptor.Rfc`, `Receptor.Nombre`)
+- [X] T029 [US3] Correr `./mvnw verify`
 
 **Checkpoint**: las tres historias funcionan de forma independiente.
 

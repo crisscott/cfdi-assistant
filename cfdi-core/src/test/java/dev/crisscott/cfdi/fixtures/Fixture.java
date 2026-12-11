@@ -111,7 +111,11 @@ public enum Fixture {
    * Bimonthly periodicity (05) with a valid bimonthly Meses, but the emisor's régimen is 601: the
    * test CSD is a persona moral, which cannot have régimen 621.
    */
-  GLOBAL_004_REGIMEN("global-004/regimen.xml", () -> Fixture.global("05", "17", "2026"));
+  GLOBAL_004_REGIMEN("global-004/regimen.xml", () -> Fixture.global("05", "17", "2026")),
+  /** Receptor named "PUBLICO EN GENERAL" with the SAT test RFC URE180429TM6. */
+  GLOBAL_005_NOMBRE(
+      "global-005/nombre.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), "Receptor", "Nombre", "PUBLICO EN GENERAL"));
 
   /** Folder of the fixtures, relative to the classpath and to {@code src/test/resources}. */
   public static final String ROOT = "dev/crisscott/cfdi/fixtures/cfdi/";
