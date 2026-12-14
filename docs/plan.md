@@ -114,3 +114,18 @@ Igual que v0.3: una spec de Spec Kit por cambio en `specs/NNN-*/`.
 - [x] **README y notas** (`docs/v0.4`). Tabla de códigos del README, `docs/releases/v0.4.0.md` y este plan.
 - [x] **Release v0.4.0**. Tag `v0.4.0` en `main`.
   - Hecho: release [`v0.4.0`](https://github.com/crisscott/cfdi-assistant/releases/tag/v0.4.0) del 2026-12-14 (CLI 9.8 MB, MCP 13.6 MB; `SHA256SUMS` verificado). La versión en desarrollo pasa a `0.5.0-SNAPSHOT`.
+
+# Plan: Asistente CFDI v0.5
+
+Igual que v0.4: una spec de Spec Kit por cambio en `specs/NNN-*/`. El complemento elegido es el de pagos 2.0.
+
+## Fase 12 · Complemento de pagos 2.0
+
+- [x] **Spec 010 · Esquema y comprobante de pago** (`feat/pagos-esquema`, #38). `XSD-003` y `PAGO-001` a `PAGO-007`.
+- [x] **Spec 011 · Montos, monedas y cuentas** (`feat/pagos-montos`, #39). `PAGO-008` a `PAGO-023`; `CRP20275` a `CRP20277` quedan como "No aplica" (fórmula solo en imagen).
+- [x] **Spec 012 · Impuestos y totales** (`feat/pagos-impuestos`, #40). `PAGO-024` a `PAGO-038`; la Matriz del complemento queda sin candidatos.
+
+## Fase 13 · Publicación
+
+- [x] **README y notas** (`docs/v0.5`). Tabla de códigos del README, `docs/releases/v0.5.0.md` y este plan.
+- [ ] **Release v0.5.0**. Tag `v0.5.0` en `main`.
