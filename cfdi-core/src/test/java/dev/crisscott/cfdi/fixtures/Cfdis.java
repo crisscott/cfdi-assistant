@@ -220,6 +220,39 @@ public final class Cfdis {
     return document;
   }
 
+  /**
+   * A comprobante de traslado (T) in XXX: SubTotal and Total 0, no FormaPago, MetodoPago nor
+   * Impuestos, and one concepto not subject to tax.
+   */
+  public static Document traslado() {
+    Document document = CfdiXml.newDocument();
+    Element comprobante =
+        comprobante(
+            document,
+            "Serie", "T",
+            "Folio", "1",
+            "Fecha", "2026-11-30T14:00:00",
+            "SubTotal", "0",
+            "Moneda", "XXX",
+            "Total", "0",
+            "TipoDeComprobante", "T",
+            "Exportacion", "01",
+            "LugarExpedicion", EMISOR_CP);
+    emisor(comprobante);
+    receptor(comprobante, "S01");
+    child(
+        child(comprobante, "Conceptos"),
+        "Concepto",
+        "ClaveProdServ", "84111506",
+        "Cantidad", "1",
+        "ClaveUnidad", "ACT",
+        "Descripcion", "Traslado de material didáctico (dato de prueba)",
+        "ValorUnitario", "1000.00",
+        "Importe", "1000.00",
+        "ObjetoImp", "01");
+    return document;
+  }
+
   private static Element comprobante(Document document, String... attributes) {
     Element comprobante = CfdiXml.element(document, "Comprobante");
     comprobante.setAttributeNS(

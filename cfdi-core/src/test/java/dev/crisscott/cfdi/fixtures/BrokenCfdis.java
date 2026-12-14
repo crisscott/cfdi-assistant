@@ -132,6 +132,12 @@ final class BrokenCfdis {
     return CfdiXml.sign(document, TestCsd.EKU9003173C9);
   }
 
+  /** Adds an empty Impuestos node to the comprobante, after Conceptos, unsigned. */
+  static Document withImpuestos(Document document) {
+    child(document.getDocumentElement(), "Impuestos");
+    return document;
+  }
+
   /** Copies the last {@code cfdi:<name>} right after itself, unsigned. */
   static Document duplicate(Document document, String name) {
     var all = document.getElementsByTagNameNS(CfdiXml.CFDI_NS, name);

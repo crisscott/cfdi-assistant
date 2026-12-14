@@ -6,6 +6,7 @@ import dev.crisscott.cfdi.report.Finding;
 import dev.crisscott.cfdi.report.Report;
 import dev.crisscott.cfdi.rules.AmountRules;
 import dev.crisscott.cfdi.rules.CatalogRules;
+import dev.crisscott.cfdi.rules.ComprobanteRules;
 import dev.crisscott.cfdi.rules.GlobalRules;
 import dev.crisscott.cfdi.rules.TaxRules;
 import dev.crisscott.cfdi.sello.SelloVerifier;
@@ -42,6 +43,7 @@ public final class CfdiValidator {
   private final SelloVerifier sello = new SelloVerifier();
   private final AmountRules amounts = new AmountRules();
   private final TaxRules taxes = new TaxRules();
+  private final ComprobanteRules comprobanteRules = new ComprobanteRules();
   private final CatalogRules catalogs = new CatalogRules();
   private final GlobalRules globals = new GlobalRules();
 
@@ -69,6 +71,7 @@ public final class CfdiValidator {
     findings.addAll(sello.verify(comprobante, CadenaOriginal.of(document)));
     findings.addAll(amounts.check(comprobante));
     findings.addAll(taxes.check(comprobante));
+    findings.addAll(comprobanteRules.check(comprobante));
     findings.addAll(catalogs.check(comprobante));
     findings.addAll(globals.check(comprobante));
     return new Report(findings, DataExtractor.extract(comprobante));

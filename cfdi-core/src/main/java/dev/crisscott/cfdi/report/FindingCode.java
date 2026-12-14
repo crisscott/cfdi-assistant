@@ -88,6 +88,24 @@ public enum FindingCode {
   CAT_004("CAT-004", Severity.ERROR),
   /** A generic RFC (XAXX010101000, XEXX010101000) with values the Anexo 20 does not allow. */
   CAT_005("CAT-005", Severity.ERROR),
+  /** {@code FormaPago} in a comprobante T, N or P. */
+  TIPO_001("TIPO-001", Severity.ERROR),
+  /** {@code MetodoPago} in a comprobante T or P. */
+  TIPO_002("TIPO-002", Severity.ERROR),
+  /** A comprobante T or P with a {@code SubTotal} other than zero. */
+  TIPO_003("TIPO-003", Severity.ERROR),
+  /** A concepto with {@code Descuento} in a comprobante T or P. */
+  TIPO_004("TIPO-004", Severity.ERROR),
+  /** An {@code Impuestos} node in a comprobante T or P. */
+  TIPO_005("TIPO-005", Severity.ERROR),
+  /** {@code TipoCambio} other than 1 with Moneda MXN. */
+  MONEDA_001("MONEDA-001", Severity.ERROR),
+  /** No {@code TipoCambio} with a Moneda other than MXN and XXX. */
+  MONEDA_002("MONEDA-002", Severity.ERROR),
+  /** {@code TipoCambio} with Moneda XXX. */
+  MONEDA_003("MONEDA-003", Severity.ERROR),
+  /** {@code TipoCambio} that does not follow the SAT pattern. */
+  MONEDA_004("MONEDA-004", Severity.ERROR),
   /** An ingreso to "PUBLICO EN GENERAL" (XAXX010101000) without the InformacionGlobal node. */
   GLOBAL_001("GLOBAL-001", Severity.ERROR),
   /** {@code Meses} does not match {@code Periodicidad}: 13–18 for bimonthly (05), else 01–12. */
