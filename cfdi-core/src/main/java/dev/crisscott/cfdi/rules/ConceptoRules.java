@@ -8,13 +8,16 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.regex.Pattern;
 import org.w3c.dom.Element;
+import org.w3c.dom.Node;
 
 /**
- * Rules of the concepto's child nodes: customs data ({@code ADUANA-*}) and third parties ({@code
- * TERC-*}), backed by {@code docs/anexo20/fragmentos/terceros-partes-pedimentos.md}. Values are
- * read without surrounding spaces; a NumeroPedimento the schema rejects is skipped.
+ * Rules of the concepto and its child nodes: customs data ({@code ADUANA-*}), third parties
+ * ({@code TERC-*}) and ClaveProdServ ({@code PROD-*}), backed by {@code
+ * docs/anexo20/fragmentos/terceros-partes-pedimentos.md} and {@code clave-prod-serv.md}. Values
+ * are read without surrounding spaces; a NumeroPedimento the schema rejects is skipped.
  */
 public final class ConceptoRules {
 
@@ -25,6 +28,11 @@ public final class ConceptoRules {
   /** The generic RFC for a foreign third party, which needs régimen 616 (CFDI140223). */
   private static final String FOREIGN_THIRD_PARTY = "EXT990101NI1";
 
+  private static final String HIDROCARBUROS_NS = "http://www.sat.gob.mx/hidrocarburospetroliferos";
+
+  /** Ingreso and egreso: the only types the ClaveProdServ rules apply to. */
+  private static final Set<String> INGRESO_EGRESO = Set.of("I", "E");
+
   public List<Finding> check(Element comprobante) {
     List<Finding> findings = new ArrayList<>();
     LocalDate fecha = date(comprobante.getAttribute("Fecha").strip());
@@ -33,7 +41,12 @@ public final class ConceptoRules {
         List.of(rfc(comprobante, "Emisor"), rfc(comprobante, "Receptor")).stream()
             .filter(rfc -> !rfc.isEmpty())
             .toList();
+    boolean ingresoEgreso =
+        INGRESO_EGRESO.contains(comprobante.getAttribute("TipoDeComprobante").strip());
     for (Element concepto : CfdiElements.path(comprobante, "Conceptos", "Concepto")) {
+      if (ingresoEgreso) {
+        claveProdServ(concepto, findings);
+      }
       List<Element> aduanas = new ArrayList<>(CfdiElements.path(concepto, "InformacionAduanera"));
       aduanas.addAll(CfdiElements.path(concepto, "Parte", "InformacionAduanera"));
       for (Element aduana : aduanas) {
@@ -80,6 +93,33 @@ public final class ConceptoRules {
     if ("000000".equals(consecutivo)) {
       findings.add(Finding.at(FindingCode.ADUANA_004, path).withValues("000001", consecutivo));
     }
+  }
+
+  /** PROD-001 and PROD-002: the IVA and the complement that the ClaveProdServ requires. */
+  private static void claveProdServ(Element concepto, List<Finding> findings) {
+    String clave = concepto.getAttribute("ClaveProdServ").strip();
+    String path = NodePaths.attribute(concepto, "ClaveProdServ");
+    if (Catalogs.CLAVES_CON_IVA.contains(clave)
+        && CfdiElements.path(concepto, "Impuestos", "Traslados", "Traslado").stream()
+            .noneMatch(traslado -> "002".equals(traslado.getAttribute("Impuesto").strip()))) {
+      findings.add(Finding.at(FindingCode.PROD_001, path).withValues("002", clave));
+    }
+    if (Catalogs.CLAVES_HIDROCARBUROS.contains(clave)
+        && CfdiElements.path(concepto, "ComplementoConcepto").stream()
+            .noneMatch(ConceptoRules::hasHidrocarburos)) {
+      findings.add(Finding.at(FindingCode.PROD_002, path).withValues("HidroYPetro", clave));
+    }
+  }
+
+  private static boolean hasHidrocarburos(Element complemento) {
+    for (Node child = complemento.getFirstChild(); child != null; child = child.getNextSibling()) {
+      if (child instanceof Element element
+          && "HidroYPetro".equals(element.getLocalName())
+          && HIDROCARBUROS_NS.equals(element.getNamespaceURI())) {
+        return true;
+      }
+    }
+    return false;
   }
 
   /** TERC-001 and TERC-002: the third party against the emisor, the receptor and régimen 616. */

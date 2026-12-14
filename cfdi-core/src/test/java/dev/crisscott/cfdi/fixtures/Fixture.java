@@ -129,6 +129,16 @@ public enum Fixture {
       () -> BrokenCfdis.withChanges(Fixture.detalle("EXT990101NI1", "601", Fixture.PEDIMENTO, "10.00"))),
   TOTAL_011_PARTE_IMPORTE("total-011/parte-importe.xml",
       () -> BrokenCfdis.withChanges(Fixture.detalle("EXT990101NI1", "616", Fixture.PEDIMENTO, "20.00"))),
+  /** A third concepto for currency exchange (84121603) without IVA (totals adjusted). */
+  PROD_001_SIN_IVA("prod-001/sin-iva.xml",
+      () -> BrokenCfdis.withChanges(BrokenCfdis.withChild(Cfdis.ingreso(), "Conceptos", "Concepto",
+              "ClaveProdServ", "84121603", "Cantidad", "1", "ClaveUnidad", "E48",
+              "Descripcion", "Servicio de cambio de divisas (dato de prueba)",
+              "ValorUnitario", "100.00", "Importe", "100.00", "ObjetoImp", "01"),
+          "Comprobante", "SubTotal", "1601.00", "Comprobante", "Total", "1783.04")),
+  /** The first concepto as regular gasoline (15101514) without the complement. */
+  PROD_002_SIN_HIDROCARBUROS("prod-002/sin-hidrocarburos.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), "Concepto", "ClaveProdServ", "15101514")),
   /** IVA of the comprobante 232.15 instead of 232.14 (totals adjusted to match). */
   IMP_001_TRASLADO(
       "imp-001/traslado.xml",

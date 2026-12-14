@@ -60,3 +60,7 @@ same catCFDI_V_4_20261204.xls workbook, quoted in docs/anexo20/fragmentos/.
 The c_Aduana keys in Catalogs.java and the c_PatenteAduanal keys in
 cfdi-core/src/main/resources/dev/crisscott/cfdi/rules/c_PatenteAduanal.txt come
 from the sheets of the same names of catCFDI_V_4_20261204.xls.
+
+The ClaveProdServ keys in Catalogs.java come from the "Incluir IVA trasladado"
+column of the c_ClaveProdServ sheet of catCFDI_V_4_20261204.xls and from the SAT
+error matrix (CFDI140228).

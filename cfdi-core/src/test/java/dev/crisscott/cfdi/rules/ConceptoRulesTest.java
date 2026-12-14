@@ -60,7 +60,57 @@ class ConceptoRulesTest {
                 "EKU9003173C9")),
         Arguments.of(Fixture.TERC_002_REGIMEN,
             finding(FindingCode.TERC_002, TERCEROS + "/@RegimenFiscalACuentaTerceros", "616",
-                "601")));
+                "601")),
+        Arguments.of(Fixture.PROD_001_SIN_IVA,
+            finding(FindingCode.PROD_001,
+                "/cfdi:Comprobante/cfdi:Conceptos/cfdi:Concepto[3]/@ClaveProdServ", "002",
+                "84121603")),
+        Arguments.of(Fixture.PROD_002_SIN_HIDROCARBUROS,
+            finding(FindingCode.PROD_002, CONCEPTO + "/@ClaveProdServ", "HidroYPetro",
+                "15101514")));
+  }
+
+  @Test
+  void aKeyThatRequiresIvaPassesWithAnyIvaTraslado() {
+    Element comprobante = comprobante(Fixture.INGRESO_VALIDO.read());
+    concepto(comprobante).setAttribute("ClaveProdServ", " 84121603 ");
+    assertThat(rules.check(comprobante)).isEmpty();
+    Element traslado = (Element) comprobante.getElementsByTagNameNS(CFDI, "Traslado").item(0);
+    traslado.setAttribute("TipoFactor", "Exento");
+    assertThat(rules.check(comprobante)).isEmpty();
+    traslado.setAttribute("Impuesto", "003");
+    assertThat(codes(comprobante)).containsExactly(FindingCode.PROD_001);
+  }
+
+  @Test
+  void theHidrocarburosComplementSatisfiesTheKey() {
+    Element comprobante = comprobante(Fixture.PROD_002_SIN_HIDROCARBUROS.read());
+    Element complemento =
+        comprobante.getOwnerDocument().createElementNS(CFDI, "cfdi:ComplementoConcepto");
+    complemento.appendChild(
+        comprobante.getOwnerDocument()
+            .createElementNS(
+                "http://www.sat.gob.mx/hidrocarburospetroliferos",
+                "hidrocarburospetroliferos:HidroYPetro"));
+    concepto(comprobante).appendChild(complemento);
+    assertThat(rules.check(comprobante)).isEmpty();
+  }
+
+  @Test
+  void prodRulesOnlyApplyToIngresoAndEgreso() {
+    for (String tipo : new String[] {"T", "P", "N"}) {
+      Element comprobante = comprobante(Fixture.PROD_002_SIN_HIDROCARBUROS.read());
+      comprobante.setAttribute("TipoDeComprobante", tipo);
+      concepto(comprobante).setAttribute("ClaveProdServ", "15101505");
+      assertThat(rules.check(comprobante)).isEmpty();
+    }
+    Element egreso = comprobante(Fixture.PROD_002_SIN_HIDROCARBUROS.read());
+    egreso.setAttribute("TipoDeComprobante", "E");
+    assertThat(codes(egreso)).containsExactly(FindingCode.PROD_002);
+  }
+
+  private static Element concepto(Element comprobante) {
+    return (Element) comprobante.getElementsByTagNameNS(CFDI, "Concepto").item(0);
   }
 
   @ParameterizedTest
