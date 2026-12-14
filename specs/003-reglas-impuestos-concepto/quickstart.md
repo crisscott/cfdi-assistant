@@ -25,7 +25,7 @@ cada fila de [data-model.md](data-model.md) y las condiciones de omisión.
 
 ```bash
 ./mvnw -q -pl cfdi-cli -am package -DskipTests
-java -jar cfdi-cli/target/cfdi-[0-9]*.jar validate \
+java -jar "$(ls -t cfdi-cli/target/cfdi-[0-9]*.jar | head -1)" validate \
   cfdi-core/src/test/resources/dev/crisscott/cfdi/fixtures/cfdi/imp-008/objeto-imp.xml --no-ai
 ```
 

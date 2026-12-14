@@ -4,26 +4,26 @@ Compara cada código de la Matriz de errores del CFDI 4.0 del SAT (`MatrizDeErro
 
 La tabla se generó desde el `.xls` original (leído con `xlrd`); la descripción es el texto del SAT sin cambios. Al actualizar la matriz o agregar reglas, actualiza los estados en el mismo PR.
 
-## Resumen (v0.2)
+## Resumen (v0.3)
 
 | Estado | Códigos | Qué significa |
 |---|---|---|
-| Cubierto | 28 | Una regla del proyecto lo revisa (código del proyecto entre paréntesis) |
+| Cubierto | 39 | Una regla del proyecto lo revisa (código del proyecto entre paréntesis) |
 | XSD | 28 | Lo revisa el esquema (`XSD-001`): catálogos de `catCFDI.xsd`, patrones y atributos requeridos |
 | Parcial | 1 | Una regla lo cubre solo en parte |
-| Candidato | 53 | Se puede validar sin red; candidato para versiones futuras |
+| Candidato | 42 | Se puede validar sin red; candidato para versiones futuras |
 | Fuera de alcance | 18 | Necesita servicios o listas del SAT (RFC inscritos, LCO, claves de confirmación) |
 | No aplica | 1 | Error no clasificado |
 
-Los candidatos más directos para v0.3, porque solo cruzan atributos del mismo CFDI:
+Los candidatos que quedan más directos, porque solo cruzan atributos del mismo CFDI:
 
 - reglas por tipo de comprobante T, P y N (`CFDI40103`, `40109`, `40111`, `40125`, `40201`);
 - `TipoCambio` contra `Moneda` (`40114`–`40116`);
 - descuentos (`40110`, `40168`, `40169`) y `ValorUnitario` mayor que cero (`40166`, `40197`);
-- `ObjetoImp` contra el nodo `Impuestos` (`40171`–`40173`, `140226`, `140227`);
-- traslados exentos y retenciones (`40177`, `40178`, `40184`), unicidad y totales requeridos (`40206`, `40208`, `40209`, `40212`, `40218`);
-- decimales de los impuestos del comprobante (`40210`, `40214`, `40220`);
-- `TasaOCuota` contra el catálogo `c_TasaOCuota` (`40179`, `40185`, `40219`), que no viene en el XSD.
+- unicidad y totales requeridos de los impuestos del comprobante (`40206`, `40208`, `40209`, `40212`, `40218`);
+- decimales de los impuestos del comprobante (`40210`, `40214`, `40220`).
+
+Los impuestos por concepto (`ObjetoImp`, `TipoFactor` y `TasaOCuota`) quedaron cubiertos en la spec 003 (`IMP-007` a `IMP-017`).
 
 ## Tabla completa
 
@@ -99,21 +99,21 @@ Los candidatos más directos para v0.3, porque solo cruzan atributos del mismo C
 | `CFDI40168` | Conceptos/Concepto | Descuento | El valor del campo Descuento no contiene la misma cantidad de decimales registrados en el campo Importe del concepto. | Candidato |
 | `CFDI40169` | Conceptos/Concepto | Descuento | El valor del campo Descuento es mayor que el campo Importe. | Candidato |
 | `CFDI40170` | Conceptos/Concepto | ObjetoImp | El campo ObjetoImp, no contiene un valor del catálogo c_ObjetoImp. | XSD (catálogo o patrón) |
-| `CFDI40171` | Conceptos/Concepto | ObjetoImp | El nodo concepto, no contiene el nodo hijo Impuestos. | Candidato |
-| `CFDI40172` | Conceptos/Concepto | ObjetoImp | El nodo hijo Impuestos del nodo Concepto, no debe existir. | Candidato |
-| `CFDI40173` | Conceptos/Concepto:Impuestos | Impuestos | En caso de utilizar el nodo Impuestos en un concepto, se deben incluir impuestos de traslado y/o retenciones. | Candidato |
+| `CFDI40171` | Conceptos/Concepto | ObjetoImp | El nodo concepto, no contiene el nodo hijo Impuestos. | Cubierto: IMP-007 |
+| `CFDI40172` | Conceptos/Concepto | ObjetoImp | El nodo hijo Impuestos del nodo Concepto, no debe existir. | Cubierto: IMP-008 |
+| `CFDI40173` | Conceptos/Concepto:Impuestos | Impuestos | En caso de utilizar el nodo Impuestos en un concepto, se deben incluir impuestos de traslado y/o retenciones. | Cubierto: IMP-009 |
 | `CFDI40174` | Conceptos/Concepto:Impuestos:Traslados/Traslado | Base | El valor del campo Base que corresponde a Traslado debe ser mayor que cero. | XSD (catálogo o patrón) |
 | `CFDI40175` | Conceptos/Concepto:Impuestos:Traslados/Traslado | Impuesto | El valor del campo Impuesto que corresponde a Traslado no contiene un valor del catálogo c_Impuesto. | XSD (catálogo o patrón) |
 | `CFDI40176` | Conceptos/Concepto:Impuestos:Traslados/Traslado | TipoFactor | El valor del campo TipoFactor que corresponde a Traslado no contiene un valor del catálogo c_TipoFactor. | XSD (catálogo o patrón) |
-| `CFDI40177` | Conceptos/Concepto:Impuestos:Traslados/Traslado | TipoFactor | Si el valor registrado en el campo TipoFactor que corresponde a Traslado es Exento no se deben registrar los campos TasaOCuota ni Importe. | Candidato |
-| `CFDI40178` | Conceptos/Concepto:Impuestos:Traslados/Traslado | TipoFactor | Si el valor registrado en el campo TipoFactor que corresponde a Traslado es Tasa o Cuota, se deben registrar los campos TasaOCuota e Importe. | Candidato |
-| `CFDI40179` | Conceptos/Concepto:Impuestos:Traslados/Traslado | TasaOCuota | El valor del campo TasaOCuota que corresponde a Traslado no contiene un valor del catálogo c_TasaOcuota o se encuentra fuera de rango. | Candidato |
+| `CFDI40177` | Conceptos/Concepto:Impuestos:Traslados/Traslado | TipoFactor | Si el valor registrado en el campo TipoFactor que corresponde a Traslado es Exento no se deben registrar los campos TasaOCuota ni Importe. | Cubierto: IMP-012 |
+| `CFDI40178` | Conceptos/Concepto:Impuestos:Traslados/Traslado | TipoFactor | Si el valor registrado en el campo TipoFactor que corresponde a Traslado es Tasa o Cuota, se deben registrar los campos TasaOCuota e Importe. | Cubierto: IMP-013 |
+| `CFDI40179` | Conceptos/Concepto:Impuestos:Traslados/Traslado | TasaOCuota | El valor del campo TasaOCuota que corresponde a Traslado no contiene un valor del catálogo c_TasaOcuota o se encuentra fuera de rango. | Cubierto: IMP-015 |
 | `CFDI40180` | Conceptos/Concepto:Impuestos:Traslados/Traslado | Importe | El valor del campo Importe o que corresponde a Traslado no se encuentra entre el limite inferior y superior permitido. | Cubierto: IMP-005 |
 | `CFDI40181` | Conceptos/Concepto:Impuestos:Retenciones/Retencion | Base | El valor del campo Base que corresponde a Retención debe ser mayor que cero. | XSD (catálogo o patrón) |
 | `CFDI40182` | Conceptos/Concepto:Impuestos:Retenciones/Retencion | Impuesto | El valor del campo Impuesto que corresponde a Retención no contiene un valor del catálogo c_Impuesto. | XSD (catálogo o patrón) |
 | `CFDI40183` | Conceptos/Concepto:Impuestos:Retenciones/Retencion | TipoFactor | El valor del campo TipoFactor que corresponde a Retención no contiene un valor del catálogo c_TipoFactor. | XSD (catálogo o patrón) |
-| `CFDI40184` | Conceptos/Concepto:Impuestos:Retenciones/Retencion | TipoFactor | Si el valor registrado en el campo TipoFactor que corresponde a Retención debe ser distinto de Exento. | Candidato |
-| `CFDI40185` | Conceptos/Concepto:Impuestos:Retenciones/Retencion | TasaOCuota | El valor del campo TasaOCuota que corresponde a Retención, no contiene un valor del catálogo c_TasaOcuota o se encuentra fuera de rango. | Candidato |
+| `CFDI40184` | Conceptos/Concepto:Impuestos:Retenciones/Retencion | TipoFactor | Si el valor registrado en el campo TipoFactor que corresponde a Retención debe ser distinto de Exento. | Cubierto: IMP-014 |
+| `CFDI40185` | Conceptos/Concepto:Impuestos:Retenciones/Retencion | TasaOCuota | El valor del campo TasaOCuota que corresponde a Retención, no contiene un valor del catálogo c_TasaOcuota o se encuentra fuera de rango. | Cubierto: IMP-016 |
 | `CFDI40186` | Conceptos/Concepto:Impuestos:Retenciones/Retencion | Importe | El valor del campo Importe que corresponde a Retención no se encuentra entre el limite inferior y superior permitido. | Cubierto: IMP-006 |
 | `CFDI40187` | Conceptos/Concepto:ACuentaTerceros | RfcACuentaTerceros | El valor registrado en el campo RfcACuentaTerceros, no se encuentra en la lista l_LCO. | Fuera de alcance: requiere servicios o listas del SAT |
 | `CFDI40188` | Conceptos/Concepto:ACuentaTerceros | RfcACuentaTerceros | El valor del campo RfcACuentaTerceros, debe ser diferente de los valores de los campos Rfc del Emisor y Receptor. | Candidato |
@@ -147,14 +147,14 @@ Los candidatos más directos para v0.3, porque solo cruzan atributos del mismo C
 | `CFDI40216` | Impuestos:Traslados/Traslado | Base | El importe del campo Base correspondiente a Traslado no es igual al redondeo de la suma de los importes de las bases trasladados registrados en los conceptos. | Cubierto: IMP-001 |
 | `CFDI40217` | Impuestos:Traslados/Traslado | Impuesto | El campo Impuesto no contiene un valor del catálogo c_Impuesto. | XSD (catálogo o patrón) |
 | `CFDI40218` | Impuestos:Traslados/Traslado | Impuesto | Debe haber sólo un registro con la misma combinación de impuesto, factor y tasa por cada traslado. | Candidato |
-| `CFDI40219` | Impuestos:Traslados/Traslado | TasaOCuota | El valor seleccionado debe corresponder a un valor del catalogo donde la columna impuesto corresponda con el campo impuesto y la columna factor corresponda con el campo TipoFactor. | Candidato |
+| `CFDI40219` | Impuestos:Traslados/Traslado | TasaOCuota | El valor seleccionado debe corresponder a un valor del catalogo donde la columna impuesto corresponda con el campo impuesto y la columna factor corresponda con el campo TipoFactor. | Cubierto: IMP-017 |
 | `CFDI40220` | Impuestos:Traslados/Traslado | Importe | El valor del campo Importe correspondiente a Traslado debe tener hasta la cantidad de decimales que soporte la moneda. | Candidato |
 | `CFDI40221` | Impuestos:Traslados/Traslado | Importe | El campo Importe correspondiente a Traslado no es igual al redondeo de la suma de los importes de los impuestos trasladados registrados en los conceptos donde el impuesto del concepto sea igual al campo impuesto de este elemento y la TasaOCuota del concepto sea igual al campo TasaOCuota de este elemento. | Cubierto: IMP-001 |
 | `CFDI40222` | Comprobante | Exportacion | El complemento de Comercio Exterior no debe existir cuando el campo Exportacion contenga un valor igual a "01" o “03” del catálogo de CFDI c_Exportacion. | Candidato |
 | `CFDI140223` | Conceptos/Concepto:ACuentaTerceros | RegimenFiscalACuentaTerceros | El valor registrado en el atributo RegimenFiscalACuentaTerceros es distinto a “616”. | Candidato |
 | `CFDI140224` | Conceptos/Concepto:Impuestos:Retenciones/Retencion | Impuesto | El valor 001 (ISR) en el atributo "Impuesto" del nodo hijo “Retencion” del elemento “Retenciones” a nivel Concepto no debe existir. | Candidato |
 | `CFDI140225` | Conceptos/Concepto:Impuestos:Retenciones/Retencion | Impuesto | Debe existir el valor 001 (ISR) y en el atributo “TasaOCuota” se debe registrar el valor 0.0125 en el atributo “Impuesto” del nodo hijo “Retencion” del elemento “Retenciones” a nivel Concepto. | Candidato |
-| `CFDI140226` | Conceptos/Concepto | ObjetoImp | Cuando en el campo ObjetoImp se registre el valor "06" o "08", los valores "002" (IVA) y/o "003" (IEPS) en el campo "Impuesto" de los nodo hijos “Retencion” y/o "Traslado" del elemento “Retenciones” y/o "Traslados" a nivel Concepto no deben existir. | Candidato |
-| `CFDI140227` | Conceptos/Concepto | ObjetoImp | Cuando en el campo ObjetoImp se registre el valor "07", el valor "002" (IVA) en el campo "Impuesto" de los nodos hijo “Retencion” y/o "Traslado" del elemento “Retenciones” y/o "Traslados" a nivel Concepto no debe existir; debe existir el valor "003" (IEPS) en el campo “Impuesto” del nodo hijo "Traslado" del elemento "Traslados" a nivel Concepto. | Candidato |
+| `CFDI140226` | Conceptos/Concepto | ObjetoImp | Cuando en el campo ObjetoImp se registre el valor "06" o "08", los valores "002" (IVA) y/o "003" (IEPS) en el campo "Impuesto" de los nodo hijos “Retencion” y/o "Traslado" del elemento “Retenciones” y/o "Traslados" a nivel Concepto no deben existir. | Cubierto: IMP-010 |
+| `CFDI140227` | Conceptos/Concepto | ObjetoImp | Cuando en el campo ObjetoImp se registre el valor "07", el valor "002" (IVA) en el campo "Impuesto" de los nodos hijo “Retencion” y/o "Traslado" del elemento “Retenciones” y/o "Traslados" a nivel Concepto no debe existir; debe existir el valor "003" (IEPS) en el campo “Impuesto” del nodo hijo "Traslado" del elemento "Traslados" a nivel Concepto. | Cubierto: IMP-011 |
 | `CFDI140228` | Conceptos/Concepto | ClaveProdServ | Cuando el TipoDeComprobante es "I" o "E" y el campo ClaveProdServ contiene cualquiera de las claves “15101505”, “15101514” o “15101515”, el CFDI debe contener el "Complemento Concepto para la facturación de Hidrocarburos y Petrolíferos". | Candidato |
 | `CFDI40999` | Error no clasificado | No clasificado | Error no clasificado. | No aplica |
