@@ -92,6 +92,80 @@ public enum Fixture {
           "Comprobante/Retencion", "Importe", "100.02",
           "Comprobante/Impuestos", "TotalImpuestosRetenidos", "100.02",
           "Comprobante", "Total", "1583.02")),
+  /** Concepto 1 with ObjetoImp 02 and no Impuestos; the comprobante keeps only concepto 2's tax. */
+  IMP_007_SIN_IMPUESTOS(
+      "imp-007/sin-impuestos.xml",
+      () -> BrokenCfdis.withChanges(BrokenCfdis.without(Cfdis.ingreso(), "Impuestos"),
+          "Comprobante/Traslado", "Base", "450.90",
+          "Comprobante/Traslado", "Importe", "72.14",
+          "Comprobante/Impuestos", "TotalImpuestosTrasladados", "72.14",
+          "Comprobante", "Total", "1523.04")),
+  IMP_008_OBJETO_IMP("imp-008/objeto-imp.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), "Concepto", "ObjetoImp", "01")),
+  /** Concepto 1 with an Impuestos node that has no Traslados nor Retenciones. */
+  IMP_009_IMPUESTOS_VACIO(
+      "imp-009/impuestos-vacio.xml",
+      () -> BrokenCfdis.withChanges(BrokenCfdis.without(Cfdis.ingreso(), "Traslados"),
+          "Comprobante/Traslado", "Base", "450.90",
+          "Comprobante/Traslado", "Importe", "72.14",
+          "Comprobante/Impuestos", "TotalImpuestosTrasladados", "72.14",
+          "Comprobante", "Total", "1523.04")),
+  IMP_010_OBJETO_IMP_06("imp-010/objeto-imp-06.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), "Concepto", "ObjetoImp", "06")),
+  /** ObjetoImp 07 with an IVA traslado and no IEPS: two IMP-011. */
+  IMP_011_OBJETO_IMP_07("imp-011/objeto-imp-07.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), "Concepto", "ObjetoImp", "07")),
+  /** An Exento traslado that keeps TasaOCuota and Importe; its group leaves the comprobante. */
+  IMP_012_EXENTO(
+      "imp-012/exento-con-importe.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(),
+          "Traslado", "TipoFactor", "Exento",
+          "Comprobante/Traslado", "Base", "450.90",
+          "Comprobante/Traslado", "Importe", "72.14",
+          "Comprobante/Impuestos", "TotalImpuestosTrasladados", "72.14",
+          "Comprobante", "Total", "1523.04")),
+  /** A Tasa traslado without Importe; the comprobante adds only concepto 2's amount. */
+  IMP_013_SIN_IMPORTE(
+      "imp-013/tasa-sin-importe.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(),
+          "Traslado", "Importe", null,
+          "Comprobante/Traslado", "Importe", "72.14",
+          "Comprobante/Impuestos", "TotalImpuestosTrasladados", "72.14",
+          "Comprobante", "Total", "1523.04")),
+  IMP_014_RETENCION_EXENTO("imp-014/retencion-exento.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingresoConRetencion(), "Retencion", "TipoFactor", "Exento")),
+  /** An IVA traslado at 15%, not in c_TasaOCuota; its group leaves the comprobante. */
+  IMP_015_TASA(
+      "imp-015/tasa.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(),
+          "Traslado", "TasaOCuota", "0.150000",
+          "Traslado", "Importe", "150.00",
+          "Comprobante/Traslado", "Base", "450.90",
+          "Comprobante/Traslado", "Importe", "72.14",
+          "Comprobante/Impuestos", "TotalImpuestosTrasladados", "72.14",
+          "Comprobante", "Total", "1523.04")),
+  /** An ISR retención at 40%, above the c_TasaOCuota range. */
+  IMP_016_RETENCION_TASA(
+      "imp-016/retencion-tasa.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingresoConRetencion(),
+          "Retencion", "TasaOCuota", "0.400000",
+          "Retencion", "Importe", "400.00",
+          "Comprobante/Retencion", "Importe", "400.00",
+          "Comprobante/Impuestos", "TotalImpuestosRetenidos", "400.00",
+          "Comprobante", "Total", "1283.04")),
+  /**
+   * An egreso whose only traslado is at 15% in the concepto and the comprobante: the comprobante
+   * cannot differ from its conceptos without IMP-001, so this also gives IMP-015.
+   */
+  IMP_017_TASA_COMPROBANTE(
+      "imp-017/tasa-comprobante.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.egreso(),
+          "Traslado", "TasaOCuota", "0.150000",
+          "Traslado", "Importe", "15.00",
+          "Comprobante/Traslado", "TasaOCuota", "0.150000",
+          "Comprobante/Traslado", "Importe", "15.00",
+          "Comprobante/Impuestos", "TotalImpuestosTrasladados", "15.00",
+          "Comprobante", "Total", "115.00")),
   /** MetodoPago PPD with FormaPago 03 instead of 99. */
   CAT_001_PPD_FORMA_PAGO(
       "cat-001/ppd-forma-pago.xml",

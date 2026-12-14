@@ -61,6 +61,18 @@ class CfdiValidatorTest {
     EXPECTED.put(Fixture.IMP_004_TOTAL_RETENIDOS, List.of(FindingCode.IMP_004));
     EXPECTED.put(Fixture.IMP_005_TRASLADO, List.of(FindingCode.IMP_005));
     EXPECTED.put(Fixture.IMP_006_RETENCION, List.of(FindingCode.IMP_006));
+    EXPECTED.put(Fixture.IMP_007_SIN_IMPUESTOS, List.of(FindingCode.IMP_007));
+    EXPECTED.put(Fixture.IMP_008_OBJETO_IMP, List.of(FindingCode.IMP_008));
+    EXPECTED.put(Fixture.IMP_009_IMPUESTOS_VACIO, List.of(FindingCode.IMP_009));
+    EXPECTED.put(Fixture.IMP_010_OBJETO_IMP_06, List.of(FindingCode.IMP_010));
+    EXPECTED.put(Fixture.IMP_011_OBJETO_IMP_07, List.of(FindingCode.IMP_011, FindingCode.IMP_011));
+    EXPECTED.put(Fixture.IMP_012_EXENTO, List.of(FindingCode.IMP_012));
+    EXPECTED.put(Fixture.IMP_013_SIN_IMPORTE, List.of(FindingCode.IMP_013));
+    EXPECTED.put(Fixture.IMP_014_RETENCION_EXENTO, List.of(FindingCode.IMP_014));
+    EXPECTED.put(Fixture.IMP_015_TASA, List.of(FindingCode.IMP_015));
+    EXPECTED.put(Fixture.IMP_016_RETENCION_TASA, List.of(FindingCode.IMP_016));
+    EXPECTED.put(
+        Fixture.IMP_017_TASA_COMPROBANTE, List.of(FindingCode.IMP_015, FindingCode.IMP_017));
     EXPECTED.put(Fixture.CAT_001_PPD_FORMA_PAGO, List.of(FindingCode.CAT_001));
     EXPECTED.put(Fixture.CAT_002_USO_REGIMEN, List.of(FindingCode.CAT_002));
     EXPECTED.put(Fixture.CAT_003_REGIMEN_PERSONA, List.of(FindingCode.CAT_003));

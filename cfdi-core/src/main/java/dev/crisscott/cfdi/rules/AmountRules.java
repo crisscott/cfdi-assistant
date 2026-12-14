@@ -184,7 +184,7 @@ public final class AmountRules {
    * negatives and more than 6 significant decimals ({@code fractionDigits} ignores trailing zeros).
    * With at most 6 decimals, a positive Base is also at least the schema's 0.000001.
    */
-  private static Optional<BigDecimal> schemaDecimal(Element element, String attribute) {
+  static Optional<BigDecimal> schemaDecimal(Element element, String attribute) {
     if (!XSD_DECIMAL.matcher(element.getAttribute(attribute).strip()).matches()) {
       return Optional.empty();
     }

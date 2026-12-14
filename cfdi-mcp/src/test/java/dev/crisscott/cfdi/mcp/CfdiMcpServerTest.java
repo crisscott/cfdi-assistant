@@ -186,6 +186,17 @@ class CfdiMcpServerTest {
   }
 
   @Test
+  void explainsAnObjetoImpCodeInSpanish() throws IOException {
+    JsonNode result = call("explain_code", Map.of("code", "imp-007", "lang", "es"));
+
+    JsonNode description = result.get("structuredContent");
+    assertThat(description.get("codigo").asString()).isEqualTo("IMP-007");
+    assertThat(description.get("severidad").asString()).isEqualTo("error");
+    assertThat(description.get("mensaje").asString()).contains("ObjetoImp 02");
+    assertThat(description.get("referencia").asString()).contains("CFDI40171");
+  }
+
+  @Test
   void anUnknownCodeListsTheKnownOnes() throws IOException {
     JsonNode result = call("explain_code", Map.of("code", "FOO-1"));
 

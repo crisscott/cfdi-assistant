@@ -109,9 +109,9 @@ final class BrokenCfdis {
 
   /**
    * Changes attributes of a fresh document and signs it, so only the rule under test breaks.
-   * {@code changes} are triples: element, attribute, value. The element is a cfdi local name
-   * (its first occurrence) or {@code Comprobante/<name>} for the comprobante-level node, which is
-   * the last occurrence because the conceptos come first.
+   * {@code changes} are triples: element, attribute, value; a null value removes the attribute.
+   * The element is a cfdi local name (its first occurrence) or {@code Comprobante/<name>} for the
+   * comprobante-level node, which is the last occurrence because the conceptos come first.
    */
   static String withChanges(Document document, String... changes) {
     for (int i = 0; i < changes.length; i += 3) {
@@ -123,9 +123,25 @@ final class BrokenCfdis {
       } else {
         element = Cfdis.element(document, name, 0);
       }
-      element.setAttribute(changes[i + 1], changes[i + 2]);
+      if (changes[i + 2] == null) {
+        element.removeAttribute(changes[i + 1]);
+      } else {
+        element.setAttribute(changes[i + 1], changes[i + 2]);
+      }
     }
     return CfdiXml.sign(document, TestCsd.EKU9003173C9);
+  }
+
+  /**
+   * Removes the first {@code cfdi:<name>} of each name. The result is unsigned, so it can be
+   * changed further.
+   */
+  static Document without(Document document, String... names) {
+    for (String name : names) {
+      Element element = Cfdis.element(document, name, 0);
+      element.getParentNode().removeChild(element);
+    }
+    return document;
   }
 
   private static String signedIngreso() {
