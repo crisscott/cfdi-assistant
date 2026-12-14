@@ -23,7 +23,7 @@ retencion.xml: INVÁLIDO (1 error, 0 avisos)
 
 ## Cómo funciona
 
-1. **Validación determinista:** lectura segura del XML, estructura contra los XSD oficiales del SAT, cadena original con el XSLT oficial, verificación del sello con el certificado y reglas de negocio del Anexo 20 (totales, impuestos, catálogos, tipo de comprobante, tipo de cambio y comprobante global).
+1. **Validación determinista:** lectura segura del XML, estructura contra los XSD oficiales del SAT, cadena original con el XSLT oficial, verificación del sello con el certificado y reglas de negocio del Anexo 20 (totales, impuestos, catálogos, tipo de comprobante, tipo de cambio, receptor extranjero, conceptos y comprobante global).
 2. **Explicación con IA (opcional):** con una API key de Anthropic, cada hallazgo se explica en lenguaje claro, con una sugerencia de corrección, y se agrega un resumen del comprobante.
 
 La IA **no decide** si un CFDI es válido. Eso lo resuelve la validación determinista; la IA solo explica, y una prueba garantiza que el veredicto y los hallazgos son idénticos con o sin IA. Sin API key, la herramienta funciona completa y sin conexión a internet.
@@ -54,10 +54,14 @@ java -jar cfdi-<versión>.jar validate factura.xml [--lang es|en] [--format text
 | XML | `XML-001` a `XML-003` | XML bien formado, tamaño máximo, sin DTD ni entidades externas (XXE) |
 | Esquema | `XSD-001`, `XSD-002` | Estructura contra los XSD oficiales del CFDI 4.0; avisa de complementos que esta versión no valida |
 | Sello | `SELLO-001` a `SELLO-004` | Certificado, NoCertificado, sello sobre la cadena original y vigencia del certificado |
-| Totales | `TOTAL-001` a `TOTAL-010` | SubTotal, importe de cada concepto (Cantidad × ValorUnitario), Descuento, Total, decimales de la moneda, descuentos que exceden su importe y precios en cero |
+| Totales | `TOTAL-001` a `TOTAL-011` | SubTotal, importe de cada concepto y de cada parte (Cantidad × ValorUnitario), Descuento, Total, decimales de la moneda, descuentos que exceden su importe y precios en cero |
 | Impuestos | `IMP-001` a `IMP-021` | Traslados y retenciones del comprobante contra los de los conceptos y sus totales; importe de cada impuesto (Base × TasaOCuota); `ObjetoImp`, `TipoFactor` y `TasaOCuota` contra el catálogo `c_TasaOCuota`; impuestos repetidos y totales requeridos |
 | Tipo de comprobante | `TIPO-001` a `TIPO-005` | Lo que no llevan los comprobantes de traslado, pago y nómina: forma y método de pago, SubTotal distinto de cero, descuentos e impuestos |
 | Moneda | `MONEDA-001` a `MONEDA-004` | `TipoCambio` contra `Moneda` (MXN, XXX y otras divisas) y su patrón |
+| Receptor extranjero | `EXT-001` a `EXT-008` | `ResidenciaFiscal` y `NumRegIdTrib` contra el RFC del receptor y el catálogo `c_Pais`; `Exportacion` contra el complemento de comercio exterior |
+| Pedimentos | `ADUANA-001` a `ADUANA-005` | Año, aduana (`c_Aduana`), patente (`c_PatenteAduanal`) y consecutivo del `NumeroPedimento`; pedimento con comercio exterior |
+| Terceros | `TERC-001`, `TERC-002` | `ACuentaTerceros` con el RFC del emisor o del receptor, y tercero extranjero sin régimen 616 |
+| Productos y servicios | `PROD-001`, `PROD-002` | IVA que exige `c_ClaveProdServ` y complemento de hidrocarburos y petrolíferos |
 | Catálogos | `CAT-001` a `CAT-005` | Forma y método de pago, uso del CFDI, régimen fiscal y RFC genérico |
 | Comprobante global | `GLOBAL-001` a `GLOBAL-005` | Nodo `InformacionGlobal` en facturas a público en general: periodicidad, meses, año y régimen |
 
@@ -172,11 +176,11 @@ Las specs están en [`docs/specs/`](docs/specs/) (v0.1 y v0.2) y en [`specs/`](s
 
 **CFDI Assistant** validates Mexican CFDI 4.0 e-invoices and explains the errors in plain Spanish or English. It works as a command-line tool and as an **MCP server**, so agents such as Claude Code, Claude Desktop or Codex can use it as a tool.
 
-**How it works.** Validation is deterministic: secure XML parsing, the official SAT XSD schemas, the cadena original from the official XSLT, seal (sello) verification against the certificate, and Annex 20 business rules for totals, taxes, catalogs, comprobante type, exchange rate and global invoices (público en general). The optional AI layer only explains the findings and never decides whether an invoice is valid; a test guarantees that the verdict and findings are identical with or without AI. Without an API key the tool is fully functional and works offline.
+**How it works.** Validation is deterministic: secure XML parsing, the official SAT XSD schemas, the cadena original from the official XSLT, seal (sello) verification against the certificate, and Annex 20 business rules for totals, taxes, catalogs, comprobante type, exchange rate, foreign receivers, line items and global invoices (público en general). The optional AI layer only explains the findings and never decides whether an invoice is valid; a test guarantees that the verdict and findings are identical with or without AI. Without an API key the tool is fully functional and works offline.
 
 **Download.** Java 25 or later. Get `cfdi-<version>.jar` (CLI) and `cfdi-mcp-server-<version>.jar` (MCP server) from the [latest release](https://github.com/crisscott/cfdi-assistant/releases/latest) and check them with `SHA256SUMS`.
 
-**CLI.** `java -jar cfdi-<version>.jar validate invoice.xml --lang en [--format json] [--no-ai]`. Exit codes: `0` valid, `1` invalid, `2` usage or read error. The JSON report has `valido`, `hallazgos` (code, severity, path, message, Annex 20 reference, expected and found values) and `datos`. Finding codes cover XML safety (`XML-*`), schema (`XSD-*`), seal (`SELLO-*`), totals (`TOTAL-*`), taxes (`IMP-*`), catalogs (`CAT-*`), comprobante type (`TIPO-*`), currency and exchange rate (`MONEDA-*`) and global invoices (`GLOBAL-*`).
+**CLI.** `java -jar cfdi-<version>.jar validate invoice.xml --lang en [--format json] [--no-ai]`. Exit codes: `0` valid, `1` invalid, `2` usage or read error. The JSON report has `valido`, `hallazgos` (code, severity, path, message, Annex 20 reference, expected and found values) and `datos`. Finding codes cover XML safety (`XML-*`), schema (`XSD-*`), seal (`SELLO-*`), totals (`TOTAL-*`), taxes (`IMP-*`), catalogs (`CAT-*`), comprobante type (`TIPO-*`), currency and exchange rate (`MONEDA-*`), foreign receivers and exports (`EXT-*`), customs numbers (`ADUANA-*`), third parties (`TERC-*`), product keys (`PROD-*`) and global invoices (`GLOBAL-*`).
 
 **Optional AI.** With `ANTHROPIC_API_KEY` set, the CLI adds a Claude explanation and fix suggestion per finding plus a short summary (`explicaciones`, `resumen`). `--no-ai` turns it off; `CFDI_AI_MODEL` (default `claude-sonnet-5-5`) and `CFDI_AI_TIMEOUT_SECONDS` (default 30) tune it. If the API fails, the report is still printed with the fixed messages and a warning.
 

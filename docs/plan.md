@@ -98,3 +98,18 @@ Desde v0.3 cada cambio sigue GitHub Spec Kit; la spec, el plan y las tareas de c
 - [x] **README y notas** (`docs/v0.3`). Tabla de códigos del README, `docs/releases/v0.3.0.md` y este plan.
 - [x] **Release v0.3.0**. Tag `v0.3.0` en `main` (el workflow toma la versión del tag).
   - Hecho: release [`v0.3.0`](https://github.com/crisscott/cfdi-assistant/releases/tag/v0.3.0) del 2026-12-14 (CLI 9.8 MB, MCP 13.6 MB; `SHA256SUMS` verificado). La versión en desarrollo pasa a `0.4.0-SNAPSHOT`.
+
+# Plan: Asistente CFDI v0.4
+
+Igual que v0.3: una spec de Spec Kit por cambio en `specs/NNN-*/`.
+
+## Fase 10 · Últimos candidatos de la Matriz
+
+- [x] **Spec 007 · Receptor extranjero y comercio exterior** (`feat/rules-receptor-extranjero`, #33). `EXT-001` a `EXT-008`; `CFDI140224` y `CFDI140225` pasan a "Fuera de alcance".
+- [x] **Spec 008 · Terceros, partes y pedimentos** (`feat/rules-terceros-partes-pedimentos`, #34). `ADUANA-001` a `ADUANA-005`, `TERC-001`, `TERC-002` y `TOTAL-011`.
+- [x] **Spec 009 · ClaveProdServ** (`feat/rules-clave-prod-serv`, #35). `PROD-001` y `PROD-002`; `CFDI40163` sin datos en el catálogo.
+
+## Fase 11 · Publicación
+
+- [x] **README y notas** (`docs/v0.4`). Tabla de códigos del README, `docs/releases/v0.4.0.md` y este plan.
+- [ ] **Release v0.4.0**. Tag `v0.4.0` en `main`; después, la versión en desarrollo pasa a `0.5.0-SNAPSHOT`.
