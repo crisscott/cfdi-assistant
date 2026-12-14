@@ -46,6 +46,8 @@ public enum FindingCode {
   TOTAL_009("TOTAL-009", Severity.ERROR),
   /** A {@code Parte} with {@code ValorUnitario} zero. */
   TOTAL_010("TOTAL-010", Severity.ERROR),
+  /** A {@code Parte}'s Importe outside the Anexo 20 limits of Cantidad × ValorUnitario. */
+  TOTAL_011("TOTAL-011", Severity.ERROR),
   /** A traslado of the comprobante does not match the sum of the conceptos' traslados. */
   IMP_001("IMP-001", Severity.ERROR),
   /** A retención of the comprobante does not match the sum of the conceptos' retenciones. */
@@ -132,6 +134,20 @@ public enum FindingCode {
   EXT_007("EXT-007", Severity.ERROR),
   /** The comercio exterior complement with {@code Exportacion} 01 or 03. */
   EXT_008("EXT-008", Severity.ERROR),
+  /** NumeroPedimento whose year is after the year of Fecha. */
+  ADUANA_001("ADUANA-001", Severity.ERROR),
+  /** NumeroPedimento whose aduana is not in force in c_Aduana. */
+  ADUANA_002("ADUANA-002", Severity.ERROR),
+  /** NumeroPedimento whose patente is not in c_PatenteAduanal. */
+  ADUANA_003("ADUANA-003", Severity.ERROR),
+  /** NumeroPedimento with consecutive number zero. */
+  ADUANA_004("ADUANA-004", Severity.ERROR),
+  /** NumeroPedimento together with the comercio exterior complement. */
+  ADUANA_005("ADUANA-005", Severity.ERROR),
+  /** {@code RfcACuentaTerceros} equal to the RFC of the emisor or the receptor. */
+  TERC_001("TERC-001", Severity.ERROR),
+  /** Foreign third party (EXT990101NI1) with a régimen other than 616. */
+  TERC_002("TERC-002", Severity.ERROR),
   /** An ingreso to "PUBLICO EN GENERAL" (XAXX010101000) without the InformacionGlobal node. */
   GLOBAL_001("GLOBAL-001", Severity.ERROR),
   /** {@code Meses} does not match {@code Periodicidad}: 13–18 for bimonthly (05), else 01–12. */

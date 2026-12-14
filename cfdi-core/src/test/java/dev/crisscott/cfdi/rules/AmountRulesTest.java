@@ -41,7 +41,8 @@ class AmountRulesTest {
         "INGRESO_CON_RETENCION_VALIDO",
         "RECEPTOR_RFC_GENERICO_VALIDO",
         "GLOBAL_VALIDO",
-        "XSD_002_LEYENDAS_FISCALES"
+        "XSD_002_LEYENDAS_FISCALES",
+        "CONCEPTOS_DETALLE_VALIDO"
       })
   void correctAmountsHaveNoFindings(Fixture fixture) {
     assertThat(rules.check(comprobante(fixture.read()))).isEmpty();
@@ -91,6 +92,10 @@ class AmountRulesTest {
         Arguments.of(Fixture.TOTAL_009_VALOR_UNITARIO_CERO,
             finding(FindingCode.TOTAL_009,
                 "/cfdi:Comprobante/cfdi:Conceptos/cfdi:Concepto[3]/@ValorUnitario", null, "0.00")),
+        Arguments.of(Fixture.TOTAL_011_PARTE_IMPORTE,
+            finding(FindingCode.TOTAL_011,
+                "/cfdi:Comprobante/cfdi:Conceptos/cfdi:Concepto[1]/cfdi:Parte/@Importe",
+                "4.99 – 15.01", "20.00")),
         Arguments.of(Fixture.TOTAL_010_PARTE_VALOR_UNITARIO_CERO,
             finding(FindingCode.TOTAL_010,
                 "/cfdi:Comprobante/cfdi:Conceptos/cfdi:Concepto[1]/cfdi:Parte/@ValorUnitario",
@@ -131,6 +136,13 @@ class AmountRulesTest {
       comprobante.setAttribute("TipoDeComprobante", tipo);
       assertThat(codes(comprobante)).doesNotContain(FindingCode.TOTAL_009);
     }
+  }
+
+  @Test
+  void parteWithoutImporteIsNotChecked() {
+    Element comprobante = comprobante(Fixture.TOTAL_011_PARTE_IMPORTE.read());
+    ((Element) comprobante.getElementsByTagNameNS(CFDI, "Parte").item(0)).removeAttribute("Importe");
+    assertThat(codes(comprobante)).doesNotContain(FindingCode.TOTAL_011);
   }
 
   @Test

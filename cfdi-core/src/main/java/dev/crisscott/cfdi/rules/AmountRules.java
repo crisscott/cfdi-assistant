@@ -49,7 +49,12 @@ public final class AmountRules {
     List<Element> conceptos = conceptos(comprobante);
 
     findings.addAll(decimals(comprobante, currencyDecimals));
-    conceptos.forEach(concepto -> conceptoImporte(concepto).ifPresent(findings::add));
+    for (Element concepto : conceptos) {
+      importe(concepto, FindingCode.TOTAL_002).ifPresent(findings::add);
+      for (Element parte : CfdiElements.path(concepto, "Parte")) {
+        importe(parte, FindingCode.TOTAL_011).ifPresent(findings::add);
+      }
+    }
     conceptos.forEach(concepto -> findings.addAll(conceptoTaxes(concepto)));
 
     Optional<BigDecimal> subTotal = amount(comprobante, "SubTotal");
@@ -183,11 +188,14 @@ public final class AmountRules {
     return findings;
   }
 
-  /** TOTAL-002 with the Anexo 20 limits for Importe = Cantidad × ValorUnitario. */
-  private static Optional<Finding> conceptoImporte(Element concepto) {
-    Optional<BigDecimal> cantidad = amount(concepto, "Cantidad");
-    Optional<BigDecimal> valorUnitario = amount(concepto, "ValorUnitario");
-    Optional<BigDecimal> importe = amount(concepto, "Importe");
+  /**
+   * TOTAL-002 (concepto) and TOTAL-011 (parte) with the Anexo 20 limits for Importe = Cantidad ×
+   * ValorUnitario.
+   */
+  private static Optional<Finding> importe(Element element, FindingCode code) {
+    Optional<BigDecimal> cantidad = amount(element, "Cantidad");
+    Optional<BigDecimal> valorUnitario = amount(element, "ValorUnitario");
+    Optional<BigDecimal> importe = amount(element, "Importe");
     if (cantidad.isEmpty() || valorUnitario.isEmpty() || importe.isEmpty()) {
       return Optional.empty();
     }
@@ -206,8 +214,8 @@ public final class AmountRules {
       return Optional.empty();
     }
     return Optional.of(
-        Finding.at(FindingCode.TOTAL_002, NodePaths.attribute(concepto, "Importe"))
-            .withValues(range.toString(), concepto.getAttribute("Importe")));
+        Finding.at(code, NodePaths.attribute(element, "Importe"))
+            .withValues(range.toString(), element.getAttribute("Importe")));
   }
 
   /** IMP-005 and IMP-006: each Traslado and Retencion of the concepto within the Anexo 20 limits. */

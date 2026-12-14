@@ -7,6 +7,7 @@ import dev.crisscott.cfdi.report.Report;
 import dev.crisscott.cfdi.rules.AmountRules;
 import dev.crisscott.cfdi.rules.CatalogRules;
 import dev.crisscott.cfdi.rules.ComprobanteRules;
+import dev.crisscott.cfdi.rules.ConceptoRules;
 import dev.crisscott.cfdi.rules.ForeignRules;
 import dev.crisscott.cfdi.rules.GlobalRules;
 import dev.crisscott.cfdi.rules.TaxRules;
@@ -46,6 +47,7 @@ public final class CfdiValidator {
   private final TaxRules taxes = new TaxRules();
   private final ComprobanteRules comprobanteRules = new ComprobanteRules();
   private final ForeignRules foreign = new ForeignRules();
+  private final ConceptoRules conceptoRules = new ConceptoRules();
   private final CatalogRules catalogs = new CatalogRules();
   private final GlobalRules globals = new GlobalRules();
 
@@ -75,6 +77,7 @@ public final class CfdiValidator {
     findings.addAll(taxes.check(comprobante));
     findings.addAll(comprobanteRules.check(comprobante));
     findings.addAll(foreign.check(comprobante));
+    findings.addAll(conceptoRules.check(comprobante));
     findings.addAll(catalogs.check(comprobante));
     findings.addAll(globals.check(comprobante));
     return new Report(findings, DataExtractor.extract(comprobante));

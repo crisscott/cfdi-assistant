@@ -20,6 +20,9 @@ public enum Fixture {
   /** An ingreso to a foreign receptor resident in the USA, without comercio exterior. */
   EXTRANJERO_VALIDO("valid/extranjero.xml",
       () -> BrokenCfdis.withChanges(Cfdis.ingreso(), Fixture.foreignReceptor())),
+  /** First concepto with a foreign third party, a pedimento and a parte of 1 × 10.00. */
+  CONCEPTOS_DETALLE_VALIDO("valid/conceptos-detalle.xml",
+      () -> BrokenCfdis.withChanges(Fixture.detalle("EXT990101NI1", "616", Fixture.PEDIMENTO, "10.00"))),
   /** Comprobante global: daily periodicity, November 2026. */
   GLOBAL_VALIDO("valid/global.xml", () -> Fixture.global("01", "11", "2026")),
   TRASLADO_VALIDO("valid/traslado.xml",
@@ -103,6 +106,29 @@ public enum Fixture {
       () -> BrokenCfdis.withChanges(Cfdis.ingreso(), "Comprobante", "Exportacion", "02")),
   EXT_008_COMPLEMENTO_SIN_EXPORTACION("ext-008/complemento-sin-exportacion.xml",
       () -> BrokenCfdis.withChanges(BrokenCfdis.withComercioExterior(Cfdis.ingreso()))),
+  ADUANA_001_ANIO("aduana-001/anio.xml",
+      () -> BrokenCfdis.withChanges(
+          Fixture.detalle("EXT990101NI1", "616", "27  47  3173  7000123", "10.00"))),
+  ADUANA_002_ADUANA("aduana-002/aduana.xml",
+      () -> BrokenCfdis.withChanges(
+          Fixture.detalle("EXT990101NI1", "616", "26  99  3173  6000123", "10.00"))),
+  ADUANA_003_PATENTE("aduana-003/patente.xml",
+      () -> BrokenCfdis.withChanges(
+          Fixture.detalle("EXT990101NI1", "616", "26  47  9998  6000123", "10.00"))),
+  ADUANA_004_CONSECUTIVO("aduana-004/consecutivo.xml",
+      () -> BrokenCfdis.withChanges(
+          Fixture.detalle("EXT990101NI1", "616", "26  47  3173  6000000", "10.00"))),
+  ADUANA_005_COMERCIO_EXTERIOR("aduana-005/comercio-exterior.xml",
+      () -> BrokenCfdis.withChanges(
+          BrokenCfdis.withComercioExterior(
+              Fixture.detalle("EXT990101NI1", "616", Fixture.PEDIMENTO, "10.00")),
+          "Comprobante", "Exportacion", "02")),
+  TERC_001_RFC_EMISOR("terc-001/rfc-emisor.xml",
+      () -> BrokenCfdis.withChanges(Fixture.detalle(Cfdis.EMISOR_RFC, "601", Fixture.PEDIMENTO, "10.00"))),
+  TERC_002_REGIMEN("terc-002/regimen.xml",
+      () -> BrokenCfdis.withChanges(Fixture.detalle("EXT990101NI1", "601", Fixture.PEDIMENTO, "10.00"))),
+  TOTAL_011_PARTE_IMPORTE("total-011/parte-importe.xml",
+      () -> BrokenCfdis.withChanges(Fixture.detalle("EXT990101NI1", "616", Fixture.PEDIMENTO, "20.00"))),
   /** IVA of the comprobante 232.15 instead of 232.14 (totals adjusted to match). */
   IMP_001_TRASLADO(
       "imp-001/traslado.xml",
@@ -325,6 +351,32 @@ public enum Fixture {
     String[] all = java.util.Arrays.copyOf(base, base.length + extra.length);
     System.arraycopy(extra, 0, all, base.length, extra.length);
     return all;
+  }
+
+  /** Pedimento 2026, aduana 47, patente 3173, consecutivo 000123. */
+  public static final String PEDIMENTO = "26  47  3173  6000123";
+
+  /**
+   * An unsigned ingreso whose first concepto has an ACuentaTerceros, an InformacionAduanera and a
+   * Parte of 1 × 10.00 with the given Importe.
+   */
+  static org.w3c.dom.Document detalle(
+      String rfcTercero, String regimenTercero, String pedimento, String parteImporte) {
+    org.w3c.dom.Document document = Cfdis.ingreso();
+    BrokenCfdis.withChild(document, "Concepto", "ACuentaTerceros",
+        "RfcACuentaTerceros", rfcTercero,
+        "NombreACuentaTerceros", "TERCERO DE PRUEBA",
+        "RegimenFiscalACuentaTerceros", regimenTercero,
+        "DomicilioFiscalACuentaTerceros", Cfdis.EMISOR_CP);
+    BrokenCfdis.withChild(document, "Concepto", "InformacionAduanera",
+        "NumeroPedimento", pedimento);
+    BrokenCfdis.withChild(document, "Concepto", "Parte",
+        "ClaveProdServ", "84111506",
+        "Cantidad", "1",
+        "Descripcion", "Componente (dato de prueba)",
+        "ValorUnitario", "10.00",
+        "Importe", parteImporte);
+    return document;
   }
 
   /** Changes that turn the ingreso receptor into one with the generic RFC XAXX010101000. */
