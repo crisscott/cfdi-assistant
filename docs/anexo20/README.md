@@ -10,7 +10,7 @@ Coloca estos archivos en `docs/anexo20/original/`, sin renombrarlos. Todos viene
 
 ```bash
 mkdir -p docs/anexo20/original && cd docs/anexo20/original
-for f in Anexo20_2022.pdf Anexo_20_Guia_de_llenado_CFDI.pdf Guia_llenado_CFDI_global.pdf MatrizDeErrores_CFDI_v40_20260325.xls; do
+for f in Anexo20_2022.pdf Anexo_20_Guia_de_llenado_CFDI.pdf Guia_llenado_CFDI_global.pdf MatrizDeErrores_CFDI_v40_20260325.xls catCFDI_V_4_20261204.xls; do
   curl -fSLO "http://omawww.sat.gob.mx/tramitesyservicios/Paginas/documentos/$f"
 done
 shasum -a 256 *
@@ -22,6 +22,7 @@ shasum -a 256 *
 | `Anexo_20_Guia_de_llenado_CFDI.pdf` | Guía de llenado del CFDI 4.0 | `70e0c92df44b4f36975e4a0a5b1f0609f83c62deb029eda440fe4df6e2265a25` |
 | `Guia_llenado_CFDI_global.pdf` | Guía de llenado del CFDI global 4.0 | `9a85b87d1416f7e61e5726d8103b3b467092033de3b86b3c99fd009441f75042` |
 | `MatrizDeErrores_CFDI_v40_20260325.xls` | Matriz de errores del CFDI 4.0 (versión 2026-03-25) | `bdc350035c7ed720af5be15509e01d0bda7c12cec4ad9797b0c34f889c1140a7` |
+| `catCFDI_V_4_20261204.xls` | Catálogos del CFDI 4.0 (versión 2026-12-04), descargado el 2026-12-12 | `f3a5a8c2758890414ab71720957f433f5619c3029b3ba6907535916bda02bf76` |
 
 Si el SAT publica una versión nueva, actualiza la tabla en el mismo PR que ajuste las reglas afectadas.
 
