@@ -33,4 +33,4 @@ Pedimento válido: `26  47  3173  6000123` (2026, aduana 47, patente 3173, conse
 | `aduana-005/comercio-exterior.xml` | pedimento válido, `Exportacion` 02 y comercio exterior | `XSD-002`, `ADUANA-005` |
 | `terc-001/rfc-emisor.xml` | tercero con el RFC del emisor | `TERC-001` |
 | `terc-002/regimen.xml` | tercero `EXT990101NI1` con régimen 601 | `TERC-002` |
-| `total-011/parte-importe.xml` | parte 1 × 10.00 con `Importe` 12.00 | `TOTAL-011` |
+| `total-011/parte-importe.xml` | parte 1 × 10.00 con `Importe` 20.00 (rango 4.99 – 15.01 por la `Cantidad` entera) | `TOTAL-011` |

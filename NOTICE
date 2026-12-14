@@ -56,3 +56,7 @@ sheet and c_ObjetoImp are quoted in docs/anexo20/fragmentos/.
 The NumRegIdTrib patterns for CAN and USA in ForeignRules.java come from the
 "Formato de Registro de Identidad Tributaria" column of the c_Pais sheet of the
 same catCFDI_V_4_20261204.xls workbook, quoted in docs/anexo20/fragmentos/.
+
+The c_Aduana keys in Catalogs.java and the c_PatenteAduanal keys in
+cfdi-core/src/main/resources/dev/crisscott/cfdi/rules/c_PatenteAduanal.txt come
+from the sheets of the same names of catCFDI_V_4_20261204.xls.

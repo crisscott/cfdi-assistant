@@ -8,10 +8,10 @@ La tabla se generó desde el `.xls` original (leído con `xlrd`); la descripció
 
 | Estado | Códigos | Qué significa |
 |---|---|---|
-| Cubierto | 69 | Una regla del proyecto lo revisa (código del proyecto entre paréntesis) |
+| Cubierto | 76 | Una regla del proyecto lo revisa (código del proyecto entre paréntesis) |
 | XSD | 28 | Lo revisa el esquema (`XSD-001`): catálogos de `catCFDI.xsd`, patrones y atributos requeridos |
 | Parcial | 1 | Una regla lo cubre solo en parte |
-| Candidato | 10 | Se puede validar sin red; candidato para versiones futuras |
+| Candidato | 3 | Se puede validar sin red; candidato para versiones futuras |
 | Fuera de alcance | 20 | Necesita servicios o listas del SAT (RFC inscritos, LCO, claves de confirmación) |
 | No aplica | 1 | Error no clasificado |
 
@@ -19,7 +19,9 @@ Los impuestos por concepto (`ObjetoImp`, `TipoFactor` y `TasaOCuota`) quedaron c
 
 El receptor extranjero y `Exportacion` contra el complemento de comercio exterior quedaron en la spec 007 (`EXT-001` a `EXT-008`). La retención de ISR de `CFDI140224` y `CFDI140225` depende de la marca de retención de la lista de RFC del SAT, así que pasó a "Fuera de alcance".
 
-Los 10 candidatos restantes: `Importe` de las partes, información aduanera y pedimentos, `ACuentaTerceros` y las reglas por `ClaveProdServ`.
+Los terceros, el `Importe` de las partes y los pedimentos quedaron en la spec 008 (`TERC-001`, `TERC-002`, `TOTAL-011` y `ADUANA-001` a `ADUANA-005`).
+
+Los 3 candidatos restantes son las reglas por `ClaveProdServ`.
 
 ## Tabla completa
 
@@ -112,19 +114,19 @@ Los 10 candidatos restantes: `Importe` de las partes, información aduanera y pe
 | `CFDI40185` | Conceptos/Concepto:Impuestos:Retenciones/Retencion | TasaOCuota | El valor del campo TasaOCuota que corresponde a Retención, no contiene un valor del catálogo c_TasaOcuota o se encuentra fuera de rango. | Cubierto: IMP-016 |
 | `CFDI40186` | Conceptos/Concepto:Impuestos:Retenciones/Retencion | Importe | El valor del campo Importe que corresponde a Retención no se encuentra entre el limite inferior y superior permitido. | Cubierto: IMP-006 |
 | `CFDI40187` | Conceptos/Concepto:ACuentaTerceros | RfcACuentaTerceros | El valor registrado en el campo RfcACuentaTerceros, no se encuentra en la lista l_LCO. | Fuera de alcance: requiere servicios o listas del SAT |
-| `CFDI40188` | Conceptos/Concepto:ACuentaTerceros | RfcACuentaTerceros | El valor del campo RfcACuentaTerceros, debe ser diferente de los valores de los campos Rfc del Emisor y Receptor. | Candidato |
+| `CFDI40188` | Conceptos/Concepto:ACuentaTerceros | RfcACuentaTerceros | El valor del campo RfcACuentaTerceros, debe ser diferente de los valores de los campos Rfc del Emisor y Receptor. | Cubierto: TERC-001 |
 | `CFDI40189` | Conceptos/Concepto:ACuentaTerceros | NombreACuentaTerceros | El valor registrado debe encontrarse en la lista de RFC inscritos no cancelados en el SAT, en otro caso debe contener la descripción “EXPEDICIÓN DE CFDI POR RESIDENTES EN MÉXICO QUE PRESTAN SERVICIOS DE INTERMEDIACIÓN ENTRE TERCEROS A OFERENTES DE BIENES Y SERVICIOS RESIDENTES EN EL EXTRANJERO”. | Fuera de alcance: requiere servicios o listas del SAT |
 | `CFDI40190` | Conceptos/Concepto:ACuentaTerceros | NombreACuentaTerceros | El campo NombreACuentaTerceros, debe pertenecer al nombre asociado al RFC registrado en el campo Rfc del tercero. | Fuera de alcance: requiere servicios o listas del SAT |
 | `CFDI40191` | Conceptos/Concepto:ACuentaTerceros | RegimenFiscalACuentaTerceros | El campo RegimenFiscalACuentaTerceros, no contiene un valor del catálogo c_RegimenFiscal. | XSD (catálogo o patrón) |
 | `CFDI40192` | Conceptos/Concepto:ACuentaTerceros | DomicilioFiscalACuentaTerceros | El valor registrado en el atributo DomicilioFiscalACuentaTerceros, debe encontrarse en la lista de RFC inscritos no cancelados en el SAT. | Fuera de alcance: requiere servicios o listas del SAT |
 | `CFDI40193` | Conceptos/Concepto:ACuentaTerceros | DomicilioFiscalACuentaTerceros | El valor registrado en el atributo DomicilioFiscalACuentaTerceros, debe pertenecer al nombre asociado al RFC registrado en el campo Rfc del tercero, o debe ser igual al valor del atributo "LugarExpedicion". | Fuera de alcance: requiere servicios o listas del SAT |
-| `CFDI40194` | Conceptos/Concepto:InformacionAduanera | NumeroPedimento | El número de pedimento es inválido. | Candidato |
-| `CFDI40195` | Conceptos/Concepto:InformacionAduanera | NumeroPedimento | El NumeroPedimento no debe existir si se incluye el complemento de comercio exterior. | Candidato |
+| `CFDI40194` | Conceptos/Concepto:InformacionAduanera | NumeroPedimento | El número de pedimento es inválido. | Cubierto: ADUANA-001 a ADUANA-004 |
+| `CFDI40195` | Conceptos/Concepto:InformacionAduanera | NumeroPedimento | El NumeroPedimento no debe existir si se incluye el complemento de comercio exterior. | Cubierto: ADUANA-005 |
 | `CFDI40196` | Conceptos/Concepto:Parte | ClaveProdServ | El campo ClaveProdServ, no contiene un valor del catálogo c_ClaveProdServ. | XSD (catálogo o patrón) |
 | `CFDI40197` | Conceptos/Concepto:Parte | ValorUnitario | El valor del campo ValorUnitario debe ser mayor que cero (0). | Cubierto: TOTAL-010 |
-| `CFDI40198` | Conceptos/Concepto:Parte | Importe | El valor del campo Importe no se encuentra entre el limite inferior y superior permitido. | Candidato |
-| `CFDI40199` | Conceptos/Concepto:Parte:InformacionAduanera | NumeroPedimento | El número de pedimento es inválido. | Candidato |
-| `CFDI40200` | Conceptos/Concepto:Parte:InformacionAduanera | NumeroPedimento | El NumeroPedimento no debe existir si se incluye el complemento de comercio exterior. | Candidato |
+| `CFDI40198` | Conceptos/Concepto:Parte | Importe | El valor del campo Importe no se encuentra entre el limite inferior y superior permitido. | Cubierto: TOTAL-011 |
+| `CFDI40199` | Conceptos/Concepto:Parte:InformacionAduanera | NumeroPedimento | El número de pedimento es inválido. | Cubierto: ADUANA-001 a ADUANA-004 |
+| `CFDI40200` | Conceptos/Concepto:Parte:InformacionAduanera | NumeroPedimento | El NumeroPedimento no debe existir si se incluye el complemento de comercio exterior. | Cubierto: ADUANA-005 |
 | `CFDI40201` | Impuestos | Impuestos | Cuando el TipoDeComprobante sea T o P, el elemento Impuestos no debe existir. | Cubierto: TIPO-005 |
 | `CFDI40202` | Impuestos | TotalImpuestosRetenidos | El valor del campo TotalImpuestosRetenidos debe tener hasta la cantidad de decimales que soporte la moneda. | Cubierto: TOTAL-005 |
 | `CFDI40203` | Impuestos | TotalImpuestosRetenidos | El valor del campo TotalImpuestosRetenidos debe ser igual a la suma de los importes registrados en el elemento hijo Retencion. | Cubierto: IMP-004 |
@@ -147,7 +149,7 @@ Los 10 candidatos restantes: `Importe` de las partes, información aduanera y pe
 | `CFDI40220` | Impuestos:Traslados/Traslado | Importe | El valor del campo Importe correspondiente a Traslado debe tener hasta la cantidad de decimales que soporte la moneda. | Cubierto: TOTAL-005 |
 | `CFDI40221` | Impuestos:Traslados/Traslado | Importe | El campo Importe correspondiente a Traslado no es igual al redondeo de la suma de los importes de los impuestos trasladados registrados en los conceptos donde el impuesto del concepto sea igual al campo impuesto de este elemento y la TasaOCuota del concepto sea igual al campo TasaOCuota de este elemento. | Cubierto: IMP-001 |
 | `CFDI40222` | Comprobante | Exportacion | El complemento de Comercio Exterior no debe existir cuando el campo Exportacion contenga un valor igual a "01" o “03” del catálogo de CFDI c_Exportacion. | Cubierto: EXT-008 |
-| `CFDI140223` | Conceptos/Concepto:ACuentaTerceros | RegimenFiscalACuentaTerceros | El valor registrado en el atributo RegimenFiscalACuentaTerceros es distinto a “616”. | Candidato |
+| `CFDI140223` | Conceptos/Concepto:ACuentaTerceros | RegimenFiscalACuentaTerceros | El valor registrado en el atributo RegimenFiscalACuentaTerceros es distinto a “616”. | Cubierto: TERC-002 |
 | `CFDI140224` | Conceptos/Concepto:Impuestos:Retenciones/Retencion | Impuesto | El valor 001 (ISR) en el atributo "Impuesto" del nodo hijo “Retencion” del elemento “Retenciones” a nivel Concepto no debe existir. | Fuera de alcance: marca de retención de la lista de RFC |
 | `CFDI140225` | Conceptos/Concepto:Impuestos:Retenciones/Retencion | Impuesto | Debe existir el valor 001 (ISR) y en el atributo “TasaOCuota” se debe registrar el valor 0.0125 en el atributo “Impuesto” del nodo hijo “Retencion” del elemento “Retenciones” a nivel Concepto. | Fuera de alcance: marca de retención de la lista de RFC |
 | `CFDI140226` | Conceptos/Concepto | ObjetoImp | Cuando en el campo ObjetoImp se registre el valor "06" o "08", los valores "002" (IVA) y/o "003" (IEPS) en el campo "Impuesto" de los nodo hijos “Retencion” y/o "Traslado" del elemento “Retenciones” y/o "Traslados" a nivel Concepto no deben existir. | Cubierto: IMP-010 |

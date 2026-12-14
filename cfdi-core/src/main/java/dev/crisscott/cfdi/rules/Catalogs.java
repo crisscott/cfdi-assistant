@@ -1,16 +1,25 @@
 package dev.crisscott.cfdi.rules;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.UncheckedIOException;
 import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * Small SAT catalogs the CFDI 4.0 rules need, copied from {@code catCFDI_V_4_24082022.xls}
  * (sheets {@code c_RegimenFiscal} and {@code c_UsoCFDI}) and {@code catCFDI_V_4_20261204.xls}
- * (sheet {@code c_TasaOCuota}). Membership itself is checked by the schema ({@code
- * catCFDI.xsd}) where it can; these tables add what the schema cannot express.
+ * (sheets {@code c_TasaOCuota}, {@code c_Aduana} and {@code c_PatenteAduanal}). Membership
+ * itself is checked by the schema ({@code catCFDI.xsd}) where it can; these tables add what the
+ * schema cannot express.
  */
 final class Catalogs {
 
@@ -160,6 +169,41 @@ final class Catalogs {
     return new TasaOCuota(
         true, new BigDecimal(min), new BigDecimal(max), impuesto, factor, traslado, retencion,
         from, null);
+  }
+
+  /** Keys of c_Aduana in force since 2022-01-01; none has an end date. */
+  private static final Set<String> ADUANAS =
+      Set.of(
+          "01", "02", "05", "06", "07", "08", "11", "12", "14", "16", "17", "18", "19", "20",
+          "22", "23", "24", "25", "26", "27", "28", "30", "31", "33", "34", "37", "38", "39",
+          "40", "42", "43", "44", "46", "47", "48", "50", "51", "52", "53", "64", "65", "67",
+          "73", "75", "80", "81", "82", "83", "84");
+
+  /** Aduana 85 is in force from 2023-01-13. */
+  private static final LocalDate ADUANA_85_FROM = LocalDate.of(2023, 1, 13);
+
+  /** {@code true} if {@code aduana} is a c_Aduana key in force on {@code fecha} (null: any). */
+  static boolean aduanaInForce(String aduana, LocalDate fecha) {
+    if (ADUANAS.contains(aduana)) {
+      return true;
+    }
+    return "85".equals(aduana) && (fecha == null || !fecha.isBefore(ADUANA_85_FROM));
+  }
+
+  /** The 3 423 keys of c_PatenteAduanal; the sheet has no end dates. */
+  static final Set<String> PATENTES_ADUANALES = lines("c_PatenteAduanal.txt");
+
+  private static Set<String> lines(String resource) {
+    InputStream stream =
+        Optional.ofNullable(Catalogs.class.getResourceAsStream(resource))
+            .orElseThrow(() -> new IllegalStateException("Missing catalog " + resource));
+    try (BufferedReader reader =
+        new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8))) {
+      return reader.lines().map(String::strip).filter(line -> !line.isEmpty())
+          .collect(Collectors.toUnmodifiableSet());
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
   }
 
   private Catalogs() {}
