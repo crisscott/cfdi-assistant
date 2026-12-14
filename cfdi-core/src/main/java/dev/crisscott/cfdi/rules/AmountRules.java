@@ -71,7 +71,10 @@ public final class AmountRules {
     return findings;
   }
 
-  /** TOTAL-005: SubTotal, Descuento, Total and tax totals within the currency decimals. */
+  /**
+   * TOTAL-005: SubTotal, Descuento, Total, the tax totals and the comprobante's traslados (Base,
+   * Importe) and retenciones (Importe) within the currency decimals.
+   */
   private static List<Finding> decimals(Element comprobante, OptionalInt currencyDecimals) {
     if (currencyDecimals.isEmpty()) {
       return List.of();
@@ -91,6 +94,20 @@ public final class AmountRules {
         }
       }
     }
+    impuestos(comprobante).ifPresent(node -> {
+      List<Element> taxes = new ArrayList<>(CfdiElements.path(node, "Traslados", "Traslado"));
+      taxes.addAll(CfdiElements.path(node, "Retenciones", "Retencion"));
+      for (Element tax : taxes) {
+        for (String name : List.of("Base", "Importe")) {
+          Optional<BigDecimal> value = amount(tax, name);
+          if (value.isPresent() && value.get().scale() > allowed) {
+            findings.add(
+                Finding.at(FindingCode.TOTAL_005, NodePaths.attribute(tax, name))
+                    .withValues(String.valueOf(allowed), tax.getAttribute(name)));
+          }
+        }
+      }
+    });
     return findings;
   }
 

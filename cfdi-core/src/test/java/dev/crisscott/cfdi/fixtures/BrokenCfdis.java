@@ -132,6 +132,14 @@ final class BrokenCfdis {
     return CfdiXml.sign(document, TestCsd.EKU9003173C9);
   }
 
+  /** Copies the last {@code cfdi:<name>} right after itself, unsigned. */
+  static Document duplicate(Document document, String name) {
+    var all = document.getElementsByTagNameNS(CfdiXml.CFDI_NS, name);
+    Element last = (Element) all.item(all.getLength() - 1);
+    last.getParentNode().insertBefore(last.cloneNode(true), last.getNextSibling());
+    return document;
+  }
+
   /**
    * Removes the first {@code cfdi:<name>} of each name. The result is unsigned, so it can be
    * changed further.

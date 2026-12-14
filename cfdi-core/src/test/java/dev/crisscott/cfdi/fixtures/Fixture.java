@@ -153,6 +153,33 @@ public enum Fixture {
           "Comprobante/Retencion", "Importe", "400.00",
           "Comprobante/Impuestos", "TotalImpuestosRetenidos", "400.00",
           "Comprobante", "Total", "1283.04")),
+  IMP_018_SIN_TOTAL_RETENIDOS("imp-018/sin-total-retenidos.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingresoConRetencion(),
+          "Comprobante/Impuestos", "TotalImpuestosRetenidos", null)),
+  IMP_019_SIN_TOTAL_TRASLADADOS("imp-019/sin-total-trasladados.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(),
+          "Comprobante/Impuestos", "TotalImpuestosTrasladados", null)),
+  /** The comprobante's ISR retención twice; the totals count both. */
+  IMP_020_RETENCION_REPETIDA(
+      "imp-020/retencion-repetida.xml",
+      () -> BrokenCfdis.withChanges(
+          BrokenCfdis.duplicate(Cfdis.ingresoConRetencion(), "Retencion"),
+          "Comprobante/Impuestos", "TotalImpuestosRetenidos", "200.00",
+          "Comprobante", "Total", "1483.04")),
+  /** The comprobante's IVA 16% traslado twice; the totals count both. */
+  IMP_021_TRASLADO_REPETIDO(
+      "imp-021/traslado-repetido.xml",
+      () -> BrokenCfdis.withChanges(
+          BrokenCfdis.duplicate(Cfdis.ingreso(), "Traslado"),
+          "Comprobante/Impuestos", "TotalImpuestosTrasladados", "464.28",
+          "Comprobante", "Total", "1915.18")),
+  TOTAL_005_TRASLADO_DECIMALES("total-005/traslado-decimales.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(),
+          "Comprobante/Traslado", "Base", "1450.900",
+          "Comprobante/Traslado", "Importe", "232.140")),
+  TOTAL_005_RETENCION_DECIMALES("total-005/retencion-decimales.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingresoConRetencion(),
+          "Comprobante/Retencion", "Importe", "100.000")),
   /**
    * An egreso whose only traslado is at 15% in the concepto and the comprobante: the comprobante
    * cannot differ from its conceptos without IMP-001, so this also gives IMP-015.

@@ -8,10 +8,10 @@ La tabla se generó desde el `.xls` original (leído con `xlrd`); la descripció
 
 | Estado | Códigos | Qué significa |
 |---|---|---|
-| Cubierto | 39 | Una regla del proyecto lo revisa (código del proyecto entre paréntesis) |
+| Cubierto | 47 | Una regla del proyecto lo revisa (código del proyecto entre paréntesis) |
 | XSD | 28 | Lo revisa el esquema (`XSD-001`): catálogos de `catCFDI.xsd`, patrones y atributos requeridos |
 | Parcial | 1 | Una regla lo cubre solo en parte |
-| Candidato | 42 | Se puede validar sin red; candidato para versiones futuras |
+| Candidato | 34 | Se puede validar sin red; candidato para versiones futuras |
 | Fuera de alcance | 18 | Necesita servicios o listas del SAT (RFC inscritos, LCO, claves de confirmación) |
 | No aplica | 1 | Error no clasificado |
 
@@ -19,11 +19,9 @@ Los candidatos que quedan más directos, porque solo cruzan atributos del mismo 
 
 - reglas por tipo de comprobante T, P y N (`CFDI40103`, `40109`, `40111`, `40125`, `40201`);
 - `TipoCambio` contra `Moneda` (`40114`–`40116`);
-- descuentos (`40110`, `40168`, `40169`) y `ValorUnitario` mayor que cero (`40166`, `40197`);
-- unicidad y totales requeridos de los impuestos del comprobante (`40206`, `40208`, `40209`, `40212`, `40218`);
-- decimales de los impuestos del comprobante (`40210`, `40214`, `40220`).
+- descuentos (`40110`, `40168`, `40169`) y `ValorUnitario` mayor que cero (`40166`, `40197`).
 
-Los impuestos por concepto (`ObjetoImp`, `TipoFactor` y `TasaOCuota`) quedaron cubiertos en la spec 003 (`IMP-007` a `IMP-017`).
+Los impuestos por concepto (`ObjetoImp`, `TipoFactor` y `TasaOCuota`) quedaron cubiertos en la spec 003 (`IMP-007` a `IMP-017`) y los del comprobante (unicidad, totales requeridos y decimales) en la spec 004 (`IMP-018` a `IMP-021` y `TOTAL-005`).
 
 ## Tabla completa
 
@@ -134,21 +132,21 @@ Los impuestos por concepto (`ObjetoImp`, `TipoFactor` y `TasaOCuota`) quedaron c
 | `CFDI40203` | Impuestos | TotalImpuestosRetenidos | El valor del campo TotalImpuestosRetenidos debe ser igual a la suma de los importes registrados en el elemento hijo Retencion. | Cubierto: IMP-004 |
 | `CFDI40204` | Impuestos | TotalImpuestosTrasladados | El valor del campo TotalImpuestosTrasladados debe tener hasta la cantidad de decimales que soporte la moneda. | Cubierto: TOTAL-005 |
 | `CFDI40205` | Impuestos | TotalImpuestosTrasladados | El valor del campo TotalImpuestosTrasladados no es igual a la suma de los importes registrados en el elemento hijo Traslado. | Cubierto: IMP-003 |
-| `CFDI40206` | Impuestos:Retenciones | Retenciones | Debe existir el campo TotalImpuestosRetenidos. | Candidato |
+| `CFDI40206` | Impuestos:Retenciones | Retenciones | Debe existir el campo TotalImpuestosRetenidos. | Cubierto: IMP-018 |
 | `CFDI40207` | Impuestos:Retenciones/Retencion | Impuesto | El campo Impuesto no contiene un valor del catálogo c_Impuesto. | XSD (catálogo o patrón) |
-| `CFDI40208` | Impuestos:Retenciones/Retencion | Impuesto | Debe haber sólo un registro por cada tipo de impuesto retenido. | Candidato |
-| `CFDI40209` | Impuestos:Retenciones/Retencion | Importe | Debe existir el campo TotalImpuestosRetenidos. | Candidato |
-| `CFDI40210` | Impuestos:Retenciones/Retencion | Importe | El valor del campo Importe correspondiente a Retención debe tener hasta la cantidad de decimales que soporte la moneda. | Candidato |
+| `CFDI40208` | Impuestos:Retenciones/Retencion | Impuesto | Debe haber sólo un registro por cada tipo de impuesto retenido. | Cubierto: IMP-020 |
+| `CFDI40209` | Impuestos:Retenciones/Retencion | Importe | Debe existir el campo TotalImpuestosRetenidos. | Cubierto: IMP-018 |
+| `CFDI40210` | Impuestos:Retenciones/Retencion | Importe | El valor del campo Importe correspondiente a Retención debe tener hasta la cantidad de decimales que soporte la moneda. | Cubierto: TOTAL-005 |
 | `CFDI40211` | Impuestos:Retenciones/Retencion | Importe | El campo Importe correspondiente a Retención no es igual al redondeo de la suma de los importes de los impuestos retenidos registrados en los conceptos donde el impuesto sea igual al campo impuesto de este elemento. | Cubierto: IMP-002 |
-| `CFDI40212` | Impuestos:Traslados | Traslados | Debe existir el campo TotalImpuestosTrasladados. | Candidato |
+| `CFDI40212` | Impuestos:Traslados | Traslados | Debe existir el campo TotalImpuestosTrasladados. | Cubierto: IMP-019 |
 | `CFDI40213` | Impuestos:Traslados/Traslado | Traslado | Deben exitir los campos Base, Impuesto y TipoFactor | XSD (catálogo o patrón) |
-| `CFDI40214` | Impuestos:Traslados/Traslado | Base | El valor del campo Importe correspondiente a Traslado debe tener hasta la cantidad de decimales que soporte la moneda. | Candidato |
+| `CFDI40214` | Impuestos:Traslados/Traslado | Base | El valor del campo Importe correspondiente a Traslado debe tener hasta la cantidad de decimales que soporte la moneda. | Cubierto: TOTAL-005 |
 | `CFDI40215` | Impuestos:Traslados/Traslado | Base | El campo Importe correspondiente a Traslado no es igual al redondeo de la suma de los importes de las bases trasladados registrados en los conceptos donde el impuesto del concepto sea igual al campo impuesto de este elemento y la TasaOCuota del concepto sea igual al campo TasaOCuota de este elemento. | Cubierto: IMP-001 |
 | `CFDI40216` | Impuestos:Traslados/Traslado | Base | El importe del campo Base correspondiente a Traslado no es igual al redondeo de la suma de los importes de las bases trasladados registrados en los conceptos. | Cubierto: IMP-001 |
 | `CFDI40217` | Impuestos:Traslados/Traslado | Impuesto | El campo Impuesto no contiene un valor del catálogo c_Impuesto. | XSD (catálogo o patrón) |
-| `CFDI40218` | Impuestos:Traslados/Traslado | Impuesto | Debe haber sólo un registro con la misma combinación de impuesto, factor y tasa por cada traslado. | Candidato |
+| `CFDI40218` | Impuestos:Traslados/Traslado | Impuesto | Debe haber sólo un registro con la misma combinación de impuesto, factor y tasa por cada traslado. | Cubierto: IMP-021 |
 | `CFDI40219` | Impuestos:Traslados/Traslado | TasaOCuota | El valor seleccionado debe corresponder a un valor del catalogo donde la columna impuesto corresponda con el campo impuesto y la columna factor corresponda con el campo TipoFactor. | Cubierto: IMP-017 |
-| `CFDI40220` | Impuestos:Traslados/Traslado | Importe | El valor del campo Importe correspondiente a Traslado debe tener hasta la cantidad de decimales que soporte la moneda. | Candidato |
+| `CFDI40220` | Impuestos:Traslados/Traslado | Importe | El valor del campo Importe correspondiente a Traslado debe tener hasta la cantidad de decimales que soporte la moneda. | Cubierto: TOTAL-005 |
 | `CFDI40221` | Impuestos:Traslados/Traslado | Importe | El campo Importe correspondiente a Traslado no es igual al redondeo de la suma de los importes de los impuestos trasladados registrados en los conceptos donde el impuesto del concepto sea igual al campo impuesto de este elemento y la TasaOCuota del concepto sea igual al campo TasaOCuota de este elemento. | Cubierto: IMP-001 |
 | `CFDI40222` | Comprobante | Exportacion | El complemento de Comercio Exterior no debe existir cuando el campo Exportacion contenga un valor igual a "01" o “03” del catálogo de CFDI c_Exportacion. | Candidato |
 | `CFDI140223` | Conceptos/Concepto:ACuentaTerceros | RegimenFiscalACuentaTerceros | El valor registrado en el atributo RegimenFiscalACuentaTerceros es distinto a “616”. | Candidato |
