@@ -9,6 +9,7 @@ import org.w3c.dom.Element;
 final class BrokenCfdis {
 
   private static final String LEYENDAS_NS = "http://www.sat.gob.mx/leyendasFiscales";
+  private static final String CCE20_NS = "http://www.sat.gob.mx/ComercioExterior20";
 
   private BrokenCfdis() {}
 
@@ -141,6 +142,18 @@ final class BrokenCfdis {
   /** Appends a {@code cfdi:<name>} to the first {@code cfdi:<parent>}, unsigned. */
   static Document withChild(Document document, String parent, String name, String... attributes) {
     child(Cfdis.element(document, parent, 0), name, attributes);
+    return document;
+  }
+
+  /**
+   * Adds a minimal comercio exterior 2.0 complement, unsigned. Its content is not validated
+   * (XSD-002); the rules only look at whether it exists.
+   */
+  static Document withComercioExterior(Document document) {
+    Element complemento = child(document.getDocumentElement(), "Complemento");
+    Element cce = document.createElementNS(CCE20_NS, "cce20:ComercioExterior");
+    cce.setAttribute("Version", "2.0");
+    complemento.appendChild(cce);
     return document;
   }
 

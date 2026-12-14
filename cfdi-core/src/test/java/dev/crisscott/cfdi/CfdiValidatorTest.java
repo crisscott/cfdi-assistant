@@ -35,6 +35,7 @@ class CfdiValidatorTest {
             Fixture.EGRESO_VALIDO,
             Fixture.INGRESO_CON_RETENCION_VALIDO,
             Fixture.TRASLADO_VALIDO,
+            Fixture.EXTRANJERO_VALIDO,
             Fixture.RECEPTOR_RFC_GENERICO_VALIDO,
             Fixture.GLOBAL_VALIDO)) {
       EXPECTED.put(valid, List.of());
@@ -89,6 +90,17 @@ class CfdiValidatorTest {
         Fixture.TOTAL_005_TRASLADO_DECIMALES, List.of(FindingCode.TOTAL_005, FindingCode.TOTAL_005));
     EXPECTED.put(Fixture.TOTAL_005_RETENCION_DECIMALES, List.of(FindingCode.TOTAL_005));
     EXPECTED.put(Fixture.TIPO_001_FORMA_PAGO, List.of(FindingCode.TIPO_001));
+    EXPECTED.put(Fixture.EXT_001_RESIDENCIA_NACIONAL, List.of(FindingCode.EXT_001));
+    EXPECTED.put(Fixture.EXT_002_RESIDENCIA_MEX, List.of(FindingCode.EXT_002));
+    EXPECTED.put(Fixture.EXT_003_SIN_RESIDENCIA, List.of(FindingCode.EXT_003));
+    EXPECTED.put(Fixture.EXT_004_NUM_REG_NACIONAL, List.of(FindingCode.EXT_004));
+    EXPECTED.put(
+        Fixture.EXT_005_SIN_NUM_REG, List.of(FindingCode.XSD_002, FindingCode.EXT_005));
+    EXPECTED.put(Fixture.EXT_006_NUM_REG_PATRON, List.of(FindingCode.EXT_006));
+    EXPECTED.put(Fixture.EXT_007_EXPORTACION_SIN_COMPLEMENTO, List.of(FindingCode.EXT_007));
+    EXPECTED.put(
+        Fixture.EXT_008_COMPLEMENTO_SIN_EXPORTACION,
+        List.of(FindingCode.XSD_002, FindingCode.EXT_008));
     EXPECTED.put(Fixture.TIPO_002_METODO_PAGO, List.of(FindingCode.TIPO_002));
     EXPECTED.put(Fixture.TIPO_003_SUBTOTAL, List.of(FindingCode.TIPO_003));
     EXPECTED.put(Fixture.TIPO_004_DESCUENTO, List.of(FindingCode.TIPO_004));

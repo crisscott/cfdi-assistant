@@ -34,7 +34,8 @@ class ComprobanteRulesTest {
         "INGRESO_CON_RETENCION_VALIDO",
         "RECEPTOR_RFC_GENERICO_VALIDO",
         "GLOBAL_VALIDO",
-        "TRASLADO_VALIDO"
+        "TRASLADO_VALIDO",
+        "EXTRANJERO_VALIDO"
       })
   void validFixturesHaveNoFindings(Fixture fixture) {
     assertThat(rules.check(comprobante(fixture.read()))).isEmpty();

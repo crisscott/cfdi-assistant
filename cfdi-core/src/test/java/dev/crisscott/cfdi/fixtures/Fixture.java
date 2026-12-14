@@ -17,6 +17,9 @@ public enum Fixture {
   RECEPTOR_RFC_GENERICO_VALIDO(
       "valid/receptor-rfc-generico.xml",
       () -> BrokenCfdis.withChanges(Cfdis.ingreso(), Fixture.genericReceptor("42501"))),
+  /** An ingreso to a foreign receptor resident in the USA, without comercio exterior. */
+  EXTRANJERO_VALIDO("valid/extranjero.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), Fixture.foreignReceptor())),
   /** Comprobante global: daily periodicity, November 2026. */
   GLOBAL_VALIDO("valid/global.xml", () -> Fixture.global("01", "11", "2026")),
   TRASLADO_VALIDO("valid/traslado.xml",
@@ -79,6 +82,27 @@ public enum Fixture {
           "ClaveProdServ", "84111506", "Cantidad", "1",
           "Descripcion", "Componente sin costo (dato de prueba)",
           "ValorUnitario", "0.00", "Importe", "0.00"))),
+  EXT_001_RESIDENCIA_NACIONAL("ext-001/residencia-nacional.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), "Receptor", "ResidenciaFiscal", "USA")),
+  EXT_002_RESIDENCIA_MEX("ext-002/residencia-mex.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), Fixture.foreignReceptor(
+          "Receptor", "ResidenciaFiscal", "MEX", "Receptor", "NumRegIdTrib", null))),
+  EXT_003_SIN_RESIDENCIA("ext-003/sin-residencia.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(),
+          Fixture.foreignReceptor("Receptor", "ResidenciaFiscal", null))),
+  EXT_004_NUM_REG_NACIONAL("ext-004/num-reg-nacional.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), "Receptor", "NumRegIdTrib", "123456789")),
+  EXT_005_SIN_NUM_REG("ext-005/sin-num-reg.xml",
+      () -> BrokenCfdis.withChanges(BrokenCfdis.withComercioExterior(Cfdis.ingreso()),
+          Fixture.foreignReceptor(
+              "Receptor", "NumRegIdTrib", null, "Comprobante", "Exportacion", "02"))),
+  EXT_006_NUM_REG_PATRON("ext-006/num-reg-patron.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(),
+          Fixture.foreignReceptor("Receptor", "NumRegIdTrib", "12345"))),
+  EXT_007_EXPORTACION_SIN_COMPLEMENTO("ext-007/exportacion-sin-complemento.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), "Comprobante", "Exportacion", "02")),
+  EXT_008_COMPLEMENTO_SIN_EXPORTACION("ext-008/complemento-sin-exportacion.xml",
+      () -> BrokenCfdis.withChanges(BrokenCfdis.withComercioExterior(Cfdis.ingreso()))),
   /** IVA of the comprobante 232.15 instead of 232.14 (totals adjusted to match). */
   IMP_001_TRASLADO(
       "imp-001/traslado.xml",
@@ -283,6 +307,25 @@ public enum Fixture {
 
   /** Folder of the fixtures, relative to the classpath and to {@code src/test/resources}. */
   public static final String ROOT = "dev/crisscott/cfdi/fixtures/cfdi/";
+
+  /**
+   * Changes for a foreign receptor (XEXX010101000) resident in the USA, followed by {@code
+   * extra} changes.
+   */
+  static String[] foreignReceptor(String... extra) {
+    String[] base = {
+      "Receptor", "Rfc", "XEXX010101000",
+      "Receptor", "Nombre", "CLIENTE EXTRANJERO DE PRUEBA",
+      "Receptor", "RegimenFiscalReceptor", "616",
+      "Receptor", "UsoCFDI", "S01",
+      "Receptor", "DomicilioFiscalReceptor", Cfdis.EMISOR_CP,
+      "Receptor", "ResidenciaFiscal", "USA",
+      "Receptor", "NumRegIdTrib", "123456789"
+    };
+    String[] all = java.util.Arrays.copyOf(base, base.length + extra.length);
+    System.arraycopy(extra, 0, all, base.length, extra.length);
+    return all;
+  }
 
   /** Changes that turn the ingreso receptor into one with the generic RFC XAXX010101000. */
   static String[] genericReceptor(String domicilioFiscal) {

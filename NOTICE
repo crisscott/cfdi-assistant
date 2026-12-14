@@ -52,3 +52,7 @@ workbook catCFDI_V_4_20261204.xls
 downloaded on 2026-12-12 (SHA-256
 f3a5a8c2758890414ab71720957f433f5619c3029b3ba6907535916bda02bf76). The same
 sheet and c_ObjetoImp are quoted in docs/anexo20/fragmentos/.
+
+The NumRegIdTrib patterns for CAN and USA in ForeignRules.java come from the
+"Formato de Registro de Identidad Tributaria" column of the c_Pais sheet of the
+same catCFDI_V_4_20261204.xls workbook, quoted in docs/anexo20/fragmentos/.
