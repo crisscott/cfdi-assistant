@@ -81,3 +81,19 @@ Spec: [`docs/specs/v0.2.md`](specs/v0.2.md). Mismas reglas que v0.1: un PR por t
 - [x] **T21 · Release v0.2.0** (`chore/release-v0.2`). README con los códigos nuevos y la IA sin SDK; notas de la release.
   - Verifica: criterio 8.
   - Hecho: release [`v0.2.0`](https://github.com/crisscott/cfdi-assistant/releases/tag/v0.2.0) del 2026-12-11 con notas que listan los 7 códigos nuevos (`docs/releases/v0.2.0.md`). La `rc` de prueba de T18 es `v0.2.0-rc.2` (CLI 9.8 MB, MCP 13.6 MB); `v0.2.0-rc.1` falló porque el `pom.xml` seguía en `0.1.0-SNAPSHOT` (corregido en #25). La versión en desarrollo pasa a `0.3.0-SNAPSHOT`.
+
+# Plan: Asistente CFDI v0.3
+
+Desde v0.3 cada cambio sigue GitHub Spec Kit; la spec, el plan y las tareas de cada uno están en `specs/NNN-*/`.
+
+## Fase 8 · Reglas del Anexo 20
+
+- [x] **Spec 003 · Impuestos por concepto** (`feat/rules-concept-taxes`, #27). `IMP-007` a `IMP-017`: `ObjetoImp`, `TipoFactor` y `TasaOCuota` contra `c_TasaOCuota`.
+- [x] **Spec 004 · Impuestos del comprobante** (`feat/rules-comprobante-taxes`, #28). `IMP-018` a `IMP-021` y `TOTAL-005` ampliado.
+- [x] **Spec 005 · Tipo de comprobante y moneda** (`feat/rules-tipo-moneda`, #29). `TIPO-001` a `TIPO-005`, `MONEDA-001` a `MONEDA-004`; `TOTAL-001` solo para I, E y N.
+- [x] **Spec 006 · Descuentos y ValorUnitario** (`feat/rules-descuentos-valor-unitario`, #30). `TOTAL-006` a `TOTAL-010`.
+
+## Fase 9 · Publicación
+
+- [x] **README y notas** (`docs/v0.3`). Tabla de códigos del README, `docs/releases/v0.3.0.md` y este plan.
+- [ ] **Release v0.3.0**. Tag `v0.3.0` en `main` (el workflow toma la versión del tag); después, la versión en desarrollo pasa a `0.4.0-SNAPSHOT`.
