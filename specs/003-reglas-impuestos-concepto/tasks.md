@@ -160,7 +160,7 @@ fixtures válidos pasan.
 - [X] T031 [P] Agregar a `NOTICE` el extracto de la hoja `c_TasaOCuota` de `catCFDI_V_4_20261204.xls` (origen, fecha de descarga, SHA-256 y ubicación en `Catalogs.java`) y revisar si los catálogos ya copiados en `Catalogs` también deben figurar
 - [X] T032 [P] Agregar a `cfdi-mcp/src/test/java/dev/crisscott/cfdi/mcp/CfdiMcpServerTest.java` una prueba de `explain_code` con `imp-007` y `lang=es` (FR-011)
 - [X] T033 Revisar que el ejemplo de specs/003-reglas-impuestos-concepto/contracts/findings-imp.md use los nombres de campo de core-main `report/ReportJson.java` y correr la prueba manual de la CLI de `specs/003-reglas-impuestos-concepto/quickstart.md` con `imp-008/objeto-imp.xml` e `imp-015/tasa.xml`
-- [ ] T034 Correr `./mvnw verify` final y revisar el diff con `/code-review` antes de abrir el PR
+- [X] T034 Correr `./mvnw verify` final y revisar el diff con `/code-review` antes de abrir el PR
 
 ---
 

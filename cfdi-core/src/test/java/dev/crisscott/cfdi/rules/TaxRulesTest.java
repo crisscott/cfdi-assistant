@@ -56,7 +56,7 @@ class TaxRulesTest {
             List.of(finding(FindingCode.IMP_008, CONCEPTO_1 + "/cfdi:Impuestos", null, "Impuestos"))),
         Arguments.of(Fixture.IMP_009_IMPUESTOS_VACIO,
             List.of(finding(FindingCode.IMP_009, CONCEPTO_1 + "/cfdi:Impuestos",
-                "Traslados o Retenciones", null))),
+                "Traslados, Retenciones", null))),
         Arguments.of(Fixture.IMP_010_OBJETO_IMP_06,
             List.of(finding(FindingCode.IMP_010, TRASLADO_1 + "/@Impuesto", "001", "002"))),
         Arguments.of(Fixture.IMP_011_OBJETO_IMP_07,
@@ -65,12 +65,12 @@ class TaxRulesTest {
                 finding(FindingCode.IMP_011, CONCEPTO_1 + "/@ObjetoImp", "Traslado 003", null))),
         Arguments.of(Fixture.IMP_012_EXENTO,
             List.of(finding(FindingCode.IMP_012, TRASLADO_1 + "/@TipoFactor",
-                "sin TasaOCuota ni Importe", "TasaOCuota, Importe"))),
+                null, "TasaOCuota, Importe"))),
         Arguments.of(Fixture.IMP_013_SIN_IMPORTE,
             List.of(finding(FindingCode.IMP_013, TRASLADO_1 + "/@TipoFactor", "Importe", null))),
         Arguments.of(Fixture.IMP_014_RETENCION_EXENTO,
             List.of(finding(FindingCode.IMP_014, RETENCION_1 + "/@TipoFactor",
-                "Tasa o Cuota", "Exento"))),
+                "Tasa, Cuota", "Exento"))),
         Arguments.of(Fixture.IMP_015_TASA,
             List.of(finding(FindingCode.IMP_015, TRASLADO_1 + "/@TasaOCuota",
                 IVA_TRASLADO, "0.150000"))),
@@ -176,7 +176,7 @@ class TaxRulesTest {
     assertThat(findings(Fixture.INGRESO_VALIDO,
             "Traslado", "TipoFactor", " Exento ", "Traslado", "Importe", null))
         .containsExactly(finding(FindingCode.IMP_012, TRASLADO_1 + "/@TipoFactor",
-            "sin TasaOCuota ni Importe", "TasaOCuota"));
+            null, "TasaOCuota"));
   }
 
   @Test
@@ -208,7 +208,7 @@ class TaxRulesTest {
             "Retencion", "TasaOCuota", null,
             "Retencion", "Importe", null))
         .containsExactly(finding(FindingCode.IMP_014, RETENCION_1 + "/@TipoFactor",
-            "Tasa o Cuota", "Exento"));
+            "Tasa, Cuota", "Exento"));
   }
 
   @ParameterizedTest

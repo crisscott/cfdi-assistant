@@ -83,13 +83,13 @@ Un código por cada código de la Matriz, todos `ERROR`, en la familia `IMP-*` (
 |---|---|---|---|
 | `IMP-007` | `Concepto[n]/@ObjetoImp` | `Impuestos` | `null` |
 | `IMP-008` | `Concepto[n]/cfdi:Impuestos` | `null` | `Impuestos` |
-| `IMP-009` | `Concepto[n]/cfdi:Impuestos` | `Traslados o Retenciones` | `null` |
+| `IMP-009` | `Concepto[n]/cfdi:Impuestos` | `Traslados, Retenciones` | `null` |
 | `IMP-010` | `…/Traslado/@Impuesto` o `…/Retencion/@Impuesto` | `001` | clave encontrada |
 | `IMP-011` (IVA) | `…/@Impuesto` del nodo con `002` | `003` | `002` |
 | `IMP-011` (sin IEPS) | `Concepto[n]/@ObjetoImp` | `Traslado 003` | `null` |
-| `IMP-012` | `…/Traslado/@TipoFactor` | `sin TasaOCuota ni Importe` | atributos presentes |
+| `IMP-012` | `…/Traslado/@TipoFactor` | `null` | atributos presentes |
 | `IMP-013` | `…/Traslado/@TipoFactor` | atributos que faltan | `null` |
-| `IMP-014` | `…/Retencion/@TipoFactor` | `Tasa o Cuota` | `Exento` |
+| `IMP-014` | `…/Retencion/@TipoFactor` | `Tasa, Cuota` | `Exento` |
 | `IMP-015` a `IMP-017` | `…/@TasaOCuota` | valores admitidos | texto de `TasaOCuota` |
 
 `IMP-010` reporta un hallazgo por cada nodo con IVA o IEPS. `IMP-011` reporta uno por cada nodo

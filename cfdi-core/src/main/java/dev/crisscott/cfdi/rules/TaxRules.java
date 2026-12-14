@@ -72,7 +72,10 @@ public final class TaxRules {
     String key = impuesto.getAttribute("Impuesto").strip();
     String factor = impuesto.getAttribute("TipoFactor").strip();
     Optional<BigDecimal> value = AmountRules.schemaDecimal(impuesto, "TasaOCuota");
-    if (fecha == null || !IMPUESTOS.contains(key) || !TASA_O_CUOTA.contains(factor) || value.isEmpty()) {
+    if (fecha == null
+        || !IMPUESTOS.contains(key)
+        || !TASA_O_CUOTA.contains(factor)
+        || value.isEmpty()) {
       return Optional.empty();
     }
     List<Catalogs.TasaOCuota> rows =
@@ -156,7 +159,7 @@ public final class TaxRules {
       if (!present.isEmpty()) {
         findings.add(
             Finding.at(FindingCode.IMP_012, path)
-                .withValues("sin TasaOCuota ni Importe", String.join(", ", present)));
+                .withValues(null, String.join(", ", present)));
       }
     } else if (TASA_O_CUOTA.contains(tipoFactor)) {
       List<String> missing =
@@ -173,7 +176,7 @@ public final class TaxRules {
     if (EXENTO.equals(retencion.getAttribute("TipoFactor").strip())) {
       findings.add(
           Finding.at(FindingCode.IMP_014, NodePaths.attribute(retencion, "TipoFactor"))
-              .withValues("Tasa o Cuota", EXENTO));
+              .withValues("Tasa, Cuota", EXENTO));
     }
   }
 
@@ -183,7 +186,7 @@ public final class TaxRules {
         && CfdiElements.path(impuestos, "Retenciones").isEmpty()) {
       findings.add(
           Finding.at(FindingCode.IMP_009, NodePaths.of(impuestos))
-              .withValues("Traslados o Retenciones", null));
+              .withValues("Traslados, Retenciones", null));
     }
   }
 
@@ -195,7 +198,10 @@ public final class TaxRules {
     return CfdiElements.path(concepto, "Impuestos", "Retenciones", "Retencion");
   }
 
-  /** The concepto's traslados and retenciones with an Impuesto of c_Impuesto; others are left to the schema. */
+  /**
+   * The concepto's traslados and retenciones with an Impuesto of c_Impuesto; others are left to
+   * the schema.
+   */
   private static List<Element> taxes(Element concepto) {
     List<Element> taxes = new ArrayList<>(traslados(concepto));
     taxes.addAll(retenciones(concepto));

@@ -132,7 +132,10 @@ final class BrokenCfdis {
     return CfdiXml.sign(document, TestCsd.EKU9003173C9);
   }
 
-  /** Removes the first {@code cfdi:<name>} of each name, unsigned, so the result can be changed further. */
+  /**
+   * Removes the first {@code cfdi:<name>} of each name. The result is unsigned, so it can be
+   * changed further.
+   */
   static Document without(Document document, String... names) {
     for (String name : names) {
       Element element = Cfdis.element(document, name, 0);
