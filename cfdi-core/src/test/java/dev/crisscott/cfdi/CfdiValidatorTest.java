@@ -38,7 +38,8 @@ class CfdiValidatorTest {
             Fixture.EXTRANJERO_VALIDO,
             Fixture.CONCEPTOS_DETALLE_VALIDO,
             Fixture.RECEPTOR_RFC_GENERICO_VALIDO,
-            Fixture.GLOBAL_VALIDO)) {
+            Fixture.GLOBAL_VALIDO,
+            Fixture.PAGO_VALIDO)) {
       EXPECTED.put(valid, List.of());
     }
     EXPECTED.put(Fixture.XML_001_TRUNCADO, List.of(FindingCode.XML_001));
@@ -91,6 +92,14 @@ class CfdiValidatorTest {
         Fixture.TOTAL_005_TRASLADO_DECIMALES, List.of(FindingCode.TOTAL_005, FindingCode.TOTAL_005));
     EXPECTED.put(Fixture.TOTAL_005_RETENCION_DECIMALES, List.of(FindingCode.TOTAL_005));
     EXPECTED.put(Fixture.TIPO_001_FORMA_PAGO, List.of(FindingCode.TIPO_001));
+    EXPECTED.put(Fixture.XSD_003_PAGO_SIN_FECHA, List.of(FindingCode.XSD_003));
+    EXPECTED.put(Fixture.PAGO_001_INGRESO_CON_PAGOS, List.of(FindingCode.PAGO_001));
+    EXPECTED.put(Fixture.PAGO_002_SIN_PAGOS, List.of(FindingCode.PAGO_002));
+    EXPECTED.put(Fixture.PAGO_003_USO_CFDI, List.of(FindingCode.PAGO_003));
+    EXPECTED.put(Fixture.PAGO_004_CONDICIONES, List.of(FindingCode.PAGO_004));
+    EXPECTED.put(Fixture.PAGO_005_DOS_CONCEPTOS, List.of(FindingCode.PAGO_005));
+    EXPECTED.put(Fixture.PAGO_006_DESCRIPCION, List.of(FindingCode.PAGO_006));
+    EXPECTED.put(Fixture.PAGO_007_CUENTA_PREDIAL, List.of(FindingCode.PAGO_007));
     EXPECTED.put(Fixture.PROD_001_SIN_IVA, List.of(FindingCode.PROD_001));
     EXPECTED.put(Fixture.PROD_002_SIN_HIDROCARBUROS, List.of(FindingCode.PROD_002));
     EXPECTED.put(Fixture.ADUANA_001_ANIO, List.of(FindingCode.ADUANA_001));

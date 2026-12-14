@@ -23,17 +23,23 @@ import org.xml.sax.SAXNotSupportedException;
 import org.xml.sax.SAXParseException;
 
 /**
- * Validates a parsed CFDI against the official CFDI 4.0 schema ({@code XSD-001}) and reports
- * complements that this version does not validate ({@code XSD-002}).
+ * Validates a parsed CFDI against the official CFDI 4.0 schema ({@code XSD-001}), the content of
+ * the complements that have a bundled schema ({@code XSD-003}), and reports the other complements,
+ * which this version does not validate ({@code XSD-002}).
  *
  * <p>{@code cfdi:Complemento}, {@code cfdi:ComplementoConcepto} and {@code cfdi:Addenda} accept any
  * element through a strict wildcard, so the validator would demand a schema for every complement.
- * Errors inside the content of those three nodes are left out; complements are reported as
- * warnings instead, and addenda (outside the SAT's scope) are ignored.
+ * Errors inside the content of those three nodes are left out, except inside a complement of
+ * {@link #VALIDATED_COMPLEMENTS}; the others are reported as warnings instead, and addenda (outside
+ * the SAT's scope) are ignored.
  */
 public final class SchemaValidator {
 
   public static final String CFDI_NS = "http://www.sat.gob.mx/cfd/4";
+  public static final String PAGOS20_NS = "http://www.sat.gob.mx/Pagos20";
+
+  /** Namespaces of complements validated against their own schema (see {@code SatResources}). */
+  static final Set<String> VALIDATED_COMPLEMENTS = Set.of(PAGOS20_NS);
 
   /** Stops collecting after this many schema errors: the rest are almost always consequences. */
   static final int MAX_SCHEMA_FINDINGS = 50;
@@ -72,7 +78,7 @@ public final class SchemaValidator {
       var wrappers = document.getElementsByTagNameNS(CFDI_NS, wrapper);
       for (int i = 0; i < wrappers.getLength(); i++) {
         for (Node child = wrappers.item(i).getFirstChild(); child != null; child = child.getNextSibling()) {
-          if (child instanceof Element complement) {
+          if (child instanceof Element complement && !validated(complement)) {
             findings.add(
                 Finding.at(FindingCode.XSD_002, NodePaths.of(complement))
                     .withValues(null, complement.getTagName()));
@@ -81,6 +87,11 @@ public final class SchemaValidator {
       }
     }
     return findings;
+  }
+
+  private static boolean validated(Element complement) {
+    String namespace = complement.getNamespaceURI();
+    return namespace != null && VALIDATED_COMPLEMENTS.contains(namespace);
   }
 
   /** {@code true} if {@code node} is inside the content of a wildcard wrapper (not the wrapper). */
@@ -94,6 +105,28 @@ public final class SchemaValidator {
       }
     }
     return false;
+  }
+
+  /**
+   * The validated complement that contains {@code node} (or is it), if the nearest one before a
+   * wildcard wrapper belongs to {@link #VALIDATED_COMPLEMENTS}.
+   */
+  static Element validatedComplement(Node node) {
+    for (Node current = node;
+        current instanceof Element element;
+        current = current.getParentNode()) {
+      if (CFDI_NS.equals(element.getNamespaceURI())
+          && WILDCARD_WRAPPERS.contains(element.getLocalName())) {
+        return null;
+      }
+      if (validated(element)
+          && element.getParentNode() instanceof Element parent
+          && CFDI_NS.equals(parent.getNamespaceURI())
+          && WILDCARD_WRAPPERS.contains(parent.getLocalName())) {
+        return element;
+      }
+    }
+    return null;
   }
 
   private static void setProperty(Validator validator, String name, Object value) {
@@ -130,11 +163,18 @@ public final class SchemaValidator {
 
     private void add(SAXParseException exception) throws SAXException {
       Node current = currentElement();
-      if (insideWildcard(current)) {
-        return;
-      }
       String message = exception.getMessage();
-      findings.add(Finding.at(FindingCode.XSD_001, path(current, message)).withDetail(message));
+      Element complement = validatedComplement(current);
+      if (complement != null) {
+        findings.add(
+            Finding.at(FindingCode.XSD_003, path(current, message))
+                .withValues(null, complement.getTagName())
+                .withDetail(message));
+      } else if (insideWildcard(current)) {
+        return;
+      } else {
+        findings.add(Finding.at(FindingCode.XSD_001, path(current, message)).withDetail(message));
+      }
       if (findings.size() >= MAX_SCHEMA_FINDINGS) {
         throw new SAXException("Too many schema errors");
       }

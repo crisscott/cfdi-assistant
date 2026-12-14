@@ -253,6 +253,107 @@ public final class Cfdis {
     return document;
   }
 
+  static final String PAGOS20_NS = "http://www.sat.gob.mx/Pagos20";
+
+  /**
+   * A comprobante de pago (P) with the payments complement 2.0: one payment in MXN that settles an
+   * invoice of 1160.00 (base 1000.00, IVA 16 % 160.00) in a single installment.
+   */
+  public static Document pago() {
+    Document document = CfdiXml.newDocument();
+    Element comprobante =
+        comprobante(
+            document,
+            "Serie", "P",
+            "Folio", "1",
+            "Fecha", "2026-11-30T15:00:00",
+            "SubTotal", "0",
+            "Moneda", "XXX",
+            "Total", "0",
+            "TipoDeComprobante", "P",
+            "Exportacion", "01",
+            "LugarExpedicion", EMISOR_CP);
+    comprobante.setAttributeNS(
+        CfdiXml.XSI_NS,
+        "xsi:schemaLocation",
+        CfdiXml.SCHEMA_LOCATION
+            + " " + PAGOS20_NS + " http://www.sat.gob.mx/sitio_internet/cfd/Pagos/Pagos20.xsd");
+    emisor(comprobante);
+    receptor(comprobante, "CP01");
+    child(
+        child(comprobante, "Conceptos"),
+        "Concepto",
+        "ClaveProdServ", "84111506",
+        "Cantidad", "1",
+        "ClaveUnidad", "ACT",
+        "Descripcion", "Pago",
+        "ValorUnitario", "0",
+        "Importe", "0",
+        "ObjetoImp", "01");
+    Element pagos = pagoChild(child(comprobante, "Complemento"), "Pagos", "Version", "2.0");
+    pagoChild(
+        pagos,
+        "Totales",
+        "TotalTrasladosBaseIVA16", "1000.00",
+        "TotalTrasladosImpuestoIVA16", "160.00",
+        "MontoTotalPagos", "1160.00");
+    Element pago =
+        pagoChild(
+            pagos,
+            "Pago",
+            "FechaPago", "2026-11-30T12:00:00",
+            "FormaDePagoP", "03",
+            "MonedaP", "MXN",
+            "TipoCambioP", "1",
+            "Monto", "1160.00");
+    Element docto =
+        pagoChild(
+            pago,
+            "DoctoRelacionado",
+            "IdDocumento", "5F8A2C1E-3B4D-4E6F-9A0B-1C2D3E4F5A6B",
+            "Serie", "A",
+            "Folio", "1",
+            "MonedaDR", "MXN",
+            "EquivalenciaDR", "1",
+            "NumParcialidad", "1",
+            "ImpSaldoAnt", "1160.00",
+            "ImpPagado", "1160.00",
+            "ImpSaldoInsoluto", "0.00",
+            "ObjetoImpDR", "02");
+    pagoChild(
+        pagoChild(pagoChild(docto, "ImpuestosDR"), "TrasladosDR"),
+        "TrasladoDR",
+        "BaseDR", "1000.00",
+        "ImpuestoDR", "002",
+        "TipoFactorDR", "Tasa",
+        "TasaOCuotaDR", "0.160000",
+        "ImporteDR", "160.00");
+    pagoChild(
+        pagoChild(pagoChild(pago, "ImpuestosP"), "TrasladosP"),
+        "TrasladoP",
+        "BaseP", "1000.00",
+        "ImpuestoP", "002",
+        "TipoFactorP", "Tasa",
+        "TasaOCuotaP", "0.160000",
+        "ImporteP", "160.00");
+    return document;
+  }
+
+  /** Appends {@code pago20:<name>} to {@code parent} with the given attribute pairs, in order. */
+  static Element pagoChild(Element parent, String name, String... attributes) {
+    Element element = parent.getOwnerDocument().createElementNS(PAGOS20_NS, "pago20:" + name);
+    for (int i = 0; i < attributes.length; i += 2) {
+      element.setAttribute(attributes[i], attributes[i + 1]);
+    }
+    parent.appendChild(element);
+    return element;
+  }
+
+  /** The {@code index}-th {@code pago20:<name>} of the document. */
+  static Element pagoElement(Document document, String name, int index) {
+    return (Element) document.getElementsByTagNameNS(PAGOS20_NS, name).item(index);
+  }
+
   private static Element comprobante(Document document, String... attributes) {
     Element comprobante = CfdiXml.element(document, "Comprobante");
     comprobante.setAttributeNS(

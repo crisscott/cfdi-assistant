@@ -27,11 +27,16 @@ public enum Fixture {
   GLOBAL_VALIDO("valid/global.xml", () -> Fixture.global("01", "11", "2026")),
   TRASLADO_VALIDO("valid/traslado.xml",
       () -> CfdiXml.sign(Cfdis.traslado(), TestCsd.EKU9003173C9)),
+  /** A comprobante de pago: one payment in MXN of an invoice with IVA 16 %. */
+  PAGO_VALIDO("valid/pago.xml", () -> CfdiXml.sign(Cfdis.pago(), TestCsd.EKU9003173C9)),
   XML_001_TRUNCADO("xml-001/truncado.xml", BrokenCfdis::truncated),
   XML_003_ENTIDAD_EXTERNA("xml-003/entidad-externa.xml", BrokenCfdis::externalEntity),
   XSD_001_TOTAL_NO_NUMERICO("xsd-001/total-no-numerico.xml", BrokenCfdis::totalNotNumeric),
   XSD_001_SIN_RECEPTOR("xsd-001/sin-receptor.xml", BrokenCfdis::withoutReceptor),
   XSD_002_LEYENDAS_FISCALES("xsd-002/leyendas-fiscales.xml", BrokenCfdis::withLeyendasFiscales),
+  /** The pago without its required FechaPago. */
+  XSD_003_PAGO_SIN_FECHA("xsd-003/pago-sin-fecha.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(), "Pago", "FechaPago", null)),
   SELLO_001_CERTIFICADO_INVALIDO("sello-001/certificado-invalido.xml", BrokenCfdis::invalidCertificate),
   SELLO_002_NO_CERTIFICADO_DISTINTO("sello-002/no-certificado-distinto.xml", BrokenCfdis::wrongNoCertificado),
   SELLO_003_SELLO_ALTERADO("sello-003/sello-alterado.xml", BrokenCfdis::alteredSello),
@@ -139,6 +144,28 @@ public enum Fixture {
   /** The first concepto as regular gasoline (15101514) without the complement. */
   PROD_002_SIN_HIDROCARBUROS("prod-002/sin-hidrocarburos.xml",
       () -> BrokenCfdis.withChanges(Cfdis.ingreso(), "Concepto", "ClaveProdServ", "15101514")),
+  /** An ingreso that carries the payments complement. */
+  PAGO_001_INGRESO_CON_PAGOS("pago-001/ingreso-con-pagos.xml",
+      () -> BrokenCfdis.withChanges(BrokenCfdis.withPagos(Cfdis.ingreso()))),
+  /** A comprobante de pago without the payments complement. */
+  PAGO_002_SIN_PAGOS("pago-002/sin-pagos.xml",
+      () -> BrokenCfdis.withChanges(BrokenCfdis.without(Cfdis.pago(), "Complemento"))),
+  /** A comprobante de pago with UsoCFDI G03 instead of CP01. */
+  PAGO_003_USO_CFDI("pago-003/uso-cfdi.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.pago(), "Receptor", "UsoCFDI", "G03")),
+  /** A comprobante de pago with CondicionesDePago. */
+  PAGO_004_CONDICIONES("pago-004/condiciones-de-pago.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.pago(), "Comprobante", "CondicionesDePago", "Contado")),
+  /** A comprobante de pago with its concepto twice. */
+  PAGO_005_DOS_CONCEPTOS("pago-005/dos-conceptos.xml",
+      () -> BrokenCfdis.withChanges(BrokenCfdis.duplicate(Cfdis.pago(), "Concepto"))),
+  /** A concepto described as "Pago de factura" instead of "Pago". */
+  PAGO_006_DESCRIPCION("pago-006/descripcion.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.pago(), "Concepto", "Descripcion", "Pago de factura")),
+  /** A concepto with a CuentaPredial child. */
+  PAGO_007_CUENTA_PREDIAL("pago-007/cuenta-predial.xml",
+      () -> BrokenCfdis.withChanges(
+          BrokenCfdis.withChild(Cfdis.pago(), "Concepto", "CuentaPredial", "Numero", "12345"))),
   /** IVA of the comprobante 232.15 instead of 232.14 (totals adjusted to match). */
   IMP_001_TRASLADO(
       "imp-001/traslado.xml",

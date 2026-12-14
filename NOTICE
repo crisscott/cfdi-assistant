@@ -12,7 +12,9 @@ están cubiertos por la licencia MIT.
   transformación XSLT de la cadena original (cadenaoriginal_4_0.xslt) con
   todos sus includes.
   Origen: http://www.sat.gob.mx/sitio_internet/cfd/
-  Descargados: 2026-12-05, sin modificaciones.
+  Descargados: 2026-12-05, sin modificaciones. El esquema del complemento de
+  pagos 2.0 (Pagos20.xsd) y su catálogo (catPagos.xsd) se descargaron el
+  2026-12-14, también sin modificaciones.
   Ubicación: cfdi-core/src/main/resources/dev/crisscott/cfdi/sat/
   Lista completa con SHA-256: docs/sat-resources.md
 
@@ -36,6 +38,13 @@ están cubiertos por la licencia MIT.
   Origen: http://omawww.sat.gob.mx/tramitesyservicios/Paginas/anexo_20.htm
   Descargados: 2026-12-10.
   Ubicación: docs/anexo20/fragmentos/ y docs/anexo20/cobertura.md (fuentes y SHA-256 en docs/anexo20/README.md)
+
+- Fragmentos del Estándar del complemento para recepción de pagos 2.0
+  (revisión B) y de su Matriz de errores (revisión B), copiados sin cambios
+  para respaldar reglas de validación.
+  Origen: http://omawww.sat.gob.mx/tramitesyservicios/Paginas/recepcion_de_pagos.htm
+  Descargados: 2026-12-14.
+  Ubicación: docs/anexo20/fragmentos/pagos-*.md y docs/anexo20/cobertura-pagos.md
 
 SAT catalog excerpts
 --------------------

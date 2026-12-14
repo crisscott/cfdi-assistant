@@ -133,6 +133,31 @@ final class BrokenCfdis {
     return CfdiXml.sign(document, TestCsd.EKU9003173C9);
   }
 
+  /**
+   * Changes {@code pago20:} attributes and signs: triples of element, attribute and value, where
+   * the element is a pago20 local name (its first occurrence) and a null value removes the
+   * attribute.
+   */
+  static String withPagoChanges(Document document, String... changes) {
+    for (int i = 0; i < changes.length; i += 3) {
+      Element element = Cfdis.pagoElement(document, changes[i], 0);
+      if (changes[i + 2] == null) {
+        element.removeAttribute(changes[i + 1]);
+      } else {
+        element.setAttribute(changes[i + 1], changes[i + 2]);
+      }
+    }
+    return CfdiXml.sign(document, TestCsd.EKU9003173C9);
+  }
+
+  /** Moves the payments complement of {@link Cfdis#pago()} into {@code document}, unsigned. */
+  static Document withPagos(Document document) {
+    Element pagos = Cfdis.pagoElement(Cfdis.pago(), "Pagos", 0);
+    Element complemento = child(document.getDocumentElement(), "Complemento");
+    complemento.appendChild(document.importNode(pagos, true));
+    return document;
+  }
+
   /** Adds an empty Impuestos node to the comprobante, after Conceptos, unsigned. */
   static Document withImpuestos(Document document) {
     child(document.getDocumentElement(), "Impuestos");

@@ -10,6 +10,7 @@ import dev.crisscott.cfdi.rules.ComprobanteRules;
 import dev.crisscott.cfdi.rules.ConceptoRules;
 import dev.crisscott.cfdi.rules.ForeignRules;
 import dev.crisscott.cfdi.rules.GlobalRules;
+import dev.crisscott.cfdi.rules.PagosRules;
 import dev.crisscott.cfdi.rules.TaxRules;
 import dev.crisscott.cfdi.sello.SelloVerifier;
 import dev.crisscott.cfdi.xml.ReadOptions;
@@ -30,7 +31,8 @@ import org.w3c.dom.Element;
  *   <li>Schema ({@code XSD-*}). If the root is not a CFDI 4.0 {@code cfdi:Comprobante}, nothing
  *       after this step applies and it stops here.
  *   <li>Cadena original and sello ({@code SELLO-*}).
- *   <li>Business rules ({@code TOTAL-*}, {@code IMP-*}, {@code CAT-*}, {@code GLOBAL-*}). They
+ *   <li>Business rules ({@code TOTAL-*}, {@code IMP-*}, {@code CAT-*}, {@code GLOBAL-*}, {@code
+ *       PAGO-*}). They
  *       skip values the schema already rejected, so a schema error does not repeat as a rule
  *       error.
  *   <li>Key data, added to the report as {@code datos}.
@@ -50,6 +52,7 @@ public final class CfdiValidator {
   private final ConceptoRules conceptoRules = new ConceptoRules();
   private final CatalogRules catalogs = new CatalogRules();
   private final GlobalRules globals = new GlobalRules();
+  private final PagosRules pagos = new PagosRules();
 
   public CfdiValidator() {
     this(ReadOptions.DEFAULTS);
@@ -80,6 +83,7 @@ public final class CfdiValidator {
     findings.addAll(conceptoRules.check(comprobante));
     findings.addAll(catalogs.check(comprobante));
     findings.addAll(globals.check(comprobante));
+    findings.addAll(pagos.check(comprobante));
     return new Report(findings, DataExtractor.extract(comprobante));
   }
 }

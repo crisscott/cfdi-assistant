@@ -58,6 +58,46 @@ class SchemaValidatorTest {
   }
 
   @Test
+  void validatesThePaymentsComplementAgainstItsSchema() {
+    assertThat(validator.validate(parse(Fixture.PAGO_VALIDO))).isEmpty();
+
+    List<Finding> findings = validator.validate(parse(Fixture.XSD_003_PAGO_SIN_FECHA));
+
+    assertThat(findings).hasSize(1);
+    Finding finding = findings.getFirst();
+    assertThat(finding.code()).isEqualTo(FindingCode.XSD_003);
+    assertThat(finding.path())
+        .isEqualTo("/cfdi:Comprobante/cfdi:Complemento/pago20:Pagos/pago20:Pago");
+    assertThat(finding.found()).isEqualTo("pago20:Pagos");
+    assertThat(finding.detail()).contains("FechaPago");
+    assertThat(new Report(findings).valid()).isFalse();
+  }
+
+  @Test
+  void pointsAtTheInvalidAttributeInsideThePaymentsComplement() {
+    String xml = Fixture.PAGO_VALIDO.read().replace("Monto=\"1160.00\"", "Monto=\"mil\"");
+
+    List<Finding> findings = validator.validate(parse(xml));
+
+    assertThat(findings).isNotEmpty().allMatch(f -> f.code() == FindingCode.XSD_003);
+    assertThat(findings)
+        .extracting(Finding::path)
+        .contains("/cfdi:Comprobante/cfdi:Complemento/pago20:Pagos/pago20:Pago/@Monto");
+  }
+
+  @Test
+  void anUnknownElementInsideThePaymentsComplementIsAnError() {
+    String xml =
+        Fixture.PAGO_VALIDO.read()
+            .replace("<pago20:Totales", "<pago20:Extra/><pago20:Totales");
+
+    assertThat(validator.validate(parse(xml)))
+        .extracting(Finding::code)
+        .contains(FindingCode.XSD_003)
+        .doesNotContain(FindingCode.XSD_001, FindingCode.XSD_002);
+  }
+
+  @Test
   void stillReportsAnEmptyAddenda() {
     String xml =
         Fixture.INGRESO_VALIDO.read()

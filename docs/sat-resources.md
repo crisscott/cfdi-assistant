@@ -6,6 +6,7 @@ Copias locales de documentos públicos del SAT para CFDI 4.0. Se cargan desde el
 - **Descargados:** 2026-12-05, sin modificaciones.
 - **Ubicación en el repo:** `cfdi-core/src/main/resources/dev/crisscott/cfdi/sat/`, con la misma estructura que las URLs del SAT.
 - Son el XSD del CFDI 4.0 con sus dos imports y el XSLT de la cadena original con todos sus `xsl:include` (utilerías y complementos).
+- Desde v0.5 incluyen también el XSD del complemento de pagos 2.0 (`Pagos20.xsd`) y su catálogo (`catPagos.xsd`), descargados el 2026-12-14 sin modificaciones.
 
 ## Cómo actualizarlos
 
@@ -29,10 +30,12 @@ Copias locales de documentos públicos del SAT para CFDI 4.0. Se cargan desde el
 | `sitio_internet/cfd/GastosHidrocarburos10/GastosHidrocarburos10.xslt` | `dc295079d9884a2afec09d63819eb874b4bede35ca8d4fe713625d0973e78a6b` |
 | `sitio_internet/cfd/HidrocarburosPetro/hidrocarburospetroliferos.xslt` | `b212b9df8119de4278a24d5258b27ac295746b7476cc6aef969a3ad1d6c55a4b` |
 | `sitio_internet/cfd/IngresosHidrocarburos10/IngresosHidrocarburos.xslt` | `8dc9fb24cb47162da3d6fb831a1aa57a12571986eb123adfad2471370d56c10f` |
+| `sitio_internet/cfd/Pagos/Pagos20.xsd` | `f37dd303a490ecd1b53eff3b6498aa1be9c084afaf903908ca30e8d55c23d14a` |
 | `sitio_internet/cfd/Pagos/Pagos20.xslt` | `9277a0a5049fbd56e3123e6489ffb16f6ccfbca30943aa7dbd0f969f3b70bd0f` |
 | `sitio_internet/cfd/TuristaPasajeroExtranjero/TuristaPasajeroExtranjero.xslt` | `5a65dd5bd8d340fdc547b92ff2797199a97674bf2c78feacb69186c91338a68b` |
 | `sitio_internet/cfd/aerolineas/aerolineas.xslt` | `b197afab9535802b04d5e614a2320c10b8b67180e97f120b51d7bb60e61e028d` |
 | `sitio_internet/cfd/arteantiguedades/obrasarteantiguedades.xslt` | `0823ab4e0ad86ffc6b674680981f4471a60c8ab72431b8dedacd08b1e61ba8e8` |
+| `sitio_internet/cfd/catalogos/Pagos/catPagos.xsd` | `72dbaa6e3d6518ac26b1d6a03f44bf4280a4bf1e0361c926bdc714cd3db1dbd6` |
 | `sitio_internet/cfd/catalogos/catCFDI.xsd` | `6c58936cb77576f839a4d7915953ceaf252b9eb9319f9458fe5bb67ae2bb0bb1` |
 | `sitio_internet/cfd/certificadodestruccion/certificadodedestruccion.xslt` | `e4b09099c1453b47bb286a69b05e60d5a5bccaaac466a4a2aebf788601f69349` |
 | `sitio_internet/cfd/cfdiregistrofiscal/cfdiregistrofiscal.xslt` | `6f47783bfeafa3920cbb452a3adee0239efd2250c13b9d91d242930416d1dee2` |
