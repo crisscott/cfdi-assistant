@@ -239,7 +239,7 @@ public final class AmountRules {
   }
 
   /** An allowed range with inclusive limits, shown as {@code lower – upper}. */
-  private record Range(BigDecimal lower, BigDecimal upper) {
+  record Range(BigDecimal lower, BigDecimal upper) {
     boolean contains(BigDecimal value) {
       return value.compareTo(lower) >= 0 && value.compareTo(upper) <= 0;
     }
@@ -257,13 +257,19 @@ public final class AmountRules {
    * has no computable Importe (TipoFactor other than Tasa or Cuota) or a value the schema rejects.
    */
   private static Optional<Range> taxRange(Element impuesto) {
-    String tipoFactor = impuesto.getAttribute("TipoFactor").strip();
+    return taxRange(impuesto, "TipoFactor", "Base", "TasaOCuota", "Importe");
+  }
+
+  /** {@link #taxRange(Element)} with the attribute names of another node (TrasladoDR, …). */
+  static Optional<Range> taxRange(
+      Element impuesto, String factorName, String baseName, String tasaName, String importeName) {
+    String tipoFactor = impuesto.getAttribute(factorName).strip();
     if (!tipoFactor.equals("Tasa") && !tipoFactor.equals("Cuota")) {
       return Optional.empty();
     }
-    Optional<BigDecimal> base = schemaDecimal(impuesto, "Base");
-    Optional<BigDecimal> tasaOCuota = schemaDecimal(impuesto, "TasaOCuota");
-    Optional<BigDecimal> importe = schemaDecimal(impuesto, "Importe");
+    Optional<BigDecimal> base = schemaDecimal(impuesto, baseName);
+    Optional<BigDecimal> tasaOCuota = schemaDecimal(impuesto, tasaName);
+    Optional<BigDecimal> importe = schemaDecimal(impuesto, importeName);
     if (base.isEmpty() || tasaOCuota.isEmpty() || importe.isEmpty() || base.get().signum() == 0) {
       return Optional.empty();
     }

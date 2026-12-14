@@ -1,5 +1,6 @@
 package dev.crisscott.cfdi.fixtures;
 
+import org.w3c.dom.Element;
 import java.util.function.Supplier;
 
 /**
@@ -222,6 +223,89 @@ public enum Fixture {
   /** CadPago without TipoCadPago. */
   PAGO_023_SIN_TIPO_CAD_PAGO("pago-023/sin-tipo-cad-pago.xml",
       () -> BrokenCfdis.withPagoChanges(Cfdis.pago(), "Pago", "CadPago", "cadena")),
+  /** ObjetoImpDR 02 without ImpuestosDR (and without ImpuestosP or tax totals). */
+  PAGO_024_SIN_IMPUESTOS_DR("pago-024/sin-impuestos-dr.xml",
+      () -> BrokenCfdis.withPagoEdit(document -> {
+        BrokenCfdis.removePago(document, "ImpuestosDR");
+        BrokenCfdis.removePago(document, "ImpuestosP");
+        BrokenCfdis.pago(document, "Totales").removeAttribute("TotalTrasladosBaseIVA16");
+        BrokenCfdis.pago(document, "Totales").removeAttribute("TotalTrasladosImpuestoIVA16");
+      })),
+  /** ObjetoImpDR 01 with ImpuestosDR. */
+  PAGO_025_OBJETO_01("pago-025/objeto-01.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(), "DoctoRelacionado", "ObjetoImpDR", "01")),
+  /** An empty ImpuestosDR (and no ImpuestosP or tax totals). */
+  PAGO_026_IMPUESTOS_DR_VACIO("pago-026/impuestos-dr-vacio.xml",
+      () -> BrokenCfdis.withPagoEdit(document -> {
+        BrokenCfdis.removePago(document, "TrasladosDR");
+        BrokenCfdis.removePago(document, "ImpuestosP");
+        BrokenCfdis.pago(document, "Totales").removeAttribute("TotalTrasladosBaseIVA16");
+        BrokenCfdis.pago(document, "Totales").removeAttribute("TotalTrasladosImpuestoIVA16");
+      })),
+  /** ObjetoImpDR 06 with IVA. */
+  PAGO_027_OBJETO_06_IVA("pago-027/objeto-06-iva.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(), "DoctoRelacionado", "ObjetoImpDR", "06")),
+  /** ObjetoImpDR 07 with IVA and without IEPS: PAGO-027 and PAGO-028. */
+  PAGO_028_OBJETO_07_SIN_IEPS("pago-028/objeto-07-sin-ieps.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(), "DoctoRelacionado", "ObjetoImpDR", "07")),
+  /** An exempt RetencionDR of IVA. */
+  PAGO_029_RETENCION_EXENTA("pago-029/retencion-exenta.xml",
+      () -> BrokenCfdis.withPagoEdit(document -> BrokenCfdis.firstPagoChild(
+          BrokenCfdis.firstPagoChild(BrokenCfdis.pago(document, "ImpuestosDR"), "RetencionesDR"),
+          "RetencionDR",
+          "BaseDR", "1000.00", "ImpuestoDR", "002", "TipoFactorDR", "Exento",
+          "TasaOCuotaDR", "0.000000", "ImporteDR", "0.00"))),
+  /** An exempt TrasladoP with ImporteP (documents, totals and the rest exempt). */
+  PAGO_030_EXENTO_CON_IMPORTE("pago-030/exento-con-importe.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(),
+          "TrasladoDR", "TipoFactorDR", "Exento", "TrasladoDR", "TasaOCuotaDR", null,
+          "TrasladoDR", "ImporteDR", null,
+          "TrasladoP", "TipoFactorP", "Exento", "TrasladoP", "TasaOCuotaP", null,
+          "Totales", "TotalTrasladosBaseIVA16", null,
+          "Totales", "TotalTrasladosImpuestoIVA16", null,
+          "Totales", "TotalTrasladosBaseIVAExento", "1000.00")),
+  /** A Tasa TrasladoDR without ImporteDR. */
+  PAGO_031_SIN_IMPORTE_DR("pago-031/sin-importe-dr.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(), "TrasladoDR", "ImporteDR", null)),
+  /** IEPS at 0.150000 in the document and the payment: two PAGO-032 (no IVA totals). */
+  PAGO_032_TASA_IEPS("pago-032/tasa-ieps.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(),
+          "TrasladoDR", "ImpuestoDR", "003", "TrasladoDR", "TasaOCuotaDR", "0.150000",
+          "TrasladoDR", "ImporteDR", "150.00",
+          "TrasladoP", "ImpuestoP", "003", "TrasladoP", "TasaOCuotaP", "0.150000",
+          "TrasladoP", "ImporteP", "150.00",
+          "Totales", "TotalTrasladosBaseIVA16", null,
+          "Totales", "TotalTrasladosImpuestoIVA16", null)),
+  /** ImporteDR 170.00 for 1000.00 × 0.16 (ImporteP and its total adjusted to match). */
+  PAGO_033_IMPORTE_DR("pago-033/importe-dr.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(),
+          "TrasladoDR", "ImporteDR", "170.00", "TrasladoP", "ImporteP", "170.00",
+          "Totales", "TotalTrasladosImpuestoIVA16", "170.00")),
+  /** Two RetencionP of ISR (0.00) in the payment, with TotalRetencionesISR 0.00. */
+  PAGO_034_RETENCION_REPETIDA("pago-034/retencion-repetida.xml",
+      () -> BrokenCfdis.withPagoEdit(document -> {
+        Element retenciones =
+            BrokenCfdis.firstPagoChild(BrokenCfdis.pago(document, "ImpuestosP"), "RetencionesP");
+        Cfdis.pagoChild(retenciones, "RetencionP", "ImpuestoP", "001", "ImporteP", "0.00");
+        Cfdis.pagoChild(retenciones, "RetencionP", "ImpuestoP", "001", "ImporteP", "0.00");
+        BrokenCfdis.pago(document, "Totales").setAttribute("TotalRetencionesISR", "0.00");
+      })),
+  /** ImporteP 161.00 for documents that add up to 160.00 (its total adjusted to match). */
+  PAGO_035_IMPORTE_P("pago-035/importe-p.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(),
+          "TrasladoP", "ImporteP", "161.00", "Totales", "TotalTrasladosImpuestoIVA16", "161.00")),
+  /** IVA at a rate without TotalTrasladosImpuestoIVA16, 8 or 0. */
+  PAGO_036_SIN_TOTAL_IMPUESTO("pago-036/sin-total-impuesto.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(),
+          "Totales", "TotalTrasladosImpuestoIVA16", null)),
+  /** TotalTrasladosBaseIVA16 1000.01 for a BaseP of 1000.00. */
+  PAGO_037_TOTAL_BASE("pago-037/total-base.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(),
+          "Totales", "TotalTrasladosBaseIVA16", "1000.01")),
+  /** TotalTrasladosBaseIVA8 without any IVA at 8%. */
+  PAGO_038_TOTAL_SIN_IMPUESTO("pago-038/total-sin-impuesto.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(),
+          "Totales", "TotalTrasladosBaseIVA8", "0.00")),
   /** IVA of the comprobante 232.15 instead of 232.14 (totals adjusted to match). */
   IMP_001_TRASLADO(
       "imp-001/traslado.xml",

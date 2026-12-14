@@ -200,6 +200,36 @@ public enum FindingCode {
   PAGO_022("PAGO-022", Severity.ERROR),
   /** CertPago, CadPago or SelloPago without TipoCadPago. */
   PAGO_023("PAGO-023", Severity.ERROR),
+  /** ObjetoImpDR 02 without the ImpuestosDR node. */
+  PAGO_024("PAGO-024", Severity.ERROR),
+  /** ImpuestosDR with ObjetoImpDR 01, 03, 04 or 05. */
+  PAGO_025("PAGO-025", Severity.ERROR),
+  /** ImpuestosDR without any TrasladoDR or RetencionDR. */
+  PAGO_026("PAGO-026", Severity.ERROR),
+  /** IVA or IEPS in a DoctoRelacionado whose ObjetoImpDR (06, 07 or 08) does not allow it. */
+  PAGO_027("PAGO-027", Severity.ERROR),
+  /** ObjetoImpDR 07 without an IEPS (003) TrasladoDR. */
+  PAGO_028("PAGO-028", Severity.ERROR),
+  /** A RetencionDR with TipoFactorDR Exento. */
+  PAGO_029("PAGO-029", Severity.ERROR),
+  /** An exempt TrasladoDR or TrasladoP with a rate or an amount. */
+  PAGO_030("PAGO-030", Severity.ERROR),
+  /** A Tasa or Cuota TrasladoDR without TasaOCuotaDR or ImporteDR. */
+  PAGO_031("PAGO-031", Severity.ERROR),
+  /** TasaOCuotaDR or TasaOCuotaP outside c_TasaOCuota for its tax and factor. */
+  PAGO_032("PAGO-032", Severity.ERROR),
+  /** ImporteDR outside the limits of BaseDR × TasaOCuotaDR. */
+  PAGO_033("PAGO-033", Severity.ERROR),
+  /** A repeated RetencionP of a tax, or TrasladoP of a tax, factor and rate. */
+  PAGO_034("PAGO-034", Severity.ERROR),
+  /** BaseP or ImporteP that is not the sum of the related documents' amounts. */
+  PAGO_035("PAGO-035", Severity.ERROR),
+  /** Taxes in ImpuestosP without any of the totals of their group in Totales. */
+  PAGO_036("PAGO-036", Severity.ERROR),
+  /** A total in Totales that is not the rounded sum of the ImpuestosP amounts × TipoCambioP. */
+  PAGO_037("PAGO-037", Severity.ERROR),
+  /** A total in Totales without any ImpuestosP of its kind. */
+  PAGO_038("PAGO-038", Severity.ERROR),
   /** An ingreso to "PUBLICO EN GENERAL" (XAXX010101000) without the InformacionGlobal node. */
   GLOBAL_001("GLOBAL-001", Severity.ERROR),
   /** {@code Meses} does not match {@code Periodicidad}: 13–18 for bimonthly (05), else 01–12. */

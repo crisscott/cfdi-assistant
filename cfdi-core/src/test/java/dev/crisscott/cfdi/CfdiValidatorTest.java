@@ -116,6 +116,22 @@ class CfdiValidatorTest {
     EXPECTED.put(Fixture.PAGO_021_PATRON_CUENTA, List.of(FindingCode.PAGO_021));
     EXPECTED.put(Fixture.PAGO_022_SIN_SELLO_PAGO, List.of(FindingCode.PAGO_022));
     EXPECTED.put(Fixture.PAGO_023_SIN_TIPO_CAD_PAGO, List.of(FindingCode.PAGO_023));
+    EXPECTED.put(Fixture.PAGO_024_SIN_IMPUESTOS_DR, List.of(FindingCode.PAGO_024));
+    EXPECTED.put(Fixture.PAGO_025_OBJETO_01, List.of(FindingCode.PAGO_025));
+    EXPECTED.put(Fixture.PAGO_026_IMPUESTOS_DR_VACIO, List.of(FindingCode.PAGO_026));
+    EXPECTED.put(Fixture.PAGO_027_OBJETO_06_IVA, List.of(FindingCode.PAGO_027));
+    EXPECTED.put(
+        Fixture.PAGO_028_OBJETO_07_SIN_IEPS, List.of(FindingCode.PAGO_027, FindingCode.PAGO_028));
+    EXPECTED.put(Fixture.PAGO_029_RETENCION_EXENTA, List.of(FindingCode.PAGO_029));
+    EXPECTED.put(Fixture.PAGO_030_EXENTO_CON_IMPORTE, List.of(FindingCode.PAGO_030));
+    EXPECTED.put(Fixture.PAGO_031_SIN_IMPORTE_DR, List.of(FindingCode.PAGO_031));
+    EXPECTED.put(Fixture.PAGO_032_TASA_IEPS, List.of(FindingCode.PAGO_032, FindingCode.PAGO_032));
+    EXPECTED.put(Fixture.PAGO_033_IMPORTE_DR, List.of(FindingCode.PAGO_033));
+    EXPECTED.put(Fixture.PAGO_034_RETENCION_REPETIDA, List.of(FindingCode.PAGO_034));
+    EXPECTED.put(Fixture.PAGO_035_IMPORTE_P, List.of(FindingCode.PAGO_035));
+    EXPECTED.put(Fixture.PAGO_036_SIN_TOTAL_IMPUESTO, List.of(FindingCode.PAGO_036));
+    EXPECTED.put(Fixture.PAGO_037_TOTAL_BASE, List.of(FindingCode.PAGO_037));
+    EXPECTED.put(Fixture.PAGO_038_TOTAL_SIN_IMPUESTO, List.of(FindingCode.PAGO_038));
     EXPECTED.put(Fixture.PROD_001_SIN_IVA, List.of(FindingCode.PROD_001));
     EXPECTED.put(Fixture.PROD_002_SIN_HIDROCARBUROS, List.of(FindingCode.PROD_002));
     EXPECTED.put(Fixture.ADUANA_001_ANIO, List.of(FindingCode.ADUANA_001));
