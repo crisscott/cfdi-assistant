@@ -135,20 +135,20 @@ fixtures válidos pasan.
 
 ### Tests for User Story 3
 
-- [ ] T022 [P] [US3] Agregar a core-test `fixtures/Fixture.java` y generar en fixtures-xml:
+- [X] T022 [P] [US3] Agregar a core-test `fixtures/Fixture.java` y generar en fixtures-xml:
   - `IMP_015_TASA` (`imp-015/tasa.xml`): `Traslado` `TasaOCuota` `0.150000` e `Importe` 150.00 + ajuste A
   - `IMP_016_RETENCION_TASA` (`imp-016/retencion-tasa.xml`): desde `Cfdis.ingresoConRetencion()`, `Retencion` `TasaOCuota` `0.400000` e `Importe` 400.00, `Comprobante/Retencion` `Importe` 400.00, `TotalImpuestosRetenidos` 400.00 y `Total` 1283.04
   - `IMP_017_TASA_COMPROBANTE` (`imp-017/tasa-comprobante.xml`): desde `Cfdis.egreso()`, `Traslado` y `Comprobante/Traslado` con `TasaOCuota` `0.150000` e `Importe` 15.00, `TotalImpuestosTrasladados` 15.00 y `Total` 115.00 (da `IMP-015` e `IMP-017`: la tasa del comprobante no puede diferir de la de sus conceptos sin provocar `IMP-001`)
-- [ ] T023 [US3] En core-test `rules/TaxRulesTest.java`, probar los tres fixtures (esperado `0.000000, 0.160000, 0.080000` para IVA de traslado y `0.000000 – 0.350000` para ISR de retención) y en memoria según data-model.md (Regla de TasaOCuota; `TasaOCuota.*`, `Comprobante.Fecha`): IVA `0.16` sin ceros pasa; IVA de retención `0.106667` pasa (rango) y `0.170000` da `IMP-016` (spec US3, escenario 2); ISR de traslado da `IMP-015`; IEPS `Tasa` `0.030000` de retención da `IMP-016` (solo traslado); IEPS `Cuota` `72.160500` pasa y `72.160501` no, con `Fecha` de 2026; IEPS `Cuota` con `Fecha` de 2025 se omite; `Fecha` ilegible se omite; `TasaOCuota` ausente o con exponente se omite
-- [ ] T024 [US3] Agregar los tres fixtures al mapa `EXPECTED` de core-test `CfdiValidatorTest.java` (`IMP_017_TASA_COMPROBANTE → [IMP_015, IMP_017]`)
+- [X] T023 [US3] En core-test `rules/TaxRulesTest.java`, probar los tres fixtures (esperado `0.000000, 0.160000, 0.080000` para IVA de traslado y `0.000000 – 0.350000` para ISR de retención) y en memoria según data-model.md (Regla de TasaOCuota; `TasaOCuota.*`, `Comprobante.Fecha`): IVA `0.16` sin ceros pasa; IVA de retención `0.106667` pasa (rango) y `0.170000` da `IMP-016` (spec US3, escenario 2); ISR de traslado da `IMP-015`; IEPS `Tasa` `0.030000` de retención da `IMP-016` (solo traslado); IEPS `Cuota` `72.160500` pasa y `72.160501` no, con `Fecha` de 2026; IEPS `Cuota` con `Fecha` de 2025 se omite; `Fecha` ilegible se omite; `TasaOCuota` ausente o con exponente se omite
+- [X] T024 [US3] Agregar los tres fixtures al mapa `EXPECTED` de core-test `CfdiValidatorTest.java` (`IMP_017_TASA_COMPROBANTE → [IMP_015, IMP_017]`)
 
 ### Implementation for User Story 3
 
-- [ ] T025 [US3] Copiar las 19 filas de la hoja `c_TasaOCuota` a core-main `rules/Catalogs.java` según data-model.md (Catálogo c_TasaOCuota: `TasaOCuota.range`, `min`, `max`, `impuesto`, `factor`, `traslado`, `retencion`, `from`, `to`), con el comentario de origen `catCFDI_V_4_20261204.xls` y las fechas convertidas de serie de Excel (research.md §3)
-- [ ] T026 [P] [US3] Agregar `IMP_015` a `IMP_017` con javadoc en core-main `report/FindingCode.java`
-- [ ] T027 [P] [US3] Agregar mensaje y referencia de `IMP-015` a `IMP-017` en core-res `messages_es.properties` y core-res `messages_en.properties`
-- [ ] T028 [US3] Implementar `IMP-015` a `IMP-017` en core-main `rules/TaxRules.java` según data-model.md (Regla de TasaOCuota, Condiciones de omisión; campos `Impuesto.TasaOCuota`, `Comprobante.Fecha`, `Impuesto.nodo` y `TasaOCuota.*`) y research.md §4; `IMP-017` solo recorre `Comprobante/Impuestos/Traslados/Traslado`
-- [ ] T029 [US3] Correr `./mvnw verify`
+- [X] T025 [US3] Copiar las 19 filas de la hoja `c_TasaOCuota` a core-main `rules/Catalogs.java` según data-model.md (Catálogo c_TasaOCuota: `TasaOCuota.range`, `min`, `max`, `impuesto`, `factor`, `traslado`, `retencion`, `from`, `to`), con el comentario de origen `catCFDI_V_4_20261204.xls` y las fechas convertidas de serie de Excel (research.md §3)
+- [X] T026 [P] [US3] Agregar `IMP_015` a `IMP_017` con javadoc en core-main `report/FindingCode.java`
+- [X] T027 [P] [US3] Agregar mensaje y referencia de `IMP-015` a `IMP-017` en core-res `messages_es.properties` y core-res `messages_en.properties`
+- [X] T028 [US3] Implementar `IMP-015` a `IMP-017` en core-main `rules/TaxRules.java` según data-model.md (Regla de TasaOCuota, Condiciones de omisión; campos `Impuesto.TasaOCuota`, `Comprobante.Fecha`, `Impuesto.nodo` y `TasaOCuota.*`) y research.md §4; `IMP-017` solo recorre `Comprobante/Impuestos/Traslados/Traslado`
+- [X] T029 [US3] Correr `./mvnw verify`
 
 **Checkpoint**: las tres historias funcionan de forma independiente.
 

@@ -4,6 +4,9 @@ import dev.crisscott.cfdi.report.Finding;
 import dev.crisscott.cfdi.report.FindingCode;
 import dev.crisscott.cfdi.xml.CfdiElements;
 import dev.crisscott.cfdi.xml.NodePaths;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -40,12 +43,66 @@ public final class TaxRules {
 
   public List<Finding> check(Element comprobante) {
     List<Finding> findings = new ArrayList<>();
+    LocalDate fecha = date(comprobante.getAttribute("Fecha").strip());
     for (Element concepto : CfdiElements.path(comprobante, "Conceptos", "Concepto")) {
       objetoImp(concepto, findings);
       traslados(concepto).forEach(traslado -> tipoFactor(traslado, findings));
       retenciones(concepto).forEach(retencion -> exentoRetencion(retencion, findings));
+      for (Element traslado : traslados(concepto)) {
+        rate(traslado, true, fecha, FindingCode.IMP_015).ifPresent(findings::add);
+      }
+      for (Element retencion : retenciones(concepto)) {
+        rate(retencion, false, fecha, FindingCode.IMP_016).ifPresent(findings::add);
+      }
+    }
+    for (Element traslado : CfdiElements.path(comprobante, "Impuestos", "Traslados", "Traslado")) {
+      rate(traslado, true, fecha, FindingCode.IMP_017).ifPresent(findings::add);
     }
     return findings;
+  }
+
+  /**
+   * IMP-015 to IMP-017: TasaOCuota must be a fixed value or within a range of c_TasaOCuota for its
+   * Impuesto, TipoFactor and node (CFDI40179, CFDI40185, CFDI40219). Only rows in force on the
+   * date of Fecha count, never the clock. A Fecha before every row for that Impuesto and
+   * TipoFactor is skipped: the current catalog lacks the rows that were in force then.
+   */
+  private static Optional<Finding> rate(
+      Element impuesto, boolean traslado, LocalDate fecha, FindingCode code) {
+    String key = impuesto.getAttribute("Impuesto").strip();
+    String factor = impuesto.getAttribute("TipoFactor").strip();
+    Optional<BigDecimal> value = AmountRules.schemaDecimal(impuesto, "TasaOCuota");
+    if (fecha == null || !IMPUESTOS.contains(key) || !TASA_O_CUOTA.contains(factor) || value.isEmpty()) {
+      return Optional.empty();
+    }
+    List<Catalogs.TasaOCuota> rows =
+        Catalogs.TASAS_O_CUOTAS.stream()
+            .filter(row -> row.impuesto().equals(key) && row.factor().equals(factor))
+            .filter(row -> traslado ? row.traslado() : row.retencion())
+            .toList();
+    if (!rows.isEmpty() && rows.stream().allMatch(row -> row.from().isAfter(fecha))) {
+      return Optional.empty();
+    }
+    List<Catalogs.TasaOCuota> inForce = rows.stream().filter(row -> row.inForceOn(fecha)).toList();
+    if (inForce.stream().anyMatch(row -> row.contains(value.get()))) {
+      return Optional.empty();
+    }
+    String allowed =
+        inForce.isEmpty()
+            ? "ninguno"
+            : String.join(", ", inForce.stream().map(Catalogs.TasaOCuota::toString).toList());
+    return Optional.of(
+        Finding.at(code, NodePaths.attribute(impuesto, "TasaOCuota"))
+            .withValues(allowed, impuesto.getAttribute("TasaOCuota").strip()));
+  }
+
+  /** The date of an xs:dateTime such as {@code 2026-11-30T10:00:00}, or null if unreadable. */
+  private static LocalDate date(String fecha) {
+    try {
+      return fecha.length() < 10 ? null : LocalDate.parse(fecha.substring(0, 10));
+    } catch (DateTimeParseException e) {
+      return null;
+    }
   }
 
   /** IMP-007 to IMP-011: what the concepto's ObjetoImp allows in its Impuestos node. */

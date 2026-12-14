@@ -28,6 +28,7 @@ class TaxRulesTest {
       CONCEPTO_1 + "/cfdi:Impuestos/cfdi:Traslados/cfdi:Traslado";
   private static final String RETENCION_1 =
       CONCEPTO_1 + "/cfdi:Impuestos/cfdi:Retenciones/cfdi:Retencion";
+  private static final String IVA_TRASLADO = "0.000000, 0.160000, 0.080000";
   private static final Set<FindingCode> OBJETO_IMP =
       EnumSet.range(FindingCode.IMP_007, FindingCode.IMP_011);
 
@@ -69,7 +70,96 @@ class TaxRulesTest {
             List.of(finding(FindingCode.IMP_013, TRASLADO_1 + "/@TipoFactor", "Importe", null))),
         Arguments.of(Fixture.IMP_014_RETENCION_EXENTO,
             List.of(finding(FindingCode.IMP_014, RETENCION_1 + "/@TipoFactor",
-                "Tasa o Cuota", "Exento"))));
+                "Tasa o Cuota", "Exento"))),
+        Arguments.of(Fixture.IMP_015_TASA,
+            List.of(finding(FindingCode.IMP_015, TRASLADO_1 + "/@TasaOCuota",
+                IVA_TRASLADO, "0.150000"))),
+        Arguments.of(Fixture.IMP_016_RETENCION_TASA,
+            List.of(finding(FindingCode.IMP_016, RETENCION_1 + "/@TasaOCuota",
+                "0.000000 – 0.350000", "0.400000"))),
+        Arguments.of(Fixture.IMP_017_TASA_COMPROBANTE,
+            List.of(
+                finding(FindingCode.IMP_015,
+                    "/cfdi:Comprobante/cfdi:Conceptos/cfdi:Concepto/cfdi:Impuestos/cfdi:Traslados"
+                        + "/cfdi:Traslado/@TasaOCuota",
+                    IVA_TRASLADO, "0.150000"),
+                finding(FindingCode.IMP_017,
+                    "/cfdi:Comprobante/cfdi:Impuestos/cfdi:Traslados/cfdi:Traslado/@TasaOCuota",
+                    IVA_TRASLADO, "0.150000"))));
+  }
+
+  @ParameterizedTest
+  @CsvSource({"0.16", "0.160000", "0.080000", "0.000000", "' 0.16 '"})
+  void ivaTrasladoRatesOfTheCatalogPass(String tasa) {
+    assertThat(findings(Fixture.INGRESO_VALIDO, "Traslado", "TasaOCuota", tasa)).isEmpty();
+  }
+
+  @Test
+  void ivaRetencionIsARange() {
+    assertThat(findings(Fixture.INGRESO_CON_RETENCION_VALIDO,
+            "Retencion", "Impuesto", "002", "Retencion", "TasaOCuota", "0.106667"))
+        .isEmpty();
+    assertThat(findings(Fixture.INGRESO_CON_RETENCION_VALIDO,
+            "Retencion", "Impuesto", "002", "Retencion", "TasaOCuota", "0.170000"))
+        .containsExactly(finding(FindingCode.IMP_016, RETENCION_1 + "/@TasaOCuota",
+            "0.000000 – 0.160000", "0.170000"));
+  }
+
+  @Test
+  void isrTrasladoHasNoRateInTheCatalog() {
+    assertThat(findings(Fixture.INGRESO_VALIDO, "Traslado", "Impuesto", "001"))
+        .containsExactly(
+            finding(FindingCode.IMP_015, TRASLADO_1 + "/@TasaOCuota", "ninguno", "0.160000"));
+  }
+
+  @Test
+  void iepsRateOnlyForTrasladosIsRejectedInARetencion() {
+    assertThat(codes(findings(Fixture.INGRESO_CON_RETENCION_VALIDO,
+            "Retencion", "Impuesto", "003", "Retencion", "TasaOCuota", "0.030000")))
+        .containsExactly(FindingCode.IMP_016);
+    assertThat(findings(Fixture.INGRESO_CON_RETENCION_VALIDO,
+            "Retencion", "Impuesto", "003", "Retencion", "TasaOCuota", "0.265000"))
+        .isEmpty();
+  }
+
+  @ParameterizedTest
+  @CsvSource({
+    "2026-01-01T00:00:00, 72.160500, true",
+    "2026-11-30T10:00:00, 72.160501, false",
+    "2025-12-31T23:59:59, 99.000000, true"
+  })
+  void iepsCuotaUsesTheRowsInForceOnFecha(String fecha, String cuota, boolean passes) {
+    List<Finding> findings = findings(Fixture.INGRESO_VALIDO,
+        "Comprobante", "Fecha", fecha,
+        "Traslado", "Impuesto", "003",
+        "Traslado", "TipoFactor", "Cuota",
+        "Traslado", "TasaOCuota", cuota);
+    if (passes) {
+      assertThat(findings).isEmpty();
+    } else {
+      assertThat(findings).containsExactly(finding(FindingCode.IMP_015,
+          TRASLADO_1 + "/@TasaOCuota", "0.000000 – 72.160500", cuota));
+    }
+  }
+
+  @ParameterizedTest
+  @CsvSource({"Fecha, 2026-13-40T00:00:00", "Fecha, ayer"})
+  void unreadableFechaSkipsTheCatalog(String attribute, String fecha) {
+    assertThat(findings(Fixture.INGRESO_VALIDO,
+            "Comprobante", attribute, fecha, "Traslado", "TasaOCuota", "0.150000"))
+        .isEmpty();
+  }
+
+  @ParameterizedTest
+  @CsvSource({"1.6E-1", "-0.16", "0.1600001", "dieciseis"})
+  void tasaOCuotaThatTheSchemaRejectsIsSkipped(String tasa) {
+    assertThat(findings(Fixture.INGRESO_VALIDO, "Traslado", "TasaOCuota", tasa)).isEmpty();
+  }
+
+  @Test
+  void missingTasaOCuotaIsOnlyImp013() {
+    assertThat(codes(findings(Fixture.INGRESO_VALIDO, "Traslado", "TasaOCuota", null)))
+        .containsExactly(FindingCode.IMP_013);
   }
 
   @Test

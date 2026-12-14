@@ -64,6 +64,12 @@ public enum FindingCode {
   IMP_013("IMP-013", Severity.ERROR),
   /** A retención of a concepto has {@code TipoFactor} Exento. */
   IMP_014("IMP-014", Severity.ERROR),
+  /** The {@code TasaOCuota} of a concepto's traslado is not in c_TasaOCuota. */
+  IMP_015("IMP-015", Severity.ERROR),
+  /** The {@code TasaOCuota} of a concepto's retención is not in c_TasaOCuota. */
+  IMP_016("IMP-016", Severity.ERROR),
+  /** The {@code TasaOCuota} of a comprobante's traslado is not in c_TasaOCuota. */
+  IMP_017("IMP-017", Severity.ERROR),
   /** {@code MetodoPago} PPD with a {@code FormaPago} other than 99. */
   CAT_001("CAT-001", Severity.ERROR),
   /** {@code UsoCFDI} does not admit the receptor's {@code RegimenFiscalReceptor}. */

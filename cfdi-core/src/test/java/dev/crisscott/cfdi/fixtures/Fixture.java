@@ -134,6 +134,38 @@ public enum Fixture {
           "Comprobante", "Total", "1523.04")),
   IMP_014_RETENCION_EXENTO("imp-014/retencion-exento.xml",
       () -> BrokenCfdis.withChanges(Cfdis.ingresoConRetencion(), "Retencion", "TipoFactor", "Exento")),
+  /** An IVA traslado at 15%, not in c_TasaOCuota; its group leaves the comprobante. */
+  IMP_015_TASA(
+      "imp-015/tasa.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(),
+          "Traslado", "TasaOCuota", "0.150000",
+          "Traslado", "Importe", "150.00",
+          "Comprobante/Traslado", "Base", "450.90",
+          "Comprobante/Traslado", "Importe", "72.14",
+          "Comprobante/Impuestos", "TotalImpuestosTrasladados", "72.14",
+          "Comprobante", "Total", "1523.04")),
+  /** An ISR retención at 40%, above the c_TasaOCuota range. */
+  IMP_016_RETENCION_TASA(
+      "imp-016/retencion-tasa.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingresoConRetencion(),
+          "Retencion", "TasaOCuota", "0.400000",
+          "Retencion", "Importe", "400.00",
+          "Comprobante/Retencion", "Importe", "400.00",
+          "Comprobante/Impuestos", "TotalImpuestosRetenidos", "400.00",
+          "Comprobante", "Total", "1283.04")),
+  /**
+   * An egreso whose only traslado is at 15% in the concepto and the comprobante: the comprobante
+   * cannot differ from its conceptos without IMP-001, so this also gives IMP-015.
+   */
+  IMP_017_TASA_COMPROBANTE(
+      "imp-017/tasa-comprobante.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.egreso(),
+          "Traslado", "TasaOCuota", "0.150000",
+          "Traslado", "Importe", "15.00",
+          "Comprobante/Traslado", "TasaOCuota", "0.150000",
+          "Comprobante/Traslado", "Importe", "15.00",
+          "Comprobante/Impuestos", "TotalImpuestosTrasladados", "15.00",
+          "Comprobante", "Total", "115.00")),
   /** MetodoPago PPD with FormaPago 03 instead of 99. */
   CAT_001_PPD_FORMA_PAGO(
       "cat-001/ppd-forma-pago.xml",

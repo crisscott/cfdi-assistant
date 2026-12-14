@@ -69,6 +69,10 @@ class CfdiValidatorTest {
     EXPECTED.put(Fixture.IMP_012_EXENTO, List.of(FindingCode.IMP_012));
     EXPECTED.put(Fixture.IMP_013_SIN_IMPORTE, List.of(FindingCode.IMP_013));
     EXPECTED.put(Fixture.IMP_014_RETENCION_EXENTO, List.of(FindingCode.IMP_014));
+    EXPECTED.put(Fixture.IMP_015_TASA, List.of(FindingCode.IMP_015));
+    EXPECTED.put(Fixture.IMP_016_RETENCION_TASA, List.of(FindingCode.IMP_016));
+    EXPECTED.put(
+        Fixture.IMP_017_TASA_COMPROBANTE, List.of(FindingCode.IMP_015, FindingCode.IMP_017));
     EXPECTED.put(Fixture.CAT_001_PPD_FORMA_PAGO, List.of(FindingCode.CAT_001));
     EXPECTED.put(Fixture.CAT_002_USO_REGIMEN, List.of(FindingCode.CAT_002));
     EXPECTED.put(Fixture.CAT_003_REGIMEN_PERSONA, List.of(FindingCode.CAT_003));
