@@ -79,22 +79,22 @@ las tres historias.
 
 ### Tests for User Story 1
 
-- [ ] T007 [P] [US1] Agregar a core-test `fixtures/Fixture.java` y generar en fixtures-xml (con `./mvnw -pl cfdi-core test -Dtest=FixturesTest -Dcfdi.fixtures.write=true`):
+- [X] T007 [P] [US1] Agregar a core-test `fixtures/Fixture.java` y generar en fixtures-xml (con `./mvnw -pl cfdi-core test -Dtest=FixturesTest -Dcfdi.fixtures.write=true`):
   - `IMP_007_SIN_IMPUESTOS` (`imp-007/sin-impuestos.xml`): `without(Cfdis.ingreso(), "Impuestos")` (quita el del concepto 1) + ajuste A
   - `IMP_008_OBJETO_IMP` (`imp-008/objeto-imp.xml`): `Concepto` `ObjetoImp` `01`
   - `IMP_009_IMPUESTOS_VACIO` (`imp-009/impuestos-vacio.xml`): `without(Cfdis.ingreso(), "Traslados")` + ajuste A
   - `IMP_010_OBJETO_IMP_06` (`imp-010/objeto-imp-06.xml`): `Concepto` `ObjetoImp` `06`
   - `IMP_011_OBJETO_IMP_07` (`imp-011/objeto-imp-07.xml`): `Concepto` `ObjetoImp` `07` (da dos `IMP-011`: el IVA y la falta de IEPS)
-- [ ] T008 [US1] En core-test `rules/TaxRulesTest.java`, probar que cada fixture de T007 produce exactamente sus hallazgos con la ruta, el esperado y el encontrado de research.md §6
-- [ ] T009 [US1] En core-test `rules/TaxRulesTest.java`, pruebas en memoria según data-model.md (Reglas de ObjetoImp; `Concepto.ObjetoImp`, `Concepto.Impuestos`, `Impuesto.Impuesto`): `03`, `04` y `05` con nodo dan `IMP-008`; `06` y `08` con solo una retención ISR no dan nada y con IEPS dan `IMP-010`; `07` con traslado IEPS y retención ISR no da nada; `07` sin nodo da un `IMP-011` (no `IMP-007`); `01` sin nodo no da nada; `IMP-009` con cualquier `ObjetoImp`; valores con espacios; y condiciones de omisión (`ObjetoImp="09"`, `Impuesto="004"`)
-- [ ] T010 [US1] Agregar los cinco fixtures al mapa `EXPECTED` de core-test `CfdiValidatorTest.java` (`IMP_011_OBJETO_IMP_07 → [IMP_011, IMP_011]`)
+- [X] T008 [US1] En core-test `rules/TaxRulesTest.java`, probar que cada fixture de T007 produce exactamente sus hallazgos con la ruta, el esperado y el encontrado de research.md §6
+- [X] T009 [US1] En core-test `rules/TaxRulesTest.java`, pruebas en memoria según data-model.md (Reglas de ObjetoImp; `Concepto.ObjetoImp`, `Concepto.Impuestos`, `Impuesto.Impuesto`): `03`, `04` y `05` con nodo dan `IMP-008`; `06` y `08` con solo una retención ISR no dan nada y con IEPS dan `IMP-010`; `07` con traslado IEPS y retención ISR no da nada; `07` sin nodo da un `IMP-011` (no `IMP-007`); `01` sin nodo no da nada; `IMP-009` con cualquier `ObjetoImp`; valores con espacios; y condiciones de omisión (`ObjetoImp="09"`, `Impuesto="004"`)
+- [X] T010 [US1] Agregar los cinco fixtures al mapa `EXPECTED` de core-test `CfdiValidatorTest.java` (`IMP_011_OBJETO_IMP_07 → [IMP_011, IMP_011]`)
 
 ### Implementation for User Story 1
 
-- [ ] T011 [P] [US1] Agregar `IMP_007` a `IMP_011` (severidad error) con javadoc en inglés después de `IMP_006` en core-main `report/FindingCode.java` (research.md §2)
-- [ ] T012 [P] [US1] Agregar mensaje y referencia de `IMP-007` a `IMP-011` en core-res `messages_es.properties` (español de México) y core-res `messages_en.properties`, citando el Anexo 20 o la Matriz con su código `CFDI…`
-- [ ] T013 [US1] Implementar `IMP-007` a `IMP-011` en core-main `rules/TaxRules.java` según data-model.md (Reglas de ObjetoImp, Condiciones de omisión; campos `Concepto.ObjetoImp`, `Concepto.Impuestos`, `Impuesto.Impuesto` e `Impuesto.nodo`: solo traslados y retenciones de `Concepto/Impuestos`, nunca de `Parte`) y research.md §6
-- [ ] T014 [US1] Correr `./mvnw verify`
+- [X] T011 [P] [US1] Agregar `IMP_007` a `IMP_011` (severidad error) con javadoc en inglés después de `IMP_006` en core-main `report/FindingCode.java` (research.md §2)
+- [X] T012 [P] [US1] Agregar mensaje y referencia de `IMP-007` a `IMP-011` en core-res `messages_es.properties` (español de México) y core-res `messages_en.properties`, citando el Anexo 20 o la Matriz con su código `CFDI…`
+- [X] T013 [US1] Implementar `IMP-007` a `IMP-011` en core-main `rules/TaxRules.java` según data-model.md (Reglas de ObjetoImp, Condiciones de omisión; campos `Concepto.ObjetoImp`, `Concepto.Impuestos`, `Impuesto.Impuesto` e `Impuesto.nodo`: solo traslados y retenciones de `Concepto/Impuestos`, nunca de `Parte`) y research.md §6
+- [X] T014 [US1] Correr `./mvnw verify`
 
 **Checkpoint**: US1 completa y entregable por sí sola.
 

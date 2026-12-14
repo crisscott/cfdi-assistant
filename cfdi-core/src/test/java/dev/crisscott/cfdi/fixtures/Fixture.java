@@ -92,6 +92,29 @@ public enum Fixture {
           "Comprobante/Retencion", "Importe", "100.02",
           "Comprobante/Impuestos", "TotalImpuestosRetenidos", "100.02",
           "Comprobante", "Total", "1583.02")),
+  /** Concepto 1 with ObjetoImp 02 and no Impuestos; the comprobante keeps only concepto 2's tax. */
+  IMP_007_SIN_IMPUESTOS(
+      "imp-007/sin-impuestos.xml",
+      () -> BrokenCfdis.withChanges(BrokenCfdis.without(Cfdis.ingreso(), "Impuestos"),
+          "Comprobante/Traslado", "Base", "450.90",
+          "Comprobante/Traslado", "Importe", "72.14",
+          "Comprobante/Impuestos", "TotalImpuestosTrasladados", "72.14",
+          "Comprobante", "Total", "1523.04")),
+  IMP_008_OBJETO_IMP("imp-008/objeto-imp.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), "Concepto", "ObjetoImp", "01")),
+  /** Concepto 1 with an Impuestos node that has no Traslados nor Retenciones. */
+  IMP_009_IMPUESTOS_VACIO(
+      "imp-009/impuestos-vacio.xml",
+      () -> BrokenCfdis.withChanges(BrokenCfdis.without(Cfdis.ingreso(), "Traslados"),
+          "Comprobante/Traslado", "Base", "450.90",
+          "Comprobante/Traslado", "Importe", "72.14",
+          "Comprobante/Impuestos", "TotalImpuestosTrasladados", "72.14",
+          "Comprobante", "Total", "1523.04")),
+  IMP_010_OBJETO_IMP_06("imp-010/objeto-imp-06.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), "Concepto", "ObjetoImp", "06")),
+  /** ObjetoImp 07 with an IVA traslado and no IEPS: two IMP-011. */
+  IMP_011_OBJETO_IMP_07("imp-011/objeto-imp-07.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), "Concepto", "ObjetoImp", "07")),
   /** MetodoPago PPD with FormaPago 03 instead of 99. */
   CAT_001_PPD_FORMA_PAGO(
       "cat-001/ppd-forma-pago.xml",

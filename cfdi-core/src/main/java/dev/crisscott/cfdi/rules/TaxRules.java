@@ -1,8 +1,13 @@
 package dev.crisscott.cfdi.rules;
 
 import dev.crisscott.cfdi.report.Finding;
+import dev.crisscott.cfdi.report.FindingCode;
+import dev.crisscott.cfdi.xml.CfdiElements;
+import dev.crisscott.cfdi.xml.NodePaths;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 import org.w3c.dom.Element;
 
 /**
@@ -15,8 +20,93 @@ import org.w3c.dom.Element;
  */
 public final class TaxRules {
 
+  static final String ISR = "001";
+  static final String IVA = "002";
+  static final String IEPS = "003";
+  private static final Set<String> IMPUESTOS = Set.of(ISR, IVA, IEPS);
+
+  /** c_ObjetoImp keys that require the Impuestos node (CFDI40171). */
+  private static final String DESGLOSE = "02";
+  /** c_ObjetoImp keys that do not admit the Impuestos node (CFDI40172). */
+  private static final Set<String> WITHOUT_TAXES = Set.of("01", "03", "04", "05");
+  /** c_ObjetoImp keys that admit only ISR withholdings (CFDI140226). */
+  private static final Set<String> ONLY_ISR = Set.of("06", "08");
+  /** c_ObjetoImp key that requires an IEPS traslado and admits no IVA (CFDI140227). */
+  private static final String IEPS_WITHOUT_IVA = "07";
+
   public List<Finding> check(Element comprobante) {
     List<Finding> findings = new ArrayList<>();
+    for (Element concepto : CfdiElements.path(comprobante, "Conceptos", "Concepto")) {
+      objetoImp(concepto, findings);
+    }
     return findings;
+  }
+
+  /** IMP-007 to IMP-011: what the concepto's ObjetoImp allows in its Impuestos node. */
+  private static void objetoImp(Element concepto, List<Finding> findings) {
+    Optional<Element> impuestos = CfdiElements.path(concepto, "Impuestos").stream().findFirst();
+    impuestos.ifPresent(node -> emptyImpuestos(node, findings));
+
+    String objetoImp = concepto.getAttribute("ObjetoImp").strip();
+    if (DESGLOSE.equals(objetoImp) && impuestos.isEmpty()) {
+      findings.add(
+          Finding.at(FindingCode.IMP_007, NodePaths.attribute(concepto, "ObjetoImp"))
+              .withValues("Impuestos", null));
+    } else if (WITHOUT_TAXES.contains(objetoImp) && impuestos.isPresent()) {
+      findings.add(
+          Finding.at(FindingCode.IMP_008, NodePaths.of(impuestos.get()))
+              .withValues(null, "Impuestos"));
+    } else if (ONLY_ISR.contains(objetoImp)) {
+      for (Element tax : taxes(concepto)) {
+        String impuesto = tax.getAttribute("Impuesto").strip();
+        if (IVA.equals(impuesto) || IEPS.equals(impuesto)) {
+          findings.add(
+              Finding.at(FindingCode.IMP_010, NodePaths.attribute(tax, "Impuesto"))
+                  .withValues(ISR, impuesto));
+        }
+      }
+    } else if (IEPS_WITHOUT_IVA.equals(objetoImp)) {
+      for (Element tax : taxes(concepto)) {
+        if (IVA.equals(tax.getAttribute("Impuesto").strip())) {
+          findings.add(
+              Finding.at(FindingCode.IMP_011, NodePaths.attribute(tax, "Impuesto"))
+                  .withValues(IEPS, IVA));
+        }
+      }
+      boolean ieps =
+          traslados(concepto).stream()
+              .anyMatch(traslado -> IEPS.equals(traslado.getAttribute("Impuesto").strip()));
+      if (!ieps) {
+        findings.add(
+            Finding.at(FindingCode.IMP_011, NodePaths.attribute(concepto, "ObjetoImp"))
+                .withValues("Traslado " + IEPS, null));
+      }
+    }
+  }
+
+  /** IMP-009: a concepto's Impuestos node needs Traslados or Retenciones (CFDI40173). */
+  private static void emptyImpuestos(Element impuestos, List<Finding> findings) {
+    if (CfdiElements.path(impuestos, "Traslados").isEmpty()
+        && CfdiElements.path(impuestos, "Retenciones").isEmpty()) {
+      findings.add(
+          Finding.at(FindingCode.IMP_009, NodePaths.of(impuestos))
+              .withValues("Traslados o Retenciones", null));
+    }
+  }
+
+  private static List<Element> traslados(Element concepto) {
+    return CfdiElements.path(concepto, "Impuestos", "Traslados", "Traslado");
+  }
+
+  private static List<Element> retenciones(Element concepto) {
+    return CfdiElements.path(concepto, "Impuestos", "Retenciones", "Retencion");
+  }
+
+  /** The concepto's traslados and retenciones with an Impuesto of c_Impuesto; others are left to the schema. */
+  private static List<Element> taxes(Element concepto) {
+    List<Element> taxes = new ArrayList<>(traslados(concepto));
+    taxes.addAll(retenciones(concepto));
+    taxes.removeIf(tax -> !IMPUESTOS.contains(tax.getAttribute("Impuesto").strip()));
+    return taxes;
   }
 }

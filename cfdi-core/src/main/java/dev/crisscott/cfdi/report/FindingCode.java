@@ -48,6 +48,16 @@ public enum FindingCode {
   IMP_005("IMP-005", Severity.ERROR),
   /** The {@code Importe} of a concepto's retención is outside the Anexo 20 limits for Base × TasaOCuota. */
   IMP_006("IMP-006", Severity.ERROR),
+  /** A concepto with {@code ObjetoImp} 02 has no {@code Impuestos} node. */
+  IMP_007("IMP-007", Severity.ERROR),
+  /** A concepto with {@code ObjetoImp} 01, 03, 04 or 05 has an {@code Impuestos} node. */
+  IMP_008("IMP-008", Severity.ERROR),
+  /** A concepto's {@code Impuestos} node has neither {@code Traslados} nor {@code Retenciones}. */
+  IMP_009("IMP-009", Severity.ERROR),
+  /** A concepto with {@code ObjetoImp} 06 or 08 has an IVA or IEPS traslado or retención. */
+  IMP_010("IMP-010", Severity.ERROR),
+  /** A concepto with {@code ObjetoImp} 07 has IVA or lacks an IEPS traslado. */
+  IMP_011("IMP-011", Severity.ERROR),
   /** {@code MetodoPago} PPD with a {@code FormaPago} other than 99. */
   CAT_001("CAT-001", Severity.ERROR),
   /** {@code UsoCFDI} does not admit the receptor's {@code RegimenFiscalReceptor}. */

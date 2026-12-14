@@ -4,17 +4,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import dev.crisscott.cfdi.fixtures.Fixture;
 import dev.crisscott.cfdi.report.Finding;
+import dev.crisscott.cfdi.report.FindingCode;
 import dev.crisscott.cfdi.xml.ReadResult;
 import dev.crisscott.cfdi.xml.SecureXmlReader;
 import java.nio.charset.StandardCharsets;
+import java.util.EnumSet;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Stream;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.w3c.dom.Element;
 
 class TaxRulesTest {
 
   private static final String CFDI_NS = "http://www.sat.gob.mx/cfd/4";
+  private static final String CONCEPTO_1 = "/cfdi:Comprobante/cfdi:Conceptos/cfdi:Concepto[1]";
+  private static final String TRASLADO_1 =
+      CONCEPTO_1 + "/cfdi:Impuestos/cfdi:Traslados/cfdi:Traslado";
+  private static final String RETENCION_1 =
+      CONCEPTO_1 + "/cfdi:Impuestos/cfdi:Retenciones/cfdi:Retencion";
+  private static final Set<FindingCode> OBJETO_IMP =
+      EnumSet.range(FindingCode.IMP_007, FindingCode.IMP_011);
 
   private final TaxRules rules = new TaxRules();
 
@@ -30,6 +45,128 @@ class TaxRulesTest {
       })
   void validFixturesHaveNoFindings(Fixture fixture) {
     assertThat(rules.check(comprobante(fixture.read()))).isEmpty();
+  }
+
+  static Stream<Arguments> brokenFixtures() {
+    return Stream.of(
+        Arguments.of(Fixture.IMP_007_SIN_IMPUESTOS,
+            List.of(finding(FindingCode.IMP_007, CONCEPTO_1 + "/@ObjetoImp", "Impuestos", null))),
+        Arguments.of(Fixture.IMP_008_OBJETO_IMP,
+            List.of(finding(FindingCode.IMP_008, CONCEPTO_1 + "/cfdi:Impuestos", null, "Impuestos"))),
+        Arguments.of(Fixture.IMP_009_IMPUESTOS_VACIO,
+            List.of(finding(FindingCode.IMP_009, CONCEPTO_1 + "/cfdi:Impuestos",
+                "Traslados o Retenciones", null))),
+        Arguments.of(Fixture.IMP_010_OBJETO_IMP_06,
+            List.of(finding(FindingCode.IMP_010, TRASLADO_1 + "/@Impuesto", "001", "002"))),
+        Arguments.of(Fixture.IMP_011_OBJETO_IMP_07,
+            List.of(
+                finding(FindingCode.IMP_011, TRASLADO_1 + "/@Impuesto", "003", "002"),
+                finding(FindingCode.IMP_011, CONCEPTO_1 + "/@ObjetoImp", "Traslado 003", null))));
+  }
+
+  @ParameterizedTest
+  @MethodSource("brokenFixtures")
+  void brokenFixturesHaveTheirFindings(Fixture fixture, List<Finding> expected) {
+    assertThat(rules.check(comprobante(fixture.read()))).containsExactlyElementsOf(expected);
+  }
+
+  @ParameterizedTest
+  @CsvSource({"03", "04", "05", "' 01 '"})
+  void objetoImpWithoutTaxesRejectsTheNode(String objetoImp) {
+    assertThat(codes(findings(Fixture.INGRESO_VALIDO, "Concepto", "ObjetoImp", objetoImp)))
+        .containsExactly(FindingCode.IMP_008);
+  }
+
+  @ParameterizedTest
+  @CsvSource({"06", "08"})
+  void objetoImpWithOnlyIsrAcceptsAnIsrRetencion(String objetoImp) {
+    Element comprobante = comprobante(Fixture.INGRESO_CON_RETENCION_VALIDO.read());
+    remove(comprobante, "Traslados");
+    node(comprobante, "Concepto").setAttribute("ObjetoImp", objetoImp);
+    assertThat(rules.check(comprobante)).isEmpty();
+  }
+
+  @Test
+  void objetoImp06RejectsAnIepsTraslado() {
+    assertThat(findings(Fixture.INGRESO_VALIDO,
+            "Concepto", "ObjetoImp", "08", "Traslado", "Impuesto", "003"))
+        .filteredOn(f -> OBJETO_IMP.contains(f.code()))
+        .containsExactly(finding(FindingCode.IMP_010, TRASLADO_1 + "/@Impuesto", "001", "003"));
+  }
+
+  @Test
+  void objetoImp07AcceptsIepsWithAnIsrRetencion() {
+    assertThat(findings(Fixture.INGRESO_CON_RETENCION_VALIDO,
+            "Concepto", "ObjetoImp", "07", "Traslado", "Impuesto", "003"))
+        .filteredOn(f -> OBJETO_IMP.contains(f.code()))
+        .isEmpty();
+  }
+
+  @Test
+  void objetoImp07WithoutImpuestosLacksIeps() {
+    Element comprobante = comprobante(Fixture.INGRESO_VALIDO.read());
+    remove(comprobante, "Impuestos");
+    node(comprobante, "Concepto").setAttribute("ObjetoImp", "07");
+    assertThat(rules.check(comprobante))
+        .containsExactly(
+            finding(FindingCode.IMP_011, CONCEPTO_1 + "/@ObjetoImp", "Traslado 003", null));
+  }
+
+  @Test
+  void objetoImp07RejectsAnIvaRetencion() {
+    assertThat(findings(Fixture.INGRESO_CON_RETENCION_VALIDO,
+            "Concepto", "ObjetoImp", "07", "Traslado", "Impuesto", "003",
+            "Retencion", "Impuesto", "002"))
+        .filteredOn(f -> OBJETO_IMP.contains(f.code()))
+        .containsExactly(finding(FindingCode.IMP_011, RETENCION_1 + "/@Impuesto", "003", "002"));
+  }
+
+  @Test
+  void objetoImp01WithoutImpuestosIsFine() {
+    Element comprobante = comprobante(Fixture.INGRESO_VALIDO.read());
+    remove(comprobante, "Impuestos");
+    node(comprobante, "Concepto").setAttribute("ObjetoImp", "01");
+    assertThat(rules.check(comprobante)).isEmpty();
+  }
+
+  @Test
+  void emptyImpuestosIsReportedWithAnyObjetoImp() {
+    Element comprobante = comprobante(Fixture.INGRESO_VALIDO.read());
+    remove(comprobante, "Traslados");
+    node(comprobante, "Concepto").setAttribute("ObjetoImp", "01");
+    assertThat(codes(rules.check(comprobante)))
+        .containsExactly(FindingCode.IMP_009, FindingCode.IMP_008);
+  }
+
+  @Test
+  void unknownObjetoImpOrImpuestoIsLeftToTheSchema() {
+    assertThat(findings(Fixture.INGRESO_VALIDO, "Concepto", "ObjetoImp", "09")).isEmpty();
+    assertThat(findings(Fixture.INGRESO_VALIDO,
+            "Concepto", "ObjetoImp", "06", "Traslado", "Impuesto", "004"))
+        .filteredOn(f -> OBJETO_IMP.contains(f.code()))
+        .isEmpty();
+  }
+
+  @Test
+  void objetoImpWithSpacesIsReadLikeTheSchema() {
+    Element comprobante = comprobante(Fixture.INGRESO_VALIDO.read());
+    remove(comprobante, "Impuestos");
+    node(comprobante, "Concepto").setAttribute("ObjetoImp", " 02 ");
+    assertThat(codes(rules.check(comprobante))).containsExactly(FindingCode.IMP_007);
+  }
+
+  private static List<FindingCode> codes(List<Finding> findings) {
+    return findings.stream().map(Finding::code).toList();
+  }
+
+  private static Finding finding(FindingCode code, String path, String expected, String found) {
+    return Finding.at(code, path).withValues(expected, found);
+  }
+
+  /** Removes the first {@code cfdi:<name>}. */
+  private static void remove(Element comprobante, String name) {
+    Element element = node(comprobante, name);
+    element.getParentNode().removeChild(element);
   }
 
   /**
