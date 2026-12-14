@@ -148,6 +148,10 @@ public enum FindingCode {
   TERC_001("TERC-001", Severity.ERROR),
   /** Foreign third party (EXT990101NI1) with a régimen other than 616. */
   TERC_002("TERC-002", Severity.ERROR),
+  /** A concepto whose ClaveProdServ requires an IVA traslado that it does not have. */
+  PROD_001("PROD-001", Severity.ERROR),
+  /** A diésel or gasoline concepto without the hidrocarburos y petrolíferos complement. */
+  PROD_002("PROD-002", Severity.ERROR),
   /** An ingreso to "PUBLICO EN GENERAL" (XAXX010101000) without the InformacionGlobal node. */
   GLOBAL_001("GLOBAL-001", Severity.ERROR),
   /** {@code Meses} does not match {@code Periodicidad}: 13–18 for bimonthly (05), else 01–12. */

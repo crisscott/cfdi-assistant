@@ -91,6 +91,8 @@ class CfdiValidatorTest {
         Fixture.TOTAL_005_TRASLADO_DECIMALES, List.of(FindingCode.TOTAL_005, FindingCode.TOTAL_005));
     EXPECTED.put(Fixture.TOTAL_005_RETENCION_DECIMALES, List.of(FindingCode.TOTAL_005));
     EXPECTED.put(Fixture.TIPO_001_FORMA_PAGO, List.of(FindingCode.TIPO_001));
+    EXPECTED.put(Fixture.PROD_001_SIN_IVA, List.of(FindingCode.PROD_001));
+    EXPECTED.put(Fixture.PROD_002_SIN_HIDROCARBUROS, List.of(FindingCode.PROD_002));
     EXPECTED.put(Fixture.ADUANA_001_ANIO, List.of(FindingCode.ADUANA_001));
     EXPECTED.put(Fixture.ADUANA_002_ADUANA, List.of(FindingCode.ADUANA_002));
     EXPECTED.put(Fixture.ADUANA_003_PATENTE, List.of(FindingCode.ADUANA_003));

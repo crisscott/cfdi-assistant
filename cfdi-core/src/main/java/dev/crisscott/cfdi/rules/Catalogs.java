@@ -190,6 +190,12 @@ final class Catalogs {
     return "85".equals(aduana) && (fecha == null || !fecha.isBefore(ADUANA_85_FROM));
   }
 
+  /** ClaveProdServ keys whose "Incluir IVA trasladado" is "Sí"; none has an end date. */
+  static final Set<String> CLAVES_CON_IVA = Set.of("80111700", "80111701", "84121603", "84121604");
+
+  /** ClaveProdServ keys that need the hidrocarburos y petrolíferos complement (CFDI140228). */
+  static final Set<String> CLAVES_HIDROCARBUROS = Set.of("15101505", "15101514", "15101515");
+
   /** The 3 423 keys of c_PatenteAduanal; the sheet has no end dates. */
   static final Set<String> PATENTES_ADUANALES = lines("c_PatenteAduanal.txt");
 

@@ -4,16 +4,16 @@ Compara cada código de la Matriz de errores del CFDI 4.0 del SAT (`MatrizDeErro
 
 La tabla se generó desde el `.xls` original (leído con `xlrd`); la descripción es el texto del SAT sin cambios. Al actualizar la matriz o agregar reglas, actualiza los estados en el mismo PR.
 
-## Resumen (v0.3)
+## Resumen (v0.4)
 
 | Estado | Códigos | Qué significa |
 |---|---|---|
-| Cubierto | 76 | Una regla del proyecto lo revisa (código del proyecto entre paréntesis) |
+| Cubierto | 78 | Una regla del proyecto lo revisa (código del proyecto entre paréntesis) |
 | XSD | 28 | Lo revisa el esquema (`XSD-001`): catálogos de `catCFDI.xsd`, patrones y atributos requeridos |
 | Parcial | 1 | Una regla lo cubre solo en parte |
-| Candidato | 3 | Se puede validar sin red; candidato para versiones futuras |
+| Candidato | 0 | Se puede validar sin red; candidato para versiones futuras |
 | Fuera de alcance | 20 | Necesita servicios o listas del SAT (RFC inscritos, LCO, claves de confirmación) |
-| No aplica | 1 | Error no clasificado |
+| No aplica | 2 | Error no clasificado, o sin datos en el catálogo vigente |
 
 Los impuestos por concepto (`ObjetoImp`, `TipoFactor` y `TasaOCuota`) quedaron cubiertos en la spec 003 (`IMP-007` a `IMP-017`) y los del comprobante (unicidad, totales requeridos y decimales) en la spec 004 (`IMP-018` a `IMP-021` y `TOTAL-005`). Las reglas por tipo de comprobante y el `TipoCambio` quedaron en la spec 005 (`TIPO-001` a `TIPO-005` y `MONEDA-001` a `MONEDA-004`). Los descuentos y el `ValorUnitario` mayor que cero, en la spec 006 (`TOTAL-006` a `TOTAL-010`).
 
@@ -21,7 +21,9 @@ El receptor extranjero y `Exportacion` contra el complemento de comercio exterio
 
 Los terceros, el `Importe` de las partes y los pedimentos quedaron en la spec 008 (`TERC-001`, `TERC-002`, `TOTAL-011` y `ADUANA-001` a `ADUANA-005`).
 
-Los 3 candidatos restantes son las reglas por `ClaveProdServ`.
+Las reglas por `ClaveProdServ` quedaron en la spec 009 (`PROD-001` y `PROD-002`). `CFDI40163` no tiene regla porque la columna "Complemento que debe incluir" de `c_ClaveProdServ` (2026-12-04) está vacía en todas las claves; si el SAT la llena, vuelve a ser candidato.
+
+Ya no quedan candidatos: lo que falta necesita servicios o listas del SAT, o revisar el contenido de complementos que esta versión no valida (`XSD-002`).
 
 ## Tabla completa
 
@@ -89,8 +91,8 @@ Los 3 candidatos restantes son las reglas por `ClaveProdServ`.
 | `CFDI40160` | Receptor | UsoCFDI | El campo UsoCFDI, no contiene un valor del catálogo c_UsoCFDI. | XSD (catálogo o patrón) |
 | `CFDI40161` | Receptor | UsoCFDI | La clave del campo UsoCFDI debe corresponder con el tipo de persona (física o moral) y el régimen correspondiente conforme al catálogo c_UsoCFDI. | Cubierto: CAT-002, CAT-004 |
 | `CFDI40162` | Conceptos/Concepto | ClaveProdServ | El campo ClaveProdServ, no contiene un valor del catálogo c_ClaveProdServ. | XSD (catálogo o patrón) |
-| `CFDI40163` | Conceptos/Concepto | ClaveProdServ | No existe el complemento requerido para el valor de ClaveProdServ. | Candidato |
-| `CFDI40164` | Conceptos/Concepto | ClaveProdServ | No está declarado el impuesto relacionado con el valor de ClaveProdServ. | Candidato |
+| `CFDI40163` | Conceptos/Concepto | ClaveProdServ | No existe el complemento requerido para el valor de ClaveProdServ. | No aplica: el catálogo c_ClaveProdServ no exige complementos |
+| `CFDI40164` | Conceptos/Concepto | ClaveProdServ | No está declarado el impuesto relacionado con el valor de ClaveProdServ. | Cubierto: PROD-001 |
 | `CFDI40165` | Conceptos/Concepto | ClaveUnidad | El campo ClaveUnidad no contiene un valor del catálogo c_ClaveUnidad. | XSD (catálogo o patrón) |
 | `CFDI40166` | Conceptos/Concepto | ValorUnitario | El valor valor del campo ValorUnitario debe ser mayor que cero (0) cuando el tipo de comprobante es Ingreso, Egreso o Nomina. | Cubierto: TOTAL-009 |
 | `CFDI40167` | Conceptos/Concepto | Importe | El valor del campo Importe no se encuentra entre el limite inferior y superior permitido. | Cubierto: TOTAL-002 |
@@ -154,5 +156,5 @@ Los 3 candidatos restantes son las reglas por `ClaveProdServ`.
 | `CFDI140225` | Conceptos/Concepto:Impuestos:Retenciones/Retencion | Impuesto | Debe existir el valor 001 (ISR) y en el atributo “TasaOCuota” se debe registrar el valor 0.0125 en el atributo “Impuesto” del nodo hijo “Retencion” del elemento “Retenciones” a nivel Concepto. | Fuera de alcance: marca de retención de la lista de RFC |
 | `CFDI140226` | Conceptos/Concepto | ObjetoImp | Cuando en el campo ObjetoImp se registre el valor "06" o "08", los valores "002" (IVA) y/o "003" (IEPS) en el campo "Impuesto" de los nodo hijos “Retencion” y/o "Traslado" del elemento “Retenciones” y/o "Traslados" a nivel Concepto no deben existir. | Cubierto: IMP-010 |
 | `CFDI140227` | Conceptos/Concepto | ObjetoImp | Cuando en el campo ObjetoImp se registre el valor "07", el valor "002" (IVA) en el campo "Impuesto" de los nodos hijo “Retencion” y/o "Traslado" del elemento “Retenciones” y/o "Traslados" a nivel Concepto no debe existir; debe existir el valor "003" (IEPS) en el campo “Impuesto” del nodo hijo "Traslado" del elemento "Traslados" a nivel Concepto. | Cubierto: IMP-011 |
-| `CFDI140228` | Conceptos/Concepto | ClaveProdServ | Cuando el TipoDeComprobante es "I" o "E" y el campo ClaveProdServ contiene cualquiera de las claves “15101505”, “15101514” o “15101515”, el CFDI debe contener el "Complemento Concepto para la facturación de Hidrocarburos y Petrolíferos". | Candidato |
+| `CFDI140228` | Conceptos/Concepto | ClaveProdServ | Cuando el TipoDeComprobante es "I" o "E" y el campo ClaveProdServ contiene cualquiera de las claves “15101505”, “15101514” o “15101515”, el CFDI debe contener el "Complemento Concepto para la facturación de Hidrocarburos y Petrolíferos". | Cubierto: PROD-002 |
 | `CFDI40999` | Error no clasificado | No clasificado | Error no clasificado. | No aplica |
