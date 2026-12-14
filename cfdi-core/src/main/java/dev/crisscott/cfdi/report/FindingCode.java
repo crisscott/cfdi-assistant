@@ -116,6 +116,22 @@ public enum FindingCode {
   MONEDA_003("MONEDA-003", Severity.ERROR),
   /** {@code TipoCambio} that does not follow the SAT pattern. */
   MONEDA_004("MONEDA-004", Severity.ERROR),
+  /** {@code ResidenciaFiscal} with a receptor RFC other than the foreign generic one. */
+  EXT_001("EXT-001", Severity.ERROR),
+  /** {@code ResidenciaFiscal} MEX. */
+  EXT_002("EXT-002", Severity.ERROR),
+  /** A foreign receptor with NumRegIdTrib or comercio exterior but no {@code ResidenciaFiscal}. */
+  EXT_003("EXT-003", Severity.ERROR),
+  /** {@code NumRegIdTrib} with a receptor RFC other than the foreign generic one. */
+  EXT_004("EXT-004", Severity.ERROR),
+  /** A foreign receptor with comercio exterior but no {@code NumRegIdTrib}. */
+  EXT_005("EXT-005", Severity.ERROR),
+  /** {@code NumRegIdTrib} that does not follow the c_Pais format of its country. */
+  EXT_006("EXT-006", Severity.ERROR),
+  /** {@code Exportacion} 02 without the comercio exterior complement. */
+  EXT_007("EXT-007", Severity.ERROR),
+  /** The comercio exterior complement with {@code Exportacion} 01 or 03. */
+  EXT_008("EXT-008", Severity.ERROR),
   /** An ingreso to "PUBLICO EN GENERAL" (XAXX010101000) without the InformacionGlobal node. */
   GLOBAL_001("GLOBAL-001", Severity.ERROR),
   /** {@code Meses} does not match {@code Periodicidad}: 13–18 for bimonthly (05), else 01–12. */

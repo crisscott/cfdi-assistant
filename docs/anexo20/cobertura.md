@@ -8,16 +8,18 @@ La tabla se generó desde el `.xls` original (leído con `xlrd`); la descripció
 
 | Estado | Códigos | Qué significa |
 |---|---|---|
-| Cubierto | 61 | Una regla del proyecto lo revisa (código del proyecto entre paréntesis) |
+| Cubierto | 69 | Una regla del proyecto lo revisa (código del proyecto entre paréntesis) |
 | XSD | 28 | Lo revisa el esquema (`XSD-001`): catálogos de `catCFDI.xsd`, patrones y atributos requeridos |
 | Parcial | 1 | Una regla lo cubre solo en parte |
-| Candidato | 20 | Se puede validar sin red; candidato para versiones futuras |
-| Fuera de alcance | 18 | Necesita servicios o listas del SAT (RFC inscritos, LCO, claves de confirmación) |
+| Candidato | 10 | Se puede validar sin red; candidato para versiones futuras |
+| Fuera de alcance | 20 | Necesita servicios o listas del SAT (RFC inscritos, LCO, claves de confirmación) |
 | No aplica | 1 | Error no clasificado |
 
 Los impuestos por concepto (`ObjetoImp`, `TipoFactor` y `TasaOCuota`) quedaron cubiertos en la spec 003 (`IMP-007` a `IMP-017`) y los del comprobante (unicidad, totales requeridos y decimales) en la spec 004 (`IMP-018` a `IMP-021` y `TOTAL-005`). Las reglas por tipo de comprobante y el `TipoCambio` quedaron en la spec 005 (`TIPO-001` a `TIPO-005` y `MONEDA-001` a `MONEDA-004`). Los descuentos y el `ValorUnitario` mayor que cero, en la spec 006 (`TOTAL-006` a `TOTAL-010`).
 
-Los 20 candidatos restantes quedan para versiones futuras: `ResidenciaFiscal` y `NumRegIdTrib` del receptor, `Importe` de las partes, información aduanera y pedimentos, `ACuentaTerceros`, la retención de ISR, complementos por `ClaveProdServ` y comercio exterior.
+El receptor extranjero y `Exportacion` contra el complemento de comercio exterior quedaron en la spec 007 (`EXT-001` a `EXT-008`). La retención de ISR de `CFDI140224` y `CFDI140225` depende de la marca de retención de la lista de RFC del SAT, así que pasó a "Fuera de alcance".
+
+Los 10 candidatos restantes: `Importe` de las partes, información aduanera y pedimentos, `ACuentaTerceros` y las reglas por `ClaveProdServ`.
 
 ## Tabla completa
 
@@ -44,7 +46,7 @@ Los 20 candidatos restantes quedan para versiones futuras: `ResidenciaFiscal` y 
 | `CFDI40119` | Comprobante | Total | El campo Total no corresponde con la suma del subtotal, menos los descuentos aplicables, más las contribuciones recibidas (impuestos trasladados - federales o locales, derechos, productos, aprovechamientos, aportaciones de seguridad social, contribuciones de mejoras) menos los impuestos retenidos y/o locales. | Cubierto: TOTAL-004 |
 | `CFDI40120` | Comprobante | Total | Cuando el valor del campo Total se encuentre fuera de los límites establecidos, debe existir el campo Confirmacion. | Fuera de alcance: requiere servicios o listas del SAT |
 | `CFDI40121` | Comprobante | TipoDeComprobante | El campo TipoDeComprobante, no contiene un valor del catálogo c_TipoDeComprobante. | XSD (catálogo o patrón) |
-| `CFDI40122` | Comprobante | Exportacion | El campo Exportacion contiene el valor "02", el CFDI debe contener el complemento para Comercio Exterior. | Candidato |
+| `CFDI40122` | Comprobante | Exportacion | El campo Exportacion contiene el valor "02", el CFDI debe contener el complemento para Comercio Exterior. | Cubierto: EXT-007 |
 | `CFDI40123` | Comprobante | Exportacion | El campo Exportacion no contiene un valor del catálogo c_Exportacion. | XSD (catálogo o patrón) |
 | `CFDI40124` | Comprobante | MetodoPago | El campo MetodoPago, no contiene un valor del catálogo c_MetodoPago. | XSD (catálogo o patrón) |
 | `CFDI40125` | Comprobante | MetodoPago | Se debe omitir el campo MetodoPago cuando el TipoDeComprobante es T o P. | Cubierto: TIPO-002 |
@@ -73,12 +75,12 @@ Los 20 candidatos restantes quedan para versiones futuras: `ResidenciaFiscal` y 
 | `CFDI40148` | Receptor | DomicilioFiscalReceptor | El campo DomicilioFiscalReceptor del receptor, debe pertenecer al nombre asociado al RFC registrado en el campo Rfc del Receptor. | Fuera de alcance: requiere servicios o listas del SAT |
 | `CFDI40149` | Receptor | DomicilioFiscalReceptor | El campo DomicilioFiscalReceptor, no es igual al valor del campo LugarExpedicion. | Cubierto: CAT-005 |
 | `CFDI40150` | Receptor | ResidenciaFiscal | El campo ResidenciaFiscal, no contiene un valor del catálogo c_Pais. | XSD (catálogo o patrón) |
-| `CFDI40151` | Receptor | ResidenciaFiscal | El RFC del receptor es de un RFC registrado en el SAT o un RFC genérico nacional y existe el campo ResidenciaFiscal. | Candidato |
-| `CFDI40152` | Receptor | ResidenciaFiscal | El valor del campo ResidenciaFiscal no puede ser MEX. | Candidato |
-| `CFDI40153` | Receptor | ResidenciaFiscal | Se debe registrar un valor de acuerdo al catálogo c_Pais en en el campo ResidenciaFiscal, cuando en el en el campo NumRegIdTrib se registre información. | Candidato |
-| `CFDI40154` | Receptor | NumRegIdTrib | El valor del campo es un RFC inscrito no cancelado en el SAT o un RFC genérico nacional, y se registró el campo NumRegIdTrib. | Candidato |
-| `CFDI40155` | Receptor | NumRegIdTrib | Para registrar el campo NumRegIdTrib, el CFDI debe contener el complemento de comercio exterior y el RFC del receptor debe ser un RFC genérico extranjero. | Candidato |
-| `CFDI40156` | Receptor | NumRegIdTrib | El campo NumRegIdTrib no cumple con el patrón correspondiente. | Candidato |
+| `CFDI40151` | Receptor | ResidenciaFiscal | El RFC del receptor es de un RFC registrado en el SAT o un RFC genérico nacional y existe el campo ResidenciaFiscal. | Cubierto: EXT-001 |
+| `CFDI40152` | Receptor | ResidenciaFiscal | El valor del campo ResidenciaFiscal no puede ser MEX. | Cubierto: EXT-002 |
+| `CFDI40153` | Receptor | ResidenciaFiscal | Se debe registrar un valor de acuerdo al catálogo c_Pais en en el campo ResidenciaFiscal, cuando en el en el campo NumRegIdTrib se registre información. | Cubierto: EXT-003 |
+| `CFDI40154` | Receptor | NumRegIdTrib | El valor del campo es un RFC inscrito no cancelado en el SAT o un RFC genérico nacional, y se registró el campo NumRegIdTrib. | Cubierto: EXT-004 |
+| `CFDI40155` | Receptor | NumRegIdTrib | Para registrar el campo NumRegIdTrib, el CFDI debe contener el complemento de comercio exterior y el RFC del receptor debe ser un RFC genérico extranjero. | Cubierto: EXT-005 |
+| `CFDI40156` | Receptor | NumRegIdTrib | El campo NumRegIdTrib no cumple con el patrón correspondiente. | Cubierto: EXT-006 |
 | `CFDI40157` | Receptor | RegimenFiscalReceptor | El campo RegimenFiscalR, no contiene un valor del catálogo c_RegimenFiscal. | XSD (catálogo o patrón) |
 | `CFDI40158` | Receptor | RegimenFiscalReceptor | La clave del campo RegimenFiscalR debe corresponder con el tipo de persona (física o moral). | Cubierto: CAT-003 |
 | `CFDI40159` | Receptor | RegimenFiscalReceptor | La clave del campo RegimenFiscalR no corresponde de acuerdo al RFC del receptor. | Parcial: CAT-005 (solo RFC genérico) |
@@ -144,10 +146,10 @@ Los 20 candidatos restantes quedan para versiones futuras: `ResidenciaFiscal` y 
 | `CFDI40219` | Impuestos:Traslados/Traslado | TasaOCuota | El valor seleccionado debe corresponder a un valor del catalogo donde la columna impuesto corresponda con el campo impuesto y la columna factor corresponda con el campo TipoFactor. | Cubierto: IMP-017 |
 | `CFDI40220` | Impuestos:Traslados/Traslado | Importe | El valor del campo Importe correspondiente a Traslado debe tener hasta la cantidad de decimales que soporte la moneda. | Cubierto: TOTAL-005 |
 | `CFDI40221` | Impuestos:Traslados/Traslado | Importe | El campo Importe correspondiente a Traslado no es igual al redondeo de la suma de los importes de los impuestos trasladados registrados en los conceptos donde el impuesto del concepto sea igual al campo impuesto de este elemento y la TasaOCuota del concepto sea igual al campo TasaOCuota de este elemento. | Cubierto: IMP-001 |
-| `CFDI40222` | Comprobante | Exportacion | El complemento de Comercio Exterior no debe existir cuando el campo Exportacion contenga un valor igual a "01" o “03” del catálogo de CFDI c_Exportacion. | Candidato |
+| `CFDI40222` | Comprobante | Exportacion | El complemento de Comercio Exterior no debe existir cuando el campo Exportacion contenga un valor igual a "01" o “03” del catálogo de CFDI c_Exportacion. | Cubierto: EXT-008 |
 | `CFDI140223` | Conceptos/Concepto:ACuentaTerceros | RegimenFiscalACuentaTerceros | El valor registrado en el atributo RegimenFiscalACuentaTerceros es distinto a “616”. | Candidato |
-| `CFDI140224` | Conceptos/Concepto:Impuestos:Retenciones/Retencion | Impuesto | El valor 001 (ISR) en el atributo "Impuesto" del nodo hijo “Retencion” del elemento “Retenciones” a nivel Concepto no debe existir. | Candidato |
-| `CFDI140225` | Conceptos/Concepto:Impuestos:Retenciones/Retencion | Impuesto | Debe existir el valor 001 (ISR) y en el atributo “TasaOCuota” se debe registrar el valor 0.0125 en el atributo “Impuesto” del nodo hijo “Retencion” del elemento “Retenciones” a nivel Concepto. | Candidato |
+| `CFDI140224` | Conceptos/Concepto:Impuestos:Retenciones/Retencion | Impuesto | El valor 001 (ISR) en el atributo "Impuesto" del nodo hijo “Retencion” del elemento “Retenciones” a nivel Concepto no debe existir. | Fuera de alcance: marca de retención de la lista de RFC |
+| `CFDI140225` | Conceptos/Concepto:Impuestos:Retenciones/Retencion | Impuesto | Debe existir el valor 001 (ISR) y en el atributo “TasaOCuota” se debe registrar el valor 0.0125 en el atributo “Impuesto” del nodo hijo “Retencion” del elemento “Retenciones” a nivel Concepto. | Fuera de alcance: marca de retención de la lista de RFC |
 | `CFDI140226` | Conceptos/Concepto | ObjetoImp | Cuando en el campo ObjetoImp se registre el valor "06" o "08", los valores "002" (IVA) y/o "003" (IEPS) en el campo "Impuesto" de los nodo hijos “Retencion” y/o "Traslado" del elemento “Retenciones” y/o "Traslados" a nivel Concepto no deben existir. | Cubierto: IMP-010 |
 | `CFDI140227` | Conceptos/Concepto | ObjetoImp | Cuando en el campo ObjetoImp se registre el valor "07", el valor "002" (IVA) en el campo "Impuesto" de los nodos hijo “Retencion” y/o "Traslado" del elemento “Retenciones” y/o "Traslados" a nivel Concepto no debe existir; debe existir el valor "003" (IEPS) en el campo “Impuesto” del nodo hijo "Traslado" del elemento "Traslados" a nivel Concepto. | Cubierto: IMP-011 |
 | `CFDI140228` | Conceptos/Concepto | ClaveProdServ | Cuando el TipoDeComprobante es "I" o "E" y el campo ClaveProdServ contiene cualquiera de las claves “15101505”, “15101514” o “15101515”, el CFDI debe contener el "Complemento Concepto para la facturación de Hidrocarburos y Petrolíferos". | Candidato |
