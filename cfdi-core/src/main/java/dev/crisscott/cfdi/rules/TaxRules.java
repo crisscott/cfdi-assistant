@@ -8,6 +8,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -58,7 +59,67 @@ public final class TaxRules {
     for (Element traslado : CfdiElements.path(comprobante, "Impuestos", "Traslados", "Traslado")) {
       rate(traslado, true, fecha, FindingCode.IMP_017).ifPresent(findings::add);
     }
+    CfdiElements.path(comprobante, "Impuestos").stream()
+        .findFirst()
+        .ifPresent(impuestos -> comprobanteTaxes(comprobante, impuestos, findings));
     return findings;
+  }
+
+  /** IMP-018 to IMP-021: required totals and unique rows of the comprobante's Impuestos. */
+  private static void comprobanteTaxes(
+      Element comprobante, Element impuestos, List<Finding> findings) {
+    List<Element> retenciones = CfdiElements.path(impuestos, "Retenciones", "Retencion");
+    List<Element> traslados = CfdiElements.path(impuestos, "Traslados", "Traslado");
+    String path = NodePaths.of(impuestos);
+
+    // IMP-018 (CFDI40206, CFDI40209).
+    if (!CfdiElements.path(impuestos, "Retenciones").isEmpty()
+        && !impuestos.hasAttribute("TotalImpuestosRetenidos")) {
+      findings.add(
+          Finding.at(FindingCode.IMP_018, path).withValues("TotalImpuestosRetenidos", null));
+    }
+    // IMP-019 (CFDI40212): only when some concepto traslado has a rate.
+    boolean conceptoWithRate =
+        CfdiElements.path(comprobante, "Conceptos", "Concepto").stream()
+            .flatMap(concepto -> traslados(concepto).stream())
+            .map(traslado -> traslado.getAttribute("TipoFactor").strip())
+            .anyMatch(TASA_O_CUOTA::contains);
+    if (!CfdiElements.path(impuestos, "Traslados").isEmpty()
+        && !impuestos.hasAttribute("TotalImpuestosTrasladados")
+        && conceptoWithRate) {
+      findings.add(
+          Finding.at(FindingCode.IMP_019, path).withValues("TotalImpuestosTrasladados", null));
+    }
+    // IMP-020 (CFDI40208): one retención per Impuesto.
+    var seenRetenciones = new HashSet<String>();
+    for (Element retencion : retenciones) {
+      String impuesto = retencion.getAttribute("Impuesto").strip();
+      if (!seenRetenciones.add(impuesto)) {
+        findings.add(
+            Finding.at(FindingCode.IMP_020, NodePaths.attribute(retencion, "Impuesto"))
+                .withValues(null, impuesto));
+      }
+    }
+    // IMP-021 (CFDI40218): one traslado per Impuesto, TipoFactor and TasaOCuota.
+    var seenTraslados = new HashSet<String>();
+    for (Element traslado : traslados) {
+      String impuesto = traslado.getAttribute("Impuesto").strip();
+      String factor = traslado.getAttribute("TipoFactor").strip();
+      Optional<BigDecimal> rate = AmountRules.schemaDecimal(traslado, "TasaOCuota");
+      if (traslado.hasAttribute("TasaOCuota") && rate.isEmpty()) {
+        continue; // The schema reports the TasaOCuota.
+      }
+      String tasa = rate.map(value -> value.stripTrailingZeros().toPlainString()).orElse("");
+      if (!seenTraslados.add(impuesto + "|" + factor + "|" + tasa)) {
+        String found =
+            rate.isEmpty()
+                ? String.join(", ", impuesto, factor)
+                : String.join(", ", impuesto, factor, traslado.getAttribute("TasaOCuota").strip());
+        findings.add(
+            Finding.at(FindingCode.IMP_021, NodePaths.attribute(traslado, "Impuesto"))
+                .withValues(null, found));
+      }
+    }
   }
 
   /**

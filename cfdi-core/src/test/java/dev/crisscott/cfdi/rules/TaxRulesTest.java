@@ -88,6 +88,99 @@ class TaxRulesTest {
                     IVA_TRASLADO, "0.150000"))));
   }
 
+  private static final String IMPUESTOS = "/cfdi:Comprobante/cfdi:Impuestos";
+
+  @Test
+  void missingTaxTotals() {
+    assertThat(rules.check(comprobante(Fixture.IMP_018_SIN_TOTAL_RETENIDOS.read())))
+        .containsExactly(
+            finding(FindingCode.IMP_018, IMPUESTOS, "TotalImpuestosRetenidos", null));
+    assertThat(rules.check(comprobante(Fixture.IMP_019_SIN_TOTAL_TRASLADADOS.read())))
+        .containsExactly(
+            finding(FindingCode.IMP_019, IMPUESTOS, "TotalImpuestosTrasladados", null));
+  }
+
+  @Test
+  void onlyExentoConceptoTrasladosNeedNoTotal() {
+    Element comprobante = comprobante(Fixture.EGRESO_VALIDO.read());
+    Element traslado = node(comprobante, "Traslado");
+    traslado.setAttribute("TipoFactor", "Exento");
+    traslado.removeAttribute("TasaOCuota");
+    traslado.removeAttribute("Importe");
+    Element impuestos = node(comprobante, "Comprobante/Impuestos");
+    impuestos.removeAttribute("TotalImpuestosTrasladados");
+    assertThat(codes(rules.check(comprobante))).doesNotContain(FindingCode.IMP_019);
+  }
+
+  @Test
+  void repeatedRows() {
+    assertThat(rules.check(comprobante(Fixture.IMP_020_RETENCION_REPETIDA.read())))
+        .containsExactly(finding(FindingCode.IMP_020,
+            IMPUESTOS + "/cfdi:Retenciones/cfdi:Retencion[2]/@Impuesto", null, "001"));
+    assertThat(rules.check(comprobante(Fixture.IMP_021_TRASLADO_REPETIDO.read())))
+        .containsExactly(finding(FindingCode.IMP_021,
+            IMPUESTOS + "/cfdi:Traslados/cfdi:Traslado[2]/@Impuesto", null,
+            "002, Tasa, 0.160000"));
+  }
+
+  @ParameterizedTest
+  @CsvSource({
+    "0.080000, false",
+    "0.16, true",
+    "' 0.160000', true"
+  })
+  void trasladoRowsAreTheSameByValue(String secondTasa, boolean repeated) {
+    Element comprobante = comprobante(Fixture.INGRESO_VALIDO.read());
+    Element traslado = node(comprobante, "Comprobante/Traslado");
+    Element copy = (Element) traslado.cloneNode(true);
+    copy.setAttribute("TasaOCuota", secondTasa);
+    traslado.getParentNode().appendChild(copy);
+    assertThat(codes(rules.check(comprobante)).contains(FindingCode.IMP_021)).isEqualTo(repeated);
+  }
+
+  @Test
+  void trasladoRowsWithARateTheSchemaRejectsAreNotCompared() {
+    Element comprobante = comprobante(Fixture.INGRESO_VALIDO.read());
+    Element traslado = node(comprobante, "Comprobante/Traslado");
+    traslado.setAttribute("TasaOCuota", "abc");
+    traslado.getParentNode().appendChild(traslado.cloneNode(true));
+    assertThat(codes(rules.check(comprobante))).doesNotContain(FindingCode.IMP_021);
+  }
+
+  @Test
+  void aRowThreeTimesIsReportedTwice() {
+    Element comprobante = comprobante(Fixture.INGRESO_CON_RETENCION_VALIDO.read());
+    Element retencion = node(comprobante, "Comprobante/Retencion");
+    retencion.getParentNode().appendChild(retencion.cloneNode(true));
+    retencion.getParentNode().appendChild(retencion.cloneNode(true));
+    assertThat(codes(rules.check(comprobante)))
+        .containsExactly(FindingCode.IMP_020, FindingCode.IMP_020);
+  }
+
+  @Test
+  void exentoRowsWithTheSameImpuestoAreRepeated() {
+    Element comprobante = comprobante(Fixture.INGRESO_VALIDO.read());
+    Element traslado = node(comprobante, "Comprobante/Traslado");
+    for (int i = 0; i < 2; i++) {
+      Element copy = (Element) traslado.cloneNode(true);
+      copy.setAttribute("TipoFactor", "Exento");
+      copy.removeAttribute("TasaOCuota");
+      copy.removeAttribute("Importe");
+      traslado.getParentNode().appendChild(copy);
+    }
+    assertThat(rules.check(comprobante))
+        .containsExactly(finding(FindingCode.IMP_021,
+            IMPUESTOS + "/cfdi:Traslados/cfdi:Traslado[3]/@Impuesto", null, "002, Exento"));
+  }
+
+  @Test
+  void noComprobanteImpuestosNoFindings() {
+    Element comprobante = comprobante(Fixture.INGRESO_VALIDO.read());
+    Element impuestos = node(comprobante, "Comprobante/Impuestos");
+    impuestos.getParentNode().removeChild(impuestos);
+    assertThat(rules.check(comprobante)).isEmpty();
+  }
+
   @ParameterizedTest
   @CsvSource({"0.16", "0.160000", "0.080000", "0.000000", "' 0.16 '"})
   void ivaTrasladoRatesOfTheCatalogPass(String tasa) {

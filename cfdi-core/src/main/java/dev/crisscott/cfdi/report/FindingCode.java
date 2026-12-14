@@ -70,6 +70,14 @@ public enum FindingCode {
   IMP_016("IMP-016", Severity.ERROR),
   /** The {@code TasaOCuota} of a comprobante's traslado is not in c_TasaOCuota. */
   IMP_017("IMP-017", Severity.ERROR),
+  /** The comprobante has Retenciones but no {@code TotalImpuestosRetenidos}. */
+  IMP_018("IMP-018", Severity.ERROR),
+  /** The comprobante has Traslados with a rate but no {@code TotalImpuestosTrasladados}. */
+  IMP_019("IMP-019", Severity.ERROR),
+  /** A retención of the comprobante repeats an {@code Impuesto}. */
+  IMP_020("IMP-020", Severity.ERROR),
+  /** A traslado of the comprobante repeats an Impuesto, TipoFactor and TasaOCuota. */
+  IMP_021("IMP-021", Severity.ERROR),
   /** {@code MetodoPago} PPD with a {@code FormaPago} other than 99. */
   CAT_001("CAT-001", Severity.ERROR),
   /** {@code UsoCFDI} does not admit the receptor's {@code RegimenFiscalReceptor}. */

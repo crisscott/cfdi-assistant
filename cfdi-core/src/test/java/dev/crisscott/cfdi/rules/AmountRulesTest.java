@@ -77,7 +77,19 @@ class AmountRulesTest {
         Arguments.of(Fixture.IMP_006_RETENCION,
             finding(FindingCode.IMP_006,
                 CONCEPTO_1 + "/cfdi:Impuestos/cfdi:Retenciones/cfdi:Retencion/@Importe",
-                "99.99 – 100.01", "100.02")));
+                "99.99 – 100.01", "100.02")),
+        Arguments.of(Fixture.TOTAL_005_RETENCION_DECIMALES,
+            finding(FindingCode.TOTAL_005,
+                IMPUESTOS + "/cfdi:Retenciones/cfdi:Retencion/@Importe", "2", "100.000")));
+  }
+
+  @Test
+  void comprobanteTrasladoBaseAndImporteFollowTheCurrencyDecimals() {
+    String traslado = IMPUESTOS + "/cfdi:Traslados/cfdi:Traslado";
+    assertThat(rules.check(comprobante(Fixture.TOTAL_005_TRASLADO_DECIMALES.read())))
+        .containsExactly(
+            finding(FindingCode.TOTAL_005, traslado + "/@Base", "2", "1450.900"),
+            finding(FindingCode.TOTAL_005, traslado + "/@Importe", "2", "232.140"));
   }
 
   @ParameterizedTest
