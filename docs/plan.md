@@ -112,4 +112,5 @@ Igual que v0.3: una spec de Spec Kit por cambio en `specs/NNN-*/`.
 ## Fase 11 · Publicación
 
 - [x] **README y notas** (`docs/v0.4`). Tabla de códigos del README, `docs/releases/v0.4.0.md` y este plan.
-- [ ] **Release v0.4.0**. Tag `v0.4.0` en `main`; después, la versión en desarrollo pasa a `0.5.0-SNAPSHOT`.
+- [x] **Release v0.4.0**. Tag `v0.4.0` en `main`.
+  - Hecho: release [`v0.4.0`](https://github.com/crisscott/cfdi-assistant/releases/tag/v0.4.0) del 2026-12-14 (CLI 9.8 MB, MCP 13.6 MB; `SHA256SUMS` verificado). La versión en desarrollo pasa a `0.5.0-SNAPSHOT`.
