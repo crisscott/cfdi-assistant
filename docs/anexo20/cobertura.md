@@ -8,18 +8,16 @@ La tabla se generó desde el `.xls` original (leído con `xlrd`); la descripció
 
 | Estado | Códigos | Qué significa |
 |---|---|---|
-| Cubierto | 56 | Una regla del proyecto lo revisa (código del proyecto entre paréntesis) |
+| Cubierto | 61 | Una regla del proyecto lo revisa (código del proyecto entre paréntesis) |
 | XSD | 28 | Lo revisa el esquema (`XSD-001`): catálogos de `catCFDI.xsd`, patrones y atributos requeridos |
 | Parcial | 1 | Una regla lo cubre solo en parte |
-| Candidato | 25 | Se puede validar sin red; candidato para versiones futuras |
+| Candidato | 20 | Se puede validar sin red; candidato para versiones futuras |
 | Fuera de alcance | 18 | Necesita servicios o listas del SAT (RFC inscritos, LCO, claves de confirmación) |
 | No aplica | 1 | Error no clasificado |
 
-Los candidatos que quedan más directos, porque solo cruzan atributos del mismo CFDI:
+Los impuestos por concepto (`ObjetoImp`, `TipoFactor` y `TasaOCuota`) quedaron cubiertos en la spec 003 (`IMP-007` a `IMP-017`) y los del comprobante (unicidad, totales requeridos y decimales) en la spec 004 (`IMP-018` a `IMP-021` y `TOTAL-005`). Las reglas por tipo de comprobante y el `TipoCambio` quedaron en la spec 005 (`TIPO-001` a `TIPO-005` y `MONEDA-001` a `MONEDA-004`). Los descuentos y el `ValorUnitario` mayor que cero, en la spec 006 (`TOTAL-006` a `TOTAL-010`).
 
-- descuentos (`40110`, `40168`, `40169`) y `ValorUnitario` mayor que cero (`40166`, `40197`).
-
-Los impuestos por concepto (`ObjetoImp`, `TipoFactor` y `TasaOCuota`) quedaron cubiertos en la spec 003 (`IMP-007` a `IMP-017`) y los del comprobante (unicidad, totales requeridos y decimales) en la spec 004 (`IMP-018` a `IMP-021` y `TOTAL-005`). Las reglas por tipo de comprobante y el `TipoCambio` quedaron en la spec 005 (`TIPO-001` a `TIPO-005` y `MONEDA-001` a `MONEDA-004`).
+Los 20 candidatos restantes quedan para versiones futuras: `ResidenciaFiscal` y `NumRegIdTrib` del receptor, `Importe` de las partes, información aduanera y pedimentos, `ACuentaTerceros`, la retención de ISR, complementos por `ClaveProdServ` y comercio exterior.
 
 ## Tabla completa
 
@@ -34,7 +32,7 @@ Los impuestos por concepto (`ObjetoImp`, `TipoFactor` y `TasaOCuota`) quedaron c
 | `CFDI40107` | Comprobante | SubTotal | El valor de este campo SubTotal excede la cantidad de decimales que soporta la moneda. | Cubierto: TOTAL-005 |
 | `CFDI40108` | Comprobante | SubTotal | El TipoDeComprobante es I,E o N, el importe registrado en el campo no es igual al redondeo de la suma de los importes de los conceptos registrados. | Cubierto: TOTAL-001 |
 | `CFDI40109` | Comprobante | SubTotal | El TipoDeComprobante es T o P y el importe no es igual a 0, o cero con decimales. | Cubierto: TIPO-003 |
-| `CFDI40110` | Comprobante | Descuento | El valor registrado en el campo Descuento no es menor o igual que el campo Subtotal. | Candidato |
+| `CFDI40110` | Comprobante | Descuento | El valor registrado en el campo Descuento no es menor o igual que el campo Subtotal. | Cubierto: TOTAL-006 |
 | `CFDI40111` | Comprobante | Descuento | El TipoDeComprobante no es I,E o N, y un concepto incluye el campo descuento. | Cubierto: TIPO-004 |
 | `CFDI40112` | Comprobante | Descuento | El valor del campo Descuento excede la cantidad de decimales que soporta la moneda. | Cubierto: TOTAL-005 |
 | `CFDI40113` | Comprobante | Moneda | El campo Moneda no contiene un valor del catálogo c_Moneda. | XSD (catálogo o patrón) |
@@ -90,10 +88,10 @@ Los impuestos por concepto (`ObjetoImp`, `TipoFactor` y `TasaOCuota`) quedaron c
 | `CFDI40163` | Conceptos/Concepto | ClaveProdServ | No existe el complemento requerido para el valor de ClaveProdServ. | Candidato |
 | `CFDI40164` | Conceptos/Concepto | ClaveProdServ | No está declarado el impuesto relacionado con el valor de ClaveProdServ. | Candidato |
 | `CFDI40165` | Conceptos/Concepto | ClaveUnidad | El campo ClaveUnidad no contiene un valor del catálogo c_ClaveUnidad. | XSD (catálogo o patrón) |
-| `CFDI40166` | Conceptos/Concepto | ValorUnitario | El valor valor del campo ValorUnitario debe ser mayor que cero (0) cuando el tipo de comprobante es Ingreso, Egreso o Nomina. | Candidato |
+| `CFDI40166` | Conceptos/Concepto | ValorUnitario | El valor valor del campo ValorUnitario debe ser mayor que cero (0) cuando el tipo de comprobante es Ingreso, Egreso o Nomina. | Cubierto: TOTAL-009 |
 | `CFDI40167` | Conceptos/Concepto | Importe | El valor del campo Importe no se encuentra entre el limite inferior y superior permitido. | Cubierto: TOTAL-002 |
-| `CFDI40168` | Conceptos/Concepto | Descuento | El valor del campo Descuento no contiene la misma cantidad de decimales registrados en el campo Importe del concepto. | Candidato |
-| `CFDI40169` | Conceptos/Concepto | Descuento | El valor del campo Descuento es mayor que el campo Importe. | Candidato |
+| `CFDI40168` | Conceptos/Concepto | Descuento | El valor del campo Descuento no contiene la misma cantidad de decimales registrados en el campo Importe del concepto. | Cubierto: TOTAL-007 |
+| `CFDI40169` | Conceptos/Concepto | Descuento | El valor del campo Descuento es mayor que el campo Importe. | Cubierto: TOTAL-008 |
 | `CFDI40170` | Conceptos/Concepto | ObjetoImp | El campo ObjetoImp, no contiene un valor del catálogo c_ObjetoImp. | XSD (catálogo o patrón) |
 | `CFDI40171` | Conceptos/Concepto | ObjetoImp | El nodo concepto, no contiene el nodo hijo Impuestos. | Cubierto: IMP-007 |
 | `CFDI40172` | Conceptos/Concepto | ObjetoImp | El nodo hijo Impuestos del nodo Concepto, no debe existir. | Cubierto: IMP-008 |
@@ -121,7 +119,7 @@ Los impuestos por concepto (`ObjetoImp`, `TipoFactor` y `TasaOCuota`) quedaron c
 | `CFDI40194` | Conceptos/Concepto:InformacionAduanera | NumeroPedimento | El número de pedimento es inválido. | Candidato |
 | `CFDI40195` | Conceptos/Concepto:InformacionAduanera | NumeroPedimento | El NumeroPedimento no debe existir si se incluye el complemento de comercio exterior. | Candidato |
 | `CFDI40196` | Conceptos/Concepto:Parte | ClaveProdServ | El campo ClaveProdServ, no contiene un valor del catálogo c_ClaveProdServ. | XSD (catálogo o patrón) |
-| `CFDI40197` | Conceptos/Concepto:Parte | ValorUnitario | El valor del campo ValorUnitario debe ser mayor que cero (0). | Candidato |
+| `CFDI40197` | Conceptos/Concepto:Parte | ValorUnitario | El valor del campo ValorUnitario debe ser mayor que cero (0). | Cubierto: TOTAL-010 |
 | `CFDI40198` | Conceptos/Concepto:Parte | Importe | El valor del campo Importe no se encuentra entre el limite inferior y superior permitido. | Candidato |
 | `CFDI40199` | Conceptos/Concepto:Parte:InformacionAduanera | NumeroPedimento | El número de pedimento es inválido. | Candidato |
 | `CFDI40200` | Conceptos/Concepto:Parte:InformacionAduanera | NumeroPedimento | El NumeroPedimento no debe existir si se incluye el complemento de comercio exterior. | Candidato |

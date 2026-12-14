@@ -138,6 +138,12 @@ final class BrokenCfdis {
     return document;
   }
 
+  /** Appends a {@code cfdi:<name>} to the first {@code cfdi:<parent>}, unsigned. */
+  static Document withChild(Document document, String parent, String name, String... attributes) {
+    child(Cfdis.element(document, parent, 0), name, attributes);
+    return document;
+  }
+
   /** Copies the last {@code cfdi:<name>} right after itself, unsigned. */
   static Document duplicate(Document document, String name) {
     var all = document.getElementsByTagNameNS(CfdiXml.CFDI_NS, name);

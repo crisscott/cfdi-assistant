@@ -54,6 +54,31 @@ public enum Fixture {
   TOTAL_005_DECIMALES(
       "total-005/decimales.xml",
       () -> BrokenCfdis.withChanges(Cfdis.ingreso(), "Comprobante", "Total", "1683.040")),
+  /** Descuento 100.01 over a SubTotal of 100.00; no concepto has it, so TOTAL-003 too. */
+  TOTAL_006_DESCUENTO_MAYOR_SUBTOTAL("total-006/descuento-mayor-subtotal.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.egreso(),
+          "Comprobante", "Descuento", "100.01", "Comprobante", "Total", "15.99")),
+  /** Descuento of the second concepto with 3 decimals over an Importe with 2. */
+  TOTAL_007_DESCUENTO_DECIMALES("total-007/descuento-decimales.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(), "Comprobante/Concepto", "Descuento", "50.100")),
+  /** Descuento of the second concepto 501.01 over its Importe 501.00 (totals adjusted). */
+  TOTAL_008_DESCUENTO_MAYOR_IMPORTE("total-008/descuento-mayor-importe.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(),
+          "Comprobante/Concepto", "Descuento", "501.01",
+          "Comprobante", "Descuento", "501.01",
+          "Comprobante", "Total", "1232.13")),
+  /** A third concepto, not subject to tax, of 1 × 0.00. */
+  TOTAL_009_VALOR_UNITARIO_CERO("total-009/valor-unitario-cero.xml",
+      () -> BrokenCfdis.withChanges(BrokenCfdis.withChild(Cfdis.ingreso(), "Conceptos", "Concepto",
+          "ClaveProdServ", "84111506", "Cantidad", "1", "ClaveUnidad", "ACT",
+          "Descripcion", "Material de cortesía (dato de prueba)",
+          "ValorUnitario", "0.00", "Importe", "0.00", "ObjetoImp", "01"))),
+  /** A Parte of 1 × 0.00 in the first concepto. */
+  TOTAL_010_PARTE_VALOR_UNITARIO_CERO("total-010/parte-valor-unitario-cero.xml",
+      () -> BrokenCfdis.withChanges(BrokenCfdis.withChild(Cfdis.ingreso(), "Concepto", "Parte",
+          "ClaveProdServ", "84111506", "Cantidad", "1",
+          "Descripcion", "Componente sin costo (dato de prueba)",
+          "ValorUnitario", "0.00", "Importe", "0.00"))),
   /** IVA of the comprobante 232.15 instead of 232.14 (totals adjusted to match). */
   IMP_001_TRASLADO(
       "imp-001/traslado.xml",

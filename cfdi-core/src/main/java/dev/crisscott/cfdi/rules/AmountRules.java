@@ -37,6 +37,9 @@ public final class AmountRules {
   /** Traslado and pago: no sale, so their SubTotal is not the sum of the conceptos. */
   private static final Set<String> WITHOUT_SALE = Set.of("T", "P");
 
+  /** Ingreso, egreso and nómina: the ValorUnitario of each concepto is above zero (CFDI40166). */
+  private static final Set<String> WITH_PRICE = Set.of("I", "E", "N");
+
   /** Lexical form of a non-negative {@code xs:decimal}: no exponent and no minus sign. */
   private static final Pattern XSD_DECIMAL = Pattern.compile("\\+?(\\d+(\\.\\d*)?|\\.\\d+)");
 
@@ -76,7 +79,68 @@ public final class AmountRules {
       mismatch(comprobante, "Total", expected, currencyDecimals, FindingCode.TOTAL_004)
           .ifPresent(findings::add);
     }
+    discounts(comprobante, conceptos, findings);
+    prices(comprobante, conceptos, findings);
     return findings;
+  }
+
+  /**
+   * TOTAL-006 to TOTAL-008: the Descuento of the comprobante at most its SubTotal, and the
+   * Descuento of each concepto at most its Importe, with at most the decimals written in it.
+   */
+  private static void discounts(
+      Element comprobante, List<Element> conceptos, List<Finding> findings) {
+    atMost(comprobante, "Descuento", "SubTotal", FindingCode.TOTAL_006, findings);
+    for (Element concepto : conceptos) {
+      Optional<BigDecimal> descuento = schemaDecimal(concepto, "Descuento");
+      Optional<BigDecimal> importe = schemaDecimal(concepto, "Importe");
+      if (descuento.isPresent()
+          && importe.isPresent()
+          && descuento.get().scale() > importe.get().scale()) {
+        findings.add(
+            Finding.at(FindingCode.TOTAL_007, NodePaths.attribute(concepto, "Descuento"))
+                .withValues(
+                    String.valueOf(Math.max(importe.get().scale(), 0)),
+                    concepto.getAttribute("Descuento")));
+      }
+      atMost(concepto, "Descuento", "Importe", FindingCode.TOTAL_008, findings);
+    }
+  }
+
+  /**
+   * TOTAL-009 and TOTAL-010: ValorUnitario above zero in the conceptos of I, E and N, and in every
+   * Parte.
+   */
+  private static void prices(
+      Element comprobante, List<Element> conceptos, List<Finding> findings) {
+    boolean sale = WITH_PRICE.contains(comprobante.getAttribute("TipoDeComprobante").strip());
+    for (Element concepto : conceptos) {
+      if (sale) {
+        zero(concepto, FindingCode.TOTAL_009, findings);
+      }
+      for (Element parte : CfdiElements.path(concepto, "Parte")) {
+        zero(parte, FindingCode.TOTAL_010, findings);
+      }
+    }
+  }
+
+  private static void atMost(
+      Element element, String attribute, String limit, FindingCode code, List<Finding> findings) {
+    Optional<BigDecimal> value = schemaDecimal(element, attribute);
+    Optional<BigDecimal> max = schemaDecimal(element, limit);
+    if (value.isPresent() && max.isPresent() && value.get().compareTo(max.get()) > 0) {
+      findings.add(
+          Finding.at(code, NodePaths.attribute(element, attribute))
+              .withValues(element.getAttribute(limit).strip(), element.getAttribute(attribute)));
+    }
+  }
+
+  private static void zero(Element element, FindingCode code, List<Finding> findings) {
+    if (schemaDecimal(element, "ValorUnitario").filter(v -> v.signum() == 0).isPresent()) {
+      findings.add(
+          Finding.at(code, NodePaths.attribute(element, "ValorUnitario"))
+              .withValues(null, element.getAttribute("ValorUnitario")));
+    }
   }
 
   /**
