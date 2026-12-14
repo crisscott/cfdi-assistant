@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.OptionalInt;
+import java.util.Set;
 import java.util.regex.Pattern;
 import org.w3c.dom.Element;
 
@@ -33,6 +34,9 @@ public final class AmountRules {
   /** {@code fractionDigits} of Base, TasaOCuota and Importe in the schema. */
   private static final int MAX_DECIMALS = 6;
 
+  /** Traslado and pago: no sale, so their SubTotal is not the sum of the conceptos. */
+  private static final Set<String> WITHOUT_SALE = Set.of("T", "P");
+
   /** Lexical form of a non-negative {@code xs:decimal}: no exponent and no minus sign. */
   private static final Pattern XSD_DECIMAL = Pattern.compile("\\+?(\\d+(\\.\\d*)?|\\.\\d+)");
 
@@ -46,9 +50,13 @@ public final class AmountRules {
     conceptos.forEach(concepto -> findings.addAll(conceptoTaxes(concepto)));
 
     Optional<BigDecimal> subTotal = amount(comprobante, "SubTotal");
-    sum(conceptos, "Importe")
-        .flatMap(sum -> mismatch(comprobante, "SubTotal", sum, currencyDecimals, FindingCode.TOTAL_001))
-        .ifPresent(findings::add);
+    // CFDI40108: only I, E and N; the SubTotal of T and P is zero (TIPO-003).
+    if (!WITHOUT_SALE.contains(comprobante.getAttribute("TipoDeComprobante").strip())) {
+      sum(conceptos, "Importe")
+          .flatMap(
+              sum -> mismatch(comprobante, "SubTotal", sum, currencyDecimals, FindingCode.TOTAL_001))
+          .ifPresent(findings::add);
+    }
 
     BigDecimal conceptDiscounts = sum(conceptos, "Descuento").orElse(BigDecimal.ZERO);
     if (comprobante.hasAttribute("Descuento") || conceptDiscounts.signum() != 0) {

@@ -34,6 +34,7 @@ class CfdiValidatorTest {
             Fixture.INGRESO_VALIDO,
             Fixture.EGRESO_VALIDO,
             Fixture.INGRESO_CON_RETENCION_VALIDO,
+            Fixture.TRASLADO_VALIDO,
             Fixture.RECEPTOR_RFC_GENERICO_VALIDO,
             Fixture.GLOBAL_VALIDO)) {
       EXPECTED.put(valid, List.of());
@@ -80,6 +81,15 @@ class CfdiValidatorTest {
     EXPECTED.put(
         Fixture.TOTAL_005_TRASLADO_DECIMALES, List.of(FindingCode.TOTAL_005, FindingCode.TOTAL_005));
     EXPECTED.put(Fixture.TOTAL_005_RETENCION_DECIMALES, List.of(FindingCode.TOTAL_005));
+    EXPECTED.put(Fixture.TIPO_001_FORMA_PAGO, List.of(FindingCode.TIPO_001));
+    EXPECTED.put(Fixture.TIPO_002_METODO_PAGO, List.of(FindingCode.TIPO_002));
+    EXPECTED.put(Fixture.TIPO_003_SUBTOTAL, List.of(FindingCode.TIPO_003));
+    EXPECTED.put(Fixture.TIPO_004_DESCUENTO, List.of(FindingCode.TIPO_004));
+    EXPECTED.put(Fixture.TIPO_005_IMPUESTOS, List.of(FindingCode.TIPO_005));
+    EXPECTED.put(Fixture.MONEDA_001_TIPO_CAMBIO_MXN, List.of(FindingCode.MONEDA_001));
+    EXPECTED.put(Fixture.MONEDA_002_SIN_TIPO_CAMBIO, List.of(FindingCode.MONEDA_002));
+    EXPECTED.put(Fixture.MONEDA_003_TIPO_CAMBIO_XXX, List.of(FindingCode.MONEDA_003));
+    EXPECTED.put(Fixture.MONEDA_004_PATRON, List.of(FindingCode.MONEDA_004));
     EXPECTED.put(Fixture.CAT_001_PPD_FORMA_PAGO, List.of(FindingCode.CAT_001));
     EXPECTED.put(Fixture.CAT_002_USO_REGIMEN, List.of(FindingCode.CAT_002));
     EXPECTED.put(Fixture.CAT_003_REGIMEN_PERSONA, List.of(FindingCode.CAT_003));

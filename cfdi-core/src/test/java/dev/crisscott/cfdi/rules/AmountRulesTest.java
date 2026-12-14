@@ -84,6 +84,16 @@ class AmountRulesTest {
   }
 
   @Test
+  void subTotalOfATrasladoIsNotTheSumOfItsConceptos() {
+    assertThat(rules.check(comprobante(Fixture.TRASLADO_VALIDO.read()))).isEmpty();
+    Element ingresoAsPago = comprobante(Fixture.INGRESO_VALIDO.read());
+    ingresoAsPago.setAttribute("TipoDeComprobante", "P");
+    ingresoAsPago.setAttribute("SubTotal", "0");
+    assertThat(rules.check(ingresoAsPago))
+        .noneMatch(finding -> finding.code() == FindingCode.TOTAL_001);
+  }
+
+  @Test
   void comprobanteTrasladoBaseAndImporteFollowTheCurrencyDecimals() {
     String traslado = IMPUESTOS + "/cfdi:Traslados/cfdi:Traslado";
     assertThat(rules.check(comprobante(Fixture.TOTAL_005_TRASLADO_DECIMALES.read())))

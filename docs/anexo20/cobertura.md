@@ -8,20 +8,18 @@ La tabla se generó desde el `.xls` original (leído con `xlrd`); la descripció
 
 | Estado | Códigos | Qué significa |
 |---|---|---|
-| Cubierto | 47 | Una regla del proyecto lo revisa (código del proyecto entre paréntesis) |
+| Cubierto | 56 | Una regla del proyecto lo revisa (código del proyecto entre paréntesis) |
 | XSD | 28 | Lo revisa el esquema (`XSD-001`): catálogos de `catCFDI.xsd`, patrones y atributos requeridos |
 | Parcial | 1 | Una regla lo cubre solo en parte |
-| Candidato | 34 | Se puede validar sin red; candidato para versiones futuras |
+| Candidato | 25 | Se puede validar sin red; candidato para versiones futuras |
 | Fuera de alcance | 18 | Necesita servicios o listas del SAT (RFC inscritos, LCO, claves de confirmación) |
 | No aplica | 1 | Error no clasificado |
 
 Los candidatos que quedan más directos, porque solo cruzan atributos del mismo CFDI:
 
-- reglas por tipo de comprobante T, P y N (`CFDI40103`, `40109`, `40111`, `40125`, `40201`);
-- `TipoCambio` contra `Moneda` (`40114`–`40116`);
 - descuentos (`40110`, `40168`, `40169`) y `ValorUnitario` mayor que cero (`40166`, `40197`).
 
-Los impuestos por concepto (`ObjetoImp`, `TipoFactor` y `TasaOCuota`) quedaron cubiertos en la spec 003 (`IMP-007` a `IMP-017`) y los del comprobante (unicidad, totales requeridos y decimales) en la spec 004 (`IMP-018` a `IMP-021` y `TOTAL-005`).
+Los impuestos por concepto (`ObjetoImp`, `TipoFactor` y `TasaOCuota`) quedaron cubiertos en la spec 003 (`IMP-007` a `IMP-017`) y los del comprobante (unicidad, totales requeridos y decimales) en la spec 004 (`IMP-018` a `IMP-021` y `TOTAL-005`). Las reglas por tipo de comprobante y el `TipoCambio` quedaron en la spec 005 (`TIPO-001` a `TIPO-005` y `MONEDA-001` a `MONEDA-004`).
 
 ## Tabla completa
 
@@ -29,21 +27,21 @@ Los impuestos por concepto (`ObjetoImp`, `TipoFactor` y `TasaOCuota`) quedaron c
 |---|---|---|---|---|
 | `CFDI40101` | Comprobante | Fecha | El campo Fecha no cumple con el patrón requerido. | XSD (catálogo o patrón) |
 | `CFDI40102` | Comprobante | Sello | El resultado de la digestión debe ser igual al resultado de la desencripción del sello. | Cubierto: SELLO-003 |
-| `CFDI40103` | Comprobante | FormaPago | Si existe el tipo de comprobante T, N o P el campo FormaPago no debe existir. | Candidato |
+| `CFDI40103` | Comprobante | FormaPago | Si existe el tipo de comprobante T, N o P el campo FormaPago no debe existir. | Cubierto: TIPO-001 |
 | `CFDI40104` | Comprobante | FormaPago | El campo FormaPago no contiene un valor del catálogo c_FormaPago. | XSD (catálogo o patrón) |
 | `CFDI40105` | Comprobante | FormaPago | El campo FormaPago no contiene el valor "99". | Cubierto: CAT-001 |
 | `CFDI40106` | Comprobante | Certificado | EL certificado no cumple con alguno de los valores permitidos. | Cubierto: SELLO-001, SELLO-002 |
 | `CFDI40107` | Comprobante | SubTotal | El valor de este campo SubTotal excede la cantidad de decimales que soporta la moneda. | Cubierto: TOTAL-005 |
 | `CFDI40108` | Comprobante | SubTotal | El TipoDeComprobante es I,E o N, el importe registrado en el campo no es igual al redondeo de la suma de los importes de los conceptos registrados. | Cubierto: TOTAL-001 |
-| `CFDI40109` | Comprobante | SubTotal | El TipoDeComprobante es T o P y el importe no es igual a 0, o cero con decimales. | Candidato |
+| `CFDI40109` | Comprobante | SubTotal | El TipoDeComprobante es T o P y el importe no es igual a 0, o cero con decimales. | Cubierto: TIPO-003 |
 | `CFDI40110` | Comprobante | Descuento | El valor registrado en el campo Descuento no es menor o igual que el campo Subtotal. | Candidato |
-| `CFDI40111` | Comprobante | Descuento | El TipoDeComprobante no es I,E o N, y un concepto incluye el campo descuento. | Candidato |
+| `CFDI40111` | Comprobante | Descuento | El TipoDeComprobante no es I,E o N, y un concepto incluye el campo descuento. | Cubierto: TIPO-004 |
 | `CFDI40112` | Comprobante | Descuento | El valor del campo Descuento excede la cantidad de decimales que soporta la moneda. | Cubierto: TOTAL-005 |
 | `CFDI40113` | Comprobante | Moneda | El campo Moneda no contiene un valor del catálogo c_Moneda. | XSD (catálogo o patrón) |
-| `CFDI40114` | Comprobante | TipoCambio | El campo TipoCambio no tiene el valor "1" y la moneda indicada es MXN. | Candidato |
-| `CFDI40115` | Comprobante | TipoCambio | El campo TipoCambio se debe registrar cuando el campo Moneda tiene un valor distinto de MXN y XXX. | Candidato |
-| `CFDI40116` | Comprobante | TipoCambio | El campo TipoCambio no se debe registrar cuando el campo Moneda tiene el valor XXX. | Candidato |
-| `CFDI40117` | Comprobante | TipoCambio | El campo TipoCambio no cumple con el patrón requerido. | Candidato |
+| `CFDI40114` | Comprobante | TipoCambio | El campo TipoCambio no tiene el valor "1" y la moneda indicada es MXN. | Cubierto: MONEDA-001 |
+| `CFDI40115` | Comprobante | TipoCambio | El campo TipoCambio se debe registrar cuando el campo Moneda tiene un valor distinto de MXN y XXX. | Cubierto: MONEDA-002 |
+| `CFDI40116` | Comprobante | TipoCambio | El campo TipoCambio no se debe registrar cuando el campo Moneda tiene el valor XXX. | Cubierto: MONEDA-003 |
+| `CFDI40117` | Comprobante | TipoCambio | El campo TipoCambio no cumple con el patrón requerido. | Cubierto: MONEDA-004 |
 | `CFDI40118` | Comprobante | TipoCambio | Cuando el valor del campo TipoCambio se encuentre fuera de los límites establecidos, debe existir el campo Confirmacion. | Fuera de alcance: requiere servicios o listas del SAT |
 | `CFDI40119` | Comprobante | Total | El campo Total no corresponde con la suma del subtotal, menos los descuentos aplicables, más las contribuciones recibidas (impuestos trasladados - federales o locales, derechos, productos, aprovechamientos, aportaciones de seguridad social, contribuciones de mejoras) menos los impuestos retenidos y/o locales. | Cubierto: TOTAL-004 |
 | `CFDI40120` | Comprobante | Total | Cuando el valor del campo Total se encuentre fuera de los límites establecidos, debe existir el campo Confirmacion. | Fuera de alcance: requiere servicios o listas del SAT |
@@ -51,7 +49,7 @@ Los impuestos por concepto (`ObjetoImp`, `TipoFactor` y `TasaOCuota`) quedaron c
 | `CFDI40122` | Comprobante | Exportacion | El campo Exportacion contiene el valor "02", el CFDI debe contener el complemento para Comercio Exterior. | Candidato |
 | `CFDI40123` | Comprobante | Exportacion | El campo Exportacion no contiene un valor del catálogo c_Exportacion. | XSD (catálogo o patrón) |
 | `CFDI40124` | Comprobante | MetodoPago | El campo MetodoPago, no contiene un valor del catálogo c_MetodoPago. | XSD (catálogo o patrón) |
-| `CFDI40125` | Comprobante | MetodoPago | Se debe omitir el campo MetodoPago cuando el TipoDeComprobante es T o P. | Candidato |
+| `CFDI40125` | Comprobante | MetodoPago | Se debe omitir el campo MetodoPago cuando el TipoDeComprobante es T o P. | Cubierto: TIPO-002 |
 | `CFDI40126` | Comprobante | LugarExpedicion | El campo LugarExpedicion, no contiene un valor del catálogo c_CodigoPostal. | XSD (catálogo o patrón) |
 | `CFDI40127` | Comprobante | Confirmacion | El campo Confirmacion no debe existir cuando los campos TipoCambio y/o Total están dentro del rango permitido. | Fuera de alcance: requiere servicios o listas del SAT |
 | `CFDI40128` | Comprobante | Confirmacion | Número de confirmación inválido. | Fuera de alcance: requiere servicios o listas del SAT |
@@ -127,7 +125,7 @@ Los impuestos por concepto (`ObjetoImp`, `TipoFactor` y `TasaOCuota`) quedaron c
 | `CFDI40198` | Conceptos/Concepto:Parte | Importe | El valor del campo Importe no se encuentra entre el limite inferior y superior permitido. | Candidato |
 | `CFDI40199` | Conceptos/Concepto:Parte:InformacionAduanera | NumeroPedimento | El número de pedimento es inválido. | Candidato |
 | `CFDI40200` | Conceptos/Concepto:Parte:InformacionAduanera | NumeroPedimento | El NumeroPedimento no debe existir si se incluye el complemento de comercio exterior. | Candidato |
-| `CFDI40201` | Impuestos | Impuestos | Cuando el TipoDeComprobante sea T o P, el elemento Impuestos no debe existir. | Candidato |
+| `CFDI40201` | Impuestos | Impuestos | Cuando el TipoDeComprobante sea T o P, el elemento Impuestos no debe existir. | Cubierto: TIPO-005 |
 | `CFDI40202` | Impuestos | TotalImpuestosRetenidos | El valor del campo TotalImpuestosRetenidos debe tener hasta la cantidad de decimales que soporte la moneda. | Cubierto: TOTAL-005 |
 | `CFDI40203` | Impuestos | TotalImpuestosRetenidos | El valor del campo TotalImpuestosRetenidos debe ser igual a la suma de los importes registrados en el elemento hijo Retencion. | Cubierto: IMP-004 |
 | `CFDI40204` | Impuestos | TotalImpuestosTrasladados | El valor del campo TotalImpuestosTrasladados debe tener hasta la cantidad de decimales que soporte la moneda. | Cubierto: TOTAL-005 |

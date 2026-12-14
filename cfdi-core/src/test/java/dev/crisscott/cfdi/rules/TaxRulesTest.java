@@ -42,7 +42,8 @@ class TaxRulesTest {
         "EGRESO_VALIDO",
         "INGRESO_CON_RETENCION_VALIDO",
         "RECEPTOR_RFC_GENERICO_VALIDO",
-        "GLOBAL_VALIDO"
+        "GLOBAL_VALIDO",
+        "TRASLADO_VALIDO"
       })
   void validFixturesHaveNoFindings(Fixture fixture) {
     assertThat(rules.check(comprobante(fixture.read()))).isEmpty();
