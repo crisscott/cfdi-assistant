@@ -168,6 +168,38 @@ public enum FindingCode {
   PAGO_006("PAGO-006", Severity.ERROR),
   /** A child node of the concepto of a comprobante de pago other than ACuentaTerceros. */
   PAGO_007("PAGO-007", Severity.ERROR),
+  /** FormaDePagoP 99 (por definir) in a payment. */
+  PAGO_008("PAGO-008", Severity.ERROR),
+  /** MonedaP or MonedaDR XXX. */
+  PAGO_009("PAGO-009", Severity.ERROR),
+  /** A payment in MXN whose TipoCambioP is missing or other than 1. */
+  PAGO_010("PAGO-010", Severity.ERROR),
+  /** A payment in a currency other than MXN without TipoCambioP. */
+  PAGO_011("PAGO-011", Severity.ERROR),
+  /** Monto, ImpSaldoAnt or ImpPagado not greater than zero. */
+  PAGO_012("PAGO-012", Severity.ERROR),
+  /** A payment amount with more decimals than its currency allows. */
+  PAGO_013("PAGO-013", Severity.ERROR),
+  /** ImpSaldoInsoluto other than ImpSaldoAnt minus ImpPagado, or negative. */
+  PAGO_014("PAGO-014", Severity.ERROR),
+  /** A DoctoRelacionado in another currency than the payment without EquivalenciaDR. */
+  PAGO_015("PAGO-015", Severity.ERROR),
+  /** A DoctoRelacionado in the payment's currency whose EquivalenciaDR is not 1. */
+  PAGO_016("PAGO-016", Severity.ERROR),
+  /** Same currency: the ImpPagado of the DoctoRelacionado add up to more than the Monto. */
+  PAGO_017("PAGO-017", Severity.ERROR),
+  /** MontoTotalPagos other than the rounded sum of Monto × TipoCambioP. */
+  PAGO_018("PAGO-018", Severity.ERROR),
+  /** Account data or TipoCadPago that the FormaDePagoP does not allow. */
+  PAGO_019("PAGO-019", Severity.ERROR),
+  /** RfcEmisorCtaOrd XEXX010101000 without NomBancoOrdExt. */
+  PAGO_020("PAGO-020", Severity.ERROR),
+  /** CtaOrdenante or CtaBeneficiario that does not match the c_FormaPago pattern. */
+  PAGO_021("PAGO-021", Severity.ERROR),
+  /** TipoCadPago without CertPago, CadPago or SelloPago. */
+  PAGO_022("PAGO-022", Severity.ERROR),
+  /** CertPago, CadPago or SelloPago without TipoCadPago. */
+  PAGO_023("PAGO-023", Severity.ERROR),
   /** An ingreso to "PUBLICO EN GENERAL" (XAXX010101000) without the InformacionGlobal node. */
   GLOBAL_001("GLOBAL-001", Severity.ERROR),
   /** {@code Meses} does not match {@code Periodicidad}: 13–18 for bimonthly (05), else 01–12. */

@@ -6,15 +6,17 @@ La tabla se generó desde el `.xls` original (leído con `xlrd`); la descripció
 
 El contenido del complemento se valida contra `Pagos20.xsd` desde la spec 010 (`XSD-003`). Las reglas del comprobante de pago (`CRP201xx`) quedaron en la spec 010 (`PAGO-001` a `PAGO-007`); varias ya las cubrían las reglas por tipo de comprobante (`TIPO-*`) y `MONEDA-003`.
 
+Los montos, monedas, cuentas y la cadena de pago del nodo `Pago` y de sus documentos relacionados quedaron en la spec 011 (`PAGO-008` a `PAGO-023`). `CRP20217` se revisa cuando todos los documentos relacionados están en la moneda del pago. Con monedas distintas (`CRP20275` a `CRP20277`) no hay regla: el estándar y la guía de llenado solo publican la fórmula de los límites como imagen, sin texto que se pueda citar.
+
 ## Resumen
 
 | Estado | Códigos | Qué significa |
 |---|---|---|
-| Cubierto | 23 | Una regla del proyecto lo revisa (código del proyecto entre paréntesis) |
+| Cubierto | 54 | Una regla del proyecto lo revisa (código del proyecto entre paréntesis) |
 | XSD | 7 | Lo revisa el esquema `Pagos20.xsd` (`XSD-003`) o el del CFDI 4.0 (`XSD-001`) |
-| Candidato | 69 | Se puede validar sin red; candidato para las siguientes specs |
+| Candidato | 35 | Se puede validar sin red; candidato para las siguientes specs |
 | Fuera de alcance | 3 | Necesita servicios o listas del SAT (RFC inscritos, límites publicados, claves de confirmación) |
-| No aplica | 1 | Error no clasificado, o sin texto oficial suficiente para implementarlo |
+| No aplica | 4 | Error no clasificado, o sin texto oficial suficiente para implementarlo |
 
 Total: 103 códigos.
 
@@ -55,40 +57,40 @@ Total: 103 códigos.
 | `CRP20208` | Pagos | TotalTrasladosBaseIVA0 | El valor del campo TotalTrasladosBaseIVA0 no es igual al redondeo de la suma del resultado de multiplicar cada uno de los importes de los atributos BaseP de los impuestos trasladados registrados en el elemento TrasladoP donde los atributos contengan en ImpuestoP el valor IVA, en TipoFactorP el valor Tasa y en TasaOCuotaP el valor 0.000000, por el valor registrado en el atributo TipoCambioP de cada nodo Pago. | Candidato |
 | `CRP20209` | Pagos | TotalTrasladosImpuestoIVA0 | El valor del campo TotalTrasladosImpuestoIVA0 no es igual al redondeo de la suma del resultado de multiplicar cada uno de los importes de los atributos ImporteP de los impuestos trasladados registrados en el elemento TrasladoP donde los atributos contengan en ImpuestoP el valor IVA, en TipoFactorP el valor Tasa y en TasaOCuotaP el valor 0.000000, por el valor registrado en el atributo TipoCambioP de cada nodo Pago. | Candidato |
 | `CRP20210` | Pagos | TotalTrasladosBaseExento | El valor del campo TotalTrasladosBaseExento no es igual al redondeo de la suma del resultado de multiplicar cada uno de los importes de los atributos BaseP de los impuestos trasladados registrados en el elemento TrasladoP donde los atributos contengan en ImpuestoP el valor IVA y en TipoFactorP el valor Exento, por el valor registrado en el atributo TipoCambioP de cada nodo Pago. | Candidato |
-| `CRP20211` | Pagos | MontoTotalPagos | El valor del campo MontoTotalPagos no es igual al redondeo de la suma del resultado de multiplicar cada uno de los atributos Monto por el valor registrado en el atributo TipoCambioP de cada nodo Pago. | Candidato |
-| `CRP20212` | Pagos/pago10:Pago | FormaDePagoP | El valor del campo FormaDePagoP debe ser distinto de "99". | Candidato |
-| `CRP20213` | Pagos/pago10:Pago | MonedaP | El campo MonedaP debe ser distinto de "XXX" | Candidato |
-| `CRP20214` | Pagos/pago10:Pago | MonedaP | El campo TipoCambioP se debe registrar. | Candidato |
-| `CRP20215` | Pagos/pago10:Pago | MonedaP | El campo TipoCambioP debe contener el valor "1". | Candidato |
+| `CRP20211` | Pagos | MontoTotalPagos | El valor del campo MontoTotalPagos no es igual al redondeo de la suma del resultado de multiplicar cada uno de los atributos Monto por el valor registrado en el atributo TipoCambioP de cada nodo Pago. | Cubierto: PAGO-018 |
+| `CRP20212` | Pagos/pago10:Pago | FormaDePagoP | El valor del campo FormaDePagoP debe ser distinto de "99". | Cubierto: PAGO-008 |
+| `CRP20213` | Pagos/pago10:Pago | MonedaP | El campo MonedaP debe ser distinto de "XXX" | Cubierto: PAGO-009 |
+| `CRP20214` | Pagos/pago10:Pago | MonedaP | El campo TipoCambioP se debe registrar. | Cubierto: PAGO-011 |
+| `CRP20215` | Pagos/pago10:Pago | MonedaP | El campo TipoCambioP debe contener el valor "1". | Cubierto: PAGO-010 |
 | `CRP20216` | Pagos/pago10:Pago | TipoCambioP | Cuando el valor del campo TipoCambioP se encuentre fuera de los límites establecidos, debe existir el campo Confirmacion | Fuera de alcance: límites del tipo de cambio publicados por el SAT |
-| `CRP20217` | Pagos/pago10:Pago | Monto | La suma de los valores registrados en el campo ImpPagado de los apartados DoctoRelacionado no es menor o igual que el valor del campo Monto. | Candidato |
-| `CRP20218` | Pagos/pago10:Pago | Monto | El valor del campo Monto no es mayor que cero "0". | Candidato |
-| `CRP20219` | Pagos/pago10:Pago | Monto | El valor del campo Monto debe tener hasta la cantidad de decimales que soporte la moneda registrada en el campo MonedaP. | Candidato |
+| `CRP20217` | Pagos/pago10:Pago | Monto | La suma de los valores registrados en el campo ImpPagado de los apartados DoctoRelacionado no es menor o igual que el valor del campo Monto. | Cubierto: PAGO-017 |
+| `CRP20218` | Pagos/pago10:Pago | Monto | El valor del campo Monto no es mayor que cero "0". | Cubierto: PAGO-012 |
+| `CRP20219` | Pagos/pago10:Pago | Monto | El valor del campo Monto debe tener hasta la cantidad de decimales que soporte la moneda registrada en el campo MonedaP. | Cubierto: PAGO-013 |
 | `CRP20220` | Pagos/pago10:Pago | Monto | Cuando el valor del campo Monto se encuentre fuera de los límites establecidos, debe existir el campo Confirmacion | Fuera de alcance: límite del monto publicado por el SAT |
-| `CRP20221` | Pagos/pago10:Pago | RfcEmisorCtaOrd | El campo RfcEmisorCtaOrd no se debe registrar. | Candidato |
+| `CRP20221` | Pagos/pago10:Pago | RfcEmisorCtaOrd | El campo RfcEmisorCtaOrd no se debe registrar. | Cubierto: PAGO-019 |
 | `CRP20222` | Pagos/pago10:Pago | RfcEmisorCtaOrd | El RFC del campo RfcEmisorCtaOrd no se encuentra en la lista de RFC. | Fuera de alcance: lista de RFC inscritos |
-| `CRP20223` | Pagos/pago10:Pago | NomBancoOrdExt | El campo NomBancoOrdExt se debe registrar. | Candidato |
-| `CRP20224` | Pagos/pago10:Pago | CtaOrdenante | El campo CtaOrdenante no se debe registrar. | Candidato |
-| `CRP20225` | Pagos/pago10:Pago | CtaOrdenante | El campo CtaOrdenante no cumple con el patrón requerido. | Candidato |
-| `CRP20226` | Pagos/pago10:Pago | CtaBeneficiario | El campo CtaBeneficiario no cumple con el patrón requerido. | Candidato |
-| `CRP20227` | Pagos/pago10:Pago | RfcEmisorCtaBen | El campo RfcEmisorCtaBen no se debe registrar. | Candidato |
-| `CRP20228` | Pagos/pago10:Pago | CtaBeneficiario | El campo CtaBeneficiario no se debe registrar. | Candidato |
-| `CRP20229` | Pagos/pago10:Pago | TipoCadPago | El campo TipoCadPago no se debe registrar. | Candidato |
-| `CRP20230` | Pagos/pago10:Pago | CertPago | El campo CertPago se debe registrar. | Candidato |
-| `CRP20231` | Pagos/pago10:Pago | CertPago | El campo CertPago no se debe registrar. | Candidato |
-| `CRP20232` | Pagos/pago10:Pago | CadPago | El campo CadPago se debe registrar. | Candidato |
-| `CRP20233` | Pagos/pago10:Pago | CadPago | El campo CadPago no se debe registrar. | Candidato |
-| `CRP20234` | Pagos/pago10:Pago | SelloPago | El campo SelloPago se debe registrar. | Candidato |
-| `CRP20235` | Pagos/pago10:Pago | SelloPago | El campo SelloPago no se debe registrar. | Candidato |
-| `CRP20236` | Pagos/pago10:Pago/pago10:DoctoRelacionado | MonedaDR | El valor del campo MonedaDR debe ser distinto de "XXX" | Candidato |
-| `CRP20237` | Pagos/pago10:Pago/pago10:DoctoRelacionado | EquivalenciaDR | El campo EquivalenciaDR se debe registrar. | Candidato |
-| `CRP20238` | Pagos/pago10:Pago/pago10:DoctoRelacionado | EquivalenciaDR | El campo EquivalenciaDR debe contener el valor "1". | Candidato |
-| `CRP20239` | Pagos/pago10:Pago/pago10:DoctoRelacionado | ImpSaldoAnt | El campo ImpSaldoAnt debe mayor a cero. | Candidato |
-| `CRP20240` | Pagos/pago10:Pago/pago10:DoctoRelacionado | ImpSaldoAnt | El valor del campo ImpSaldoAnt debe tener hasta la cantidad de decimales que soporte la moneda registrada en el campo MonedaDR. | Candidato |
-| `CRP20241` | Pagos/pago10:Pago/pago10:DoctoRelacionado | ImpPagado | El campo ImpPagado debe mayor a cero. | Candidato |
-| `CRP20242` | Pagos/pago10:Pago/pago10:DoctoRelacionado | ImpPagado | El valor del campo ImpPagado debe tener hasta la cantidad de decimales que soporte la moneda registrada en el campo MonedaDR. | Candidato |
-| `CRP20243` | Pagos/pago10:Pago/pago10:DoctoRelacionado | ImpSaldoInsoluto | El valor del campo ImpSaldoInsoluto debe tener hasta la cantidad de decimales que soporte la moneda registrada en el campo MonedaDR. | Candidato |
-| `CRP20244` | Pagos/pago10:Pago/pago10:DoctoRelacionado | ImpSaldoInsoluto | El campo ImpSaldoInsoluto debe ser mayor o igual a cero y calcularse con la suma de los campos ImpSaldoAnt menos el ImpPagado. | Candidato |
+| `CRP20223` | Pagos/pago10:Pago | NomBancoOrdExt | El campo NomBancoOrdExt se debe registrar. | Cubierto: PAGO-020 |
+| `CRP20224` | Pagos/pago10:Pago | CtaOrdenante | El campo CtaOrdenante no se debe registrar. | Cubierto: PAGO-019 |
+| `CRP20225` | Pagos/pago10:Pago | CtaOrdenante | El campo CtaOrdenante no cumple con el patrón requerido. | Cubierto: PAGO-021 |
+| `CRP20226` | Pagos/pago10:Pago | CtaBeneficiario | El campo CtaBeneficiario no cumple con el patrón requerido. | Cubierto: PAGO-021 |
+| `CRP20227` | Pagos/pago10:Pago | RfcEmisorCtaBen | El campo RfcEmisorCtaBen no se debe registrar. | Cubierto: PAGO-019 |
+| `CRP20228` | Pagos/pago10:Pago | CtaBeneficiario | El campo CtaBeneficiario no se debe registrar. | Cubierto: PAGO-019 |
+| `CRP20229` | Pagos/pago10:Pago | TipoCadPago | El campo TipoCadPago no se debe registrar. | Cubierto: PAGO-019 |
+| `CRP20230` | Pagos/pago10:Pago | CertPago | El campo CertPago se debe registrar. | Cubierto: PAGO-022 |
+| `CRP20231` | Pagos/pago10:Pago | CertPago | El campo CertPago no se debe registrar. | Cubierto: PAGO-023 |
+| `CRP20232` | Pagos/pago10:Pago | CadPago | El campo CadPago se debe registrar. | Cubierto: PAGO-022 |
+| `CRP20233` | Pagos/pago10:Pago | CadPago | El campo CadPago no se debe registrar. | Cubierto: PAGO-023 |
+| `CRP20234` | Pagos/pago10:Pago | SelloPago | El campo SelloPago se debe registrar. | Cubierto: PAGO-022 |
+| `CRP20235` | Pagos/pago10:Pago | SelloPago | El campo SelloPago no se debe registrar. | Cubierto: PAGO-023 |
+| `CRP20236` | Pagos/pago10:Pago/pago10:DoctoRelacionado | MonedaDR | El valor del campo MonedaDR debe ser distinto de "XXX" | Cubierto: PAGO-009 |
+| `CRP20237` | Pagos/pago10:Pago/pago10:DoctoRelacionado | EquivalenciaDR | El campo EquivalenciaDR se debe registrar. | Cubierto: PAGO-015 |
+| `CRP20238` | Pagos/pago10:Pago/pago10:DoctoRelacionado | EquivalenciaDR | El campo EquivalenciaDR debe contener el valor "1". | Cubierto: PAGO-016 |
+| `CRP20239` | Pagos/pago10:Pago/pago10:DoctoRelacionado | ImpSaldoAnt | El campo ImpSaldoAnt debe mayor a cero. | Cubierto: PAGO-012 |
+| `CRP20240` | Pagos/pago10:Pago/pago10:DoctoRelacionado | ImpSaldoAnt | El valor del campo ImpSaldoAnt debe tener hasta la cantidad de decimales que soporte la moneda registrada en el campo MonedaDR. | Cubierto: PAGO-013 |
+| `CRP20241` | Pagos/pago10:Pago/pago10:DoctoRelacionado | ImpPagado | El campo ImpPagado debe mayor a cero. | Cubierto: PAGO-012 |
+| `CRP20242` | Pagos/pago10:Pago/pago10:DoctoRelacionado | ImpPagado | El valor del campo ImpPagado debe tener hasta la cantidad de decimales que soporte la moneda registrada en el campo MonedaDR. | Cubierto: PAGO-013 |
+| `CRP20243` | Pagos/pago10:Pago/pago10:DoctoRelacionado | ImpSaldoInsoluto | El valor del campo ImpSaldoInsoluto debe tener hasta la cantidad de decimales que soporte la moneda registrada en el campo MonedaDR. | Cubierto: PAGO-013 |
+| `CRP20244` | Pagos/pago10:Pago/pago10:DoctoRelacionado | ImpSaldoInsoluto | El campo ImpSaldoInsoluto debe ser mayor o igual a cero y calcularse con la suma de los campos ImpSaldoAnt menos el ImpPagado. | Cubierto: PAGO-014 |
 | `CRP20245` | Pagos/pago10:Pago/pago10:DoctoRelacionado | ObjetoImpDR | El campo ObjetoImpDR, debe tener un valor del catálogo c_ObjetoImp. | XSD |
 | `CRP20246` | Pagos/pago10:Pago/pago10:DoctoRelacionado | ObjetoImpDR | El nodo hijo ImpuestosDR del nodo DoctoRelacionado debe existir. | Candidato |
 | `CRP20247` | Pagos/pago10:Pago/pago10:DoctoRelacionado | ObjetoImpDR | El nodo hijo de ImpuestosDR del nodo DoctoRelacionado, no debe existir. | Candidato |
@@ -119,9 +121,9 @@ Total: 103 códigos.
 | `CRP20272` | Pagos/pago10:Pago/pago10:ImpuestosP:TrasladosP/TrasladoP | TasaOCuotaP | El valor seleccionado debe corresponder a un valor del catálogo Tasa O Cuota donde la columna impuesto corresponda con el campo ImpuestoP y la columna factor corresponda con el campo TipoFactorP. | Candidato |
 | `CRP20273` | Pagos/pago10:Pago/pago10:ImpuestosP:TrasladosP/TrasladoP | ImporteP | Deben existir al menos uno de los campos TotalTrasladosImpuestoIVA16, TotalTrasladosImpuestoIVA8, TotalTrasladosImpuestoIVA0 cuando existan conceptos con un TipoFactor distinto a Exento. | Candidato |
 | `CRP20274` | Pagos/pago10:Pago/pago10:ImpuestosP:TrasladosP/TrasladoP | ImporteP | El campo ImporteP que corresponde a Traslado, no es igual a la suma de los importes de los impuestos registrados en el documento relacionado donde el impuesto del documento relacionado sea igual al campo ImpuestoP de este elemento y la TasaOCuotaP del documento relacionado sea igual al campo TasaOCuotaP de este elemento. | Candidato |
-| `CRP20275` | Pagos/pago10:Pago/pago10:DoctoRelacionado | ImpPagado | El valor del campo ImpPagado del nodo DoctoRelacionado no se encuentra entre el limite inferior y superior permitido. | Candidato |
-| `CRP20276` | Pagos/pago10:Pago | Monto | El valor del campo Monto no se encuentra entre el límite inferior y superior permitido. | Candidato |
-| `CRP20277` | Pagos/pago10:Pago/pago10:DoctoRelacionado | EquivalenciaDR | El valor de EquivalenciaDR para la fórmula del cálculo del margen de variación debe ser “1.0000000000”. | Candidato |
+| `CRP20275` | Pagos/pago10:Pago/pago10:DoctoRelacionado | ImpPagado | El valor del campo ImpPagado del nodo DoctoRelacionado no se encuentra entre el limite inferior y superior permitido. | No aplica: la fórmula de los límites entre monedas solo se publica como imagen |
+| `CRP20276` | Pagos/pago10:Pago | Monto | El valor del campo Monto no se encuentra entre el límite inferior y superior permitido. | No aplica: la fórmula de los límites entre monedas solo se publica como imagen |
+| `CRP20277` | Pagos/pago10:Pago/pago10:DoctoRelacionado | EquivalenciaDR | El valor de EquivalenciaDR para la fórmula del cálculo del margen de variación debe ser “1.0000000000”. | No aplica: la fórmula de los límites entre monedas solo se publica como imagen |
 | `CRP20278` | Pagos/pago10:Pago/pago10:DoctoRelacionado | ObjetoImpDR | Cuando se registre el valor "06" o "08" en el campo ObjetoImpDR, el valor del campo ImpuestoDR de los nodos hijo RetencionDR y/o TrasladoDR del nodo DoctoRelacionado debe ser distinto de los valores "002" (IVA) y/o "003" (IEPS). | Candidato |
 | `CRP20279` | Pagos/pago10:Pago/pago10:DoctoRelacionado | ObjetoImpDR | Cuando se registre el valor “07" en el campo ObjetoImpDR, el valor del campo ImpuestoDR de los nodos hijo RetencionDR y/o TrasladoDR del nodo DoctoRelacionado debe ser distinto del valor "002" (IVA); debe existir al menos un nodo hijo TrasladoDR con el valor "003" (IEPS). | Candidato |
 | `CRP20999` | Error no clasificado | No clasificado | Error no clasificado. | No aplica |

@@ -166,6 +166,62 @@ public enum Fixture {
   PAGO_007_CUENTA_PREDIAL("pago-007/cuenta-predial.xml",
       () -> BrokenCfdis.withChanges(
           BrokenCfdis.withChild(Cfdis.pago(), "Concepto", "CuentaPredial", "Numero", "12345"))),
+  /** FormaDePagoP 99 (por definir). */
+  PAGO_008_FORMA_99("pago-008/forma-99.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(), "Pago", "FormaDePagoP", "99")),
+  /** MonedaP XXX. */
+  PAGO_009_MONEDA_XXX("pago-009/moneda-xxx.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(), "Pago", "MonedaP", "XXX")),
+  /** A payment in MXN without TipoCambioP. */
+  PAGO_010_SIN_TIPO_CAMBIO("pago-010/sin-tipo-cambio.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(), "Pago", "TipoCambioP", null)),
+  /** A payment in USD without TipoCambioP. */
+  PAGO_011_USD_SIN_TIPO_CAMBIO("pago-011/usd-sin-tipo-cambio.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(),
+          "Pago", "MonedaP", "USD", "Pago", "TipoCambioP", null)),
+  /** ImpPagado 0 (ImpSaldoInsoluto stays 1160.00). */
+  PAGO_012_IMP_PAGADO_CERO("pago-012/imp-pagado-cero.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(),
+          "DoctoRelacionado", "ImpPagado", "0", "DoctoRelacionado", "ImpSaldoInsoluto", "1160.00")),
+  /** Monto 1160.001 in MXN (2 decimals). */
+  PAGO_013_DECIMALES("pago-013/decimales.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(), "Pago", "Monto", "1160.001")),
+  /** ImpSaldoInsoluto 10.00 instead of 0.00. */
+  PAGO_014_SALDO_INSOLUTO("pago-014/saldo-insoluto.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(),
+          "DoctoRelacionado", "ImpSaldoInsoluto", "10.00")),
+  /** A DoctoRelacionado in USD without EquivalenciaDR. */
+  PAGO_015_SIN_EQUIVALENCIA("pago-015/sin-equivalencia.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(),
+          "DoctoRelacionado", "MonedaDR", "USD", "DoctoRelacionado", "EquivalenciaDR", null)),
+  /** EquivalenciaDR 2 with the payment's currency. */
+  PAGO_016_EQUIVALENCIA("pago-016/equivalencia.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(), "DoctoRelacionado", "EquivalenciaDR", "2")),
+  /** ImpPagado 1200.00 with a Monto of 1160.00. */
+  PAGO_017_PAGADO_MAYOR("pago-017/pagado-mayor.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(),
+          "DoctoRelacionado", "ImpSaldoAnt", "1200.00",
+          "DoctoRelacionado", "ImpPagado", "1200.00")),
+  /** MontoTotalPagos 1160.01 instead of 1160.00. */
+  PAGO_018_MONTO_TOTAL("pago-018/monto-total.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(), "Totales", "MontoTotalPagos", "1160.01")),
+  /** A cash payment (01) with CtaOrdenante. */
+  PAGO_019_CUENTA_EFECTIVO("pago-019/cuenta-efectivo.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(),
+          "Pago", "FormaDePagoP", "01", "Pago", "CtaOrdenante", "1234567890")),
+  /** RfcEmisorCtaOrd XEXX010101000 without NomBancoOrdExt. */
+  PAGO_020_SIN_BANCO_EXTRANJERO("pago-020/sin-banco-extranjero.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(), "Pago", "RfcEmisorCtaOrd", "XEXX010101000")),
+  /** A transfer (03) from an 11-digit CtaOrdenante. */
+  PAGO_021_PATRON_CUENTA("pago-021/patron-cuenta.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(), "Pago", "CtaOrdenante", "12345678901")),
+  /** TipoCadPago with CertPago and CadPago but no SelloPago. */
+  PAGO_022_SIN_SELLO_PAGO("pago-022/sin-sello-pago.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(),
+          "Pago", "TipoCadPago", "01", "Pago", "CertPago", "QUJD", "Pago", "CadPago", "cadena")),
+  /** CadPago without TipoCadPago. */
+  PAGO_023_SIN_TIPO_CAD_PAGO("pago-023/sin-tipo-cad-pago.xml",
+      () -> BrokenCfdis.withPagoChanges(Cfdis.pago(), "Pago", "CadPago", "cadena")),
   /** IVA of the comprobante 232.15 instead of 232.14 (totals adjusted to match). */
   IMP_001_TRASLADO(
       "imp-001/traslado.xml",

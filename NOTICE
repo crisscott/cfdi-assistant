@@ -73,3 +73,6 @@ from the sheets of the same names of catCFDI_V_4_20261204.xls.
 The ClaveProdServ keys in Catalogs.java come from the "Incluir IVA trasladado"
 column of the c_ClaveProdServ sheet of catCFDI_V_4_20261204.xls and from the SAT
 error matrix (CFDI140228).
+
+The c_FormaPago account patterns in PagoRules.java come from the c_FormaPago
+sheet of catCFDI_V_4_20261204.xls.
