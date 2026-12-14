@@ -39,7 +39,8 @@ class CfdiValidatorTest {
             Fixture.CONCEPTOS_DETALLE_VALIDO,
             Fixture.RECEPTOR_RFC_GENERICO_VALIDO,
             Fixture.GLOBAL_VALIDO,
-            Fixture.PAGO_VALIDO)) {
+            Fixture.PAGO_VALIDO,
+            Fixture.NOMINA_VALIDO)) {
       EXPECTED.put(valid, List.of());
     }
     EXPECTED.put(Fixture.XML_001_TRUNCADO, List.of(FindingCode.XML_001));
@@ -116,6 +117,21 @@ class CfdiValidatorTest {
     EXPECTED.put(Fixture.PAGO_021_PATRON_CUENTA, List.of(FindingCode.PAGO_021));
     EXPECTED.put(Fixture.PAGO_022_SIN_SELLO_PAGO, List.of(FindingCode.PAGO_022));
     EXPECTED.put(Fixture.PAGO_023_SIN_TIPO_CAD_PAGO, List.of(FindingCode.PAGO_023));
+    EXPECTED.put(Fixture.XSD_003_NOMINA_SIN_CURP, List.of(FindingCode.XSD_003));
+    EXPECTED.put(Fixture.NOM_001_INGRESO_CON_NOMINA, List.of(FindingCode.NOM_001));
+    EXPECTED.put(Fixture.NOM_002_SIN_NOMINA, List.of(FindingCode.NOM_002));
+    EXPECTED.put(Fixture.NOM_003_EXPORTACION, List.of(FindingCode.NOM_003));
+    EXPECTED.put(Fixture.NOM_004_UNIDAD, List.of(FindingCode.NOM_004));
+    EXPECTED.put(
+        Fixture.NOM_005_RECEPTOR_MORAL,
+        List.of(FindingCode.CAT_003, FindingCode.CAT_004, FindingCode.NOM_005));
+    EXPECTED.put(Fixture.NOM_006_DOS_CONCEPTOS, List.of(FindingCode.NOM_006));
+    EXPECTED.put(Fixture.NOM_007_DESCRIPCION, List.of(FindingCode.NOM_007));
+    EXPECTED.put(Fixture.NOM_008_CUENTA_PREDIAL, List.of(FindingCode.NOM_008));
+    EXPECTED.put(
+        Fixture.NOM_009_VALOR_UNITARIO, List.of(FindingCode.NOM_009, FindingCode.NOM_009));
+    EXPECTED.put(Fixture.NOM_010_DESCUENTO, List.of(FindingCode.NOM_010));
+    EXPECTED.put(Fixture.NOM_011_CURP_EMISOR_MORAL, List.of(FindingCode.NOM_011));
     EXPECTED.put(Fixture.PAGO_024_SIN_IMPUESTOS_DR, List.of(FindingCode.PAGO_024));
     EXPECTED.put(Fixture.PAGO_025_OBJETO_01, List.of(FindingCode.PAGO_025));
     EXPECTED.put(Fixture.PAGO_026_IMPUESTOS_DR_VACIO, List.of(FindingCode.PAGO_026));

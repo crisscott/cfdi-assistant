@@ -254,6 +254,167 @@ public final class Cfdis {
   }
 
   static final String PAGOS20_NS = "http://www.sat.gob.mx/Pagos20";
+  static final String NOMINA12_NS = "http://www.sat.gob.mx/nomina12";
+  /** A natural person (persona física) among the SAT's test RFCs, with a fictitious CURP. */
+  static final String EMPLEADO_RFC = "XOJI740919U48";
+  static final String EMPLEADO_NOMBRE = "INGRID XODAR JIMENEZ";
+  static final String EMPLEADO_CURP = "XOJI740919MJCDMN09";
+  static final String EMPLEADO_CP = "88730";
+
+  /**
+   * A comprobante de nómina (N) with the payroll complement 1.2: an ordinary fortnightly payroll
+   * of a salaried employee (TipoRegimen 02) with a company as employer.
+   *
+   * <pre>
+   *   Percepciones: sueldo 9500.00 (gravado) + fondo de ahorro 500.00 (exento) = 10000.00
+   *   Deducciones:  seguridad social 300.00 + ISR 1200.00                     =  1500.00
+   *   OtrosPagos:   subsidio para el empleo 0.00 (causado 0.00)              =     0.00
+   *   SubTotal 10000.00 − Descuento 1500.00 = Total 8500.00
+   * </pre>
+   */
+  public static Document nomina() {
+    Document document = CfdiXml.newDocument();
+    Element comprobante =
+        comprobante(
+            document,
+            "Serie", "N",
+            "Folio", "1",
+            "Fecha", "2026-11-30T18:00:00",
+            "SubTotal", "10000.00",
+            "Descuento", "1500.00",
+            "Moneda", "MXN",
+            "Total", "8500.00",
+            "TipoDeComprobante", "N",
+            "Exportacion", "01",
+            "MetodoPago", "PUE",
+            "LugarExpedicion", EMISOR_CP);
+    comprobante.setAttributeNS(
+        CfdiXml.XSI_NS,
+        "xsi:schemaLocation",
+        CfdiXml.SCHEMA_LOCATION
+            + " " + NOMINA12_NS + " http://www.sat.gob.mx/sitio_internet/cfd/nomina/nomina12.xsd");
+    emisor(comprobante);
+    child(
+        comprobante,
+        "Receptor",
+        "Rfc", EMPLEADO_RFC,
+        "Nombre", EMPLEADO_NOMBRE,
+        "DomicilioFiscalReceptor", EMPLEADO_CP,
+        "RegimenFiscalReceptor", "605",
+        "UsoCFDI", "CN01");
+    child(
+        child(comprobante, "Conceptos"),
+        "Concepto",
+        "ClaveProdServ", "84111505",
+        "Cantidad", "1",
+        "ClaveUnidad", "ACT",
+        "Descripcion", "Pago de nómina",
+        "ValorUnitario", "10000.00",
+        "Importe", "10000.00",
+        "Descuento", "1500.00",
+        "ObjetoImp", "01");
+    Element nomina =
+        nominaChild(
+            child(comprobante, "Complemento"),
+            "Nomina",
+            "Version", "1.2",
+            "TipoNomina", "O",
+            "FechaPago", "2026-11-30",
+            "FechaInicialPago", "2026-11-16",
+            "FechaFinalPago", "2026-11-30",
+            "NumDiasPagados", "15",
+            "TotalPercepciones", "10000.00",
+            "TotalDeducciones", "1500.00",
+            "TotalOtrosPagos", "0.00");
+    nominaChild(nomina, "Emisor", "RegistroPatronal", "B5510768108");
+    nominaChild(
+        nomina,
+        "Receptor",
+        "Curp", EMPLEADO_CURP,
+        "NumSeguridadSocial", "04078873454",
+        "FechaInicioRelLaboral", "2020-01-01",
+        "Antigüedad", "P360W",
+        "TipoContrato", "01",
+        "Sindicalizado", "No",
+        "TipoJornada", "01",
+        "TipoRegimen", "02",
+        "NumEmpleado", "120",
+        "Departamento", "Docencia",
+        "Puesto", "Profesor",
+        "RiesgoPuesto", "1",
+        "PeriodicidadPago", "04",
+        "SalarioBaseCotApor", "666.67",
+        "SalarioDiarioIntegrado", "700.00",
+        "ClaveEntFed", "HID");
+    Element percepciones =
+        nominaChild(
+            nomina,
+            "Percepciones",
+            "TotalSueldos", "10000.00",
+            "TotalGravado", "9500.00",
+            "TotalExento", "500.00");
+    nominaChild(
+        percepciones,
+        "Percepcion",
+        "TipoPercepcion", "001",
+        "Clave", "001",
+        "Concepto", "Sueldo",
+        "ImporteGravado", "9500.00",
+        "ImporteExento", "0.00");
+    nominaChild(
+        percepciones,
+        "Percepcion",
+        "TipoPercepcion", "005",
+        "Clave", "005",
+        "Concepto", "Fondo de ahorro",
+        "ImporteGravado", "0.00",
+        "ImporteExento", "500.00");
+    Element deducciones =
+        nominaChild(
+            nomina,
+            "Deducciones",
+            "TotalOtrasDeducciones", "300.00",
+            "TotalImpuestosRetenidos", "1200.00");
+    nominaChild(
+        deducciones,
+        "Deduccion",
+        "TipoDeduccion", "001",
+        "Clave", "001",
+        "Concepto", "Seguridad social",
+        "Importe", "300.00");
+    nominaChild(
+        deducciones,
+        "Deduccion",
+        "TipoDeduccion", "002",
+        "Clave", "002",
+        "Concepto", "ISR",
+        "Importe", "1200.00");
+    Element otroPago =
+        nominaChild(
+            nominaChild(nomina, "OtrosPagos"),
+            "OtroPago",
+            "TipoOtroPago", "002",
+            "Clave", "002",
+            "Concepto", "Subsidio para el empleo",
+            "Importe", "0.00");
+    nominaChild(otroPago, "SubsidioAlEmpleo", "SubsidioCausado", "0.00");
+    return document;
+  }
+
+  /** Appends a {@code nomina12:<name>} child with the given attribute pairs. */
+  static Element nominaChild(Element parent, String name, String... attributes) {
+    Element element = parent.getOwnerDocument().createElementNS(NOMINA12_NS, "nomina12:" + name);
+    for (int i = 0; i < attributes.length; i += 2) {
+      element.setAttribute(attributes[i], attributes[i + 1]);
+    }
+    parent.appendChild(element);
+    return element;
+  }
+
+  /** The {@code index}-th {@code nomina12:<name>} of the document. */
+  static Element nominaElement(Document document, String name, int index) {
+    return (Element) document.getElementsByTagNameNS(NOMINA12_NS, name).item(index);
+  }
 
   /**
    * A comprobante de pago (P) with the payments complement 2.0: one payment in MXN that settles an

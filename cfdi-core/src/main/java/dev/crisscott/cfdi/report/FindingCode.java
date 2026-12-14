@@ -230,6 +230,28 @@ public enum FindingCode {
   PAGO_037("PAGO-037", Severity.ERROR),
   /** A total in Totales without any ImpuestosP of its kind. */
   PAGO_038("PAGO-038", Severity.ERROR),
+  /** The payroll complement in a comprobante other than N. */
+  NOM_001("NOM-001", Severity.ERROR),
+  /** A comprobante N without the payroll complement. */
+  NOM_002("NOM-002", Severity.ERROR),
+  /** Moneda, Exportacion, RegimenFiscalReceptor or UsoCFDI other than the payroll value. */
+  NOM_003("NOM-003", Severity.ERROR),
+  /** InformacionGlobal, FacAtrAdquirente, NoIdentificacion or Unidad in a comprobante N. */
+  NOM_004("NOM-004", Severity.ERROR),
+  /** A receptor of a comprobante N whose RFC is not a natural person's. */
+  NOM_005("NOM-005", Severity.ERROR),
+  /** A comprobante N with other than one concepto. */
+  NOM_006("NOM-006", Severity.ERROR),
+  /** A concepto attribute of a comprobante N other than its fixed value. */
+  NOM_007("NOM-007", Severity.ERROR),
+  /** A child node in the concepto of a comprobante N. */
+  NOM_008("NOM-008", Severity.ERROR),
+  /** ValorUnitario or Importe of the concepto other than TotalPercepciones plus TotalOtrosPagos. */
+  NOM_009("NOM-009", Severity.ERROR),
+  /** Descuento of the concepto other than TotalDeducciones. */
+  NOM_010("NOM-010", Severity.ERROR),
+  /** Curp in nomina12:Emisor against the length of the emisor's RFC. */
+  NOM_011("NOM-011", Severity.ERROR),
   /** An ingreso to "PUBLICO EN GENERAL" (XAXX010101000) without the InformacionGlobal node. */
   GLOBAL_001("GLOBAL-001", Severity.ERROR),
   /** {@code Meses} does not match {@code Periodicidad}: 13–18 for bimonthly (05), else 01–12. */

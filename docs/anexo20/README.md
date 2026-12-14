@@ -43,6 +43,26 @@ done
 
 Su cobertura está en [cobertura-pagos.md](cobertura-pagos.md).
 
+### Complemento de nómina 1.2
+
+Desde v0.6 también se usan los documentos del complemento de nómina, publicados en <http://omawww.sat.gob.mx/tramitesyservicios/Paginas/complemento_nomina.htm>:
+
+```bash
+cd docs/anexo20/original
+for f in Estandar_nomina12_29122021.pdf 29122021_Matriz_ErroresNomina_v12_RevC.xls Guia_llenado_Nomina.pdf catNomina.xls; do
+  curl -fSLO "http://omawww.sat.gob.mx/tramitesyservicios/Paginas/documentos/$f"
+done
+```
+
+| Archivo | Qué es | SHA-256 (descargado el 2026-12-14) |
+|---|---|---|
+| `Estandar_nomina12_29122021.pdf` | Estándar del complemento de nómina 1.2, revisión C (2021-12-29) | `9feb4ac8e6092bf4b1c7cd3f253e885e6344122f774a26d08f7cb5a53bccd50d` |
+| `29122021_Matriz_ErroresNomina_v12_RevC.xls` | Matriz de errores del complemento de nómina 1.2, revisión C | `2d6ea7f28574daf06f29d16907ef6d19a4c0ef49d07cd6782802b15618af7800` |
+| `Guia_llenado_Nomina.pdf` | Guía de llenado del comprobante de nómina | `a6453c8fa9c1d68c487b6ff386b659d0188be700c93fc8db179985a2896f85b4` |
+| `catNomina.xls` | Catálogos del complemento de nómina | `6e61a49d7b966dbcf730ef46a5fde1cb3b505114b69b4ecbf8fa2ba5d882a3c3` |
+
+Su cobertura está en [cobertura-nomina.md](cobertura-nomina.md).
+
 Si el SAT publica una versión nueva, actualiza la tabla en el mismo PR que ajuste las reglas afectadas.
 
 ## Cómo se usan

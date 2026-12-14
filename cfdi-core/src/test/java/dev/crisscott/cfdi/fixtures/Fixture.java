@@ -30,6 +30,7 @@ public enum Fixture {
       () -> CfdiXml.sign(Cfdis.traslado(), TestCsd.EKU9003173C9)),
   /** A comprobante de pago: one payment in MXN of an invoice with IVA 16 %. */
   PAGO_VALIDO("valid/pago.xml", () -> CfdiXml.sign(Cfdis.pago(), TestCsd.EKU9003173C9)),
+  NOMINA_VALIDO("valid/nomina.xml", () -> CfdiXml.sign(Cfdis.nomina(), TestCsd.EKU9003173C9)),
   XML_001_TRUNCADO("xml-001/truncado.xml", BrokenCfdis::truncated),
   XML_003_ENTIDAD_EXTERNA("xml-003/entidad-externa.xml", BrokenCfdis::externalEntity),
   XSD_001_TOTAL_NO_NUMERICO("xsd-001/total-no-numerico.xml", BrokenCfdis::totalNotNumeric),
@@ -38,6 +39,9 @@ public enum Fixture {
   /** The pago without its required FechaPago. */
   XSD_003_PAGO_SIN_FECHA("xsd-003/pago-sin-fecha.xml",
       () -> BrokenCfdis.withPagoChanges(Cfdis.pago(), "Pago", "FechaPago", null)),
+  /** The employee's Curp (required by nomina12.xsd) removed. */
+  XSD_003_NOMINA_SIN_CURP("xsd-003/nomina-sin-curp.xml",
+      () -> BrokenCfdis.withNominaChanges(Cfdis.nomina(), "Receptor", "Curp", null)),
   SELLO_001_CERTIFICADO_INVALIDO("sello-001/certificado-invalido.xml", BrokenCfdis::invalidCertificate),
   SELLO_002_NO_CERTIFICADO_DISTINTO("sello-002/no-certificado-distinto.xml", BrokenCfdis::wrongNoCertificado),
   SELLO_003_SELLO_ALTERADO("sello-003/sello-alterado.xml", BrokenCfdis::alteredSello),
@@ -306,6 +310,45 @@ public enum Fixture {
   PAGO_038_TOTAL_SIN_IMPUESTO("pago-038/total-sin-impuesto.xml",
       () -> BrokenCfdis.withPagoChanges(Cfdis.pago(),
           "Totales", "TotalTrasladosBaseIVA8", "0.00")),
+  /** An ingreso that carries the payroll complement. */
+  NOM_001_INGRESO_CON_NOMINA("nom-001/ingreso-con-nomina.xml",
+      () -> BrokenCfdis.withChanges(BrokenCfdis.withNomina(Cfdis.ingreso()))),
+  /** A comprobante de nómina without the payroll complement. */
+  NOM_002_SIN_NOMINA("nom-002/sin-nomina.xml",
+      () -> BrokenCfdis.withChanges(BrokenCfdis.without(Cfdis.nomina(), "Complemento"))),
+  /** A comprobante de nómina with Exportacion 03 instead of 01. */
+  NOM_003_EXPORTACION("nom-003/exportacion.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.nomina(), "Comprobante", "Exportacion", "03")),
+  /** A concepto with Unidad. */
+  NOM_004_UNIDAD("nom-004/unidad.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.nomina(), "Concepto", "Unidad", "Actividad")),
+  /** A company (persona moral) as the receptor. */
+  NOM_005_RECEPTOR_MORAL("nom-005/receptor-moral.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.nomina(), "Receptor", "Rfc", Cfdis.RECEPTOR_RFC)),
+  /** Two conceptos of 5000.00 (SubTotal still 10000.00; descuento split 750.00 each). */
+  NOM_006_DOS_CONCEPTOS("nom-006/dos-conceptos.xml",
+      () -> BrokenCfdis.withChanges(BrokenCfdis.duplicate(Cfdis.nomina(), "Concepto"),
+          "Concepto", "ValorUnitario", "5000.00", "Concepto", "Importe", "5000.00",
+          "Concepto", "Descuento", "750.00",
+          "Comprobante/Concepto", "ValorUnitario", "5000.00",
+          "Comprobante/Concepto", "Importe", "5000.00",
+          "Comprobante/Concepto", "Descuento", "750.00")),
+  /** A concepto described as "Pago de nomina", without the accent. */
+  NOM_007_DESCRIPCION("nom-007/descripcion.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.nomina(), "Concepto", "Descripcion", "Pago de nomina")),
+  /** A concepto with a CuentaPredial child. */
+  NOM_008_CUENTA_PREDIAL("nom-008/cuenta-predial.xml",
+      () -> BrokenCfdis.withChanges(
+          BrokenCfdis.withChild(Cfdis.nomina(), "Concepto", "CuentaPredial", "Numero", "12345"))),
+  /** TotalOtrosPagos 100.00 that the concepto does not add (other payroll totals unchanged). */
+  NOM_009_VALOR_UNITARIO("nom-009/valor-unitario.xml",
+      () -> BrokenCfdis.withNominaChanges(Cfdis.nomina(), "Nomina", "TotalOtrosPagos", "100.00")),
+  /** TotalDeducciones 1501.00 for a concepto Descuento of 1500.00. */
+  NOM_010_DESCUENTO("nom-010/descuento.xml",
+      () -> BrokenCfdis.withNominaChanges(Cfdis.nomina(), "Nomina", "TotalDeducciones", "1501.00")),
+  /** A Curp in nomina12:Emisor for a company employer (RFC of 12). */
+  NOM_011_CURP_EMISOR_MORAL("nom-011/curp-emisor-moral.xml",
+      () -> BrokenCfdis.withNominaChanges(Cfdis.nomina(), "Emisor", "Curp", Cfdis.EMPLEADO_CURP)),
   /** IVA of the comprobante 232.15 instead of 232.14 (totals adjusted to match). */
   IMP_001_TRASLADO(
       "imp-001/traslado.xml",

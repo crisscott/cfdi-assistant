@@ -13,8 +13,9 @@ están cubiertos por la licencia MIT.
   todos sus includes.
   Origen: http://www.sat.gob.mx/sitio_internet/cfd/
   Descargados: 2026-12-05, sin modificaciones. El esquema del complemento de
-  pagos 2.0 (Pagos20.xsd) y su catálogo (catPagos.xsd) se descargaron el
-  2026-12-14, también sin modificaciones.
+  pagos 2.0 (Pagos20.xsd) y su catálogo (catPagos.xsd), y el del complemento
+  de nómina 1.2 (nomina12.xsd) y su catálogo (catNomina.xsd), se descargaron
+  el 2026-12-14, también sin modificaciones.
   Ubicación: cfdi-core/src/main/resources/dev/crisscott/cfdi/sat/
   Lista completa con SHA-256: docs/sat-resources.md
 

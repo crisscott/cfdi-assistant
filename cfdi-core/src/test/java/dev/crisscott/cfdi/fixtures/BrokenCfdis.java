@@ -151,6 +151,38 @@ final class BrokenCfdis {
     return CfdiXml.sign(document, TestCsd.EKU9003173C9);
   }
 
+  /**
+   * Changes {@code nomina12:} attributes and signs: triples of element, attribute and value, where
+   * the element is a nomina12 local name (its first occurrence) and a null value removes the
+   * attribute.
+   */
+  static String withNominaChanges(Document document, String... changes) {
+    for (int i = 0; i < changes.length; i += 3) {
+      Element element = Cfdis.nominaElement(document, changes[i], 0);
+      if (changes[i + 2] == null) {
+        element.removeAttribute(changes[i + 1]);
+      } else {
+        element.setAttribute(changes[i + 1], changes[i + 2]);
+      }
+    }
+    return CfdiXml.sign(document, TestCsd.EKU9003173C9);
+  }
+
+  /** Applies {@code edit} to {@link Cfdis#nomina()} and signs the result. */
+  static String withNominaEdit(Consumer<Document> edit) {
+    Document document = Cfdis.nomina();
+    edit.accept(document);
+    return CfdiXml.sign(document, TestCsd.EKU9003173C9);
+  }
+
+  /** Moves the payroll complement of {@link Cfdis#nomina()} into {@code document}, unsigned. */
+  static Document withNomina(Document document) {
+    Element nomina = Cfdis.nominaElement(Cfdis.nomina(), "Nomina", 0);
+    Element complemento = child(document.getDocumentElement(), "Complemento");
+    complemento.appendChild(document.importNode(nomina, true));
+    return document;
+  }
+
   /** Applies {@code edit} to {@link Cfdis#pago()} and signs the result. */
   static String withPagoEdit(Consumer<Document> edit) {
     Document document = Cfdis.pago();
