@@ -56,6 +56,13 @@ class CfdiValidatorTest {
     EXPECTED.put(Fixture.TOTAL_003_DESCUENTO, List.of(FindingCode.TOTAL_003));
     EXPECTED.put(Fixture.TOTAL_004_TOTAL, List.of(FindingCode.TOTAL_004));
     EXPECTED.put(Fixture.TOTAL_005_DECIMALES, List.of(FindingCode.TOTAL_005));
+    EXPECTED.put(
+        Fixture.TOTAL_006_DESCUENTO_MAYOR_SUBTOTAL,
+        List.of(FindingCode.TOTAL_003, FindingCode.TOTAL_006));
+    EXPECTED.put(Fixture.TOTAL_007_DESCUENTO_DECIMALES, List.of(FindingCode.TOTAL_007));
+    EXPECTED.put(Fixture.TOTAL_008_DESCUENTO_MAYOR_IMPORTE, List.of(FindingCode.TOTAL_008));
+    EXPECTED.put(Fixture.TOTAL_009_VALOR_UNITARIO_CERO, List.of(FindingCode.TOTAL_009));
+    EXPECTED.put(Fixture.TOTAL_010_PARTE_VALOR_UNITARIO_CERO, List.of(FindingCode.TOTAL_010));
     EXPECTED.put(Fixture.IMP_001_TRASLADO, List.of(FindingCode.IMP_001));
     EXPECTED.put(Fixture.IMP_002_RETENCION, List.of(FindingCode.IMP_002));
     EXPECTED.put(Fixture.IMP_003_TOTAL_TRASLADADOS, List.of(FindingCode.IMP_003));

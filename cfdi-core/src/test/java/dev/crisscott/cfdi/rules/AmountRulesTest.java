@@ -27,6 +27,9 @@ class AmountRulesTest {
   private static final String CFDI_NS = "http://www.sat.gob.mx/cfd/4";
   private static final Set<FindingCode> TAX_LIMITS = EnumSet.of(FindingCode.IMP_005, FindingCode.IMP_006);
 
+  private static final String CFDI = "http://www.sat.gob.mx/cfd/4";
+  private static final String CONCEPTO_2 = "/cfdi:Comprobante/cfdi:Conceptos/cfdi:Concepto[2]";
+
   private final AmountRules rules = new AmountRules();
 
   @ParameterizedTest
@@ -80,7 +83,66 @@ class AmountRulesTest {
                 "99.99 – 100.01", "100.02")),
         Arguments.of(Fixture.TOTAL_005_RETENCION_DECIMALES,
             finding(FindingCode.TOTAL_005,
-                IMPUESTOS + "/cfdi:Retenciones/cfdi:Retencion/@Importe", "2", "100.000")));
+                IMPUESTOS + "/cfdi:Retenciones/cfdi:Retencion/@Importe", "2", "100.000")),
+        Arguments.of(Fixture.TOTAL_007_DESCUENTO_DECIMALES,
+            finding(FindingCode.TOTAL_007, CONCEPTO_2 + "/@Descuento", "2", "50.100")),
+        Arguments.of(Fixture.TOTAL_008_DESCUENTO_MAYOR_IMPORTE,
+            finding(FindingCode.TOTAL_008, CONCEPTO_2 + "/@Descuento", "501.00", "501.01")),
+        Arguments.of(Fixture.TOTAL_009_VALOR_UNITARIO_CERO,
+            finding(FindingCode.TOTAL_009,
+                "/cfdi:Comprobante/cfdi:Conceptos/cfdi:Concepto[3]/@ValorUnitario", null, "0.00")),
+        Arguments.of(Fixture.TOTAL_010_PARTE_VALOR_UNITARIO_CERO,
+            finding(FindingCode.TOTAL_010,
+                "/cfdi:Comprobante/cfdi:Conceptos/cfdi:Concepto[1]/cfdi:Parte/@ValorUnitario",
+                null, "0.00")));
+  }
+
+  @Test
+  void descuentoAboveSubTotalAlsoBreaksTheSumOfTheConceptos() {
+    assertThat(rules.check(comprobante(Fixture.TOTAL_006_DESCUENTO_MAYOR_SUBTOTAL.read())))
+        .containsExactly(
+            finding(FindingCode.TOTAL_003, "/cfdi:Comprobante/@Descuento", "0.00", "100.01"),
+            finding(FindingCode.TOTAL_006, "/cfdi:Comprobante/@Descuento", "100.00", "100.01"));
+  }
+
+  @Test
+  void descuentoEqualByValueIsNotAbove() {
+    Element comprobante = comprobante(Fixture.INGRESO_VALIDO.read());
+    Element concepto = (Element) comprobante.getElementsByTagNameNS(CFDI, "Concepto").item(1);
+    concepto.setAttribute("Descuento", "501.0");
+    comprobante.setAttribute("Descuento", "501.0");
+    assertThat(codes(comprobante)).doesNotContain(FindingCode.TOTAL_007, FindingCode.TOTAL_008);
+  }
+
+  @Test
+  void descuentoTheSchemaRejectsIsSkipped() {
+    Element comprobante = comprobante(Fixture.INGRESO_VALIDO.read());
+    Element concepto = (Element) comprobante.getElementsByTagNameNS(CFDI, "Concepto").item(1);
+    concepto.setAttribute("Descuento", "abc");
+    comprobante.setAttribute("Descuento", "9999.1234567");
+    assertThat(codes(comprobante))
+        .doesNotContain(FindingCode.TOTAL_006, FindingCode.TOTAL_007, FindingCode.TOTAL_008);
+  }
+
+  @Test
+  void zeroPriceIsAllowedInTrasladoAndPago() {
+    for (String tipo : new String[] {"T", "P"}) {
+      Element comprobante = comprobante(Fixture.TOTAL_009_VALOR_UNITARIO_CERO.read());
+      comprobante.setAttribute("TipoDeComprobante", tipo);
+      assertThat(codes(comprobante)).doesNotContain(FindingCode.TOTAL_009);
+    }
+  }
+
+  @Test
+  void parteWithoutValorUnitarioIsNotChecked() {
+    Element comprobante = comprobante(Fixture.TOTAL_010_PARTE_VALOR_UNITARIO_CERO.read());
+    ((Element) comprobante.getElementsByTagNameNS(CFDI, "Parte").item(0))
+        .removeAttribute("ValorUnitario");
+    assertThat(codes(comprobante)).doesNotContain(FindingCode.TOTAL_010);
+  }
+
+  private List<FindingCode> codes(Element comprobante) {
+    return rules.check(comprobante).stream().map(Finding::code).toList();
   }
 
   @Test

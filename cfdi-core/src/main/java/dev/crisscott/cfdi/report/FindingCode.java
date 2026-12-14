@@ -36,6 +36,16 @@ public enum FindingCode {
   TOTAL_004("TOTAL-004", Severity.ERROR),
   /** An amount of the comprobante has more decimals than the currency allows. */
   TOTAL_005("TOTAL-005", Severity.ERROR),
+  /** The comprobante's {@code Descuento} above its {@code SubTotal}. */
+  TOTAL_006("TOTAL-006", Severity.ERROR),
+  /** A concepto's {@code Descuento} with more decimals than its {@code Importe}. */
+  TOTAL_007("TOTAL-007", Severity.ERROR),
+  /** A concepto's {@code Descuento} above its {@code Importe}. */
+  TOTAL_008("TOTAL-008", Severity.ERROR),
+  /** A concepto with {@code ValorUnitario} zero in a comprobante I, E or N. */
+  TOTAL_009("TOTAL-009", Severity.ERROR),
+  /** A {@code Parte} with {@code ValorUnitario} zero. */
+  TOTAL_010("TOTAL-010", Severity.ERROR),
   /** A traslado of the comprobante does not match the sum of the conceptos' traslados. */
   IMP_001("IMP-001", Severity.ERROR),
   /** A retención of the comprobante does not match the sum of the conceptos' retenciones. */
