@@ -96,4 +96,5 @@ Desde v0.3 cada cambio sigue GitHub Spec Kit; la spec, el plan y las tareas de c
 ## Fase 9 · Publicación
 
 - [x] **README y notas** (`docs/v0.3`). Tabla de códigos del README, `docs/releases/v0.3.0.md` y este plan.
-- [ ] **Release v0.3.0**. Tag `v0.3.0` en `main` (el workflow toma la versión del tag); después, la versión en desarrollo pasa a `0.4.0-SNAPSHOT`.
+- [x] **Release v0.3.0**. Tag `v0.3.0` en `main` (el workflow toma la versión del tag).
+  - Hecho: release [`v0.3.0`](https://github.com/crisscott/cfdi-assistant/releases/tag/v0.3.0) del 2026-12-14 (CLI 9.8 MB, MCP 13.6 MB; `SHA256SUMS` verificado). La versión en desarrollo pasa a `0.4.0-SNAPSHOT`.
