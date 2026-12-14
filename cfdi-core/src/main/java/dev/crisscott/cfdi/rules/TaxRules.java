@@ -130,9 +130,21 @@ public final class TaxRules {
    */
   private static Optional<Finding> rate(
       Element impuesto, boolean traslado, LocalDate fecha, FindingCode code) {
-    String key = impuesto.getAttribute("Impuesto").strip();
-    String factor = impuesto.getAttribute("TipoFactor").strip();
-    Optional<BigDecimal> value = AmountRules.schemaDecimal(impuesto, "TasaOCuota");
+    return rate(impuesto, "Impuesto", "TipoFactor", "TasaOCuota", traslado, fecha, code);
+  }
+
+  /** {@link #rate(Element, boolean, LocalDate, FindingCode)} with other attribute names. */
+  static Optional<Finding> rate(
+      Element impuesto,
+      String impuestoName,
+      String factorName,
+      String tasaName,
+      boolean traslado,
+      LocalDate fecha,
+      FindingCode code) {
+    String key = impuesto.getAttribute(impuestoName).strip();
+    String factor = impuesto.getAttribute(factorName).strip();
+    Optional<BigDecimal> value = AmountRules.schemaDecimal(impuesto, tasaName);
     if (fecha == null
         || !IMPUESTOS.contains(key)
         || !TASA_O_CUOTA.contains(factor)
@@ -156,12 +168,12 @@ public final class TaxRules {
             ? "ninguno"
             : String.join(", ", inForce.stream().map(Catalogs.TasaOCuota::toString).toList());
     return Optional.of(
-        Finding.at(code, NodePaths.attribute(impuesto, "TasaOCuota"))
-            .withValues(allowed, impuesto.getAttribute("TasaOCuota").strip()));
+        Finding.at(code, NodePaths.attribute(impuesto, tasaName))
+            .withValues(allowed, impuesto.getAttribute(tasaName).strip()));
   }
 
   /** The date of an xs:dateTime such as {@code 2026-11-30T10:00:00}, or null if unreadable. */
-  private static LocalDate date(String fecha) {
+  static LocalDate date(String fecha) {
     try {
       return fecha.length() < 10 ? null : LocalDate.parse(fecha.substring(0, 10));
     } catch (DateTimeParseException e) {

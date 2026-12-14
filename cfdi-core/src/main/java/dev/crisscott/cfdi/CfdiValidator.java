@@ -11,6 +11,7 @@ import dev.crisscott.cfdi.rules.ConceptoRules;
 import dev.crisscott.cfdi.rules.ForeignRules;
 import dev.crisscott.cfdi.rules.GlobalRules;
 import dev.crisscott.cfdi.rules.PagoRules;
+import dev.crisscott.cfdi.rules.PagoTaxRules;
 import dev.crisscott.cfdi.rules.PagosRules;
 import dev.crisscott.cfdi.rules.TaxRules;
 import dev.crisscott.cfdi.sello.SelloVerifier;
@@ -55,6 +56,7 @@ public final class CfdiValidator {
   private final GlobalRules globals = new GlobalRules();
   private final PagosRules pagos = new PagosRules();
   private final PagoRules pago = new PagoRules();
+  private final PagoTaxRules pagoTaxes = new PagoTaxRules();
 
   public CfdiValidator() {
     this(ReadOptions.DEFAULTS);
@@ -87,6 +89,7 @@ public final class CfdiValidator {
     findings.addAll(globals.check(comprobante));
     findings.addAll(pagos.check(comprobante));
     findings.addAll(pago.check(comprobante));
+    findings.addAll(pagoTaxes.check(comprobante));
     return new Report(findings, DataExtractor.extract(comprobante));
   }
 }

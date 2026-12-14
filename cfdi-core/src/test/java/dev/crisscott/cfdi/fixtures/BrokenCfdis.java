@@ -2,6 +2,7 @@ package dev.crisscott.cfdi.fixtures;
 
 import static dev.crisscott.cfdi.fixtures.CfdiXml.child;
 
+import java.util.function.Consumer;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
@@ -148,6 +149,31 @@ final class BrokenCfdis {
       }
     }
     return CfdiXml.sign(document, TestCsd.EKU9003173C9);
+  }
+
+  /** Applies {@code edit} to {@link Cfdis#pago()} and signs the result. */
+  static String withPagoEdit(Consumer<Document> edit) {
+    Document document = Cfdis.pago();
+    edit.accept(document);
+    return CfdiXml.sign(document, TestCsd.EKU9003173C9);
+  }
+
+  /** The first {@code pago20:<name>} of the document. */
+  static Element pago(Document document, String name) {
+    return Cfdis.pagoElement(document, name, 0);
+  }
+
+  /** Removes the first {@code pago20:<name>} of the document. */
+  static void removePago(Document document, String name) {
+    Element element = pago(document, name);
+    element.getParentNode().removeChild(element);
+  }
+
+  /** A new {@code pago20:<name>} as the first child of {@code parent}. */
+  static Element firstPagoChild(Element parent, String name, String... attributes) {
+    Element element = Cfdis.pagoChild(parent, name, attributes);
+    parent.insertBefore(element, parent.getFirstChild());
+    return element;
   }
 
   /** Moves the payments complement of {@link Cfdis#pago()} into {@code document}, unsigned. */
