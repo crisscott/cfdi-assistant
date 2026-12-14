@@ -74,6 +74,33 @@ class SchemaValidatorTest {
   }
 
   @Test
+  void validatesThePayrollComplementAgainstItsSchema() {
+    assertThat(validator.validate(parse(Fixture.NOMINA_VALIDO))).isEmpty();
+
+    List<Finding> findings = validator.validate(parse(Fixture.XSD_003_NOMINA_SIN_CURP));
+
+    assertThat(findings).hasSize(1);
+    Finding finding = findings.getFirst();
+    assertThat(finding.code()).isEqualTo(FindingCode.XSD_003);
+    assertThat(finding.path())
+        .isEqualTo("/cfdi:Comprobante/cfdi:Complemento/nomina12:Nomina/nomina12:Receptor");
+    assertThat(finding.found()).isEqualTo("nomina12:Nomina");
+    assertThat(finding.detail()).contains("Curp");
+  }
+
+  @Test
+  void aPayrollKeyOutsideItsCatalogIsASchemaError() {
+    String xml = Fixture.NOMINA_VALIDO.read().replace("TipoNomina=\"O\"", "TipoNomina=\"X\"");
+
+    assertThat(validator.validate(parse(xml)))
+        .extracting(Finding::code, Finding::path)
+        .contains(
+            org.assertj.core.groups.Tuple.tuple(
+                FindingCode.XSD_003,
+                "/cfdi:Comprobante/cfdi:Complemento/nomina12:Nomina/@TipoNomina"));
+  }
+
+  @Test
   void pointsAtTheInvalidAttributeInsideThePaymentsComplement() {
     String xml = Fixture.PAGO_VALIDO.read().replace("Monto=\"1160.00\"", "Monto=\"mil\"");
 

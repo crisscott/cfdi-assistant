@@ -7,6 +7,7 @@ Copias locales de documentos públicos del SAT para CFDI 4.0. Se cargan desde el
 - **Ubicación en el repo:** `cfdi-core/src/main/resources/dev/crisscott/cfdi/sat/`, con la misma estructura que las URLs del SAT.
 - Son el XSD del CFDI 4.0 con sus dos imports y el XSLT de la cadena original con todos sus `xsl:include` (utilerías y complementos).
 - Desde v0.5 incluyen también el XSD del complemento de pagos 2.0 (`Pagos20.xsd`) y su catálogo (`catPagos.xsd`), descargados el 2026-12-14 sin modificaciones.
+- Desde v0.6 incluyen también el XSD del complemento de nómina 1.2 (`nomina12.xsd`) y su catálogo (`catNomina.xsd`), descargados el 2026-12-14 sin modificaciones.
 
 ## Cómo actualizarlos
 
@@ -35,6 +36,7 @@ Copias locales de documentos públicos del SAT para CFDI 4.0. Se cargan desde el
 | `sitio_internet/cfd/TuristaPasajeroExtranjero/TuristaPasajeroExtranjero.xslt` | `5a65dd5bd8d340fdc547b92ff2797199a97674bf2c78feacb69186c91338a68b` |
 | `sitio_internet/cfd/aerolineas/aerolineas.xslt` | `b197afab9535802b04d5e614a2320c10b8b67180e97f120b51d7bb60e61e028d` |
 | `sitio_internet/cfd/arteantiguedades/obrasarteantiguedades.xslt` | `0823ab4e0ad86ffc6b674680981f4471a60c8ab72431b8dedacd08b1e61ba8e8` |
+| `sitio_internet/cfd/catalogos/Nomina/catNomina.xsd` | `aeabf62f9901d75d5dccf0fbed13dd9dca6295e5b0ef40c9d89edcae3c641bc9` |
 | `sitio_internet/cfd/catalogos/Pagos/catPagos.xsd` | `72dbaa6e3d6518ac26b1d6a03f44bf4280a4bf1e0361c926bdc714cd3db1dbd6` |
 | `sitio_internet/cfd/catalogos/catCFDI.xsd` | `6c58936cb77576f839a4d7915953ceaf252b9eb9319f9458fe5bb67ae2bb0bb1` |
 | `sitio_internet/cfd/certificadodestruccion/certificadodedestruccion.xslt` | `e4b09099c1453b47bb286a69b05e60d5a5bccaaac466a4a2aebf788601f69349` |
@@ -47,6 +49,7 @@ Copias locales de documentos públicos del SAT para CFDI 4.0. Se cargan desde el
 | `sitio_internet/cfd/implocal/implocal.xslt` | `f99e91c983b7a43b72dc41129afca7342a30e6e45de71b34f7d4e5b6154439d4` |
 | `sitio_internet/cfd/ine/ine11.xslt` | `4098bf77bfee89e870604b7bc96ba4bdb19df78341f5e0cbffdd094eb916bcad` |
 | `sitio_internet/cfd/leyendasFiscales/leyendasFisc.xslt` | `1588e059a3fdfc29bcca4de27f99dcf52abbaa7d815f428f2353a3105f52328c` |
+| `sitio_internet/cfd/nomina/nomina12.xsd` | `ac5db22ceee35c2224aad8745a3ab968c9c3d04d36adb50d056c83c4c1a29083` |
 | `sitio_internet/cfd/nomina/nomina12.xslt` | `4130bdb7f62d0987caa5af754ca0704c9e2693e3b454adfff02ba6146d673a08` |
 | `sitio_internet/cfd/notariospublicos/notariospublicos.xslt` | `7d2609b4b2977ace634d022e83f49bb20534bf137d7bdba014a40ee4b85e1d21` |
 | `sitio_internet/cfd/pagoenespecie/pagoenespecie.xslt` | `685854e25f091ebcb95a4865a7df80630949b2f400e47676ff8dfa2f3019a404` |
