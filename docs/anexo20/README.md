@@ -24,6 +24,25 @@ shasum -a 256 *
 | `MatrizDeErrores_CFDI_v40_20260325.xls` | Matriz de errores del CFDI 4.0 (versión 2026-03-25) | `bdc350035c7ed720af5be15509e01d0bda7c12cec4ad9797b0c34f889c1140a7` |
 | `catCFDI_V_4_20261204.xls` | Catálogos del CFDI 4.0 (versión 2026-12-04), descargado el 2026-12-12 | `f3a5a8c2758890414ab71720957f433f5619c3029b3ba6907535916bda02bf76` |
 
+### Complemento de pagos 2.0
+
+Desde v0.5 también se usan los documentos del complemento para recepción de pagos, publicados en <http://omawww.sat.gob.mx/tramitesyservicios/Paginas/recepcion_de_pagos.htm>:
+
+```bash
+cd docs/anexo20/original
+for f in Complemento_de_Pagos20_RevB.pdf MatrizDeErrores_CRP_V20_RevB.xls Guia_llenado_pagos.pdf; do
+  curl -fSLO "http://omawww.sat.gob.mx/tramitesyservicios/Paginas/documentos/$f"
+done
+```
+
+| Archivo | Qué es | SHA-256 (descargado el 2026-12-14) |
+|---|---|---|
+| `Complemento_de_Pagos20_RevB.pdf` | Estándar del complemento para recepción de pagos 2.0, revisión B (2023-12-15) | `2580c5335a95315c8f2f7c2e741db3a441bbbe994635897757f514a690b38a3f` |
+| `MatrizDeErrores_CRP_V20_RevB.xls` | Matriz de errores del complemento de pagos 2.0, revisión B | `84fef6323770dadd89f4f6fa74fbafaa06a4692d577604363938b31e0d6e4268` |
+| `Guia_llenado_pagos.pdf` | Guía de llenado del comprobante con complemento de pagos | `d76bcaddc343fd23f6a03a0d735815f848655a01953c1884e6ca71f8c58c4700` |
+
+Su cobertura está en [cobertura-pagos.md](cobertura-pagos.md).
+
 Si el SAT publica una versión nueva, actualiza la tabla en el mismo PR que ajuste las reglas afectadas.
 
 ## Cómo se usan

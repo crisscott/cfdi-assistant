@@ -18,6 +18,8 @@ public enum FindingCode {
   XSD_001("XSD-001", Severity.ERROR),
   /** A complement is present but is not validated in this version. */
   XSD_002("XSD-002", Severity.WARNING),
+  /** The content of a validated complement (Pagos 2.0) does not match its schema. */
+  XSD_003("XSD-003", Severity.ERROR),
   /** The {@code Certificado} attribute is not a readable X.509 certificate. */
   SELLO_001("SELLO-001", Severity.ERROR),
   /** {@code NoCertificado} does not match the serial number of the certificate. */
@@ -152,6 +154,20 @@ public enum FindingCode {
   PROD_001("PROD-001", Severity.ERROR),
   /** A diésel or gasoline concepto without the hidrocarburos y petrolíferos complement. */
   PROD_002("PROD-002", Severity.ERROR),
+  /** A payments complement in a comprobante whose TipoDeComprobante is not P. */
+  PAGO_001("PAGO-001", Severity.ERROR),
+  /** A comprobante P without exactly one payments complement. */
+  PAGO_002("PAGO-002", Severity.ERROR),
+  /** A comprobante de pago attribute (or the receptor's UsoCFDI) without its fixed value. */
+  PAGO_003("PAGO-003", Severity.ERROR),
+  /** An attribute that a comprobante de pago or its concepto does not carry. */
+  PAGO_004("PAGO-004", Severity.ERROR),
+  /** A comprobante de pago without exactly one concepto. */
+  PAGO_005("PAGO-005", Severity.ERROR),
+  /** A concepto of a comprobante de pago without its fixed value. */
+  PAGO_006("PAGO-006", Severity.ERROR),
+  /** A child node of the concepto of a comprobante de pago other than ACuentaTerceros. */
+  PAGO_007("PAGO-007", Severity.ERROR),
   /** An ingreso to "PUBLICO EN GENERAL" (XAXX010101000) without the InformacionGlobal node. */
   GLOBAL_001("GLOBAL-001", Severity.ERROR),
   /** {@code Meses} does not match {@code Periodicidad}: 13–18 for bimonthly (05), else 01–12. */
