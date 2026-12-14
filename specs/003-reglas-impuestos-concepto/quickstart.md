@@ -35,6 +35,6 @@ valores admitidos de IVA.
 
 ## Revisar el catálogo
 
-Las 20 filas de `Catalogs` deben coincidir con la hoja `c_TasaOCuota` de
+Las 19 filas de `Catalogs` deben coincidir con la hoja `c_TasaOCuota` de
 `docs/anexo20/original/catCFDI_V_4_20261204.xls` (ver `docs/anexo20/README.md` para leerla con
 `xlrd`).

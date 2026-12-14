@@ -30,7 +30,7 @@ producen hallazgos con la forma existente (`Finding`).
 | `TasaOCuota.from` | fecha | Inicio de vigencia (serie de Excel convertida) |
 | `TasaOCuota.to` | fecha o vacío | Fin de vigencia; ninguna fila lo tiene hoy |
 
-Origen: hoja `c_TasaOCuota` de `catCFDI_V_4_20261204.xls` (20 filas).
+Origen: hoja `c_TasaOCuota` de `catCFDI_V_4_20261204.xls` (19 filas).
 
 ## Reglas de ObjetoImp
 

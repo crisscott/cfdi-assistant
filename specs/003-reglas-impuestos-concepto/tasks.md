@@ -60,12 +60,12 @@ las tres historias.
 
 **⚠️ CRITICAL**: ninguna historia empieza antes de cerrar esta fase.
 
-- [ ] T001 [P] Crear `docs/anexo20/fragmentos/objeto-impuesto.md` con el texto del Anexo 20 (pág. 76: `ObjetoImp` y nodo `Impuestos`), la Guía de llenado (págs. 25–26), las filas `CFDI40171`, `40172`, `40173`, `140226` y `140227` de la Matriz con su columna de validación, y las descripciones de `c_ObjetoImp`; anotar que manda la Matriz para `04`–`08` (research.md §8)
-- [ ] T002 [P] Ampliar `docs/anexo20/fragmentos/impuestos-concepto.md` con `TipoFactor` y `TasaOCuota` de traslados y retenciones (Anexo 20 págs. 77–78), las filas `CFDI40177`, `40178`, `40179`, `40184`, `40185` y `40219` de la Matriz y la hoja `c_TasaOCuota` de `catCFDI_V_4_20261204.xls` (research.md §8)
-- [ ] T003 Crear core-main `rules/TaxRules.java` con `public List<Finding> check(Element comprobante)` que devuelve una lista vacía, con javadoc en inglés que remita a los dos fragmentos, y llamarla en core-main `CfdiValidator.java` después de `AmountRules` y antes de `CatalogRules` (research.md §1)
-- [ ] T004 [P] En core-test `fixtures/BrokenCfdis.java`: que un valor `null` en `withChanges` quite el atributo, y agregar `static Document without(Document document, String... names)` que quita la primera aparición de cada elemento `cfdi:` y devuelve el documento sin firmar (research.md §7)
-- [ ] T005 Crear core-test `rules/TaxRulesTest.java` con `validFixturesHaveNoFindings` parametrizado sobre los fixtures válidos (`INGRESO_VALIDO`, `EGRESO_VALIDO`, `INGRESO_CON_RETENCION_VALIDO`, `RECEPTOR_RFC_GENERICO_VALIDO`, `GLOBAL_VALIDO`) y un ayudante que lee un fixture a DOM y cambia atributos del primer nodo dado (patrón de `taxFindings` en `AmountRulesTest`)
-- [ ] T006 Correr `./mvnw verify` y confirmar que no cambia ningún hallazgo de los fixtures existentes (FR-011, SC-002)
+- [X] T001 [P] Crear `docs/anexo20/fragmentos/objeto-impuesto.md` con el texto del Anexo 20 (pág. 76: `ObjetoImp` y nodo `Impuestos`), la Guía de llenado (págs. 25–26), las filas `CFDI40171`, `40172`, `40173`, `140226` y `140227` de la Matriz con su columna de validación, y las descripciones de `c_ObjetoImp`; anotar que manda la Matriz para `04`–`08` (research.md §8)
+- [X] T002 [P] Ampliar `docs/anexo20/fragmentos/impuestos-concepto.md` con `TipoFactor` y `TasaOCuota` de traslados y retenciones (Anexo 20 págs. 77–78), las filas `CFDI40177`, `40178`, `40179`, `40184`, `40185` y `40219` de la Matriz y la hoja `c_TasaOCuota` de `catCFDI_V_4_20261204.xls` (research.md §8)
+- [X] T003 Crear core-main `rules/TaxRules.java` con `public List<Finding> check(Element comprobante)` que devuelve una lista vacía, con javadoc en inglés que remita a los dos fragmentos, y llamarla en core-main `CfdiValidator.java` después de `AmountRules` y antes de `CatalogRules` (research.md §1)
+- [X] T004 [P] En core-test `fixtures/BrokenCfdis.java`: que un valor `null` en `withChanges` quite el atributo, y agregar `static Document without(Document document, String... names)` que quita la primera aparición de cada elemento `cfdi:` y devuelve el documento sin firmar (research.md §7)
+- [X] T005 Crear core-test `rules/TaxRulesTest.java` con `validFixturesHaveNoFindings` parametrizado sobre los fixtures válidos (`INGRESO_VALIDO`, `EGRESO_VALIDO`, `INGRESO_CON_RETENCION_VALIDO`, `RECEPTOR_RFC_GENERICO_VALIDO`, `GLOBAL_VALIDO`) y un ayudante que lee un fixture a DOM y cambia atributos del primer nodo dado (patrón de `taxFindings` en `AmountRulesTest`)
+- [X] T006 Correr `./mvnw verify` y confirmar que no cambia ningún hallazgo de los fixtures existentes (FR-011, SC-002)
 
 **Checkpoint**: `TaxRules` corre en cada validación y no reporta nada.
 
@@ -144,7 +144,7 @@ fixtures válidos pasan.
 
 ### Implementation for User Story 3
 
-- [ ] T025 [US3] Copiar las 20 filas de la hoja `c_TasaOCuota` a core-main `rules/Catalogs.java` según data-model.md (Catálogo c_TasaOCuota: `TasaOCuota.range`, `min`, `max`, `impuesto`, `factor`, `traslado`, `retencion`, `from`, `to`), con el comentario de origen `catCFDI_V_4_20261204.xls` y las fechas convertidas de serie de Excel (research.md §3)
+- [ ] T025 [US3] Copiar las 19 filas de la hoja `c_TasaOCuota` a core-main `rules/Catalogs.java` según data-model.md (Catálogo c_TasaOCuota: `TasaOCuota.range`, `min`, `max`, `impuesto`, `factor`, `traslado`, `retencion`, `from`, `to`), con el comentario de origen `catCFDI_V_4_20261204.xls` y las fechas convertidas de serie de Excel (research.md §3)
 - [ ] T026 [P] [US3] Agregar `IMP_015` a `IMP_017` con javadoc en core-main `report/FindingCode.java`
 - [ ] T027 [P] [US3] Agregar mensaje y referencia de `IMP-015` a `IMP-017` en core-res `messages_es.properties` y core-res `messages_en.properties`
 - [ ] T028 [US3] Implementar `IMP-015` a `IMP-017` en core-main `rules/TaxRules.java` según data-model.md (Regla de TasaOCuota, Condiciones de omisión; campos `Impuesto.TasaOCuota`, `Comprobante.Fecha`, `Impuesto.nodo` y `TasaOCuota.*`) y research.md §4; `IMP-017` solo recorre `Comprobante/Impuestos/Traslados/Traslado`

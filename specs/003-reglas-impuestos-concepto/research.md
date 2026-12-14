@@ -39,7 +39,7 @@ Un código por cada código de la Matriz, todos `ERROR`, en la familia `IMP-*` (
 
 ## 3. El catálogo c_TasaOCuota
 
-- **Decision**: copiar las 20 filas de la hoja `c_TasaOCuota` de `catCFDI_V_4_20261204.xls` a
+- **Decision**: copiar las 19 filas de la hoja `c_TasaOCuota` de `catCFDI_V_4_20261204.xls` a
   `Catalogs` como `record TasaOCuota(boolean range, BigDecimal min, BigDecimal max, String
   impuesto, String factor, boolean traslado, boolean retencion, LocalDate from, LocalDate to)`,
   con el comentario de origen, igual que `c_RegimenFiscal` y `c_UsoCFDI`. `impuesto` es la clave
@@ -47,7 +47,7 @@ Un código por cada código de la Matriz, todos `ERROR`, en la familia `IMP-*` (
   `001`). En las filas "Fijo", el valor está en la columna "Valor máximo" y `min = max`.
 - **Fechas**: el `.xls` guarda la vigencia como número de serie de Excel: `44562` es el
   2022-01-01 y `46023` el 2026-01-01. Ninguna fila tiene fecha de fin.
-- **Rationale**: 20 filas no justifican un archivo de recursos ni un lector nuevo; el patrón ya
+- **Rationale**: 19 filas no justifican un archivo de recursos ni un lector nuevo; el patrón ya
   existe y se revisa en el diff.
 - **Alternatives considered**: un CSV en `resources/` con un lector. Se descartó: agrega un
   formato y un parser más sin beneficio para un catálogo tan chico.

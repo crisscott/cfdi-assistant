@@ -31,7 +31,7 @@ prueba del SAT y mensajes ES/EN; CLI y MCP las exponen sin cambios.
 
 **Constraints**: determinista (vigencia contra `Fecha`, nunca el reloj), sin red, sin datos reales
 
-**Scale/Scope**: 11 códigos, 1 clase de reglas nueva, 1 catálogo de 20 filas, 11 fixtures,
+**Scale/Scope**: 11 códigos, 1 clase de reglas nueva, 1 catálogo de 19 filas, 11 fixtures,
 ~14 archivos tocados
 
 ## Constitution Check
