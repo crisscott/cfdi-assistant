@@ -115,6 +115,25 @@ public enum Fixture {
   /** ObjetoImp 07 with an IVA traslado and no IEPS: two IMP-011. */
   IMP_011_OBJETO_IMP_07("imp-011/objeto-imp-07.xml",
       () -> BrokenCfdis.withChanges(Cfdis.ingreso(), "Concepto", "ObjetoImp", "07")),
+  /** An Exento traslado that keeps TasaOCuota and Importe; its group leaves the comprobante. */
+  IMP_012_EXENTO(
+      "imp-012/exento-con-importe.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(),
+          "Traslado", "TipoFactor", "Exento",
+          "Comprobante/Traslado", "Base", "450.90",
+          "Comprobante/Traslado", "Importe", "72.14",
+          "Comprobante/Impuestos", "TotalImpuestosTrasladados", "72.14",
+          "Comprobante", "Total", "1523.04")),
+  /** A Tasa traslado without Importe; the comprobante adds only concepto 2's amount. */
+  IMP_013_SIN_IMPORTE(
+      "imp-013/tasa-sin-importe.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingreso(),
+          "Traslado", "Importe", null,
+          "Comprobante/Traslado", "Importe", "72.14",
+          "Comprobante/Impuestos", "TotalImpuestosTrasladados", "72.14",
+          "Comprobante", "Total", "1523.04")),
+  IMP_014_RETENCION_EXENTO("imp-014/retencion-exento.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.ingresoConRetencion(), "Retencion", "TipoFactor", "Exento")),
   /** MetodoPago PPD with FormaPago 03 instead of 99. */
   CAT_001_PPD_FORMA_PAGO(
       "cat-001/ppd-forma-pago.xml",

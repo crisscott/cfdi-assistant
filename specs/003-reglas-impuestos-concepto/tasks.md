@@ -108,19 +108,19 @@ las tres historias.
 
 ### Tests for User Story 2
 
-- [ ] T015 [P] [US2] Agregar a core-test `fixtures/Fixture.java` y generar en fixtures-xml:
+- [X] T015 [P] [US2] Agregar a core-test `fixtures/Fixture.java` y generar en fixtures-xml:
   - `IMP_012_EXENTO` (`imp-012/exento-con-importe.xml`): `Traslado` `TipoFactor` `Exento` (conserva `TasaOCuota` e `Importe`) + ajuste A
   - `IMP_013_SIN_IMPORTE` (`imp-013/tasa-sin-importe.xml`): `Traslado` `Importe` `null` + `Comprobante/Traslado` `Importe` 72.14, `TotalImpuestosTrasladados` 72.14 y `Total` 1523.04
   - `IMP_014_RETENCION_EXENTO` (`imp-014/retencion-exento.xml`): desde `Cfdis.ingresoConRetencion()`, `Retencion` `TipoFactor` `Exento`
-- [ ] T016 [US2] En core-test `rules/TaxRulesTest.java`, probar los tres fixtures (ruta, esperado y encontrado de research.md §6) y en memoria según data-model.md (Reglas de TipoFactor; `Impuesto.TipoFactor`, `Impuesto.TasaOCuota`, `Impuesto.Importe`): `Exento` sin `TasaOCuota` ni `Importe` no da nada; `Exento` con solo `TasaOCuota` da `IMP-012`; `Cuota` sin `TasaOCuota` da `IMP-013`; `TipoFactor="Otro"` no da nada; `ObjetoImp="01"` con un traslado `Exento` que trae `Importe` da `IMP-008` e `IMP-012` juntos (spec, casos límite); retención `Exento` sin `TasaOCuota` ni `Importe` da solo `IMP-014`, sin hallazgo por los atributos que faltan (los reporta el XSD; SC-003)
-- [ ] T017 [US2] Agregar los tres fixtures al mapa `EXPECTED` de core-test `CfdiValidatorTest.java`
+- [X] T016 [US2] En core-test `rules/TaxRulesTest.java`, probar los tres fixtures (ruta, esperado y encontrado de research.md §6) y en memoria según data-model.md (Reglas de TipoFactor; `Impuesto.TipoFactor`, `Impuesto.TasaOCuota`, `Impuesto.Importe`): `Exento` sin `TasaOCuota` ni `Importe` no da nada; `Exento` con solo `TasaOCuota` da `IMP-012`; `Cuota` sin `TasaOCuota` da `IMP-013`; `TipoFactor="Otro"` no da nada; `ObjetoImp="01"` con un traslado `Exento` que trae `Importe` da `IMP-008` e `IMP-012` juntos (spec, casos límite); retención `Exento` sin `TasaOCuota` ni `Importe` da solo `IMP-014`, sin hallazgo por los atributos que faltan (los reporta el XSD; SC-003)
+- [X] T017 [US2] Agregar los tres fixtures al mapa `EXPECTED` de core-test `CfdiValidatorTest.java`
 
 ### Implementation for User Story 2
 
-- [ ] T018 [P] [US2] Agregar `IMP_012` a `IMP_014` con javadoc en core-main `report/FindingCode.java`
-- [ ] T019 [P] [US2] Agregar mensaje y referencia de `IMP-012` a `IMP-014` en core-res `messages_es.properties` y core-res `messages_en.properties`
-- [ ] T020 [US2] Implementar `IMP-012` a `IMP-014` en core-main `rules/TaxRules.java` según data-model.md (Reglas de TipoFactor; campos `Impuesto.TipoFactor`, `Impuesto.TasaOCuota` e `Impuesto.Importe`)
-- [ ] T021 [US2] Correr `./mvnw verify`
+- [X] T018 [P] [US2] Agregar `IMP_012` a `IMP_014` con javadoc en core-main `report/FindingCode.java`
+- [X] T019 [P] [US2] Agregar mensaje y referencia de `IMP-012` a `IMP-014` en core-res `messages_es.properties` y core-res `messages_en.properties`
+- [X] T020 [US2] Implementar `IMP-012` a `IMP-014` en core-main `rules/TaxRules.java` según data-model.md (Reglas de TipoFactor; campos `Impuesto.TipoFactor`, `Impuesto.TasaOCuota` e `Impuesto.Importe`)
+- [X] T021 [US2] Correr `./mvnw verify`
 
 **Checkpoint**: US1 y US2 funcionan de forma independiente.
 

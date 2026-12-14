@@ -58,6 +58,12 @@ public enum FindingCode {
   IMP_010("IMP-010", Severity.ERROR),
   /** A concepto with {@code ObjetoImp} 07 has IVA or lacks an IEPS traslado. */
   IMP_011("IMP-011", Severity.ERROR),
+  /** An Exento traslado of a concepto has {@code TasaOCuota} or {@code Importe}. */
+  IMP_012("IMP-012", Severity.ERROR),
+  /** A Tasa or Cuota traslado of a concepto lacks {@code TasaOCuota} or {@code Importe}. */
+  IMP_013("IMP-013", Severity.ERROR),
+  /** A retención of a concepto has {@code TipoFactor} Exento. */
+  IMP_014("IMP-014", Severity.ERROR),
   /** {@code MetodoPago} PPD with a {@code FormaPago} other than 99. */
   CAT_001("CAT-001", Severity.ERROR),
   /** {@code UsoCFDI} does not admit the receptor's {@code RegimenFiscalReceptor}. */

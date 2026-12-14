@@ -24,6 +24,10 @@ public final class TaxRules {
   static final String IVA = "002";
   static final String IEPS = "003";
   private static final Set<String> IMPUESTOS = Set.of(ISR, IVA, IEPS);
+  static final String EXENTO = "Exento";
+  /** c_TipoFactor values that carry TasaOCuota and Importe. */
+  private static final Set<String> TASA_O_CUOTA = Set.of("Tasa", "Cuota");
+  private static final List<String> RATE_ATTRIBUTES = List.of("TasaOCuota", "Importe");
 
   /** c_ObjetoImp keys that require the Impuestos node (CFDI40171). */
   private static final String DESGLOSE = "02";
@@ -38,6 +42,8 @@ public final class TaxRules {
     List<Finding> findings = new ArrayList<>();
     for (Element concepto : CfdiElements.path(comprobante, "Conceptos", "Concepto")) {
       objetoImp(concepto, findings);
+      traslados(concepto).forEach(traslado -> tipoFactor(traslado, findings));
+      retenciones(concepto).forEach(retencion -> exentoRetencion(retencion, findings));
     }
     return findings;
   }
@@ -81,6 +87,36 @@ public final class TaxRules {
             Finding.at(FindingCode.IMP_011, NodePaths.attribute(concepto, "ObjetoImp"))
                 .withValues("Traslado " + IEPS, null));
       }
+    }
+  }
+
+  /** IMP-012 and IMP-013: the attributes each TipoFactor needs (CFDI40177, CFDI40178). */
+  private static void tipoFactor(Element traslado, List<Finding> findings) {
+    String tipoFactor = traslado.getAttribute("TipoFactor").strip();
+    String path = NodePaths.attribute(traslado, "TipoFactor");
+    if (EXENTO.equals(tipoFactor)) {
+      List<String> present = RATE_ATTRIBUTES.stream().filter(traslado::hasAttribute).toList();
+      if (!present.isEmpty()) {
+        findings.add(
+            Finding.at(FindingCode.IMP_012, path)
+                .withValues("sin TasaOCuota ni Importe", String.join(", ", present)));
+      }
+    } else if (TASA_O_CUOTA.contains(tipoFactor)) {
+      List<String> missing =
+          RATE_ATTRIBUTES.stream().filter(attribute -> !traslado.hasAttribute(attribute)).toList();
+      if (!missing.isEmpty()) {
+        findings.add(
+            Finding.at(FindingCode.IMP_013, path).withValues(String.join(", ", missing), null));
+      }
+    }
+  }
+
+  /** IMP-014: a concepto's retención cannot be Exento (CFDI40184). */
+  private static void exentoRetencion(Element retencion, List<Finding> findings) {
+    if (EXENTO.equals(retencion.getAttribute("TipoFactor").strip())) {
+      findings.add(
+          Finding.at(FindingCode.IMP_014, NodePaths.attribute(retencion, "TipoFactor"))
+              .withValues("Tasa o Cuota", EXENTO));
     }
   }
 

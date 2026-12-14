@@ -61,7 +61,64 @@ class TaxRulesTest {
         Arguments.of(Fixture.IMP_011_OBJETO_IMP_07,
             List.of(
                 finding(FindingCode.IMP_011, TRASLADO_1 + "/@Impuesto", "003", "002"),
-                finding(FindingCode.IMP_011, CONCEPTO_1 + "/@ObjetoImp", "Traslado 003", null))));
+                finding(FindingCode.IMP_011, CONCEPTO_1 + "/@ObjetoImp", "Traslado 003", null))),
+        Arguments.of(Fixture.IMP_012_EXENTO,
+            List.of(finding(FindingCode.IMP_012, TRASLADO_1 + "/@TipoFactor",
+                "sin TasaOCuota ni Importe", "TasaOCuota, Importe"))),
+        Arguments.of(Fixture.IMP_013_SIN_IMPORTE,
+            List.of(finding(FindingCode.IMP_013, TRASLADO_1 + "/@TipoFactor", "Importe", null))),
+        Arguments.of(Fixture.IMP_014_RETENCION_EXENTO,
+            List.of(finding(FindingCode.IMP_014, RETENCION_1 + "/@TipoFactor",
+                "Tasa o Cuota", "Exento"))));
+  }
+
+  @Test
+  void exentoTrasladoWithoutRateIsFine() {
+    assertThat(findings(Fixture.INGRESO_VALIDO,
+            "Traslado", "TipoFactor", "Exento",
+            "Traslado", "TasaOCuota", null,
+            "Traslado", "Importe", null))
+        .isEmpty();
+  }
+
+  @Test
+  void exentoTrasladoWithOnlyTasaOCuota() {
+    assertThat(findings(Fixture.INGRESO_VALIDO,
+            "Traslado", "TipoFactor", " Exento ", "Traslado", "Importe", null))
+        .containsExactly(finding(FindingCode.IMP_012, TRASLADO_1 + "/@TipoFactor",
+            "sin TasaOCuota ni Importe", "TasaOCuota"));
+  }
+
+  @Test
+  void cuotaTrasladoWithoutTasaOCuota() {
+    assertThat(findings(Fixture.INGRESO_VALIDO,
+            "Traslado", "TipoFactor", "Cuota", "Traslado", "TasaOCuota", null))
+        .containsExactly(
+            finding(FindingCode.IMP_013, TRASLADO_1 + "/@TipoFactor", "TasaOCuota", null));
+  }
+
+  @Test
+  void unknownTipoFactorIsLeftToTheSchema() {
+    assertThat(findings(Fixture.INGRESO_VALIDO,
+            "Traslado", "TipoFactor", "Otro", "Traslado", "Importe", null))
+        .isEmpty();
+  }
+
+  @Test
+  void severalRulesOfOneConceptoAreAllReported() {
+    assertThat(codes(findings(Fixture.INGRESO_VALIDO,
+            "Concepto", "ObjetoImp", "01", "Traslado", "TipoFactor", "Exento")))
+        .containsExactly(FindingCode.IMP_008, FindingCode.IMP_012);
+  }
+
+  @Test
+  void exentoRetencionWithoutAttributesIsOnlyTheTipoFactor() {
+    assertThat(findings(Fixture.INGRESO_CON_RETENCION_VALIDO,
+            "Retencion", "TipoFactor", "Exento",
+            "Retencion", "TasaOCuota", null,
+            "Retencion", "Importe", null))
+        .containsExactly(finding(FindingCode.IMP_014, RETENCION_1 + "/@TipoFactor",
+            "Tasa o Cuota", "Exento"));
   }
 
   @ParameterizedTest
