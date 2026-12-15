@@ -541,6 +541,40 @@ public enum Fixture {
           "ComercioExterior", "NumeroExportadorConfiable", "MX123456789")),
   CCE_011_SIN_INCOTERM("cce-011/sin-incoterm.xml",
       () -> BrokenCfdis.withCceChanges("ComercioExterior", "Incoterm", null)),
+  CCE_012_CURP_EMISOR_MORAL("cce-012/curp-emisor-moral.xml",
+      () -> BrokenCfdis.withCceChanges("Emisor", "Curp", Cfdis.EMPLEADO_CURP)),
+  /** The emisor's address (the first cce20:Domicilio) in the USA. */
+  CCE_013_PAIS_EMISOR("cce-013/pais-emisor.xml",
+      () -> BrokenCfdis.withCceChanges("Domicilio", "Pais", "USA")),
+  /** The receptor's address in the USA with an Estado that is not a US state. */
+  CCE_014_ESTADO("cce-014/estado.xml",
+      () -> BrokenCfdis.withCceEdit(document ->
+          Cfdis.cceElement(document, "Domicilio", 1).setAttribute("Estado", "XX"))),
+  /** Municipio 200, a key of Oaxaca and Puebla, in the emisor's address in Hidalgo. */
+  CCE_015_MUNICIPIO("cce-015/municipio.xml",
+      () -> BrokenCfdis.withCceChanges("Domicilio", "Municipio", "200")),
+  /** Localidad 20, a key of other states, in the emisor's address in Hidalgo. */
+  CCE_016_LOCALIDAD("cce-016/localidad.xml",
+      () -> BrokenCfdis.withCceChanges("Domicilio", "Localidad", "20")),
+  CCE_017_SIN_NUM_REG("cce-017/sin-num-reg.xml",
+      () -> BrokenCfdis.withCceChanges("Receptor", "NumRegIdTrib", null)),
+  /** The receptor's address moved to Mexico City while it keeps its NumRegIdTrib. */
+  CCE_018_NUM_REG_MEX("cce-018/num-reg-mex.xml",
+      () -> BrokenCfdis.withCceEdit(document -> {
+        Element domicilio = Cfdis.cceElement(document, "Domicilio", 1);
+        domicilio.setAttribute("Pais", "MEX");
+        domicilio.setAttribute("Estado", "CMX");
+        domicilio.removeAttribute("Municipio");
+      })),
+  CCE_019_NUM_REG_PATRON("cce-019/num-reg-patron.xml",
+      () -> BrokenCfdis.withCceChanges("Receptor", "NumRegIdTrib", "1234567890")),
+  CCE_020_CODIGO_POSTAL("cce-020/codigo-postal.xml",
+      () -> BrokenCfdis.withCceEdit(document ->
+          Cfdis.cceElement(document, "Domicilio", 1).setAttribute("CodigoPostal", "TX-787"))),
+  /** A traslado with two destinatarios. */
+  CCE_021_DOS_DESTINATARIOS("cce-021/dos-destinatarios.xml",
+      () -> BrokenCfdis.withChanges(
+          BrokenCfdis.withDestinatarios(BrokenCfdis.trasladoCce("02"), 2))),
   /** IVA of the comprobante 232.15 instead of 232.14 (totals adjusted to match). */
   IMP_001_TRASLADO(
       "imp-001/traslado.xml",

@@ -31,7 +31,7 @@ public final class ForeignRules {
    * "Formato de Registro de Identidad Tributaria" of c_Pais for the countries without online
    * verification; MEX is checked against the SAT list, so it is left out.
    */
-  private static final Map<String, Pattern> TAX_ID_FORMATS =
+  static final Map<String, Pattern> TAX_ID_FORMATS =
       Map.of("CAN", Pattern.compile("[0-9]{9}"), "USA", Pattern.compile("[0-9]{9}"));
 
   private static final Set<String> WITHOUT_COMERCIO_EXTERIOR = Set.of("01", "03");

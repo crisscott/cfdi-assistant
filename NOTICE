@@ -96,3 +96,10 @@ sheet of catCFDI_V_4_20261204.xls.
 
 The "Agrupaciones" column (Unión Europea) of the c_Pais sheet of
 catCFDI_V_4_20261204.xls is copied in ComercioExteriorRules.java.
+The c_Estado keys of USA and CAN in Catalogs.java, and the c_Municipio and
+c_Localidad keys in
+cfdi-core/src/main/resources/dev/crisscott/cfdi/rules/c_Municipio.txt and
+c_Localidad.txt, come from the sheets c_Estado, C_Municipio and C_Localidad of
+catCFDI_V_4_20261204.xls. The postal code patterns for CAN and USA in
+ComercioExteriorPartyRules.java come from the "Formato de código postal" column
+of its c_Pais sheet.

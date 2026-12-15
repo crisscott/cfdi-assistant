@@ -6,6 +6,7 @@ import dev.crisscott.cfdi.report.Finding;
 import dev.crisscott.cfdi.report.Report;
 import dev.crisscott.cfdi.rules.AmountRules;
 import dev.crisscott.cfdi.rules.CatalogRules;
+import dev.crisscott.cfdi.rules.ComercioExteriorPartyRules;
 import dev.crisscott.cfdi.rules.ComercioExteriorRules;
 import dev.crisscott.cfdi.rules.ComprobanteRules;
 import dev.crisscott.cfdi.rules.ConceptoRules;
@@ -65,6 +66,8 @@ public final class CfdiValidator {
   private final NominaDataRules nominaData = new NominaDataRules();
   private final NominaItemRules nominaItems = new NominaItemRules();
   private final ComercioExteriorRules comercioExterior = new ComercioExteriorRules();
+  private final ComercioExteriorPartyRules comercioExteriorParties =
+      new ComercioExteriorPartyRules();
 
   public CfdiValidator() {
     this(ReadOptions.DEFAULTS);
@@ -102,6 +105,7 @@ public final class CfdiValidator {
     findings.addAll(nominaData.check(comprobante));
     findings.addAll(nominaItems.check(comprobante));
     findings.addAll(comercioExterior.check(comprobante));
+    findings.addAll(comercioExteriorParties.check(comprobante));
     return new Report(findings, DataExtractor.extract(comprobante));
   }
 }

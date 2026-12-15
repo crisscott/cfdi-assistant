@@ -46,6 +46,32 @@ final class Catalogs {
           "JAL", "MEX", "MIC", "MOR", "NAY", "NLE", "OAX", "PUE", "QUE", "ROO", "SLP", "SIN", "SON",
           "TAB", "TAM", "TLA", "VER", "YUC", "ZAC");
 
+  /**
+   * The states of c_Estado by c_Pais ({@code catCFDI_V_4_20261204.xls}, sheet {@code c_Estado}):
+   * the only countries with states in the catalog.
+   */
+  static final Map<String, Set<String>> ESTADOS =
+      Map.of(
+          "MEX", ESTADOS_MEX,
+          "USA",
+          Set.of(
+              "AL", "AK", "AZ", "AR", "CA", "NC", "SC", "CO", "CT", "ND", "SD", "DE", "FL", "GA",
+              "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS",
+              "MO", "MT", "NE", "NV", "NJ", "NY", "NH", "NM", "OH", "OK", "OR", "PA", "RI", "TN",
+              "TX", "UT", "VT", "VA", "WV", "WA", "WI", "WY"),
+          "CAN",
+          Set.of(
+              "ON", "QC", "NS", "NB", "MB", "BC", "PE", "SK", "AB", "NL", "NT", "YT", "UN"));
+
+  /**
+   * The 2 478 keys of c_Municipio as {@code "<c_Estado> <c_Municipio>"}; the sheet has no end
+   * dates.
+   */
+  static final Set<String> MUNICIPIOS = lines("c_Municipio.txt");
+
+  /** The 664 keys of c_Localidad as {@code "<c_Estado> <c_Localidad>"}; no end dates. */
+  static final Set<String> LOCALIDADES = lines("c_Localidad.txt");
+
   private static final Applies FISICA = new Applies(true, false);
   private static final Applies MORAL = new Applies(false, true);
   private static final Applies AMBAS = new Applies(true, true);

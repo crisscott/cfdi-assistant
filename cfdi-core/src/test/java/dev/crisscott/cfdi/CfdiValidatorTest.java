@@ -186,6 +186,16 @@ class CfdiValidatorTest {
     EXPECTED.put(Fixture.CCE_009_SIN_NUM_CERTIFICADO, List.of(FindingCode.CCE_009));
     EXPECTED.put(Fixture.CCE_010_EXPORTADOR_CONFIABLE, List.of(FindingCode.CCE_010));
     EXPECTED.put(Fixture.CCE_011_SIN_INCOTERM, List.of(FindingCode.CCE_011));
+    EXPECTED.put(Fixture.CCE_012_CURP_EMISOR_MORAL, List.of(FindingCode.CCE_012));
+    EXPECTED.put(Fixture.CCE_013_PAIS_EMISOR, List.of(FindingCode.CCE_013));
+    EXPECTED.put(Fixture.CCE_014_ESTADO, List.of(FindingCode.CCE_014));
+    EXPECTED.put(Fixture.CCE_015_MUNICIPIO, List.of(FindingCode.CCE_015));
+    EXPECTED.put(Fixture.CCE_016_LOCALIDAD, List.of(FindingCode.CCE_016));
+    EXPECTED.put(Fixture.CCE_017_SIN_NUM_REG, List.of(FindingCode.CCE_017));
+    EXPECTED.put(Fixture.CCE_018_NUM_REG_MEX, List.of(FindingCode.CCE_018));
+    EXPECTED.put(Fixture.CCE_019_NUM_REG_PATRON, List.of(FindingCode.CCE_019));
+    EXPECTED.put(Fixture.CCE_020_CODIGO_POSTAL, List.of(FindingCode.CCE_020));
+    EXPECTED.put(Fixture.CCE_021_DOS_DESTINATARIOS, List.of(FindingCode.CCE_021));
     EXPECTED.put(Fixture.PAGO_024_SIN_IMPUESTOS_DR, List.of(FindingCode.PAGO_024));
     EXPECTED.put(Fixture.PAGO_025_OBJETO_01, List.of(FindingCode.PAGO_025));
     EXPECTED.put(Fixture.PAGO_026_IMPUESTOS_DR_VACIO, List.of(FindingCode.PAGO_026));
