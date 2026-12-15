@@ -146,3 +146,18 @@ Igual que v0.5: una spec de Spec Kit por cambio en `specs/NNN-*/`. El complement
 - [x] **README y notas** (`docs/v0.6`). Tabla de códigos del README, `docs/releases/v0.6.0.md` y este plan.
 - [x] **Release v0.6.0**. Tag `v0.6.0` en `main`.
   - Hecho: release [`v0.6.0`](https://github.com/crisscott/cfdi-assistant/releases/tag/v0.6.0) del 2026-12-15 (CLI 9.9 MB, MCP 13.7 MB; `SHA256SUMS` verificado). La versión en desarrollo pasa a `0.7.0-SNAPSHOT`.
+
+# Plan: Asistente CFDI v0.7
+
+Igual que v0.6: una spec de Spec Kit por cambio en `specs/NNN-*/`. El complemento elegido es el de comercio exterior 2.0.
+
+## Fase 16 · Complemento de comercio exterior 2.0
+
+- [x] **Spec 016 · Esquema y comprobante** (`feat/cce-esquema`, #48). `XSD-003` y `CCE-001` a `CCE-011`.
+- [x] **Spec 017 · Emisor, receptor y destinatarios** (`feat/cce-domicilios`, #49). `CCE-012` a `CCE-021`; `CCE129`, `CCE130`, `CCE136`, `CCE141`, `CCE145` y `CCE150` (catálogos `c_Colonia` y `c_CodigoPostal`) quedan como candidatos.
+- [x] **Spec 018 · Mercancías** (`feat/cce-mercancias`, #50). `CCE-022` a `CCE-033`; `CCE161`, `CCE162` y `CCE167` (vigencia y "UMT" de `c_FraccionArancelaria`) quedan fuera de alcance.
+
+## Fase 17 · Publicación
+
+- [x] **README y notas** (`docs/v0.7`). Tabla de códigos del README, `docs/releases/v0.7.0.md` y este plan.
+- [ ] **Release v0.7.0**. Tag `v0.7.0` en `main`.
