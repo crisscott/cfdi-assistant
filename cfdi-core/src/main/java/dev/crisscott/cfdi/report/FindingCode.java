@@ -252,6 +252,38 @@ public enum FindingCode {
   NOM_010("NOM-010", Severity.ERROR),
   /** Curp in nomina12:Emisor against the length of the emisor's RFC. */
   NOM_011("NOM-011", Severity.ERROR),
+  /** A Nomina without TotalPercepciones and without TotalOtrosPagos. */
+  NOM_012("NOM-012", Severity.ERROR),
+  /** PeriodicidadPago against TipoNomina (99 only for an extraordinary payroll). */
+  NOM_013("NOM-013", Severity.ERROR),
+  /** FechaInicialPago after FechaFinalPago. */
+  NOM_014("NOM-014", Severity.ERROR),
+  /** TotalPercepciones or TotalDeducciones without its node. */
+  NOM_015("NOM-015", Severity.ERROR),
+  /** A Nomina total other than the sum of its node. */
+  NOM_016("NOM-016", Severity.ERROR),
+  /** RegistroPatronal against TipoContrato. */
+  NOM_017("NOM-017", Severity.ERROR),
+  /** A Receptor attribute required by the Emisor's RegistroPatronal is missing. */
+  NOM_018("NOM-018", Severity.ERROR),
+  /** MontoRecursoPropio against OrigenRecurso IM. */
+  NOM_019("NOM-019", Severity.ERROR),
+  /** MontoRecursoPropio not less than TotalPercepciones plus TotalOtrosPagos. */
+  NOM_020("NOM-020", Severity.ERROR),
+  /** FechaInicioRelLaboral after FechaFinalPago. */
+  NOM_021("NOM-021", Severity.ERROR),
+  /** Antigüedad longer than the time from FechaInicioRelLaboral to FechaFinalPago. */
+  NOM_022("NOM-022", Severity.ERROR),
+  /** TipoRegimen against TipoContrato. */
+  NOM_023("NOM-023", Severity.ERROR),
+  /** CuentaBancaria of a length other than 10, 11, 16 or 18. */
+  NOM_024("NOM-024", Severity.ERROR),
+  /** Banco against the kind of CuentaBancaria. */
+  NOM_025("NOM-025", Severity.ERROR),
+  /** ClaveEntFed that is not a Mexican state. */
+  NOM_026("NOM-026", Severity.ERROR),
+  /** PorcentajeTiempo of the SubContratacion nodes not adding up to 100. */
+  NOM_027("NOM-027", Severity.ERROR),
   /** An ingreso to "PUBLICO EN GENERAL" (XAXX010101000) without the InformacionGlobal node. */
   GLOBAL_001("GLOBAL-001", Severity.ERROR),
   /** {@code Meses} does not match {@code Periodicidad}: 13–18 for bimonthly (05), else 01–12. */

@@ -175,6 +175,22 @@ final class BrokenCfdis {
     return CfdiXml.sign(document, TestCsd.EKU9003173C9);
   }
 
+  /** Removes the first {@code nomina12:<name>} of each name, unsigned. */
+  static Document withoutNomina(Document document, String... names) {
+    for (String name : names) {
+      Element element = Cfdis.nominaElement(document, name, 0);
+      element.getParentNode().removeChild(element);
+    }
+    return document;
+  }
+
+  /** Adds a {@code nomina12:<name>} child to the first {@code nomina12:<parent>}, unsigned. */
+  static Document withNominaChild(
+      Document document, String parent, String name, String... attributes) {
+    Cfdis.nominaChild(Cfdis.nominaElement(document, parent, 0), name, attributes);
+    return document;
+  }
+
   /** Moves the payroll complement of {@link Cfdis#nomina()} into {@code document}, unsigned. */
   static Document withNomina(Document document) {
     Element nomina = Cfdis.nominaElement(Cfdis.nomina(), "Nomina", 0);

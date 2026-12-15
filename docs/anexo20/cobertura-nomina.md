@@ -4,17 +4,17 @@ Compara cada código de la Matriz de errores del complemento de nómina 1.2, rev
 
 La tabla se generó desde el `.xls` original (leído con `xlrd`); la regla es el texto del SAT sin cambios. Al agregar reglas, actualiza los estados en el mismo PR.
 
-El contenido del complemento se valida contra `nomina12.xsd` y `catNomina.xsd` desde la spec 013 (`XSD-003`), que también cubre las claves de sus catálogos. Las reglas del comprobante de nómina (`NOM1` a `NOM30`) quedaron en la spec 013 (`NOM-001` a `NOM-011`).
+El contenido del complemento se valida contra `nomina12.xsd` y `catNomina.xsd` desde la spec 013 (`XSD-003`), que también cubre las claves de sus catálogos. Las reglas del comprobante de nómina (`NOM1` a `NOM30`) quedaron en la spec 013 (`NOM-001` a `NOM-011`), y las de los datos generales, el emisor y el receptor (`NOM31` a `NOM68`) en la spec 014 (`NOM-012` a `NOM-027`).
 
 ## Resumen
 
 | Estado | Códigos | Qué significa |
 |---|---|---|
-| Cubierto | 28 | Una regla del proyecto lo revisa (código del proyecto entre paréntesis) |
+| Cubierto | 53 | Una regla del proyecto lo revisa (código del proyecto entre paréntesis) |
 | XSD | 14 | Lo revisa el esquema `nomina12.xsd` o su catálogo `catNomina.xsd` (`XSD-003`) |
-| Candidato | 61 | Se puede validar sin red; candidato para las siguientes specs |
+| Candidato | 35 | Se puede validar sin red; candidato para las siguientes specs |
 | Fuera de alcance | 5 | Necesita servicios o listas del SAT (RFC inscritos y sus marcas) |
-| No aplica | 1 | Error no clasificado, o sin texto oficial suficiente para implementarlo |
+| No aplica | 2 | Error no clasificado, o sin texto oficial suficiente para implementarlo |
 
 Total: 109 códigos.
 
@@ -52,44 +52,44 @@ Total: 109 códigos.
 | `NOM28` | El nodo Comprobante.Conceptos.Concepto.ComplementoConcepto, no debe existir. | Cubierto: NOM-008 |
 | `NOM29` | El nodo Comprobante.Conceptos.Concepto.Parte, no debe existir. | Cubierto: NOM-008 |
 | `NOM30` | El nodo Nomina se debe registrar como un nodo hijo del nodo Complemento en el CFDI. | Cubierto: NOM-002 |
-| `NOM31` | En el nodo Nomina, debe existir el atributo TotalPercepciones o TotalOtrosPagos, o ambos. | Candidato |
+| `NOM31` | En el nodo Nomina, debe existir el atributo TotalPercepciones o TotalOtrosPagos, o ambos. | Cubierto: NOM-012 |
 | `NOM32` | El atributo Nomina.TipoNomina debe ser una clave del catálogo c_TipoNomina. | XSD |
-| `NOM33` | Si el atributo Nomina.TipoNomina es ordinaria el tipo de periodicidad de pago debe ser distinta de la clave "99". | Candidato |
-| `NOM34` | Si el atributo Nomina.TipoNomina es extraordinaria el tipo de periodicidad de pago debe ser la clave "99". | Candidato |
-| `NOM35` | El atributo Nomina.FechaInicialPago debe ser menor o igual al valor del atributo FechaFinalPago. | Candidato |
-| `NOM36` | Si el nodo Percepciones no existe, el atributo Nomina.TotalPercepciones no debe existir. | Candidato |
-| `NOM37` | Si el nodo Percepciones existe, el valor de Nomina.TotalPercepciones debe ser igual a la suma de los atributos TotalSueldos más TotalSeparacionIndemnizacion más TotalJubilacionPensionRetiro del nodo Percepciones. | Candidato |
-| `NOM38` | Si el nodo Deducciones no existe, el atributo de Nomina.TotalDeducciones no debe existir. | Candidato |
-| `NOM39` | Si el nodo Deducciones existe, el valor de Nomina.TotalDeducciones debe ser igual a la suma de los atributos TotalOtrasDeducciones más TotalImpuestosRetenidos del elemento Deducciones. | Candidato |
-| `NOM40` | Si el nodo OtrosPagos existe, el atributo Nomina.TotalOtrosPagos debe existir y su valor debe ser igual a la suma de los atributos Importe de los nodos nomina12:OtrosPagos:OtroPago. | Candidato |
+| `NOM33` | Si el atributo Nomina.TipoNomina es ordinaria el tipo de periodicidad de pago debe ser distinta de la clave "99". | Cubierto: NOM-013 |
+| `NOM34` | Si el atributo Nomina.TipoNomina es extraordinaria el tipo de periodicidad de pago debe ser la clave "99". | Cubierto: NOM-013 |
+| `NOM35` | El atributo Nomina.FechaInicialPago debe ser menor o igual al valor del atributo FechaFinalPago. | Cubierto: NOM-014 |
+| `NOM36` | Si el nodo Percepciones no existe, el atributo Nomina.TotalPercepciones no debe existir. | Cubierto: NOM-015 |
+| `NOM37` | Si el nodo Percepciones existe, el valor de Nomina.TotalPercepciones debe ser igual a la suma de los atributos TotalSueldos más TotalSeparacionIndemnizacion más TotalJubilacionPensionRetiro del nodo Percepciones. | Cubierto: NOM-016 |
+| `NOM38` | Si el nodo Deducciones no existe, el atributo de Nomina.TotalDeducciones no debe existir. | Cubierto: NOM-015 |
+| `NOM39` | Si el nodo Deducciones existe, el valor de Nomina.TotalDeducciones debe ser igual a la suma de los atributos TotalOtrasDeducciones más TotalImpuestosRetenidos del elemento Deducciones. | Cubierto: NOM-016 |
+| `NOM40` | Si el nodo OtrosPagos existe, el atributo Nomina.TotalOtrosPagos debe existir y su valor debe ser igual a la suma de los atributos Importe de los nodos nomina12:OtrosPagos:OtroPago. | Cubierto: NOM-016 |
 | `NOM41` | El atributo Nomina.Emisor.RfcPatronOrigen debe estar inscrito no cancelado en el SAT (l_RFC). | Fuera de alcance: lista de RFC inscritos (l_RFC) |
-| `NOM42` | Si el atributo TipoContrato está entre las claves del 01 al 08, el atributo Nomina.Emisor.RegistroPatronal debe existir. | Candidato |
-| `NOM43` | Si el atributo TipoContrato tiene el valor 09, 10 o 99, el atributo Nomina.Emisor.RegistroPatronal no debe existir. | Candidato |
-| `NOM44` | Si el atributo Nomina.Emisor.RegistroPatronal existe, deben existir los atributos nomina12:Receptor: NumSeguridadSocial, nomina12:Receptor:FechaInicioRelLaboral, nomina12:Receptor:Antigüedad, nomina12:Receptor:RiesgoPuesto y nomina12:Receptor:SalarioDiarioIntegrado. | Candidato |
+| `NOM42` | Si el atributo TipoContrato está entre las claves del 01 al 08, el atributo Nomina.Emisor.RegistroPatronal debe existir. | Cubierto: NOM-017 |
+| `NOM43` | Si el atributo TipoContrato tiene el valor 09, 10 o 99, el atributo Nomina.Emisor.RegistroPatronal no debe existir. | Cubierto: NOM-017 |
+| `NOM44` | Si el atributo Nomina.Emisor.RegistroPatronal existe, deben existir los atributos nomina12:Receptor: NumSeguridadSocial, nomina12:Receptor:FechaInicioRelLaboral, nomina12:Receptor:Antigüedad, nomina12:Receptor:RiesgoPuesto y nomina12:Receptor:SalarioDiarioIntegrado. | Cubierto: NOM-018 |
 | `NOM45` | Si el RFC del emisor existe en el listado de RFC inscritos no cancelados en el SAT (l_RFC) con marca de unidad adherida al Sistema Nacional de Coordinación Fiscal, el elemento Nomina.Emisor.EntidadSNCF debe existir. | Fuera de alcance: marca de unidad adherida al SNCF en la lista de RFC (l_RFC) |
 | `NOM46` | Si el RFC del emisor existe en el listado de RFC inscritos no cancelados en el SAT (l_RFC) sin marca de unidad adherida al Sistema Nacional de Coordinación Fiscal, el elemento Nomina.Emisor.EntidadSNCF no debe existir. | Fuera de alcance: marca de unidad adherida al SNCF en la lista de RFC (l_RFC) |
 | `NOM47` | El atributo Nomina.Emisor.EntidadSNCF.OrigenRecurso debe ser una clave del catálogo c_OrigenRecurso publicado en el Portal del SAT en Internet. | XSD |
-| `NOM48` | Si el valor registrado en el atributo Nomina.Emisor.EntidadSNCF.OrigenRecurso corresponde a la clave "IM" (Ingresos Mixtos), el atributo MontoRecursoPropio debe existir. | Candidato |
-| `NOM49` | Si el valor registrado en el atributo Nomina.Emisor.EntidadSNCF.OrigenRecurso es diferente a la clave "IM" (Ingresos Mixtos), el atributo MontoRecursoPropio no debe existir. | Candidato |
-| `NOM50` | El atributo Nomina.Emisor.EntidadSNCF.MontoRecursoPropio debe ser menor que la suma de los valores de los atributos TotalPercepciones y TotalOtrosPagos. | Candidato |
+| `NOM48` | Si el valor registrado en el atributo Nomina.Emisor.EntidadSNCF.OrigenRecurso corresponde a la clave "IM" (Ingresos Mixtos), el atributo MontoRecursoPropio debe existir. | Cubierto: NOM-019 |
+| `NOM49` | Si el valor registrado en el atributo Nomina.Emisor.EntidadSNCF.OrigenRecurso es diferente a la clave "IM" (Ingresos Mixtos), el atributo MontoRecursoPropio no debe existir. | Cubierto: NOM-019 |
+| `NOM50` | El atributo Nomina.Emisor.EntidadSNCF.MontoRecursoPropio debe ser menor que la suma de los valores de los atributos TotalPercepciones y TotalOtrosPagos. | Cubierto: NOM-020 |
 | `NOM51` | El atributo Nomina.Receptor.TipoContrato debe ser una clave del catálogo c_TipoContrato publicado en el Portal del SAT en Internet. | XSD |
 | `NOM52` | El atributo Nomina.Receptor.TipoJornada debe ser una clave del catálogo de c_TipoJornada publicado en el Portal del SAT en Internet. | XSD |
-| `NOM53` | El atributo Nomina.Receptor.FechaInicioRelLaboral, debe ser menor o igual al atributo FechaFinalPago. | Candidato |
-| `NOM54` | Si el atributo Nomina.Receptor.Antigüedad tiene el patrón P[1-9][0-9]{0,3}W, entonces el valor numérico del atributo Nomina.Receptor.Antigüedad, debe ser menor o igual al cociente de (la suma del número de días transcurridos entre la FechaInicioRelLaboral y la FechaFinalPago más uno) dividido entre siete. | Candidato |
-| `NOM55` | Si el atributo Nomina.Receptor.Antigüedad tiene el patrón P(([1-9][0-9]?Y)?([1-9]\|1[012])M)?([0]\|[1-9]\|[12][0-9]\|3[01])D, entonces el valor registrado debe corresponder con el número de años, meses y días transcurridos entre la FechaInicioRelLaboral y la FechaFinalPago. | Candidato |
+| `NOM53` | El atributo Nomina.Receptor.FechaInicioRelLaboral, debe ser menor o igual al atributo FechaFinalPago. | Cubierto: NOM-021 |
+| `NOM54` | Si el atributo Nomina.Receptor.Antigüedad tiene el patrón P[1-9][0-9]{0,3}W, entonces el valor numérico del atributo Nomina.Receptor.Antigüedad, debe ser menor o igual al cociente de (la suma del número de días transcurridos entre la FechaInicioRelLaboral y la FechaFinalPago más uno) dividido entre siete. | Cubierto: NOM-022 |
+| `NOM55` | Si el atributo Nomina.Receptor.Antigüedad tiene el patrón P(([1-9][0-9]?Y)?([1-9]\|1[012])M)?([0]\|[1-9]\|[12][0-9]\|3[01])D, entonces el valor registrado debe corresponder con el número de años, meses y días transcurridos entre la FechaInicioRelLaboral y la FechaFinalPago. | Cubierto: NOM-022 |
 | `NOM56` | El atributo Nomina.Receptor.TipoRegimen debe ser una clave del catálogo de c_TipoRegimen publicado en el Portal del SAT en Internet. | XSD |
-| `NOM57` | Si el atributo TipoContrato tiene una clave entre los valores "01" y "08" del catálogo c_TipoContrato entonces el atributo Nomina.Receptor.TipoRegimen debe contener alguna de las siguientes claves "02", "03" o "04". | Candidato |
-| `NOM58` | Si el atributo TipoContrato tiene una clave "09" o superior, entonces el atributo Nomina.Receptor.TipoRegimen debe ser una clave "05" hasta el "99". | Candidato |
+| `NOM57` | Si el atributo TipoContrato tiene una clave entre los valores "01" y "08" del catálogo c_TipoContrato entonces el atributo Nomina.Receptor.TipoRegimen debe contener alguna de las siguientes claves "02", "03" o "04". | Cubierto: NOM-023 |
+| `NOM58` | Si el atributo TipoContrato tiene una clave "09" o superior, entonces el atributo Nomina.Receptor.TipoRegimen debe ser una clave "05" hasta el "99". | Cubierto: NOM-023 |
 | `NOM59` | El atributo Nomina.Receptor.RiesgoPuesto debe ser una clave del catálogo de c_RiesgoPuesto publicado en el Portal del SAT en Internet. | XSD |
 | `NOM60` | El atributo Nomina.Receptor.PeriodicidadPago debe ser una clave del catálogo de c_PeriodicidadPago publicado en el Portal del SAT en Internet. | XSD |
 | `NOM61` | El atributo Nomina.Receptor.Banco debe ser una clave del catálogo de c_Banco publicado en el Portal del SAT en Internet. | XSD |
-| `NOM62` | El atributo Nomina.Receptor.CuentaBancaria debe tener una longitud de 10, 11, 16 o 18 posiciones. | Candidato |
-| `NOM63` | Si se registra una cuenta CLABE (número con 18 posiciones), el atributo Banco no debe existir. | Candidato |
-| `NOM64` | Si se registra una cuenta CLABE (número con 18 posiciones), se debe confirmar que el dígito de control es correcto. | Candidato |
-| `NOM65` | Si se registra una cuenta de tarjeta de débito a 16 posiciones o una cuenta bancaria a 11 posiciones o un número de teléfono celular a 10 posiciones, debe existir el atributo Banco. | Candidato |
-| `NOM66` | El valor del atributo Nomina.Receptor.ClaveEntFed debe ser una clave del catálogo de c_Estado, donde la clave de país es "MEX". | Candidato |
+| `NOM62` | El atributo Nomina.Receptor.CuentaBancaria debe tener una longitud de 10, 11, 16 o 18 posiciones. | Cubierto: NOM-024 |
+| `NOM63` | Si se registra una cuenta CLABE (número con 18 posiciones), el atributo Banco no debe existir. | Cubierto: NOM-025 |
+| `NOM64` | Si se registra una cuenta CLABE (número con 18 posiciones), se debe confirmar que el dígito de control es correcto. | No aplica: el SAT no publica el algoritmo del dígito de control |
+| `NOM65` | Si se registra una cuenta de tarjeta de débito a 16 posiciones o una cuenta bancaria a 11 posiciones o un número de teléfono celular a 10 posiciones, debe existir el atributo Banco. | Cubierto: NOM-025 |
+| `NOM66` | El valor del atributo Nomina.Receptor.ClaveEntFed debe ser una clave del catálogo de c_Estado, donde la clave de país es "MEX". | Cubierto: NOM-026 |
 | `NOM67` | El valor del atributo Nomina.Receptor.SubContratacion.RfcLabora debe existir en la lista de RFC inscritos no cancelados en el SAT (l_RFC). | Fuera de alcance: lista de RFC inscritos (l_RFC) |
-| `NOM68` | La suma de los valores PorcentajeTiempo registrados en el atributo Nomina.Receptor.SubContratacion.PorcentajeTiempo debe ser igual a 100. | Candidato |
+| `NOM68` | La suma de los valores PorcentajeTiempo registrados en el atributo Nomina.Receptor.SubContratacion.PorcentajeTiempo debe ser igual a 100. | Cubierto: NOM-027 |
 | `NOM69` | En el elemento Nomina.Percepciones, la suma de los valores de los atributos TotalSueldos más TotalSeparacionIndemnizacion más TotalJubilacionPensionRetiro debe ser igual a la suma de los valores de los atributos TotalGravado más TotalExento. | Candidato |
 | `NOM70` | El valor del atributo Nomina.Percepciones.TotalSueldos, debe ser igual a la suma de los atributos ImporteGravado e ImporteExento donde la clave expresada en el atributo TipoPercepcion sea distinta de "022", "023", "025", "039" y "044". | Candidato |
 | `NOM71` | El valor del atributo Nomina.Percepciones.TotalSeparacionIndemnizacion, debe ser igual a la suma de los atributos ImporteGravado e ImporteExento donde la clave expresada en el atributo TipoPercepcion sea igual a "022", "023" o "025". | Candidato |
