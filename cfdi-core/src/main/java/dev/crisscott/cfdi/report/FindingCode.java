@@ -360,6 +360,30 @@ public enum FindingCode {
   CCE_020("CCE-020", Severity.ERROR),
   /** More than one Destinatario in a traslado with comercio exterior. */
   CCE_021("CCE-021", Severity.ERROR),
+  /** A concepto without NoIdentificacion in a comprobante with comercio exterior. */
+  CCE_022("CCE-022", Severity.ERROR),
+  /** A mercancía whose NoIdentificacion matches no concepto. */
+  CCE_023("CCE-023", Severity.ERROR),
+  /** Two mercancías with the same NoIdentificacion and FraccionArancelaria. */
+  CCE_024("CCE-024", Severity.ERROR),
+  /** A traslado concepto without CantidadAduana with a Cantidad or ValorUnitario out of format. */
+  CCE_025("CCE-025", Severity.ERROR),
+  /** A traslado concepto without CantidadAduana whose Unidad is not in c_UnidadAduana. */
+  CCE_026("CCE-026", Severity.ERROR),
+  /** A TotalUSD other than the sum of the mercancías' ValorDolares. */
+  CCE_027("CCE-027", Severity.ERROR),
+  /** ValorDolares of a NoIdentificacion outside its conceptos' Importe in dollars. */
+  CCE_028("CCE-028", Severity.ERROR),
+  /** FraccionArancelaria in a service mercancía, or missing in any other. */
+  CCE_029("CCE-029", Severity.ERROR),
+  /** Samples (9801000100) whose ValorDolares exceeds the conceptos' Descuento in dollars. */
+  CCE_030("CCE-030", Severity.ERROR),
+  /** A mercancía missing one of CantidadAduana, UnidadAduana and ValorUnitarioAduana. */
+  CCE_031("CCE-031", Severity.ERROR),
+  /** A ValorUnitarioAduana of zero with a UnidadAduana other than 99. */
+  CCE_032("CCE-032", Severity.ERROR),
+  /** A ValorDolares outside CantidadAduana times ValorUnitarioAduana. */
+  CCE_033("CCE-033", Severity.ERROR),
   /** An ingreso to "PUBLICO EN GENERAL" (XAXX010101000) without the InformacionGlobal node. */
   GLOBAL_001("GLOBAL-001", Severity.ERROR),
   /** {@code Meses} does not match {@code Periodicidad}: 13–18 for bimonthly (05), else 01–12. */

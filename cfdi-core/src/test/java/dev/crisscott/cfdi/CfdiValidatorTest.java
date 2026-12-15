@@ -196,6 +196,19 @@ class CfdiValidatorTest {
     EXPECTED.put(Fixture.CCE_019_NUM_REG_PATRON, List.of(FindingCode.CCE_019));
     EXPECTED.put(Fixture.CCE_020_CODIGO_POSTAL, List.of(FindingCode.CCE_020));
     EXPECTED.put(Fixture.CCE_021_DOS_DESTINATARIOS, List.of(FindingCode.CCE_021));
+    EXPECTED.put(Fixture.CCE_022_SIN_NO_IDENTIFICACION,
+        List.of(FindingCode.CCE_022, FindingCode.CCE_023));
+    EXPECTED.put(Fixture.CCE_023_MERCANCIA_SIN_CONCEPTO, List.of(FindingCode.CCE_023));
+    EXPECTED.put(Fixture.CCE_024_MERCANCIA_REPETIDA, List.of(FindingCode.CCE_024));
+    EXPECTED.put(Fixture.CCE_025_CANTIDAD_TRASLADO, List.of(FindingCode.CCE_025));
+    EXPECTED.put(Fixture.CCE_026_UNIDAD_TRASLADO, List.of(FindingCode.CCE_026));
+    EXPECTED.put(Fixture.CCE_027_TOTAL_USD, List.of(FindingCode.CCE_027));
+    EXPECTED.put(Fixture.CCE_028_VALOR_DOLARES_IMPORTE, List.of(FindingCode.CCE_028));
+    EXPECTED.put(Fixture.CCE_029_FRACCION_SERVICIO, List.of(FindingCode.CCE_029));
+    EXPECTED.put(Fixture.CCE_030_MUESTRAS, List.of(FindingCode.CCE_030));
+    EXPECTED.put(Fixture.CCE_031_SIN_CANTIDAD_ADUANA, List.of(FindingCode.CCE_031));
+    EXPECTED.put(Fixture.CCE_032_VALOR_UNITARIO_ADUANA, List.of(FindingCode.CCE_032));
+    EXPECTED.put(Fixture.CCE_033_VALOR_DOLARES_ADUANA, List.of(FindingCode.CCE_033));
     EXPECTED.put(Fixture.PAGO_024_SIN_IMPUESTOS_DR, List.of(FindingCode.PAGO_024));
     EXPECTED.put(Fixture.PAGO_025_OBJETO_01, List.of(FindingCode.PAGO_025));
     EXPECTED.put(Fixture.PAGO_026_IMPUESTOS_DR_VACIO, List.of(FindingCode.PAGO_026));
