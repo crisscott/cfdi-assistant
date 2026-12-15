@@ -130,3 +130,18 @@ Igual que v0.4: una spec de Spec Kit por cambio en `specs/NNN-*/`. El complement
 - [x] **README y notas** (`docs/v0.5`). Tabla de códigos del README, `docs/releases/v0.5.0.md` y este plan.
 - [x] **Release v0.5.0**. Tag `v0.5.0` en `main`.
   - Hecho: release [`v0.5.0`](https://github.com/crisscott/cfdi-assistant/releases/tag/v0.5.0) del 2026-12-14 (CLI 9.9 MB, MCP 13.7 MB; `SHA256SUMS` verificado). La versión en desarrollo pasa a `0.6.0-SNAPSHOT`.
+
+# Plan: Asistente CFDI v0.6
+
+Igual que v0.5: una spec de Spec Kit por cambio en `specs/NNN-*/`. El complemento elegido es el de nómina 1.2.
+
+## Fase 14 · Complemento de nómina 1.2
+
+- [x] **Spec 013 · Esquema y comprobante de nómina** (`feat/nomina-esquema`, #43). `XSD-003` y `NOM-001` a `NOM-011`.
+- [x] **Spec 014 · Datos, emisor y receptor** (`feat/nomina-datos`, #44). `NOM-012` a `NOM-027`; `NOM64` (dígito de control de la CLABE) queda como "No aplica".
+- [x] **Spec 015 · Percepciones, deducciones y otros pagos** (`feat/nomina-percepciones`, #45). `NOM-028` a `NOM-044`; `NOM101` y `NOM108` (límites del subsidio) quedan fuera de alcance y la Matriz queda sin candidatos.
+
+## Fase 15 · Publicación
+
+- [x] **README y notas** (`docs/v0.6`). Tabla de códigos del README, `docs/releases/v0.6.0.md` y este plan.
+- [ ] **Release v0.6.0**. Tag `v0.6.0` en `main`.
