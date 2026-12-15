@@ -416,6 +416,147 @@ public final class Cfdis {
     return (Element) document.getElementsByTagNameNS(NOMINA12_NS, name).item(index);
   }
 
+  static final String CCE20_NS = "http://www.sat.gob.mx/ComercioExterior20";
+  static final String CCE20_XSD =
+      "http://www.sat.gob.mx/sitio_internet/cfd/ComercioExterior20/ComercioExterior20.xsd";
+
+  /**
+   * An ingreso for a definitive export (Exportacion 02) in USD with the comercio exterior 2.0
+   * complement: two goods sold to a foreign receptor resident in the USA, with IVA at 0 %.
+   *
+   * <pre>
+   *   Concepto PROD-001: 10 × 100.00 = 1000.00   (FraccionArancelaria 8471300199, 10 piezas)
+   *   Concepto PROD-002:  5 ×  50.00 =  250.00   (FraccionArancelaria 8471300199,  5 piezas)
+   *   SubTotal 1250.00 + IVA 0.00 = Total 1250.00 USD; TipoCambio = TipoCambioUSD = 20.00
+   *   ValorDolares 1000.00 + 250.00 = TotalUSD 1250.00
+   * </pre>
+   */
+  public static Document comercioExterior() {
+    Document document = CfdiXml.newDocument();
+    Element comprobante =
+        comprobante(
+            document,
+            "Serie", "E",
+            "Folio", "1",
+            "Fecha", "2026-11-30T16:00:00",
+            "FormaPago", "03",
+            "SubTotal", "1250.00",
+            "Moneda", "USD",
+            "TipoCambio", "20.00",
+            "Total", "1250.00",
+            "TipoDeComprobante", "I",
+            "Exportacion", "02",
+            "MetodoPago", "PUE",
+            "LugarExpedicion", EMISOR_CP);
+    comprobante.setAttributeNS(
+        CfdiXml.XSI_NS,
+        "xsi:schemaLocation",
+        CfdiXml.SCHEMA_LOCATION + " " + CCE20_NS + " " + CCE20_XSD);
+    emisor(comprobante);
+    child(
+        comprobante,
+        "Receptor",
+        "Rfc", "XEXX010101000",
+        "Nombre", "CLIENTE EXTRANJERO DE PRUEBA",
+        "DomicilioFiscalReceptor", EMISOR_CP,
+        "ResidenciaFiscal", "USA",
+        "NumRegIdTrib", "123456789",
+        "RegimenFiscalReceptor", "616",
+        "UsoCFDI", "S01");
+    Element conceptos = child(comprobante, "Conceptos");
+    exportConcepto(conceptos, "PROD-001", "10", "100.00", "1000.00",
+        "Computadora portátil (dato de prueba)");
+    exportConcepto(conceptos, "PROD-002", "5", "50.00", "250.00",
+        "Teclado inalámbrico (dato de prueba)");
+    Element impuestos = child(comprobante, "Impuestos", "TotalImpuestosTrasladados", "0.00");
+    traslado(child(impuestos, "Traslados"), "1250.00", "0.000000", "0.00");
+
+    Element cce =
+        cceChild(
+            child(comprobante, "Complemento"),
+            "ComercioExterior",
+            "Version", "2.0",
+            "ClaveDePedimento", "A1",
+            "CertificadoOrigen", "0",
+            "Incoterm", "FOB",
+            "TipoCambioUSD", "20.00",
+            "TotalUSD", "1250.00");
+    cceChild(
+        cceChild(cce, "Emisor"),
+        "Domicilio",
+        "Calle", "Avenida de Prueba",
+        "NumeroExterior", "100",
+        "Localidad", "03",
+        "Municipio", "048",
+        "Estado", "HID",
+        "Pais", "MEX",
+        "CodigoPostal", EMISOR_CP);
+    cceChild(
+        cceChild(cce, "Receptor", "NumRegIdTrib", "123456789"),
+        "Domicilio",
+        "Calle", "Test Street",
+        "NumeroExterior", "200",
+        "Municipio", "Austin",
+        "Estado", "TX",
+        "Pais", "USA",
+        "CodigoPostal", "78701");
+    Element mercancias = cceChild(cce, "Mercancias");
+    cceChild(mercancias, "Mercancia",
+        "NoIdentificacion", "PROD-001",
+        "FraccionArancelaria", "8471300199",
+        "CantidadAduana", "10",
+        "UnidadAduana", "06",
+        "ValorUnitarioAduana", "100.00",
+        "ValorDolares", "1000.00");
+    cceChild(mercancias, "Mercancia",
+        "NoIdentificacion", "PROD-002",
+        "FraccionArancelaria", "8471300199",
+        "CantidadAduana", "5",
+        "UnidadAduana", "06",
+        "ValorUnitarioAduana", "50.00",
+        "ValorDolares", "250.00");
+    return document;
+  }
+
+  /** A concepto of goods (pieza) with IVA at 0 %, as in an export. */
+  private static void exportConcepto(
+      Element conceptos,
+      String noIdentificacion,
+      String cantidad,
+      String valorUnitario,
+      String importe,
+      String descripcion) {
+    Element concepto =
+        child(
+            conceptos,
+            "Concepto",
+            "ClaveProdServ", "43211503",
+            "NoIdentificacion", noIdentificacion,
+            "Cantidad", cantidad,
+            "ClaveUnidad", "H87",
+            "Unidad", "Pieza",
+            "Descripcion", descripcion,
+            "ValorUnitario", valorUnitario,
+            "Importe", importe,
+            "ObjetoImp", "02");
+    traslado(child(child(concepto, "Impuestos"), "Traslados"), importe, "0.000000", "0.00");
+  }
+
+  /** Appends a {@code cce20:<name>} child with the given attribute pairs. */
+  static Element cceChild(Element parent, String name, String... attributes) {
+    Element element = parent.getOwnerDocument().createElementNS(CCE20_NS, "cce20:" + name);
+    for (int i = 0; i < attributes.length; i += 2) {
+      element.setAttribute(attributes[i], attributes[i + 1]);
+    }
+    parent.appendChild(element);
+    return element;
+  }
+
+  /** The {@code index}-th {@code cce20:<name>} of the document. */
+  static Element cceElement(Document document, String name, int index) {
+    return (Element) document.getElementsByTagNameNS(CCE20_NS, name).item(index);
+  }
+
   /**
    * A comprobante de pago (P) with the payments complement 2.0: one payment in MXN that settles an
    * invoice of 1160.00 (base 1000.00, IVA 16 % 160.00) in a single installment.
@@ -556,13 +697,18 @@ public final class Cfdis {
   }
 
   private static void traslado(Element traslados, String base, String importe) {
+    traslado(traslados, base, "0.160000", importe);
+  }
+
+  /** An IVA traslado at the given rate. */
+  private static void traslado(Element traslados, String base, String tasa, String importe) {
     child(
         traslados,
         "Traslado",
         "Base", base,
         "Impuesto", "002",
         "TipoFactor", "Tasa",
-        "TasaOCuota", "0.160000",
+        "TasaOCuota", tasa,
         "Importe", importe);
   }
 }

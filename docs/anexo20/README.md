@@ -63,6 +63,27 @@ done
 
 Su cobertura está en [cobertura-nomina.md](cobertura-nomina.md).
 
+### Complemento de comercio exterior 2.0
+
+Desde v0.7 también se usan los documentos del complemento de comercio exterior, publicados en <http://omawww.sat.gob.mx/tramitesyservicios/Paginas/complemento_comercio_exterior.htm>:
+
+```bash
+cd docs/anexo20/original
+for f in EstandarComercioExterior_v20.pdf Matriz_de_Errores_CCE_v2.0.xls Guia_complemento_Comercio_Exterior.pdf; do
+  curl -fSLO "http://omawww.sat.gob.mx/tramitesyservicios/Paginas/documentos/$f"
+done
+```
+
+| Archivo | Qué es | SHA-256 (descargado el 2026-12-15) |
+|---|---|---|
+| `EstandarComercioExterior_v20.pdf` | Estándar del complemento de comercio exterior 2.0 | `3ff0567dbafce9948a64c4616b7f63a74ae305a63f4a49968884d918314e5393` |
+| `Matriz_de_Errores_CCE_v2.0.xls` | Matriz de errores del complemento de comercio exterior 2.0 | `d0d3e17cce9ee6bcd390f2dac26735728809595fdf999102a693c20ee409d95a` |
+| `Guia_complemento_Comercio_Exterior.pdf` | Guía de llenado del complemento de comercio exterior | `0a0de1e6f339acc125844280bc5f3aa7d70f25a7115c33463220a0a2a6d76964` |
+
+Los catálogos del complemento (`c_INCOTERM`, `c_FraccionArancelaria`, `c_UnidadAduana`, etc.) se usan desde `catComExt.xsd`; la página del complemento no publica su `.xls`, así que las columnas que solo vienen ahí (vigencia y "UMT" de `c_FraccionArancelaria`) quedan fuera de alcance. Los de estados, municipios, localidades y países salen de `catCFDI_V_4_20261204.xls`.
+
+Su cobertura está en [cobertura-comercio-exterior.md](cobertura-comercio-exterior.md).
+
 Si el SAT publica una versión nueva, actualiza la tabla en el mismo PR que ajuste las reglas afectadas.
 
 ## Cómo se usan
@@ -84,3 +105,5 @@ Los fragmentos son texto oficial publicado en el Diario Oficial de la Federació
 | [`cobertura.md`](cobertura.md) | todas | Cada código de la Matriz de errores contra las reglas del proyecto |
 | [`fragmentos/informacion-global.md`](fragmentos/informacion-global.md) | v0.2 §3.2 | `GLOBAL-*` |
 | [`fragmentos/impuestos-concepto.md`](fragmentos/impuestos-concepto.md) | v0.2 §3.3 | `IMP-005`, `IMP-006` |
+| [`cobertura-comercio-exterior.md`](cobertura-comercio-exterior.md) | 016 a 018 | Cada código de la Matriz de errores de comercio exterior 2.0 contra las reglas del proyecto |
+| [`fragmentos/comercio-exterior-comprobante.md`](fragmentos/comercio-exterior-comprobante.md) | 016 | `CCE-001` a `CCE-011` |

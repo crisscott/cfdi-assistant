@@ -40,7 +40,8 @@ class CfdiValidatorTest {
             Fixture.RECEPTOR_RFC_GENERICO_VALIDO,
             Fixture.GLOBAL_VALIDO,
             Fixture.PAGO_VALIDO,
-            Fixture.NOMINA_VALIDO)) {
+            Fixture.NOMINA_VALIDO,
+            Fixture.COMERCIO_EXTERIOR_VALIDO)) {
       EXPECTED.put(valid, List.of());
     }
     EXPECTED.put(Fixture.XML_001_TRUNCADO, List.of(FindingCode.XML_001));
@@ -118,6 +119,7 @@ class CfdiValidatorTest {
     EXPECTED.put(Fixture.PAGO_022_SIN_SELLO_PAGO, List.of(FindingCode.PAGO_022));
     EXPECTED.put(Fixture.PAGO_023_SIN_TIPO_CAD_PAGO, List.of(FindingCode.PAGO_023));
     EXPECTED.put(Fixture.XSD_003_NOMINA_SIN_CURP, List.of(FindingCode.XSD_003));
+    EXPECTED.put(Fixture.XSD_003_CCE_SIN_TOTAL_USD, List.of(FindingCode.XSD_003));
     EXPECTED.put(Fixture.NOM_001_INGRESO_CON_NOMINA, List.of(FindingCode.NOM_001));
     EXPECTED.put(Fixture.NOM_002_SIN_NOMINA, List.of(FindingCode.NOM_002));
     EXPECTED.put(Fixture.NOM_003_EXPORTACION, List.of(FindingCode.NOM_003));
@@ -172,6 +174,18 @@ class CfdiValidatorTest {
     EXPECTED.put(Fixture.NOM_042_ANIO_COMPENSACION, List.of(FindingCode.NOM_042));
     EXPECTED.put(Fixture.NOM_043_REGIMEN_SUBSIDIO, List.of(FindingCode.NOM_043));
     EXPECTED.put(Fixture.NOM_044_SUBSIDIO_PAGADO, List.of(FindingCode.NOM_044));
+    EXPECTED.put(Fixture.CCE_001_PAGO, List.of(FindingCode.EXT_008, FindingCode.CCE_001));
+    EXPECTED.put(Fixture.CCE_002_CUENTA_PREDIAL, List.of(FindingCode.CCE_002));
+    EXPECTED.put(Fixture.CCE_003_RECEPTOR_TRASLADO, List.of(FindingCode.CCE_003));
+    EXPECTED.put(Fixture.CCE_004_OBJETO_IMP_TRASLADO, List.of(FindingCode.CCE_004));
+    EXPECTED.put(Fixture.CCE_005_DOS_COMPLEMENTOS, List.of(FindingCode.CCE_005));
+    EXPECTED.put(
+        Fixture.CCE_006_OTRO_COMPLEMENTO, List.of(FindingCode.XSD_002, FindingCode.CCE_006));
+    EXPECTED.put(Fixture.CCE_007_MOTIVO_INGRESO, List.of(FindingCode.CCE_007));
+    EXPECTED.put(Fixture.CCE_008_SIN_RELACIONADOS, List.of(FindingCode.CCE_008));
+    EXPECTED.put(Fixture.CCE_009_SIN_NUM_CERTIFICADO, List.of(FindingCode.CCE_009));
+    EXPECTED.put(Fixture.CCE_010_EXPORTADOR_CONFIABLE, List.of(FindingCode.CCE_010));
+    EXPECTED.put(Fixture.CCE_011_SIN_INCOTERM, List.of(FindingCode.CCE_011));
     EXPECTED.put(Fixture.PAGO_024_SIN_IMPUESTOS_DR, List.of(FindingCode.PAGO_024));
     EXPECTED.put(Fixture.PAGO_025_OBJETO_01, List.of(FindingCode.PAGO_025));
     EXPECTED.put(Fixture.PAGO_026_IMPUESTOS_DR_VACIO, List.of(FindingCode.PAGO_026));
@@ -195,7 +209,7 @@ class CfdiValidatorTest {
     EXPECTED.put(Fixture.ADUANA_003_PATENTE, List.of(FindingCode.ADUANA_003));
     EXPECTED.put(Fixture.ADUANA_004_CONSECUTIVO, List.of(FindingCode.ADUANA_004));
     EXPECTED.put(
-        Fixture.ADUANA_005_COMERCIO_EXTERIOR, List.of(FindingCode.XSD_002, FindingCode.ADUANA_005));
+        Fixture.ADUANA_005_COMERCIO_EXTERIOR, List.of(FindingCode.ADUANA_005));
     EXPECTED.put(Fixture.TERC_001_RFC_EMISOR, List.of(FindingCode.TERC_001));
     EXPECTED.put(Fixture.TERC_002_REGIMEN, List.of(FindingCode.TERC_002));
     EXPECTED.put(Fixture.TOTAL_011_PARTE_IMPORTE, List.of(FindingCode.TOTAL_011));
@@ -204,12 +218,12 @@ class CfdiValidatorTest {
     EXPECTED.put(Fixture.EXT_003_SIN_RESIDENCIA, List.of(FindingCode.EXT_003));
     EXPECTED.put(Fixture.EXT_004_NUM_REG_NACIONAL, List.of(FindingCode.EXT_004));
     EXPECTED.put(
-        Fixture.EXT_005_SIN_NUM_REG, List.of(FindingCode.XSD_002, FindingCode.EXT_005));
+        Fixture.EXT_005_SIN_NUM_REG, List.of(FindingCode.EXT_005));
     EXPECTED.put(Fixture.EXT_006_NUM_REG_PATRON, List.of(FindingCode.EXT_006));
     EXPECTED.put(Fixture.EXT_007_EXPORTACION_SIN_COMPLEMENTO, List.of(FindingCode.EXT_007));
     EXPECTED.put(
         Fixture.EXT_008_COMPLEMENTO_SIN_EXPORTACION,
-        List.of(FindingCode.XSD_002, FindingCode.EXT_008));
+        List.of(FindingCode.EXT_008));
     EXPECTED.put(Fixture.TIPO_002_METODO_PAGO, List.of(FindingCode.TIPO_002));
     EXPECTED.put(Fixture.TIPO_003_SUBTOTAL, List.of(FindingCode.TIPO_003));
     EXPECTED.put(Fixture.TIPO_004_DESCUENTO, List.of(FindingCode.TIPO_004));

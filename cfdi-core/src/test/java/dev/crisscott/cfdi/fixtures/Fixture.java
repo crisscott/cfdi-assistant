@@ -31,6 +31,9 @@ public enum Fixture {
   /** A comprobante de pago: one payment in MXN of an invoice with IVA 16 %. */
   PAGO_VALIDO("valid/pago.xml", () -> CfdiXml.sign(Cfdis.pago(), TestCsd.EKU9003173C9)),
   NOMINA_VALIDO("valid/nomina.xml", () -> CfdiXml.sign(Cfdis.nomina(), TestCsd.EKU9003173C9)),
+  /** An export of two goods in USD with the comercio exterior 2.0 complement. */
+  COMERCIO_EXTERIOR_VALIDO("valid/comercio-exterior.xml",
+      () -> CfdiXml.sign(Cfdis.comercioExterior(), TestCsd.EKU9003173C9)),
   XML_001_TRUNCADO("xml-001/truncado.xml", BrokenCfdis::truncated),
   XML_003_ENTIDAD_EXTERNA("xml-003/entidad-externa.xml", BrokenCfdis::externalEntity),
   XSD_001_TOTAL_NO_NUMERICO("xsd-001/total-no-numerico.xml", BrokenCfdis::totalNotNumeric),
@@ -42,6 +45,9 @@ public enum Fixture {
   /** The employee's Curp (required by nomina12.xsd) removed. */
   XSD_003_NOMINA_SIN_CURP("xsd-003/nomina-sin-curp.xml",
       () -> BrokenCfdis.withNominaChanges(Cfdis.nomina(), "Receptor", "Curp", null)),
+  /** The comercio exterior complement without its required TotalUSD. */
+  XSD_003_CCE_SIN_TOTAL_USD("xsd-003/comercio-exterior-sin-total-usd.xml",
+      () -> BrokenCfdis.withCceChanges("ComercioExterior", "TotalUSD", null)),
   SELLO_001_CERTIFICADO_INVALIDO("sello-001/certificado-invalido.xml", BrokenCfdis::invalidCertificate),
   SELLO_002_NO_CERTIFICADO_DISTINTO("sello-002/no-certificado-distinto.xml", BrokenCfdis::wrongNoCertificado),
   SELLO_003_SELLO_ALTERADO("sello-003/sello-alterado.xml", BrokenCfdis::alteredSello),
@@ -106,9 +112,9 @@ public enum Fixture {
   EXT_004_NUM_REG_NACIONAL("ext-004/num-reg-nacional.xml",
       () -> BrokenCfdis.withChanges(Cfdis.ingreso(), "Receptor", "NumRegIdTrib", "123456789")),
   EXT_005_SIN_NUM_REG("ext-005/sin-num-reg.xml",
-      () -> BrokenCfdis.withChanges(BrokenCfdis.withComercioExterior(Cfdis.ingreso()),
-          Fixture.foreignReceptor(
-              "Receptor", "NumRegIdTrib", null, "Comprobante", "Exportacion", "02"))),
+      () -> BrokenCfdis.withChanges(BrokenCfdis.withComercioExterior(BrokenCfdis.changed(
+          Cfdis.ingreso(), Fixture.foreignReceptor(
+              "Receptor", "NumRegIdTrib", null, "Comprobante", "Exportacion", "02"))))),
   EXT_006_NUM_REG_PATRON("ext-006/num-reg-patron.xml",
       () -> BrokenCfdis.withChanges(Cfdis.ingreso(),
           Fixture.foreignReceptor("Receptor", "NumRegIdTrib", "12345"))),
@@ -130,8 +136,8 @@ public enum Fixture {
           Fixture.detalle("EXT990101NI1", "616", "26  47  3173  6000000", "10.00"))),
   ADUANA_005_COMERCIO_EXTERIOR("aduana-005/comercio-exterior.xml",
       () -> BrokenCfdis.withChanges(
-          BrokenCfdis.withComercioExterior(
-              Fixture.detalle("EXT990101NI1", "616", Fixture.PEDIMENTO, "10.00")),
+          BrokenCfdis.withComercioExterior(BrokenCfdis.withChild(Cfdis.ingreso(),
+              "Concepto", "InformacionAduanera", "NumeroPedimento", Fixture.PEDIMENTO)),
           "Comprobante", "Exportacion", "02")),
   TERC_001_RFC_EMISOR("terc-001/rfc-emisor.xml",
       () -> BrokenCfdis.withChanges(Fixture.detalle(Cfdis.EMISOR_RFC, "601", Fixture.PEDIMENTO, "10.00"))),
@@ -496,6 +502,45 @@ public enum Fixture {
         document.getDocumentElement().setAttribute("SubTotal", "10010.00");
         document.getDocumentElement().setAttribute("Total", "8510.00");
       })),
+  /** The comercio exterior complement in a comprobante de pago. */
+  CCE_001_PAGO("cce-001/pago.xml",
+      () -> BrokenCfdis.withChanges(BrokenCfdis.withCce(Cfdis.pago()))),
+  CCE_002_CUENTA_PREDIAL("cce-002/cuenta-predial.xml",
+      () -> BrokenCfdis.withChanges(BrokenCfdis.withChild(Cfdis.comercioExterior(),
+          "Concepto", "CuentaPredial", "Numero", "12345"))),
+  /** A traslado with comercio exterior to a receptor other than the emisor. */
+  CCE_003_RECEPTOR_TRASLADO("cce-003/receptor-traslado.xml",
+      () -> BrokenCfdis.withChanges(BrokenCfdis.trasladoCce("02"),
+          "Receptor", "Rfc", Cfdis.RECEPTOR_RFC)),
+  CCE_004_OBJETO_IMP_TRASLADO("cce-004/objeto-imp-traslado.xml",
+      () -> BrokenCfdis.withChanges(BrokenCfdis.trasladoCce("02"), "Concepto", "ObjetoImp", "03")),
+  CCE_005_DOS_COMPLEMENTOS("cce-005/dos-complementos.xml",
+      () -> BrokenCfdis.withCceEdit(document -> {
+        Element cce = Cfdis.cceElement(document, "ComercioExterior", 0);
+        cce.getParentNode().appendChild(cce.cloneNode(true));
+      })),
+  /** The divisas complement next to comercio exterior (divisas is not validated: XSD-002). */
+  CCE_006_OTRO_COMPLEMENTO("cce-006/otro-complemento.xml",
+      () -> BrokenCfdis.withCceEdit(document -> {
+        Element divisas = document.createElementNS(
+            "http://www.sat.gob.mx/divisas", "divisas:Divisas");
+        divisas.setAttribute("version", "1.0");
+        divisas.setAttribute("tipoOperacion", "venta");
+        Cfdis.cceElement(document, "ComercioExterior", 0).getParentNode().appendChild(divisas);
+      })),
+  /** MotivoTraslado in an ingreso. */
+  CCE_007_MOTIVO_INGRESO("cce-007/motivo-ingreso.xml",
+      () -> BrokenCfdis.withCceChanges("ComercioExterior", "MotivoTraslado", "02")),
+  CCE_008_SIN_RELACIONADOS("cce-008/sin-relacionados.xml",
+      () -> BrokenCfdis.withChanges(BrokenCfdis.trasladoCce("01"))),
+  CCE_009_SIN_NUM_CERTIFICADO("cce-009/sin-num-certificado.xml",
+      () -> BrokenCfdis.withCceChanges("ComercioExterior", "CertificadoOrigen", "1")),
+  /** NumeroExportadorConfiable with the receptor in the USA. */
+  CCE_010_EXPORTADOR_CONFIABLE("cce-010/exportador-confiable.xml",
+      () -> BrokenCfdis.withCceChanges(
+          "ComercioExterior", "NumeroExportadorConfiable", "MX123456789")),
+  CCE_011_SIN_INCOTERM("cce-011/sin-incoterm.xml",
+      () -> BrokenCfdis.withCceChanges("ComercioExterior", "Incoterm", null)),
   /** IVA of the comprobante 232.15 instead of 232.14 (totals adjusted to match). */
   IMP_001_TRASLADO(
       "imp-001/traslado.xml",

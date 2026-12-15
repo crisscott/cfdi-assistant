@@ -8,6 +8,7 @@ Copias locales de documentos públicos del SAT para CFDI 4.0. Se cargan desde el
 - Son el XSD del CFDI 4.0 con sus dos imports y el XSLT de la cadena original con todos sus `xsl:include` (utilerías y complementos).
 - Desde v0.5 incluyen también el XSD del complemento de pagos 2.0 (`Pagos20.xsd`) y su catálogo (`catPagos.xsd`), descargados el 2026-12-14 sin modificaciones.
 - Desde v0.6 incluyen también el XSD del complemento de nómina 1.2 (`nomina12.xsd`) y su catálogo (`catNomina.xsd`), descargados el 2026-12-14 sin modificaciones.
+- Desde v0.7 incluyen también el XSD del complemento de comercio exterior 2.0 (`ComercioExterior20.xsd`) y su catálogo (`catComExt.xsd`), descargados el 2026-12-15 sin modificaciones. El XSLT `ComercioExterior20.xslt` ya incluido es idéntico al publicado ese día.
 
 ## Cómo actualizarlos
 
@@ -26,6 +27,7 @@ Copias locales de documentos públicos del SAT para CFDI 4.0. Se cargan desde el
 | `sitio_internet/cfd/CartaPorte/CartaPorte30.xslt` | `3da384b7797ab037c0fc37d79716e0f4eb7704c6a585353aa2d73c6f76892e35` |
 | `sitio_internet/cfd/CartaPorte/CartaPorte31.xslt` | `6ef3db6a004a7b27014bf8f03b9762f337479f0694525b193eaa9e3ff058fa0f` |
 | `sitio_internet/cfd/ComercioExterior11/ComercioExterior11.xslt` | `c96afd3f14e8c1802a653ffe71d7147f2f74eb4f5daf9e0b21afca0b2c80c7f7` |
+| `sitio_internet/cfd/ComercioExterior20/ComercioExterior20.xsd` | `08c569b109dfd7ac95fea9b6d6861b2493f617280149d4eaa5b1adbd325e009b` |
 | `sitio_internet/cfd/ComercioExterior20/ComercioExterior20.xslt` | `b7540d6878c8d1e14b3d7f8a8bf3889dc03b0dfb6dfbfc6d6b30e27a094b8446` |
 | `sitio_internet/cfd/EstadoDeCuentaCombustible/ecc12.xslt` | `ad76f5a5c726df61fe82c1db5e3a189b1026fa0cd87518ea225498e24f4014fb` |
 | `sitio_internet/cfd/GastosHidrocarburos10/GastosHidrocarburos10.xslt` | `dc295079d9884a2afec09d63819eb874b4bede35ca8d4fe713625d0973e78a6b` |
@@ -36,6 +38,7 @@ Copias locales de documentos públicos del SAT para CFDI 4.0. Se cargan desde el
 | `sitio_internet/cfd/TuristaPasajeroExtranjero/TuristaPasajeroExtranjero.xslt` | `5a65dd5bd8d340fdc547b92ff2797199a97674bf2c78feacb69186c91338a68b` |
 | `sitio_internet/cfd/aerolineas/aerolineas.xslt` | `b197afab9535802b04d5e614a2320c10b8b67180e97f120b51d7bb60e61e028d` |
 | `sitio_internet/cfd/arteantiguedades/obrasarteantiguedades.xslt` | `0823ab4e0ad86ffc6b674680981f4471a60c8ab72431b8dedacd08b1e61ba8e8` |
+| `sitio_internet/cfd/catalogos/ComExt/catComExt.xsd` | `6c2d60cb8f92810db0fc82b83571d714244bc701b510d9fac4021c2b99dfcfbb` |
 | `sitio_internet/cfd/catalogos/Nomina/catNomina.xsd` | `aeabf62f9901d75d5dccf0fbed13dd9dca6295e5b0ef40c9d89edcae3c641bc9` |
 | `sitio_internet/cfd/catalogos/Pagos/catPagos.xsd` | `72dbaa6e3d6518ac26b1d6a03f44bf4280a4bf1e0361c926bdc714cd3db1dbd6` |
 | `sitio_internet/cfd/catalogos/catCFDI.xsd` | `6c58936cb77576f839a4d7915953ceaf252b9eb9319f9458fe5bb67ae2bb0bb1` |
