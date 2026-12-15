@@ -1,7 +1,7 @@
 package dev.crisscott.cfdi.fixtures;
 
-import org.w3c.dom.Element;
 import java.util.function.Supplier;
+import org.w3c.dom.Element;
 
 /**
  * Every committed CFDI fixture and how it is generated. The XML files live in {@code
@@ -409,6 +409,93 @@ public enum Fixture {
   NOM_027_PORCENTAJE_TIEMPO("nom-027/porcentaje-tiempo.xml",
       () -> BrokenCfdis.withNominaChanges(BrokenCfdis.withNominaChild(Cfdis.nomina(), "Receptor",
           "SubContratacion", "RfcLabora", Cfdis.EMISOR_RFC, "PorcentajeTiempo", "50"))),
+  /** The wage Percepcion with ImporteGravado 9400.00 (totals unchanged). */
+  NOM_028_IMPORTE_GRAVADO("nom-028/importe-gravado.xml",
+      () -> BrokenCfdis.withNominaChanges(
+          Cfdis.nomina(), "Percepcion", "ImporteGravado", "9400.00")),
+  /** TotalGravado 9400.00: neither the percepciones nor TotalSueldos add up to it. */
+  NOM_029_TOTAL_GRAVADO("nom-029/total-gravado.xml",
+      () -> BrokenCfdis.withNominaChanges(
+          Cfdis.nomina(), "Percepciones", "TotalGravado", "9400.00")),
+  /** A third Percepcion (038) of 0.00 gravado and 0.00 exento. */
+  NOM_030_PERCEPCION_EN_CERO("nom-030/percepcion-en-cero.xml",
+      () -> BrokenCfdis.withNominaChanges(BrokenCfdis.withNominaChild(Cfdis.nomina(),
+          "Percepciones", "Percepcion", "TipoPercepcion", "038", "Clave", "038",
+          "Concepto", "Otros", "ImporteGravado", "0.00", "ImporteExento", "0.00"))),
+  /** TotalJubilacionPensionRetiro 0.00 without percepciones 039 or 044. */
+  NOM_031_TOTAL_JUBILACION("nom-031/total-jubilacion.xml",
+      () -> BrokenCfdis.withNominaChanges(
+          Cfdis.nomina(), "Percepciones", "TotalJubilacionPensionRetiro", "0.00")),
+  /** A JubilacionPensionRetiro with TotalUnaExhibicion and MontoDiario (and no 039 or 044). */
+  NOM_032_MONTO_DIARIO("nom-032/monto-diario.xml",
+      () -> BrokenCfdis.withNominaChanges(BrokenCfdis.withNominaChild(Cfdis.nomina(),
+          "Percepciones", "JubilacionPensionRetiro", "TotalUnaExhibicion", "1000.00",
+          "MontoDiario", "100.00", "IngresoAcumulable", "1000.00",
+          "IngresoNoAcumulable", "0.00"))),
+  /** AccionesOTitulos in the wage Percepcion (001). */
+  NOM_033_ACCIONES("nom-033/acciones.xml",
+      () -> BrokenCfdis.withNominaChanges(BrokenCfdis.withNominaChild(Cfdis.nomina(),
+          "Percepcion", "AccionesOTitulos", "ValorMercado", "100.000000",
+          "PrecioAlOtorgarse", "90.000000"))),
+  /** HorasExtra in the wage Percepcion (001). */
+  NOM_034_HORAS_EXTRA("nom-034/horas-extra.xml",
+      () -> BrokenCfdis.withNominaChanges(BrokenCfdis.withNominaChild(Cfdis.nomina(),
+          "Percepcion", "HorasExtra", "Dias", "1", "TipoHoras", "01", "HorasExtra", "2",
+          "ImportePagado", "200.00"))),
+  /** Deduccion 006 (disability) without the Incapacidades node. */
+  NOM_035_SIN_INCAPACIDADES("nom-035/sin-incapacidades.xml",
+      () -> BrokenCfdis.withNominaChanges(Cfdis.nomina(), "Deduccion", "TipoDeduccion", "006")),
+  /** Deduccion 006 of 300.00 with an Incapacidad of 200.00. */
+  NOM_036_IMPORTE_INCAPACIDAD("nom-036/importe-incapacidad.xml",
+      () -> BrokenCfdis.withNominaEdit(document -> {
+        Cfdis.nominaElement(document, "Deduccion", 0).setAttribute("TipoDeduccion", "006");
+        Cfdis.nominaChild(
+            Cfdis.nominaChild(Cfdis.nominaElement(document, "Nomina", 0), "Incapacidades"),
+            "Incapacidad", "DiasIncapacidad", "1", "TipoIncapacidad", "02",
+            "ImporteMonetario", "200.00");
+      })),
+  /** TotalImpuestosRetenidos 1200.00 for an ISR deducción of 1100.00. */
+  NOM_037_IMPUESTOS_RETENIDOS("nom-037/impuestos-retenidos.xml",
+      () -> BrokenCfdis.withNominaEdit(document -> Cfdis.nominaElement(document, "Deduccion", 1)
+          .setAttribute("Importe", "1100.00"))),
+  /** The social security Deduccion of 0.00. */
+  NOM_038_DEDUCCION_EN_CERO("nom-038/deduccion-en-cero.xml",
+      () -> BrokenCfdis.withNominaChanges(Cfdis.nomina(), "Deduccion", "Importe", "0.00")),
+  /** OtroPago 002 without SubsidioAlEmpleo. */
+  NOM_039_SIN_SUBSIDIO("nom-039/sin-subsidio.xml",
+      () -> BrokenCfdis.withNominaChanges(
+          BrokenCfdis.withoutNomina(Cfdis.nomina(), "SubsidioAlEmpleo"))),
+  /** A second OtroPago (999) of 0.00. */
+  NOM_040_OTRO_PAGO_EN_CERO("nom-040/otro-pago-en-cero.xml",
+      () -> BrokenCfdis.withNominaChanges(BrokenCfdis.withNominaChild(Cfdis.nomina(),
+          "OtrosPagos", "OtroPago", "TipoOtroPago", "999", "Clave", "999",
+          "Concepto", "Otros", "Importe", "0.00"))),
+  /** A compensation with SaldoAFavor 100.00 and RemanenteSalFav 200.00. */
+  NOM_041_SALDO_A_FAVOR("nom-041/saldo-a-favor.xml",
+      () -> BrokenCfdis.withNominaChanges(BrokenCfdis.withNominaChild(Cfdis.nomina(),
+          "OtroPago", "CompensacionSaldosAFavor", "SaldoAFavor", "100.00", "Año", "2025",
+          "RemanenteSalFav", "200.00"))),
+  /** A compensation of 2026 paid in November 2026. */
+  NOM_042_ANIO_COMPENSACION("nom-042/anio-compensacion.xml",
+      () -> BrokenCfdis.withNominaChanges(BrokenCfdis.withNominaChild(Cfdis.nomina(),
+          "OtroPago", "CompensacionSaldosAFavor", "SaldoAFavor", "200.00", "Año", "2026",
+          "RemanenteSalFav", "100.00"))),
+  /** TipoRegimen 03 (retirees) with OtroPago 002. */
+  NOM_043_REGIMEN_SUBSIDIO("nom-043/regimen-subsidio.xml",
+      () -> BrokenCfdis.withNominaChanges(Cfdis.nomina(), "Receptor", "TipoRegimen", "03")),
+  /** A subsidy of 10.00 paid for 5.00 caused (every total adjusted). */
+  NOM_044_SUBSIDIO_PAGADO("nom-044/subsidio-pagado.xml",
+      () -> BrokenCfdis.withNominaEdit(document -> {
+        Cfdis.nominaElement(document, "OtroPago", 0).setAttribute("Importe", "10.00");
+        Cfdis.nominaElement(document, "SubsidioAlEmpleo", 0)
+            .setAttribute("SubsidioCausado", "5.00");
+        Cfdis.nominaElement(document, "Nomina", 0).setAttribute("TotalOtrosPagos", "10.00");
+        Element concepto = Cfdis.element(document, "Concepto", 0);
+        concepto.setAttribute("ValorUnitario", "10010.00");
+        concepto.setAttribute("Importe", "10010.00");
+        document.getDocumentElement().setAttribute("SubTotal", "10010.00");
+        document.getDocumentElement().setAttribute("Total", "8510.00");
+      })),
   /** IVA of the comprobante 232.15 instead of 232.14 (totals adjusted to match). */
   IMP_001_TRASLADO(
       "imp-001/traslado.xml",

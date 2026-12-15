@@ -135,7 +135,8 @@ class CfdiValidatorTest {
     EXPECTED.put(Fixture.NOM_011_CURP_EMISOR_MORAL, List.of(FindingCode.NOM_011));
     EXPECTED.put(
         Fixture.NOM_012_SIN_TOTALES,
-        List.of(FindingCode.NOM_009, FindingCode.NOM_009, FindingCode.NOM_012));
+        List.of(
+            FindingCode.NOM_009, FindingCode.NOM_009, FindingCode.NOM_012, FindingCode.NOM_043));
     EXPECTED.put(Fixture.NOM_013_EXTRAORDINARIA, List.of(FindingCode.NOM_013));
     EXPECTED.put(Fixture.NOM_014_FECHA_INICIAL, List.of(FindingCode.NOM_014));
     EXPECTED.put(Fixture.NOM_015_SIN_DEDUCCIONES, List.of(FindingCode.NOM_015));
@@ -151,6 +152,26 @@ class CfdiValidatorTest {
     EXPECTED.put(Fixture.NOM_025_SIN_BANCO, List.of(FindingCode.NOM_025));
     EXPECTED.put(Fixture.NOM_026_ENTIDAD_FEDERATIVA, List.of(FindingCode.NOM_026));
     EXPECTED.put(Fixture.NOM_027_PORCENTAJE_TIEMPO, List.of(FindingCode.NOM_027));
+    EXPECTED.put(
+        Fixture.NOM_028_IMPORTE_GRAVADO, List.of(FindingCode.NOM_028, FindingCode.NOM_028));
+    EXPECTED.put(
+        Fixture.NOM_029_TOTAL_GRAVADO, List.of(FindingCode.NOM_028, FindingCode.NOM_029));
+    EXPECTED.put(Fixture.NOM_030_PERCEPCION_EN_CERO, List.of(FindingCode.NOM_030));
+    EXPECTED.put(Fixture.NOM_031_TOTAL_JUBILACION, List.of(FindingCode.NOM_031));
+    EXPECTED.put(
+        Fixture.NOM_032_MONTO_DIARIO, List.of(FindingCode.NOM_031, FindingCode.NOM_032));
+    EXPECTED.put(Fixture.NOM_033_ACCIONES, List.of(FindingCode.NOM_033));
+    EXPECTED.put(Fixture.NOM_034_HORAS_EXTRA, List.of(FindingCode.NOM_034));
+    EXPECTED.put(Fixture.NOM_035_SIN_INCAPACIDADES, List.of(FindingCode.NOM_035));
+    EXPECTED.put(Fixture.NOM_036_IMPORTE_INCAPACIDAD, List.of(FindingCode.NOM_036));
+    EXPECTED.put(Fixture.NOM_037_IMPUESTOS_RETENIDOS, List.of(FindingCode.NOM_037));
+    EXPECTED.put(Fixture.NOM_038_DEDUCCION_EN_CERO, List.of(FindingCode.NOM_038));
+    EXPECTED.put(Fixture.NOM_039_SIN_SUBSIDIO, List.of(FindingCode.NOM_039));
+    EXPECTED.put(Fixture.NOM_040_OTRO_PAGO_EN_CERO, List.of(FindingCode.NOM_040));
+    EXPECTED.put(Fixture.NOM_041_SALDO_A_FAVOR, List.of(FindingCode.NOM_041));
+    EXPECTED.put(Fixture.NOM_042_ANIO_COMPENSACION, List.of(FindingCode.NOM_042));
+    EXPECTED.put(Fixture.NOM_043_REGIMEN_SUBSIDIO, List.of(FindingCode.NOM_043));
+    EXPECTED.put(Fixture.NOM_044_SUBSIDIO_PAGADO, List.of(FindingCode.NOM_044));
     EXPECTED.put(Fixture.PAGO_024_SIN_IMPUESTOS_DR, List.of(FindingCode.PAGO_024));
     EXPECTED.put(Fixture.PAGO_025_OBJETO_01, List.of(FindingCode.PAGO_025));
     EXPECTED.put(Fixture.PAGO_026_IMPUESTOS_DR_VACIO, List.of(FindingCode.PAGO_026));

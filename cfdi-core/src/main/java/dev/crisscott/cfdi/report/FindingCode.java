@@ -284,6 +284,40 @@ public enum FindingCode {
   NOM_026("NOM-026", Severity.ERROR),
   /** PorcentajeTiempo of the SubContratacion nodes not adding up to 100. */
   NOM_027("NOM-027", Severity.ERROR),
+  /** A Percepciones total other than the sum of its Percepcion nodes. */
+  NOM_028("NOM-028", Severity.ERROR),
+  /** The three type totals of Percepciones other than TotalGravado plus TotalExento. */
+  NOM_029("NOM-029", Severity.ERROR),
+  /** A Percepcion whose ImporteGravado plus ImporteExento is not greater than zero. */
+  NOM_030("NOM-030", Severity.ERROR),
+  /** A Percepciones total or node against the kinds of percepción. */
+  NOM_031("NOM-031", Severity.ERROR),
+  /** TotalUnaExhibicion, TotalParcialidad and MontoDiario against percepciones 039 and 044. */
+  NOM_032("NOM-032", Severity.ERROR),
+  /** AccionesOTitulos against percepción 045. */
+  NOM_033("NOM-033", Severity.ERROR),
+  /** HorasExtra against percepción 019. */
+  NOM_034("NOM-034", Severity.ERROR),
+  /** Percepción 014 or deducción 006 without the Incapacidades node. */
+  NOM_035("NOM-035", Severity.ERROR),
+  /** ImporteMonetario of the incapacidades other than percepción 014 or deducción 006. */
+  NOM_036("NOM-036", Severity.ERROR),
+  /** TotalImpuestosRetenidos other than the sum of deducciones 002. */
+  NOM_037("NOM-037", Severity.ERROR),
+  /** A Deduccion Importe not greater than zero. */
+  NOM_038("NOM-038", Severity.ERROR),
+  /** OtroPago 002 without SubsidioAlEmpleo or 004 without CompensacionSaldosAFavor. */
+  NOM_039("NOM-039", Severity.ERROR),
+  /** An OtroPago other than 002 with Importe not greater than zero. */
+  NOM_040("NOM-040", Severity.ERROR),
+  /** SaldoAFavor less than RemanenteSalFav. */
+  NOM_041("NOM-041", Severity.ERROR),
+  /** The year of a CompensacionSaldosAFavor other than the previous one (or December's). */
+  NOM_042("NOM-042", Severity.ERROR),
+  /** OtroPago 002, 007 or 008 against TipoRegimen 02. */
+  NOM_043("NOM-043", Severity.ERROR),
+  /** The Importe of OtroPago 002 greater than SubsidioCausado. */
+  NOM_044("NOM-044", Severity.ERROR),
   /** An ingreso to "PUBLICO EN GENERAL" (XAXX010101000) without the InformacionGlobal node. */
   GLOBAL_001("GLOBAL-001", Severity.ERROR),
   /** {@code Meses} does not match {@code Periodicidad}: 13–18 for bimonthly (05), else 01–12. */
