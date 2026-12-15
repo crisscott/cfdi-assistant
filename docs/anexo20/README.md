@@ -108,3 +108,4 @@ Los fragmentos son texto oficial publicado en el Diario Oficial de la Federació
 | [`cobertura-comercio-exterior.md`](cobertura-comercio-exterior.md) | 016 a 018 | Cada código de la Matriz de errores de comercio exterior 2.0 contra las reglas del proyecto |
 | [`fragmentos/comercio-exterior-comprobante.md`](fragmentos/comercio-exterior-comprobante.md) | 016 | `CCE-001` a `CCE-011` |
 | [`fragmentos/comercio-exterior-domicilios.md`](fragmentos/comercio-exterior-domicilios.md) | 017 | `CCE-012` a `CCE-021` |
+| [`fragmentos/comercio-exterior-mercancias.md`](fragmentos/comercio-exterior-mercancias.md) | 018 | `CCE-022` a `CCE-033` |

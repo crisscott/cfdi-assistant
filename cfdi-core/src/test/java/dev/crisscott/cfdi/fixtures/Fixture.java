@@ -1,6 +1,7 @@
 package dev.crisscott.cfdi.fixtures;
 
 import java.util.function.Supplier;
+import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
 /**
@@ -575,6 +576,57 @@ public enum Fixture {
   CCE_021_DOS_DESTINATARIOS("cce-021/dos-destinatarios.xml",
       () -> BrokenCfdis.withChanges(
           BrokenCfdis.withDestinatarios(BrokenCfdis.trasladoCce("02"), 2))),
+  CCE_022_SIN_NO_IDENTIFICACION("cce-022/sin-no-identificacion.xml",
+      () -> BrokenCfdis.withCceEdit(document ->
+          Cfdis.element(document, "Concepto", 1).removeAttribute("NoIdentificacion"))),
+  CCE_023_MERCANCIA_SIN_CONCEPTO("cce-023/mercancia-sin-concepto.xml",
+      () -> BrokenCfdis.withCceEdit(document ->
+          Cfdis.cceElement(document, "Mercancia", 1).setAttribute("NoIdentificacion", "PROD-999"))),
+  /** The second mercancía repeated with ValorDolares 0, so the totals still match. */
+  CCE_024_MERCANCIA_REPETIDA("cce-024/mercancia-repetida.xml",
+      () -> BrokenCfdis.withCceEdit(document -> {
+        Element mercancia = Cfdis.cceElement(document, "Mercancia", 1);
+        Element copia = (Element) mercancia.cloneNode(true);
+        copia.setAttribute("ValorDolares", "0");
+        mercancia.getParentNode().appendChild(copia);
+      })),
+  CCE_025_CANTIDAD_TRASLADO("cce-025/cantidad-traslado.xml",
+      () -> BrokenCfdis.withChanges(BrokenCfdis.trasladoCce("02"),
+          "Concepto", "Cantidad", "1.0000")),
+  CCE_026_UNIDAD_TRASLADO("cce-026/unidad-traslado.xml",
+      () -> BrokenCfdis.withChanges(BrokenCfdis.trasladoCce("02"), "Concepto", "Unidad", "Pieza")),
+  CCE_027_TOTAL_USD("cce-027/total-usd.xml",
+      () -> BrokenCfdis.withCceChanges("ComercioExterior", "TotalUSD", "1250.01")),
+  /** ValorDolares 1001.00 for an Importe of 1000.00 at 20.00 per dollar (TotalUSD to match). */
+  CCE_028_VALOR_DOLARES_IMPORTE("cce-028/valor-dolares-importe.xml",
+      () -> BrokenCfdis.withCceChanges(
+          "Mercancia", "ValorDolares", "1001.00", "ComercioExterior", "TotalUSD", "1251.00")),
+  CCE_029_FRACCION_SERVICIO("cce-029/fraccion-servicio.xml",
+      () -> {
+        Document document = BrokenCfdis.trasladoCce("02");
+        Cfdis.cceElement(document, "Mercancia", 0)
+            .setAttribute("FraccionArancelaria", "8471300199");
+        return BrokenCfdis.withChanges(document);
+      }),
+  /** Samples (9801000100) without a Descuento in their concepto. */
+  CCE_030_MUESTRAS("cce-030/muestras.xml",
+      () -> BrokenCfdis.withCceEdit(document -> Cfdis.cceElement(document, "Mercancia", 1)
+          .setAttribute("FraccionArancelaria", "9801000100"))),
+  CCE_031_SIN_CANTIDAD_ADUANA("cce-031/sin-cantidad-aduana.xml",
+      () -> BrokenCfdis.withCceEdit(document ->
+          Cfdis.cceElement(document, "Mercancia", 1).removeAttribute("CantidadAduana"))),
+  /** ValorUnitarioAduana 0 with ValorDolares 1 (TotalUSD to match). */
+  CCE_032_VALOR_UNITARIO_ADUANA("cce-032/valor-unitario-aduana.xml",
+      () -> BrokenCfdis.withCceEdit(document -> {
+        Element mercancia = Cfdis.cceElement(document, "Mercancia", 1);
+        mercancia.setAttribute("ValorUnitarioAduana", "0");
+        mercancia.setAttribute("ValorDolares", "1");
+        Cfdis.cceElement(document, "ComercioExterior", 0).setAttribute("TotalUSD", "1001.00");
+      })),
+  /** CantidadAduana 6 at 50.00 for a ValorDolares of 250.00. */
+  CCE_033_VALOR_DOLARES_ADUANA("cce-033/valor-dolares-aduana.xml",
+      () -> BrokenCfdis.withCceEdit(document ->
+          Cfdis.cceElement(document, "Mercancia", 1).setAttribute("CantidadAduana", "6"))),
   /** IVA of the comprobante 232.15 instead of 232.14 (totals adjusted to match). */
   IMP_001_TRASLADO(
       "imp-001/traslado.xml",
