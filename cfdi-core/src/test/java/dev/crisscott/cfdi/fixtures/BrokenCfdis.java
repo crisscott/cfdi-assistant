@@ -332,6 +332,20 @@ final class BrokenCfdis {
     return document;
   }
 
+  /** Adds {@code count} destinatarios in Texas before the mercancías, unsigned. */
+  static Document withDestinatarios(Document document, int count) {
+    Element mercancias = Cfdis.cceElement(document, "Mercancias", 0);
+    Element cce = (Element) mercancias.getParentNode();
+    for (int i = 1; i <= count; i++) {
+      Element destinatario =
+          Cfdis.cceChild(cce, "Destinatario", "Nombre", "DESTINATARIO DE PRUEBA " + i);
+      Cfdis.cceChild(destinatario, "Domicilio",
+          "Calle", "Warehouse Road", "Estado", "TX", "Pais", "USA", "CodigoPostal", "78701");
+      cce.insertBefore(destinatario, mercancias);
+    }
+    return document;
+  }
+
   /** Copies the last {@code cfdi:<name>} right after itself, unsigned. */
   static Document duplicate(Document document, String name) {
     var all = document.getElementsByTagNameNS(CfdiXml.CFDI_NS, name);

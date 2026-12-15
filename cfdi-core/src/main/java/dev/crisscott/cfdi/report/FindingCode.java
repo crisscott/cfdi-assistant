@@ -340,6 +340,26 @@ public enum FindingCode {
   CCE_010("CCE-010", Severity.ERROR),
   /** Exportacion 02 without Incoterm in the comercio exterior complement. */
   CCE_011("CCE-011", Severity.ERROR),
+  /** The emisor's CURP in comercio exterior against the length of its RFC. */
+  CCE_012("CCE-012", Severity.ERROR),
+  /** The emisor's address in comercio exterior outside Mexico. */
+  CCE_013("CCE-013", Severity.ERROR),
+  /** An Estado that is not a c_Estado key of the address's country. */
+  CCE_014("CCE-014", Severity.ERROR),
+  /** A Municipio of a Mexican address that is not a c_Municipio key of its Estado. */
+  CCE_015("CCE-015", Severity.ERROR),
+  /** A Localidad of a Mexican address that is not a c_Localidad key of its Estado. */
+  CCE_016("CCE-016", Severity.ERROR),
+  /** The receptor's NumRegIdTrib in comercio exterior against the generic foreign RFC. */
+  CCE_017("CCE-017", Severity.ERROR),
+  /** A NumRegIdTrib of a receptor or destinatario whose address is in Mexico. */
+  CCE_018("CCE-018", Severity.ERROR),
+  /** A NumRegIdTrib in comercio exterior that does not follow the c_Pais format of its country. */
+  CCE_019("CCE-019", Severity.ERROR),
+  /** A foreign CodigoPostal that does not follow the c_Pais format of its country. */
+  CCE_020("CCE-020", Severity.ERROR),
+  /** More than one Destinatario in a traslado with comercio exterior. */
+  CCE_021("CCE-021", Severity.ERROR),
   /** An ingreso to "PUBLICO EN GENERAL" (XAXX010101000) without the InformacionGlobal node. */
   GLOBAL_001("GLOBAL-001", Severity.ERROR),
   /** {@code Meses} does not match {@code Periodicidad}: 13–18 for bimonthly (05), else 01–12. */
