@@ -36,6 +36,16 @@ final class Catalogs {
 
   record Uso(Applies applies, Set<String> regimes) {}
 
+  /**
+   * The states of c_Estado whose c_Pais is MEX ({@code catCFDI_V_4_20261204.xls}, sheet {@code
+   * c_Estado}). The schema accepts the states of every country.
+   */
+  static final Set<String> ESTADOS_MEX =
+      Set.of(
+          "AGU", "BCN", "BCS", "CAM", "CHP", "CHH", "COA", "COL", "CMX", "DUR", "GUA", "GRO", "HID",
+          "JAL", "MEX", "MIC", "MOR", "NAY", "NLE", "OAX", "PUE", "QUE", "ROO", "SLP", "SIN", "SON",
+          "TAB", "TAM", "TLA", "VER", "YUC", "ZAC");
+
   private static final Applies FISICA = new Applies(true, false);
   private static final Applies MORAL = new Applies(false, true);
   private static final Applies AMBAS = new Applies(true, true);

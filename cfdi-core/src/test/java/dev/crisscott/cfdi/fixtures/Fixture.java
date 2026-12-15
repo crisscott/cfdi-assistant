@@ -349,6 +349,66 @@ public enum Fixture {
   /** A Curp in nomina12:Emisor for a company employer (RFC of 12). */
   NOM_011_CURP_EMISOR_MORAL("nom-011/curp-emisor-moral.xml",
       () -> BrokenCfdis.withNominaChanges(Cfdis.nomina(), "Emisor", "Curp", Cfdis.EMPLEADO_CURP)),
+  /** Neither TotalPercepciones nor TotalOtrosPagos (nor their nodes). */
+  NOM_012_SIN_TOTALES("nom-012/sin-totales.xml",
+      () -> BrokenCfdis.withNominaChanges(
+          BrokenCfdis.withoutNomina(Cfdis.nomina(), "Percepciones", "OtrosPagos"),
+          "Nomina", "TotalPercepciones", null, "Nomina", "TotalOtrosPagos", null)),
+  /** An extraordinary payroll paid fortnightly (PeriodicidadPago 04). */
+  NOM_013_EXTRAORDINARIA("nom-013/extraordinaria.xml",
+      () -> BrokenCfdis.withNominaChanges(Cfdis.nomina(), "Nomina", "TipoNomina", "E")),
+  /** FechaInicialPago 2026-12-01, after FechaFinalPago 2026-11-30. */
+  NOM_014_FECHA_INICIAL("nom-014/fecha-inicial.xml",
+      () -> BrokenCfdis.withNominaChanges(
+          Cfdis.nomina(), "Nomina", "FechaInicialPago", "2026-12-01")),
+  /** TotalDeducciones without the Deducciones node. */
+  NOM_015_SIN_DEDUCCIONES("nom-015/sin-deducciones.xml",
+      () -> BrokenCfdis.withNominaChanges(
+          BrokenCfdis.withoutNomina(Cfdis.nomina(), "Deducciones"))),
+  /** TotalOtrasDeducciones 400.00: the node adds up to 1600.00, not 1500.00. */
+  NOM_016_TOTAL_DEDUCCIONES("nom-016/total-deducciones.xml",
+      () -> BrokenCfdis.withNominaChanges(
+          Cfdis.nomina(), "Deducciones", "TotalOtrasDeducciones", "400.00")),
+  /** TipoContrato 01 without the employer's RegistroPatronal. */
+  NOM_017_SIN_REGISTRO_PATRONAL("nom-017/sin-registro-patronal.xml",
+      () -> BrokenCfdis.withNominaChanges(Cfdis.nomina(), "Emisor", "RegistroPatronal", null)),
+  /** RegistroPatronal with no RiesgoPuesto for the employee. */
+  NOM_018_SIN_RIESGO_PUESTO("nom-018/sin-riesgo-puesto.xml",
+      () -> BrokenCfdis.withNominaChanges(Cfdis.nomina(), "Receptor", "RiesgoPuesto", null)),
+  /** OrigenRecurso IP (own income) with MontoRecursoPropio. */
+  NOM_019_MONTO_RECURSO_PROPIO("nom-019/monto-recurso-propio.xml",
+      () -> BrokenCfdis.withNominaChanges(BrokenCfdis.withNominaChild(Cfdis.nomina(), "Emisor",
+          "EntidadSNCF", "OrigenRecurso", "IP", "MontoRecursoPropio", "100.00"))),
+  /** OrigenRecurso IM with a MontoRecursoPropio equal to everything paid (10000.00). */
+  NOM_020_RECURSO_PROPIO_TOTAL("nom-020/recurso-propio-total.xml",
+      () -> BrokenCfdis.withNominaChanges(BrokenCfdis.withNominaChild(Cfdis.nomina(), "Emisor",
+          "EntidadSNCF", "OrigenRecurso", "IM", "MontoRecursoPropio", "10000.00"))),
+  /** FechaInicioRelLaboral 2026-12-01, after FechaFinalPago 2026-11-30. */
+  NOM_021_INICIO_RELACION("nom-021/inicio-relacion.xml",
+      () -> BrokenCfdis.withNominaChanges(
+          Cfdis.nomina(), "Receptor", "FechaInicioRelLaboral", "2026-12-01")),
+  /** 400 weeks of seniority since 2020-01-01 (360 at most by 2026-11-30). */
+  NOM_022_ANTIGUEDAD("nom-022/antiguedad.xml",
+      () -> BrokenCfdis.withNominaChanges(Cfdis.nomina(), "Receptor", "Antigüedad", "P400W")),
+  /** TipoContrato 09 (without RegistroPatronal) and TipoRegimen 02. */
+  NOM_023_REGIMEN("nom-023/regimen.xml",
+      () -> BrokenCfdis.withNominaChanges(Cfdis.nomina(), "Receptor", "TipoContrato", "09",
+          "Emisor", "RegistroPatronal", null)),
+  /** A CuentaBancaria of 12 digits. */
+  NOM_024_CUENTA_LONGITUD("nom-024/cuenta-longitud.xml",
+      () -> BrokenCfdis.withNominaChanges(Cfdis.nomina(), "Receptor", "Banco", "002",
+          "Receptor", "CuentaBancaria", "123456789012")),
+  /** A debit card number (16 digits) without Banco. */
+  NOM_025_SIN_BANCO("nom-025/sin-banco.xml",
+      () -> BrokenCfdis.withNominaChanges(
+          Cfdis.nomina(), "Receptor", "CuentaBancaria", "1234567890123456")),
+  /** ClaveEntFed TX, a state of the United States. */
+  NOM_026_ENTIDAD_FEDERATIVA("nom-026/entidad-federativa.xml",
+      () -> BrokenCfdis.withNominaChanges(Cfdis.nomina(), "Receptor", "ClaveEntFed", "TX")),
+  /** One SubContratacion of 50 percent of the time. */
+  NOM_027_PORCENTAJE_TIEMPO("nom-027/porcentaje-tiempo.xml",
+      () -> BrokenCfdis.withNominaChanges(BrokenCfdis.withNominaChild(Cfdis.nomina(), "Receptor",
+          "SubContratacion", "RfcLabora", Cfdis.EMISOR_RFC, "PorcentajeTiempo", "50"))),
   /** IVA of the comprobante 232.15 instead of 232.14 (totals adjusted to match). */
   IMP_001_TRASLADO(
       "imp-001/traslado.xml",
