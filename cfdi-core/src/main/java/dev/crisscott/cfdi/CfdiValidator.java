@@ -11,6 +11,7 @@ import dev.crisscott.cfdi.rules.ConceptoRules;
 import dev.crisscott.cfdi.rules.ForeignRules;
 import dev.crisscott.cfdi.rules.GlobalRules;
 import dev.crisscott.cfdi.rules.NominaDataRules;
+import dev.crisscott.cfdi.rules.NominaItemRules;
 import dev.crisscott.cfdi.rules.NominaRules;
 import dev.crisscott.cfdi.rules.PagoRules;
 import dev.crisscott.cfdi.rules.PagoTaxRules;
@@ -61,6 +62,7 @@ public final class CfdiValidator {
   private final PagoTaxRules pagoTaxes = new PagoTaxRules();
   private final NominaRules nomina = new NominaRules();
   private final NominaDataRules nominaData = new NominaDataRules();
+  private final NominaItemRules nominaItems = new NominaItemRules();
 
   public CfdiValidator() {
     this(ReadOptions.DEFAULTS);
@@ -96,6 +98,7 @@ public final class CfdiValidator {
     findings.addAll(pagoTaxes.check(comprobante));
     findings.addAll(nomina.check(comprobante));
     findings.addAll(nominaData.check(comprobante));
+    findings.addAll(nominaItems.check(comprobante));
     return new Report(findings, DataExtractor.extract(comprobante));
   }
 }

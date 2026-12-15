@@ -4,16 +4,16 @@ Compara cada código de la Matriz de errores del complemento de nómina 1.2, rev
 
 La tabla se generó desde el `.xls` original (leído con `xlrd`); la regla es el texto del SAT sin cambios. Al agregar reglas, actualiza los estados en el mismo PR.
 
-El contenido del complemento se valida contra `nomina12.xsd` y `catNomina.xsd` desde la spec 013 (`XSD-003`), que también cubre las claves de sus catálogos. Las reglas del comprobante de nómina (`NOM1` a `NOM30`) quedaron en la spec 013 (`NOM-001` a `NOM-011`), y las de los datos generales, el emisor y el receptor (`NOM31` a `NOM68`) en la spec 014 (`NOM-012` a `NOM-027`).
+El contenido del complemento se valida contra `nomina12.xsd` y `catNomina.xsd` desde la spec 013 (`XSD-003`), que también cubre las claves de sus catálogos. Las reglas del comprobante de nómina (`NOM1` a `NOM30`) quedaron en la spec 013 (`NOM-001` a `NOM-011`), y las de los datos generales, el emisor y el receptor (`NOM31` a `NOM68`) en la spec 014 (`NOM-012` a `NOM-027`), y las de percepciones, deducciones, otros pagos e incapacidades (`NOM69` a `NOM108`) en la spec 015 (`NOM-028` a `NOM-044`).
 
 ## Resumen
 
 | Estado | Códigos | Qué significa |
 |---|---|---|
-| Cubierto | 53 | Una regla del proyecto lo revisa (código del proyecto entre paréntesis) |
+| Cubierto | 86 | Una regla del proyecto lo revisa (código del proyecto entre paréntesis) |
 | XSD | 14 | Lo revisa el esquema `nomina12.xsd` o su catálogo `catNomina.xsd` (`XSD-003`) |
-| Candidato | 35 | Se puede validar sin red; candidato para las siguientes specs |
-| Fuera de alcance | 5 | Necesita servicios o listas del SAT (RFC inscritos y sus marcas) |
+| Candidato | 0 | Se puede validar sin red; candidato para las siguientes specs |
+| Fuera de alcance | 7 | Necesita listas del SAT (RFC inscritos y sus marcas) o límites que cambian por decreto |
 | No aplica | 2 | Error no clasificado, o sin texto oficial suficiente para implementarlo |
 
 Total: 109 códigos.
@@ -90,44 +90,44 @@ Total: 109 códigos.
 | `NOM66` | El valor del atributo Nomina.Receptor.ClaveEntFed debe ser una clave del catálogo de c_Estado, donde la clave de país es "MEX". | Cubierto: NOM-026 |
 | `NOM67` | El valor del atributo Nomina.Receptor.SubContratacion.RfcLabora debe existir en la lista de RFC inscritos no cancelados en el SAT (l_RFC). | Fuera de alcance: lista de RFC inscritos (l_RFC) |
 | `NOM68` | La suma de los valores PorcentajeTiempo registrados en el atributo Nomina.Receptor.SubContratacion.PorcentajeTiempo debe ser igual a 100. | Cubierto: NOM-027 |
-| `NOM69` | En el elemento Nomina.Percepciones, la suma de los valores de los atributos TotalSueldos más TotalSeparacionIndemnizacion más TotalJubilacionPensionRetiro debe ser igual a la suma de los valores de los atributos TotalGravado más TotalExento. | Candidato |
-| `NOM70` | El valor del atributo Nomina.Percepciones.TotalSueldos, debe ser igual a la suma de los atributos ImporteGravado e ImporteExento donde la clave expresada en el atributo TipoPercepcion sea distinta de "022", "023", "025", "039" y "044". | Candidato |
-| `NOM71` | El valor del atributo Nomina.Percepciones.TotalSeparacionIndemnizacion, debe ser igual a la suma de los atributos ImporteGravado e ImporteExento donde la clave expresada en el atributo TipoPercepcion sea igual a "022", "023" o "025". | Candidato |
-| `NOM72` | El valor del atributo Nomina.Percepciones.TotalJubilacionPensionRetiro, debe ser igual a la suma de los atributos ImporteGravado e importeExento donde la clave expresada en el atributo TipoPercepcion sea igual a "039" o "044". | Candidato |
-| `NOM73` | El valor del atributo Nomina.Percepciones.TotalGravado, debe ser igual a la suma de los atributos ImporteGravado de los nodos Percepcion. | Candidato |
-| `NOM74` | El valor del atributo Nomina.Percepciones.TotalExento, debe ser igual a la suma de los atributos ImporteExento de los nodos Percepcion. | Candidato |
-| `NOM75` | El valor del atributo Nomina.Percepciones.Percepcion.ImporteGravado, la suma de los importes de los atributos ImporteGravado e ImporteExento debe ser mayor que cero. | Candidato |
+| `NOM69` | En el elemento Nomina.Percepciones, la suma de los valores de los atributos TotalSueldos más TotalSeparacionIndemnizacion más TotalJubilacionPensionRetiro debe ser igual a la suma de los valores de los atributos TotalGravado más TotalExento. | Cubierto: NOM-029 |
+| `NOM70` | El valor del atributo Nomina.Percepciones.TotalSueldos, debe ser igual a la suma de los atributos ImporteGravado e ImporteExento donde la clave expresada en el atributo TipoPercepcion sea distinta de "022", "023", "025", "039" y "044". | Cubierto: NOM-028 |
+| `NOM71` | El valor del atributo Nomina.Percepciones.TotalSeparacionIndemnizacion, debe ser igual a la suma de los atributos ImporteGravado e ImporteExento donde la clave expresada en el atributo TipoPercepcion sea igual a "022", "023" o "025". | Cubierto: NOM-028 |
+| `NOM72` | El valor del atributo Nomina.Percepciones.TotalJubilacionPensionRetiro, debe ser igual a la suma de los atributos ImporteGravado e importeExento donde la clave expresada en el atributo TipoPercepcion sea igual a "039" o "044". | Cubierto: NOM-028 |
+| `NOM73` | El valor del atributo Nomina.Percepciones.TotalGravado, debe ser igual a la suma de los atributos ImporteGravado de los nodos Percepcion. | Cubierto: NOM-028 |
+| `NOM74` | El valor del atributo Nomina.Percepciones.TotalExento, debe ser igual a la suma de los atributos ImporteExento de los nodos Percepcion. | Cubierto: NOM-028 |
+| `NOM75` | El valor del atributo Nomina.Percepciones.Percepcion.ImporteGravado, la suma de los importes de los atributos ImporteGravado e ImporteExento debe ser mayor que cero. | Cubierto: NOM-030 |
 | `NOM76` | El valor del atributo Nomina.Percepciones.Percepcion.TipoPercepcion, debe ser una clave del catálogo de c_TipoPercepcion publicado en el Portal del SAT en Internet. | XSD |
-| `NOM77` | Si la clave expresada en el atributo Nomina.Percepciones.Percepcion.TipoPercepcion es distinta de "022", "023", "025", "039" y "044", debe existir el atributo TotalSueldos. | Candidato |
-| `NOM78` | Si la clave expresada en el atributo Nomina.Percepciones.Percepcion.TipoPercepcion es "022" o "023" o "025", debe existir el atributo TotalSeparacionIndemnizacion y el elemento SeparacionIndemnizacion. | Candidato |
-| `NOM79` | Si la clave expresada en el atributo Nomina.Percepciones.Percepcion.TipoPercepcion es "039" o "044", debe existir el atributo TotalJubilacionPensionRetiro y el elemento JubilacionPensionRetiro, en caso contrario no deben existir. | Candidato |
-| `NOM80` | Si la clave expresada en el atributo Nomina.Percepciones.Percepcion.TipoPercepcion es "039" debe existir TotalUnaExhibicion, no deben existir TotalParcialidad, MontoDiario. | Candidato |
-| `NOM81` | Si la clave expresada en el atributo Nomina.Percepciones.Percepcion.TipoPercepcion es "044" no debe existir TotalUnaExhibicion, deben existir TotalParcialidad, MontoDiario. | Candidato |
-| `NOM82` | Si la clave expresada en el atributo Nomina.Percepciones.Percepcion.TipoPercepcion es "045", debe existir el elemento AccionesOTitulos, en caso contrario no debe existir. | Candidato |
-| `NOM83` | Si la clave expresada en el atributo Nomina.Percepciones.Percepcion.TipoPercepcion no es "045", no debe existir el elemento AccionesOTitulos. | Candidato |
-| `NOM84` | Si la clave expresada en el atributo Nomina.Percepciones.Percepcion.TipoPercepcion es "019", debe existir el elemento HorasExtra, en caso contrario no debe existir. | Candidato |
-| `NOM85` | Si la clave expresada en el atributo Nomina.Percepciones.Percepcion.TipoPercepcion no es "019", no debe existir el elemento HorasExtra. | Candidato |
-| `NOM86` | Si la clave expresada en el atributo Nomina.Percepciones.Percepcion.TipoPercepcion es "014" el nodo Incapacidades debe existir. | Candidato |
-| `NOM87` | Si la clave expresada en el atributo Nomina.Percepciones.Percepcion.TipoPercepcion es "014" la suma de los campos ImporteMonetario debe ser igual a la suma de los valores ImporteGravado e ImporteExento de la percepción. | Candidato |
+| `NOM77` | Si la clave expresada en el atributo Nomina.Percepciones.Percepcion.TipoPercepcion es distinta de "022", "023", "025", "039" y "044", debe existir el atributo TotalSueldos. | Cubierto: NOM-031 |
+| `NOM78` | Si la clave expresada en el atributo Nomina.Percepciones.Percepcion.TipoPercepcion es "022" o "023" o "025", debe existir el atributo TotalSeparacionIndemnizacion y el elemento SeparacionIndemnizacion. | Cubierto: NOM-031 |
+| `NOM79` | Si la clave expresada en el atributo Nomina.Percepciones.Percepcion.TipoPercepcion es "039" o "044", debe existir el atributo TotalJubilacionPensionRetiro y el elemento JubilacionPensionRetiro, en caso contrario no deben existir. | Cubierto: NOM-031 |
+| `NOM80` | Si la clave expresada en el atributo Nomina.Percepciones.Percepcion.TipoPercepcion es "039" debe existir TotalUnaExhibicion, no deben existir TotalParcialidad, MontoDiario. | Cubierto: NOM-032 |
+| `NOM81` | Si la clave expresada en el atributo Nomina.Percepciones.Percepcion.TipoPercepcion es "044" no debe existir TotalUnaExhibicion, deben existir TotalParcialidad, MontoDiario. | Cubierto: NOM-032 |
+| `NOM82` | Si la clave expresada en el atributo Nomina.Percepciones.Percepcion.TipoPercepcion es "045", debe existir el elemento AccionesOTitulos, en caso contrario no debe existir. | Cubierto: NOM-033 |
+| `NOM83` | Si la clave expresada en el atributo Nomina.Percepciones.Percepcion.TipoPercepcion no es "045", no debe existir el elemento AccionesOTitulos. | Cubierto: NOM-033 |
+| `NOM84` | Si la clave expresada en el atributo Nomina.Percepciones.Percepcion.TipoPercepcion es "019", debe existir el elemento HorasExtra, en caso contrario no debe existir. | Cubierto: NOM-034 |
+| `NOM85` | Si la clave expresada en el atributo Nomina.Percepciones.Percepcion.TipoPercepcion no es "019", no debe existir el elemento HorasExtra. | Cubierto: NOM-034 |
+| `NOM86` | Si la clave expresada en el atributo Nomina.Percepciones.Percepcion.TipoPercepcion es "014" el nodo Incapacidades debe existir. | Cubierto: NOM-035 |
+| `NOM87` | Si la clave expresada en el atributo Nomina.Percepciones.Percepcion.TipoPercepcion es "014" la suma de los campos ImporteMonetario debe ser igual a la suma de los valores ImporteGravado e ImporteExento de la percepción. | Cubierto: NOM-036 |
 | `NOM88` | El atributo Nomina.Percepciones.Percepcion.HorasExtra.TipoHoras debe ser una clave del catálogo de c_TipoHoras publicado en el Portal del SAT en Internet. | XSD |
-| `NOM89` | Si existe valor en el atributo Nomina.Percepciones.JubilacionPensionRetiro.TotalUnaExhibicion los atributos MontoDiario y TotalParcialidad no deben existir. | Candidato |
-| `NOM90` | Si existe valor en el atributo Nomina.Percepciones.JubilacionPensionRetiro.TotalParcialidad el atributo MontoDiario debe existir y el atributo TotalUnaExhibicion no debe existir. | Candidato |
-| `NOM91` | El valor en el atributo Nomina.Deducciones.TotalImpuestosRetenidos debe ser igual a la suma de los atributos Importe de las deducciones que tengan expresada la clave "002" en el atributo TipoDeduccion. | Candidato |
-| `NOM92` | Si no existen deducciones con clave "002", el valor en el atributo Nomina.Deducciones.TotalImpuestosRetenidos no debe existir. | Candidato |
+| `NOM89` | Si existe valor en el atributo Nomina.Percepciones.JubilacionPensionRetiro.TotalUnaExhibicion los atributos MontoDiario y TotalParcialidad no deben existir. | Cubierto: NOM-032 |
+| `NOM90` | Si existe valor en el atributo Nomina.Percepciones.JubilacionPensionRetiro.TotalParcialidad el atributo MontoDiario debe existir y el atributo TotalUnaExhibicion no debe existir. | Cubierto: NOM-032 |
+| `NOM91` | El valor en el atributo Nomina.Deducciones.TotalImpuestosRetenidos debe ser igual a la suma de los atributos Importe de las deducciones que tengan expresada la clave "002" en el atributo TipoDeduccion. | Cubierto: NOM-037 |
+| `NOM92` | Si no existen deducciones con clave "002", el valor en el atributo Nomina.Deducciones.TotalImpuestosRetenidos no debe existir. | Cubierto: NOM-037 |
 | `NOM93` | El valor de Nomina.Deducciones.Deduccion.TipoDeduccion debe ser una clave del catálogo de c_TipoDeduccion publicado en el Portal del SAT en Internet. | XSD |
-| `NOM94` | Si la clave expresada en Nomina.Deducciones.Deduccion.TipoDeduccion es "006", debe existir el elemento Incapacidades. | Candidato |
-| `NOM95` | Si la clave expresada en Nomina.Deducciones.Deduccion.TipoDeduccion es "006", el atributo Deduccion:Importe debe ser igual a la suma de los nodos Incapacidad:ImporteMonetario. | Candidato |
-| `NOM96` | El valor del atributo Nomina.Deducciones.Deduccion.Importe debe ser mayor que cero. | Candidato |
+| `NOM94` | Si la clave expresada en Nomina.Deducciones.Deduccion.TipoDeduccion es "006", debe existir el elemento Incapacidades. | Cubierto: NOM-035 |
+| `NOM95` | Si la clave expresada en Nomina.Deducciones.Deduccion.TipoDeduccion es "006", el atributo Deduccion:Importe debe ser igual a la suma de los nodos Incapacidad:ImporteMonetario. | Cubierto: NOM-036 |
+| `NOM96` | El valor del atributo Nomina.Deducciones.Deduccion.Importe debe ser mayor que cero. | Cubierto: NOM-038 |
 | `NOM97` | El valor del atributo Nomina.OtrosPagos.OtroPago.TipoOtroPago debe ser una clave del catálogo de c_TipoOtroPago publicado en el Portal del SAT en Internet. | XSD |
-| `NOM98` | Si el valor del atributo Nomina.OtrosPagos.OtroPago.TipoOtroPago es "004" es obligatorio el nodo CompensacionSaldosAFavor. | Candidato |
-| `NOM99` | Si el valor del atributo Nomina.OtrosPagos.OtroPago.TipoOtroPago es "002" es obligatorio el nodo SubsidioAlEmpleo. | Candidato |
-| `NOM100` | Si el valor del atributo TipoOtroPago es diferente a "002", este atributo Nomina.OtrosPagos.OtroPago.Importe debe ser mayor que cero. | Candidato |
-| `NOM101` | El valor del atributo Nomina.OtrosPagos.OtroPago.SubsidioAlEmpleo.SubsidioCausado deberá ser menor o igual a 407.02 cuando el valor registrado en el atributo NumDiasPagados es menor o igual a 31. | Candidato |
-| `NOM102` | El valor del atributo Nomina.OtrosPagos.OtroPago.CompensacionSaldosAFavor.SaldoAFavor debe ser mayor o igual que el valor del atributo CompensacionSaldosAFavor:RemanenteSalFav. | Candidato |
-| `NOM103` | El valor del atributo Nomina.OtrosPagos.OtroPago.CompensacionSaldosAFavor.Año debe ser igual al año inmediato anterior o igual al año en curso siempre que el período de pago sea diciembre. Para determinar el año en curso se deberá considerar el atributo FechaPago. | Candidato |
+| `NOM98` | Si el valor del atributo Nomina.OtrosPagos.OtroPago.TipoOtroPago es "004" es obligatorio el nodo CompensacionSaldosAFavor. | Cubierto: NOM-039 |
+| `NOM99` | Si el valor del atributo Nomina.OtrosPagos.OtroPago.TipoOtroPago es "002" es obligatorio el nodo SubsidioAlEmpleo. | Cubierto: NOM-039 |
+| `NOM100` | Si el valor del atributo TipoOtroPago es diferente a "002", este atributo Nomina.OtrosPagos.OtroPago.Importe debe ser mayor que cero. | Cubierto: NOM-040 |
+| `NOM101` | El valor del atributo Nomina.OtrosPagos.OtroPago.SubsidioAlEmpleo.SubsidioCausado deberá ser menor o igual a 407.02 cuando el valor registrado en el atributo NumDiasPagados es menor o igual a 31. | Fuera de alcance: límite del subsidio para el empleo que cambia por decreto |
+| `NOM102` | El valor del atributo Nomina.OtrosPagos.OtroPago.CompensacionSaldosAFavor.SaldoAFavor debe ser mayor o igual que el valor del atributo CompensacionSaldosAFavor:RemanenteSalFav. | Cubierto: NOM-041 |
+| `NOM103` | El valor del atributo Nomina.OtrosPagos.OtroPago.CompensacionSaldosAFavor.Año debe ser igual al año inmediato anterior o igual al año en curso siempre que el período de pago sea diciembre. Para determinar el año en curso se deberá considerar el atributo FechaPago. | Cubierto: NOM-042 |
 | `NOM104` | El valor del atributo Incapacidad.TipoIncapacidad debe ser una clave del catálogo de c_TIpoIncapacidad publicado en el Portal del SAT en Internet. | XSD |
-| `NOM105` | Si el valor del atributo Nomina.Receptor.TipoRegimen es "02" debe existir el campo TipoOtroPago con la clave "002", siempre que, no se haya registrado otro elemento OtroPago con el valor "007" o "008" en el atributo TipoOtroPago. | Candidato |
-| `NOM106` | Si en el atributo Nomina.Receptor.TipoRegimen existe una clave distinta a "02", el atributo TipoOtroPago no deberá contener la clave "002", "007" o "008". | Candidato |
-| `NOM107` | Si el valor del atributo TipoOtroPago es "002", este atributo Nomina.OtrosPagos.OtroPago.Importe debe ser menor o igual que el valor del atributo SubsidioCausado. | Candidato |
-| `NOM108` | El valor del atributo Nomina.OtrosPagos.OtroPago.SubsidioAlEmpleo.SubsidioCausado no debe ser mayor al resultado de multiplicar el factor de 13.39 por el valor registrado en el atributo NumDiasPagados, siempre que este último sea mayor que 31. | Candidato |
+| `NOM105` | Si el valor del atributo Nomina.Receptor.TipoRegimen es "02" debe existir el campo TipoOtroPago con la clave "002", siempre que, no se haya registrado otro elemento OtroPago con el valor "007" o "008" en el atributo TipoOtroPago. | Cubierto: NOM-043 |
+| `NOM106` | Si en el atributo Nomina.Receptor.TipoRegimen existe una clave distinta a "02", el atributo TipoOtroPago no deberá contener la clave "002", "007" o "008". | Cubierto: NOM-043 |
+| `NOM107` | Si el valor del atributo TipoOtroPago es "002", este atributo Nomina.OtrosPagos.OtroPago.Importe debe ser menor o igual que el valor del atributo SubsidioCausado. | Cubierto: NOM-044 |
+| `NOM108` | El valor del atributo Nomina.OtrosPagos.OtroPago.SubsidioAlEmpleo.SubsidioCausado no debe ser mayor al resultado de multiplicar el factor de 13.39 por el valor registrado en el atributo NumDiasPagados, siempre que este último sea mayor que 31. | Fuera de alcance: límite del subsidio para el empleo que cambia por decreto |
 | `NOM109` | Otro error no documentado. | No aplica: error no documentado |
