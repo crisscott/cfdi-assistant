@@ -11,7 +11,7 @@
                   MetodoPago="PUE"
                   Moneda="MXN"
                   NoCertificado="30001000000500003416"
-                  Sello="tLe1evEEI6/NJzHR7fNxymBiY9v1ppnSER/xzLTcivTeqjxW/74+GY141+Sqc7egxf8DmYCojKSdqo7lN4M5ZghK9XhYoyosYObsgHAR8susT5otim4e6gtsXqY4MmqiqlqbOcbJWbjQj0ectwNVZzN4GDCFo3Htp8biyslKo0EQdF3rDjiHDtFChX+olfgnQL9lazz4GWZZWAGkgUPS0TXyRMT+gd2lfUuh2G5aS8SN+gxYNiPDtqyTONTNcFom11ejaE0XxUkWM3RlE52GIROdBcpZAyFsYYFGeALSZok9y5Q9zKdVfy/OXVpFsulBjnEe726oLLNXDPvsiOTzrg=="
+                  Sello="b2qzHuxlR+ClMlQ3vBSX+B7NnDb+y2UyG0yI0ScQagwlx04F8XxdD7E1+kLjuOd34bLQ73BXQX8Tc7TC7+elGOaomGMtDNPVzW7W50DmbtrWRASo/nfs22ehkqPgjQqYDLvsT+TFXqvnOhlVqxP6rP+yNVKdzT7J3cpdMxBQVmwjUVTCyaJxhnfzoRidmA3SPECh3QP15M62wDdaU8VmagQovUlsqySJrPNVP8o2STYkioXCS7GIJJpLq3WNl7nSpRrtFPhdO0in1CMJ0MpYIDLsV1Bj1+m4GHRKGalXmfHvtySmrUSOy652qKS0aL3XR8JNHvmi+rQ/duBT/Ng/5A=="
                   Serie="F"
                   SubTotal="1501.00"
                   TipoDeComprobante="I"
@@ -32,6 +32,7 @@
                      ClaveUnidad="E48"
                      Descripcion="Servicio de consultoría (dato de prueba)"
                      Importe="1000.00"
+                     NoIdentificacion="SERV-1"
                      ObjetoImp="02"
                      Unidad="Servicio"
                      ValorUnitario="1000.00">
@@ -44,16 +45,7 @@
                               TipoFactor="Tasa"/>
             </cfdi:Traslados>
          </cfdi:Impuestos>
-         <cfdi:ACuentaTerceros DomicilioFiscalACuentaTerceros="42501"
-                               NombreACuentaTerceros="TERCERO DE PRUEBA"
-                               RegimenFiscalACuentaTerceros="616"
-                               RfcACuentaTerceros="EXT990101NI1"/>
          <cfdi:InformacionAduanera NumeroPedimento="26  47  3173  6000123"/>
-         <cfdi:Parte Cantidad="1"
-                     ClaveProdServ="84111506"
-                     Descripcion="Componente (dato de prueba)"
-                     Importe="10.00"
-                     ValorUnitario="10.00"/>
       </cfdi:Concepto>
       <cfdi:Concepto Cantidad="2"
                      ClaveProdServ="81111500"
@@ -61,6 +53,7 @@
                      Descripcion="Horas de desarrollo de software (dato de prueba)"
                      Descuento="50.10"
                      Importe="501.00"
+                     NoIdentificacion="SERV-2"
                      ObjetoImp="02"
                      Unidad="Servicio"
                      ValorUnitario="250.50">
@@ -85,6 +78,17 @@
       </cfdi:Traslados>
    </cfdi:Impuestos>
    <cfdi:Complemento>
-      <cce20:ComercioExterior xmlns:cce20="http://www.sat.gob.mx/ComercioExterior20" Version="2.0"/>
+      <cce20:ComercioExterior xmlns:cce20="http://www.sat.gob.mx/ComercioExterior20"
+                              CertificadoOrigen="0"
+                              ClaveDePedimento="A1"
+                              Incoterm="FOB"
+                              TipoCambioUSD="20.00"
+                              TotalUSD="0.00"
+                              Version="2.0">
+         <cce20:Mercancias>
+            <cce20:Mercancia NoIdentificacion="SERV-1" ValorDolares="0"/>
+            <cce20:Mercancia NoIdentificacion="SERV-2" ValorDolares="0"/>
+         </cce20:Mercancias>
+      </cce20:ComercioExterior>
    </cfdi:Complemento>
 </cfdi:Comprobante>

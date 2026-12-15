@@ -18,7 +18,7 @@ public enum FindingCode {
   XSD_001("XSD-001", Severity.ERROR),
   /** A complement is present but is not validated in this version. */
   XSD_002("XSD-002", Severity.WARNING),
-  /** The content of a validated complement (Pagos 2.0) does not match its schema. */
+  /** The content of a validated complement (pagos, nómina, comercio exterior) breaks its XSD. */
   XSD_003("XSD-003", Severity.ERROR),
   /** The {@code Certificado} attribute is not a readable X.509 certificate. */
   SELLO_001("SELLO-001", Severity.ERROR),
@@ -318,6 +318,28 @@ public enum FindingCode {
   NOM_043("NOM-043", Severity.ERROR),
   /** The Importe of OtroPago 002 greater than SubsidioCausado. */
   NOM_044("NOM-044", Severity.ERROR),
+  /** The comercio exterior complement in a comprobante other than I, E or T. */
+  CCE_001("CCE-001", Severity.ERROR),
+  /** InformacionGlobal, ACuentaTerceros or CuentaPredial with comercio exterior. */
+  CCE_002("CCE-002", Severity.ERROR),
+  /** A traslado with comercio exterior whose receptor RFC is not the emisor's. */
+  CCE_003("CCE-003", Severity.ERROR),
+  /** A concepto of a traslado with comercio exterior whose ObjetoImp is not 01. */
+  CCE_004("CCE-004", Severity.ERROR),
+  /** The comercio exterior complement more than once, or outside cfdi:Complemento. */
+  CCE_005("CCE-005", Severity.ERROR),
+  /** A complement that may not sit next to comercio exterior. */
+  CCE_006("CCE-006", Severity.ERROR),
+  /** MotivoTraslado outside a traslado or missing in one, or Propietario against motivo 05. */
+  CCE_007("CCE-007", Severity.ERROR),
+  /** MotivoTraslado 01 without the related invoice of the sale. */
+  CCE_008("CCE-008", Severity.ERROR),
+  /** NumCertificadoOrigen against CertificadoOrigen. */
+  CCE_009("CCE-009", Severity.ERROR),
+  /** NumeroExportadorConfiable with no receptor or destinatario in the European Union. */
+  CCE_010("CCE-010", Severity.ERROR),
+  /** Exportacion 02 without Incoterm in the comercio exterior complement. */
+  CCE_011("CCE-011", Severity.ERROR),
   /** An ingreso to "PUBLICO EN GENERAL" (XAXX010101000) without the InformacionGlobal node. */
   GLOBAL_001("GLOBAL-001", Severity.ERROR),
   /** {@code Meses} does not match {@code Periodicidad}: 13–18 for bimonthly (05), else 01–12. */

@@ -11,7 +11,7 @@
                   MetodoPago="PUE"
                   Moneda="MXN"
                   NoCertificado="30001000000500003416"
-                  Sello="IzX1xlT4uvE0y9oKKZ6Rg6iV94a9z2CAKphUhAqwiNl+E6oQakuuDkBfxtlgLGQcADH7YmqEYjQcgutfnvkWeNdWa08ICLNs/iutIslPUmgGqXKz2tYCVTv34zWHgrQu0IlFC2aueplHvpNzwQtLftKWZKZ1Er6C8DKK6t7xZHeKTttFmx0pn8POW+DVHHuPHU6RLPyQMRUtVNEZ6ewz90lVvV0p5R2/Bm7EtD9fMyPIk35vmdS+3KA9OHup1nEbsA5EtztdEDFTmO61CfWtAZ9kN09sw/G+RaqUTctKAwaCITG4WbkTm05kSzfHwcgZHtbInEucryAOm2ZZYCsPdQ=="
+                  Sello="E8z+WuP3Gs4wO7rSxPkB4A0aCBTMpI8YAM2G3jKkz6fqFKBB+k2J4hkChik9vdIAMHQ8UcK88BJfodzFAaqNnXULOspJcaBghzustEGzIqfQU3Kdl6yJsHNF3jLrHK3yl4dvag/WVDYZQQyGmEyzPAD88/ILSzXO+PcP6TH3KzEmR1Q0Gr65r5K6fUpuiarwgJvh89t412tr7ZF4sPcqUz1B6iZvm1sDRYIgnul/OAitJCEvDUSdo1T0hN615KumbqBVbTsXlQRXP9UylBfE4vUN15sGQ9w9e09Anol6P9VOv3CFK2QJo8EWsYYfi2TgPlTR8u6V+RGD8HFYJTd0MA=="
                   Serie="F"
                   SubTotal="1501.00"
                   TipoDeComprobante="I"
@@ -33,6 +33,7 @@
                      ClaveUnidad="E48"
                      Descripcion="Servicio de consultoría (dato de prueba)"
                      Importe="1000.00"
+                     NoIdentificacion="SERV-1"
                      ObjetoImp="02"
                      Unidad="Servicio"
                      ValorUnitario="1000.00">
@@ -52,6 +53,7 @@
                      Descripcion="Horas de desarrollo de software (dato de prueba)"
                      Descuento="50.10"
                      Importe="501.00"
+                     NoIdentificacion="SERV-2"
                      ObjetoImp="02"
                      Unidad="Servicio"
                      ValorUnitario="250.50">
@@ -76,6 +78,18 @@
       </cfdi:Traslados>
    </cfdi:Impuestos>
    <cfdi:Complemento>
-      <cce20:ComercioExterior xmlns:cce20="http://www.sat.gob.mx/ComercioExterior20" Version="2.0"/>
+      <cce20:ComercioExterior xmlns:cce20="http://www.sat.gob.mx/ComercioExterior20"
+                              CertificadoOrigen="0"
+                              ClaveDePedimento="A1"
+                              Incoterm="FOB"
+                              TipoCambioUSD="20.00"
+                              TotalUSD="0.00"
+                              Version="2.0">
+         <cce20:Receptor NumRegIdTrib="123456789"/>
+         <cce20:Mercancias>
+            <cce20:Mercancia NoIdentificacion="SERV-1" ValorDolares="0"/>
+            <cce20:Mercancia NoIdentificacion="SERV-2" ValorDolares="0"/>
+         </cce20:Mercancias>
+      </cce20:ComercioExterior>
    </cfdi:Complemento>
 </cfdi:Comprobante>

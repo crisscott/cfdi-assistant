@@ -15,7 +15,9 @@ están cubiertos por la licencia MIT.
   Descargados: 2026-12-05, sin modificaciones. El esquema del complemento de
   pagos 2.0 (Pagos20.xsd) y su catálogo (catPagos.xsd), y el del complemento
   de nómina 1.2 (nomina12.xsd) y su catálogo (catNomina.xsd), se descargaron
-  el 2026-12-14, también sin modificaciones.
+  el 2026-12-14, también sin modificaciones. El del complemento de comercio
+  exterior 2.0 (ComercioExterior20.xsd) y su catálogo (catComExt.xsd) se
+  descargaron el 2026-12-15, sin modificaciones.
   Ubicación: cfdi-core/src/main/resources/dev/crisscott/cfdi/sat/
   Lista completa con SHA-256: docs/sat-resources.md
 
@@ -47,6 +49,20 @@ están cubiertos por la licencia MIT.
   Descargados: 2026-12-14.
   Ubicación: docs/anexo20/fragmentos/pagos-*.md y docs/anexo20/cobertura-pagos.md
 
+- Fragmentos del Estándar del complemento de nómina 1.2 (revisión C), de su
+  Guía de llenado y de su Matriz de errores (revisión C), copiados sin cambios
+  para respaldar reglas de validación.
+  Origen: http://omawww.sat.gob.mx/tramitesyservicios/Paginas/complemento_nomina.htm
+  Descargados: 2026-12-14.
+  Ubicación: docs/anexo20/fragmentos/nomina-*.md y docs/anexo20/cobertura-nomina.md
+
+- Fragmentos del Estándar del complemento de comercio exterior 2.0 y de su
+  Matriz de errores, copiados sin cambios para respaldar reglas de validación.
+  Origen: http://omawww.sat.gob.mx/tramitesyservicios/Paginas/complemento_comercio_exterior.htm
+  Descargados: 2026-12-15.
+  Ubicación: docs/anexo20/fragmentos/comercio-exterior-*.md y
+  docs/anexo20/cobertura-comercio-exterior.md
+
 SAT catalog excerpts
 --------------------
 cfdi-core/src/main/java/dev/crisscott/cfdi/rules/Catalogs.java copies the
@@ -77,3 +93,6 @@ error matrix (CFDI140228).
 
 The c_FormaPago account patterns in PagoRules.java come from the c_FormaPago
 sheet of catCFDI_V_4_20261204.xls.
+
+The "Agrupaciones" column (Unión Europea) of the c_Pais sheet of
+catCFDI_V_4_20261204.xls is copied in ComercioExteriorRules.java.

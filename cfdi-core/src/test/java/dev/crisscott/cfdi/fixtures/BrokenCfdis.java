@@ -10,7 +10,6 @@ import org.w3c.dom.Element;
 final class BrokenCfdis {
 
   private static final String LEYENDAS_NS = "http://www.sat.gob.mx/leyendasFiscales";
-  private static final String CCE20_NS = "http://www.sat.gob.mx/ComercioExterior20";
 
   private BrokenCfdis() {}
 
@@ -116,6 +115,11 @@ final class BrokenCfdis {
    * comprobante-level node, which is the last occurrence because the conceptos come first.
    */
   static String withChanges(Document document, String... changes) {
+    return CfdiXml.sign(changed(document, changes), TestCsd.EKU9003173C9);
+  }
+
+  /** The changes of {@link #withChanges(Document, String...)} without signing. */
+  static Document changed(Document document, String... changes) {
     for (int i = 0; i < changes.length; i += 3) {
       String name = changes[i];
       Element element;
@@ -131,7 +135,7 @@ final class BrokenCfdis {
         element.setAttribute(changes[i + 1], changes[i + 2]);
       }
     }
-    return CfdiXml.sign(document, TestCsd.EKU9003173C9);
+    return document;
   }
 
   /**
@@ -245,14 +249,86 @@ final class BrokenCfdis {
   }
 
   /**
-   * Adds a minimal comercio exterior 2.0 complement, unsigned. Its content is not validated
-   * (XSD-002); the rules only look at whether it exists.
+   * Adds a comercio exterior 2.0 complement that fits any comprobante, unsigned: every concepto
+   * gets a NoIdentificacion and a mercancía with ValorDolares 0 (services outside the customs
+   * value), and a foreign receptor gets its NumRegIdTrib in the complement.
    */
   static Document withComercioExterior(Document document) {
-    Element complemento = child(document.getDocumentElement(), "Complemento");
-    Element cce = document.createElementNS(CCE20_NS, "cce20:ComercioExterior");
-    cce.setAttribute("Version", "2.0");
-    complemento.appendChild(cce);
+    Element cce =
+        Cfdis.cceChild(
+            complemento(document),
+            "ComercioExterior",
+            "Version", "2.0",
+            "ClaveDePedimento", "A1",
+            "CertificadoOrigen", "0",
+            "Incoterm", "FOB",
+            "TipoCambioUSD", "20.00",
+            "TotalUSD", "0.00");
+    Element receptor = Cfdis.element(document, "Receptor", 0);
+    if ("XEXX010101000".equals(receptor.getAttribute("Rfc"))) {
+      Cfdis.cceChild(cce, "Receptor", "NumRegIdTrib", "123456789");
+    }
+    Element mercancias = Cfdis.cceChild(cce, "Mercancias");
+    var conceptos = document.getElementsByTagNameNS(CfdiXml.CFDI_NS, "Concepto");
+    for (int i = 0; i < conceptos.getLength(); i++) {
+      String noIdentificacion = "SERV-" + (i + 1);
+      ((Element) conceptos.item(i)).setAttribute("NoIdentificacion", noIdentificacion);
+      Cfdis.cceChild(
+          mercancias, "Mercancia", "NoIdentificacion", noIdentificacion, "ValorDolares", "0");
+    }
+    return document;
+  }
+
+  /**
+   * Changes {@code cce20:} attributes of {@link Cfdis#comercioExterior()} and signs: triples of
+   * element, attribute and value, where the element is a cce20 local name (its first occurrence)
+   * and a null value removes the attribute.
+   */
+  static String withCceChanges(String... changes) {
+    Document document = Cfdis.comercioExterior();
+    for (int i = 0; i < changes.length; i += 3) {
+      Element element = Cfdis.cceElement(document, changes[i], 0);
+      if (changes[i + 2] == null) {
+        element.removeAttribute(changes[i + 1]);
+      } else {
+        element.setAttribute(changes[i + 1], changes[i + 2]);
+      }
+    }
+    return CfdiXml.sign(document, TestCsd.EKU9003173C9);
+  }
+
+  /** Applies {@code edit} to {@link Cfdis#comercioExterior()} and signs the result. */
+  static String withCceEdit(Consumer<Document> edit) {
+    Document document = Cfdis.comercioExterior();
+    edit.accept(document);
+    return CfdiXml.sign(document, TestCsd.EKU9003173C9);
+  }
+
+  /** Moves the complement of {@link Cfdis#comercioExterior()} into {@code document}, unsigned. */
+  static Document withCce(Document document) {
+    Element cce = Cfdis.cceElement(Cfdis.comercioExterior(), "ComercioExterior", 0);
+    complemento(document).appendChild(document.importNode(cce, true));
+    return document;
+  }
+
+  /**
+   * A traslado (T) of goods for export to the emisor itself, with {@link
+   * #withComercioExterior(Document)}: its concepto is a service (E48, Unidad 99) outside the
+   * customs value. Unsigned.
+   */
+  static Document trasladoCce(String motivoTraslado) {
+    Document document = withComercioExterior(Cfdis.traslado());
+    Element comprobante = document.getDocumentElement();
+    comprobante.setAttribute("Exportacion", "02");
+    Element receptor = Cfdis.element(document, "Receptor", 0);
+    receptor.setAttribute("Rfc", Cfdis.EMISOR_RFC);
+    receptor.setAttribute("Nombre", Cfdis.EMISOR_NOMBRE);
+    receptor.setAttribute("DomicilioFiscalReceptor", Cfdis.EMISOR_CP);
+    Element concepto = Cfdis.element(document, "Concepto", 0);
+    concepto.setAttribute("ClaveUnidad", "E48");
+    concepto.setAttribute("Unidad", "99");
+    Cfdis.cceElement(document, "ComercioExterior", 0)
+        .setAttribute("MotivoTraslado", motivoTraslado);
     return document;
   }
 
@@ -274,6 +350,14 @@ final class BrokenCfdis {
       element.getParentNode().removeChild(element);
     }
     return document;
+  }
+
+  /** The comprobante's cfdi:Complemento, added if it has none. */
+  private static Element complemento(Document document) {
+    var existing = document.getElementsByTagNameNS(CfdiXml.CFDI_NS, "Complemento");
+    return existing.getLength() > 0
+        ? (Element) existing.item(0)
+        : child(document.getDocumentElement(), "Complemento");
   }
 
   private static String signedIngreso() {

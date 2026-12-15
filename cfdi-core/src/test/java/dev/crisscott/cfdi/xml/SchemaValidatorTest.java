@@ -101,6 +101,34 @@ class SchemaValidatorTest {
   }
 
   @Test
+  void validatesTheComercioExteriorComplementAgainstItsSchema() {
+    assertThat(validator.validate(parse(Fixture.COMERCIO_EXTERIOR_VALIDO))).isEmpty();
+
+    List<Finding> findings = validator.validate(parse(Fixture.XSD_003_CCE_SIN_TOTAL_USD));
+
+    assertThat(findings).hasSize(1);
+    Finding finding = findings.getFirst();
+    assertThat(finding.code()).isEqualTo(FindingCode.XSD_003);
+    assertThat(finding.path())
+        .isEqualTo("/cfdi:Comprobante/cfdi:Complemento/cce20:ComercioExterior");
+    assertThat(finding.found()).isEqualTo("cce20:ComercioExterior");
+    assertThat(finding.detail()).contains("TotalUSD");
+  }
+
+  @Test
+  void aComercioExteriorKeyOutsideItsCatalogIsASchemaError() {
+    String xml =
+        Fixture.COMERCIO_EXTERIOR_VALIDO.read().replace("Incoterm=\"FOB\"", "Incoterm=\"XYZ\"");
+
+    assertThat(validator.validate(parse(xml)))
+        .extracting(Finding::code, Finding::path)
+        .contains(
+            org.assertj.core.groups.Tuple.tuple(
+                FindingCode.XSD_003,
+                "/cfdi:Comprobante/cfdi:Complemento/cce20:ComercioExterior/@Incoterm"));
+  }
+
+  @Test
   void pointsAtTheInvalidAttributeInsideThePaymentsComplement() {
     String xml = Fixture.PAGO_VALIDO.read().replace("Monto=\"1160.00\"", "Monto=\"mil\"");
 

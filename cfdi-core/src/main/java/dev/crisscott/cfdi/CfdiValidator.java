@@ -6,6 +6,7 @@ import dev.crisscott.cfdi.report.Finding;
 import dev.crisscott.cfdi.report.Report;
 import dev.crisscott.cfdi.rules.AmountRules;
 import dev.crisscott.cfdi.rules.CatalogRules;
+import dev.crisscott.cfdi.rules.ComercioExteriorRules;
 import dev.crisscott.cfdi.rules.ComprobanteRules;
 import dev.crisscott.cfdi.rules.ConceptoRules;
 import dev.crisscott.cfdi.rules.ForeignRules;
@@ -37,7 +38,7 @@ import org.w3c.dom.Element;
  *       after this step applies and it stops here.
  *   <li>Cadena original and sello ({@code SELLO-*}).
  *   <li>Business rules ({@code TOTAL-*}, {@code IMP-*}, {@code CAT-*}, {@code GLOBAL-*}, {@code
- *       PAGO-*}). They
+ *       PAGO-*}, {@code NOM-*}, {@code CCE-*}). They
  *       skip values the schema already rejected, so a schema error does not repeat as a rule
  *       error.
  *   <li>Key data, added to the report as {@code datos}.
@@ -63,6 +64,7 @@ public final class CfdiValidator {
   private final NominaRules nomina = new NominaRules();
   private final NominaDataRules nominaData = new NominaDataRules();
   private final NominaItemRules nominaItems = new NominaItemRules();
+  private final ComercioExteriorRules comercioExterior = new ComercioExteriorRules();
 
   public CfdiValidator() {
     this(ReadOptions.DEFAULTS);
@@ -99,6 +101,7 @@ public final class CfdiValidator {
     findings.addAll(nomina.check(comprobante));
     findings.addAll(nominaData.check(comprobante));
     findings.addAll(nominaItems.check(comprobante));
+    findings.addAll(comercioExterior.check(comprobante));
     return new Report(findings, DataExtractor.extract(comprobante));
   }
 }
