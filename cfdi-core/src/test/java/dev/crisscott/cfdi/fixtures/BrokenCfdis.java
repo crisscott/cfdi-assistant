@@ -304,6 +304,38 @@ final class BrokenCfdis {
     return CfdiXml.sign(document, TestCsd.EKU9003173C9);
   }
 
+  /**
+   * Changes {@code cartaporte31:} attributes of {@link Cfdis#cartaPorte()} and signs: triples of
+   * element, attribute and value, where the element is a cartaporte31 local name (its first
+   * occurrence) and a null value removes the attribute.
+   */
+  static String withCcpChanges(String... changes) {
+    Document document = Cfdis.cartaPorte();
+    for (int i = 0; i < changes.length; i += 3) {
+      Element element = Cfdis.ccpElement(document, changes[i], 0);
+      if (changes[i + 2] == null) {
+        element.removeAttribute(changes[i + 1]);
+      } else {
+        element.setAttribute(changes[i + 1], changes[i + 2]);
+      }
+    }
+    return CfdiXml.sign(document, TestCsd.EKU9003173C9);
+  }
+
+  /** Applies {@code edit} to {@link Cfdis#cartaPorte()} and signs the result. */
+  static String withCcpEdit(Consumer<Document> edit) {
+    Document document = Cfdis.cartaPorte();
+    edit.accept(document);
+    return CfdiXml.sign(document, TestCsd.EKU9003173C9);
+  }
+
+  /** Moves the complement of {@link Cfdis#cartaPorte()} into {@code document}, unsigned. */
+  static Document withCcp(Document document) {
+    Element ccp = Cfdis.ccpElement(Cfdis.cartaPorte(), "CartaPorte", 0);
+    complemento(document).appendChild(document.importNode(ccp, true));
+    return document;
+  }
+
   /** Moves the complement of {@link Cfdis#comercioExterior()} into {@code document}, unsigned. */
   static Document withCce(Document document) {
     Element cce = Cfdis.cceElement(Cfdis.comercioExterior(), "ComercioExterior", 0);

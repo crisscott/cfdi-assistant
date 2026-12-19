@@ -542,6 +542,131 @@ public final class Cfdis {
     traslado(child(child(concepto, "Impuestos"), "Traslados"), importe, "0.000000", "0.00");
   }
 
+  static final String CCP31_NS = "http://www.sat.gob.mx/CartaPorte31";
+  static final String CCP31_XSD =
+      "http://www.sat.gob.mx/sitio_internet/cfd/CartaPorte/CartaPorte31.xsd";
+
+  /**
+   * A traslado (T) of the emisor's own goods by road (autotransporte federal) with the Carta Porte
+   * 3.1 complement: from its warehouse in Pachuca to a branch in Mexico City.
+   *
+   * <pre>
+   *   Ubicaciones: Origen OR000001 (Hidalgo) → Destino DE000001 (Ciudad de México), 95.50 km
+   *   Mercancía 43211500: 10 piezas, 120.500 kg = PesoBrutoTotal 120.500 kg
+   *   Autotransporte: C2 (sin remolque), operador (figura 01) con licencia
+   * </pre>
+   */
+  public static Document cartaPorte() {
+    Document document = traslado();
+    Element comprobante = document.getDocumentElement();
+    comprobante.setAttributeNS(
+        CfdiXml.XSI_NS,
+        "xsi:schemaLocation",
+        CfdiXml.SCHEMA_LOCATION + " " + CCP31_NS + " " + CCP31_XSD);
+    Element receptor = element(document, "Receptor", 0);
+    receptor.setAttribute("Rfc", EMISOR_RFC);
+    receptor.setAttribute("Nombre", EMISOR_NOMBRE);
+    receptor.setAttribute("DomicilioFiscalReceptor", EMISOR_CP);
+    receptor.setAttribute("RegimenFiscalReceptor", "601");
+    Element concepto = element(document, "Concepto", 0);
+    concepto.setAttribute("ClaveProdServ", "43211500");
+    concepto.setAttribute("Cantidad", "10");
+    concepto.setAttribute("ClaveUnidad", "H87");
+    concepto.setAttribute("Descripcion", "Computadoras para sucursal (dato de prueba)");
+    concepto.setAttribute("ValorUnitario", "100.00");
+    Element cartaPorte =
+        ccpChild(
+            child(comprobante, "Complemento"),
+            "CartaPorte",
+            "Version", "3.1",
+            "IdCCP", "CCC5A2B1-0C3D-4E5F-8A9B-0C1D2E3F4A5B",
+            "TranspInternac", "No",
+            "TotalDistRec", "95.50");
+    Element ubicaciones = ccpChild(cartaPorte, "Ubicaciones");
+    ccpChild(
+        ccpChild(
+            ubicaciones,
+            "Ubicacion",
+            "TipoUbicacion", "Origen",
+            "IDUbicacion", "OR000001",
+            "RFCRemitenteDestinatario", EMISOR_RFC,
+            "FechaHoraSalidaLlegada", "2026-11-30T08:00:00"),
+        "Domicilio",
+        "Calle", "Avenida de Prueba",
+        "Municipio", "048",
+        "Estado", "HID",
+        "Pais", "MEX",
+        "CodigoPostal", "42000");
+    ccpChild(
+        ccpChild(
+            ubicaciones,
+            "Ubicacion",
+            "TipoUbicacion", "Destino",
+            "IDUbicacion", "DE000001",
+            "RFCRemitenteDestinatario", EMISOR_RFC,
+            "FechaHoraSalidaLlegada", "2026-11-30T11:00:00",
+            "DistanciaRecorrida", "95.50"),
+        "Domicilio",
+        "Calle", "Calle de Prueba",
+        "Municipio", "015",
+        "Estado", "CMX",
+        "Pais", "MEX",
+        "CodigoPostal", "06000");
+    Element mercancias =
+        ccpChild(
+            cartaPorte,
+            "Mercancias",
+            "PesoBrutoTotal", "120.500",
+            "UnidadPeso", "KGM",
+            "NumTotalMercancias", "1");
+    ccpChild(
+        mercancias,
+        "Mercancia",
+        "BienesTransp", "43211500",
+        "Descripcion", "Computadoras (dato de prueba)",
+        "Cantidad", "10",
+        "ClaveUnidad", "H87",
+        "PesoEnKg", "120.500");
+    Element autotransporte =
+        ccpChild(mercancias, "Autotransporte", "PermSCT", "TPAF02", "NumPermisoSCT", "SIN-PERMISO");
+    ccpChild(
+        autotransporte,
+        "IdentificacionVehicular",
+        "ConfigVehicular", "C2",
+        "PesoBrutoVehicular", "7.50",
+        "PlacaVM", "ABC123A",
+        "AnioModeloVM", "2024");
+    ccpChild(
+        autotransporte,
+        "Seguros",
+        "AseguraRespCivil", "ASEGURADORA DE PRUEBA",
+        "PolizaRespCivil", "POL-0001");
+    ccpChild(
+        ccpChild(cartaPorte, "FiguraTransporte"),
+        "TiposFigura",
+        "TipoFigura", "01",
+        "RFCFigura", EMPLEADO_RFC,
+        "NumLicencia", "LIC-123456",
+        "NombreFigura", EMPLEADO_NOMBRE);
+    return document;
+  }
+
+  /** Appends a {@code cartaporte31:<name>} child with the given attribute pairs. */
+  static Element ccpChild(Element parent, String name, String... attributes) {
+    Element element =
+        parent.getOwnerDocument().createElementNS(CCP31_NS, "cartaporte31:" + name);
+    for (int i = 0; i < attributes.length; i += 2) {
+      element.setAttribute(attributes[i], attributes[i + 1]);
+    }
+    parent.appendChild(element);
+    return element;
+  }
+
+  /** The {@code index}-th {@code cartaporte31:<name>} of the document. */
+  static Element ccpElement(Document document, String name, int index) {
+    return (Element) document.getElementsByTagNameNS(CCP31_NS, name).item(index);
+  }
+
   /** Appends a {@code cce20:<name>} child with the given attribute pairs. */
   static Element cceChild(Element parent, String name, String... attributes) {
     Element element = parent.getOwnerDocument().createElementNS(CCE20_NS, "cce20:" + name);

@@ -9,6 +9,7 @@ Copias locales de documentos públicos del SAT para CFDI 4.0. Se cargan desde el
 - Desde v0.5 incluyen también el XSD del complemento de pagos 2.0 (`Pagos20.xsd`) y su catálogo (`catPagos.xsd`), descargados el 2026-12-14 sin modificaciones.
 - Desde v0.6 incluyen también el XSD del complemento de nómina 1.2 (`nomina12.xsd`) y su catálogo (`catNomina.xsd`), descargados el 2026-12-14 sin modificaciones.
 - Desde v0.7 incluyen también el XSD del complemento de comercio exterior 2.0 (`ComercioExterior20.xsd`) y su catálogo (`catComExt.xsd`), descargados el 2026-12-15 sin modificaciones. El XSLT `ComercioExterior20.xslt` ya incluido es idéntico al publicado ese día.
+- Desde v0.8 incluyen también el XSD del complemento Carta Porte 3.1 (`CartaPorte31.xsd`) y su catálogo (`catCartaPorte.xsd`), descargados el 2026-12-18 sin modificaciones. El XSLT `CartaPorte31.xslt` ya incluido es idéntico al publicado ese día.
 
 ## Cómo actualizarlos
 
@@ -25,6 +26,7 @@ Copias locales de documentos públicos del SAT para CFDI 4.0. Se cargan desde el
 | `sitio_internet/cfd/4/cfdv40.xsd` | `2489b5b535f5cbc6a6c2db6132620de1833f85372512d01deea62880e700e276` |
 | `sitio_internet/cfd/CartaPorte/CartaPorte20.xslt` | `0f8fa95e65eaf1fbfaba34ee7c0b78396dd04c920b1b54facddd178fad55add5` |
 | `sitio_internet/cfd/CartaPorte/CartaPorte30.xslt` | `3da384b7797ab037c0fc37d79716e0f4eb7704c6a585353aa2d73c6f76892e35` |
+| `sitio_internet/cfd/CartaPorte/CartaPorte31.xsd` | `31d40c4d96aea02b038b9a91db3b3a032310a037922ca663645177a6ab76a168` |
 | `sitio_internet/cfd/CartaPorte/CartaPorte31.xslt` | `6ef3db6a004a7b27014bf8f03b9762f337479f0694525b193eaa9e3ff058fa0f` |
 | `sitio_internet/cfd/ComercioExterior11/ComercioExterior11.xslt` | `c96afd3f14e8c1802a653ffe71d7147f2f74eb4f5daf9e0b21afca0b2c80c7f7` |
 | `sitio_internet/cfd/ComercioExterior20/ComercioExterior20.xsd` | `08c569b109dfd7ac95fea9b6d6861b2493f617280149d4eaa5b1adbd325e009b` |
@@ -38,6 +40,7 @@ Copias locales de documentos públicos del SAT para CFDI 4.0. Se cargan desde el
 | `sitio_internet/cfd/TuristaPasajeroExtranjero/TuristaPasajeroExtranjero.xslt` | `5a65dd5bd8d340fdc547b92ff2797199a97674bf2c78feacb69186c91338a68b` |
 | `sitio_internet/cfd/aerolineas/aerolineas.xslt` | `b197afab9535802b04d5e614a2320c10b8b67180e97f120b51d7bb60e61e028d` |
 | `sitio_internet/cfd/arteantiguedades/obrasarteantiguedades.xslt` | `0823ab4e0ad86ffc6b674680981f4471a60c8ab72431b8dedacd08b1e61ba8e8` |
+| `sitio_internet/cfd/catalogos/CartaPorte/catCartaPorte.xsd` | `42b39de41b1e1041b945ad79921723d1552c85117f5eda3ffdb639ba64683a05` |
 | `sitio_internet/cfd/catalogos/ComExt/catComExt.xsd` | `6c2d60cb8f92810db0fc82b83571d714244bc701b510d9fac4021c2b99dfcfbb` |
 | `sitio_internet/cfd/catalogos/Nomina/catNomina.xsd` | `aeabf62f9901d75d5dccf0fbed13dd9dca6295e5b0ef40c9d89edcae3c641bc9` |
 | `sitio_internet/cfd/catalogos/Pagos/catPagos.xsd` | `72dbaa6e3d6518ac26b1d6a03f44bf4280a4bf1e0361c926bdc714cd3db1dbd6` |
