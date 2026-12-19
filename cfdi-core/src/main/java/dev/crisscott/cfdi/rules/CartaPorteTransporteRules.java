@@ -14,7 +14,7 @@ import org.w3c.dom.Element;
  * Rules of the means of transport and the FiguraTransporte of the Carta Porte 3.1 complement
  * ({@code CCP-050} to {@code CCP-060}, and {@code CCP-026} to {@code CCP-028} for the addresses
  * of the figuras), backed by {@code docs/anexo20/fragmentos/carta-porte-transporte.md}. The l_RFC
- * checks are left out, and so are the c_Colonia and c_CodigoPostal checks.
+ * checks are left out.
  */
 public final class CartaPorteTransporteRules {
 

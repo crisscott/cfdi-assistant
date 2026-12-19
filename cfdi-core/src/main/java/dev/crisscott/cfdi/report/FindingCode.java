@@ -384,6 +384,10 @@ public enum FindingCode {
   CCE_032("CCE-032", Severity.ERROR),
   /** A ValorDolares outside CantidadAduana times ValorUnitarioAduana. */
   CCE_033("CCE-033", Severity.ERROR),
+  /** A Colonia in Mexico that is not a c_Colonia key of the CodigoPostal (comercio exterior). */
+  CCE_034("CCE-034", Severity.ERROR),
+  /** A CodigoPostal in Mexico that does not match its c_CodigoPostal row (comercio exterior). */
+  CCE_035("CCE-035", Severity.ERROR),
   /** The Carta Porte complement in a comprobante other than I or T. */
   CCP_001("CCP-001", Severity.ERROR),
   /** A Carta Porte complement outside cfdi:Complemento, or more than one. */
@@ -504,6 +508,10 @@ public enum FindingCode {
   CCP_059("CCP-059", Severity.ERROR),
   /** PartesTransporte against the owner or lessor figura (TipoFigura 02 or 03). */
   CCP_060("CCP-060", Severity.ERROR),
+  /** A Colonia in Mexico that is not a c_Colonia key of the CodigoPostal (Carta Porte). */
+  CCP_061("CCP-061", Severity.ERROR),
+  /** A CodigoPostal in Mexico that does not match its c_CodigoPostal row (Carta Porte). */
+  CCP_062("CCP-062", Severity.ERROR),
   /** An ingreso to "PUBLICO EN GENERAL" (XAXX010101000) without the InformacionGlobal node. */
   GLOBAL_001("GLOBAL-001", Severity.ERROR),
   /** {@code Meses} does not match {@code Periodicidad}: 13–18 for bimonthly (05), else 01–12. */

@@ -16,8 +16,9 @@ import org.w3c.dom.Element;
 
 /**
  * Rules of the Ubicaciones of the Carta Porte 3.1 complement ({@code CCP-016} to {@code CCP-028}),
- * backed by {@code docs/anexo20/fragmentos/carta-porte-ubicaciones.md}. The l_RFC check is left
- * out, and so are the c_Colonia and c_CodigoPostal checks.
+ * backed by {@code docs/anexo20/fragmentos/carta-porte-ubicaciones.md}, and the Colonia and
+ * CodigoPostal of its addresses ({@code CCP-061} and {@code CCP-062}, see {@link PostalCodes}).
+ * The l_RFC check is left out.
  */
 public final class CartaPorteUbicacionRules {
 
@@ -251,7 +252,8 @@ public final class CartaPorteUbicacionRules {
   /**
    * CCP-026 to CCP-028 for a Carta Porte address (of an ubicacion or a figura): in Mexico, the
    * United States or Canada the Estado is a c_Estado key of the country, and in Mexico the
-   * Municipio and Localidad are keys of the Estado.
+   * Municipio and Localidad are keys of the Estado. When those keys are right, CCP-061 and CCP-062
+   * check the Colonia and CodigoPostal of an address in Mexico.
    */
   static void keys(Element domicilio, List<Finding> findings) {
     String pais = domicilio.getAttribute("Pais").strip();
@@ -267,8 +269,12 @@ public final class CartaPorteUbicacionRules {
       return;
     }
     if (MEX.equals(pais)) {
+      int before = findings.size();
       key(domicilio, "Municipio", estado, Catalogs.MUNICIPIOS, FindingCode.CCP_027, findings);
       key(domicilio, "Localidad", estado, Catalogs.LOCALIDADES, FindingCode.CCP_028, findings);
+      if (findings.size() == before) {
+        PostalCodes.check(domicilio, true, FindingCode.CCP_061, FindingCode.CCP_062, findings);
+      }
     }
   }
 

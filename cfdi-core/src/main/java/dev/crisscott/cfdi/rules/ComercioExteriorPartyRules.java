@@ -15,8 +15,9 @@ import org.w3c.dom.Element;
 /**
  * Rules of the parties of the comercio exterior 2.0 complement: emisor, propietarios, receptor and
  * destinatarios, with their addresses ({@code CCE-012} to {@code CCE-021}), backed by {@code
- * docs/anexo20/fragmentos/comercio-exterior-domicilios.md}. Keys the schema rejects are skipped,
- * and the checks that need c_Colonia or c_CodigoPostal, or online verification, are left out.
+ * docs/anexo20/fragmentos/comercio-exterior-domicilios.md}, and the Colonia and CodigoPostal of
+ * the addresses in Mexico ({@code CCE-034} and {@code CCE-035}, see {@link PostalCodes}). Keys
+ * the schema rejects are skipped, and online verification is left out.
  */
 public final class ComercioExteriorPartyRules {
 
@@ -25,6 +26,7 @@ public final class ComercioExteriorPartyRules {
   private static final Set<String> TIPOS = Set.of("I", "E", "T");
   private static final int RFC_FISICA = 13;
   private static final int RFC_MORAL = 12;
+  private static final Pattern COLONIA_KEY = Pattern.compile("[0-9]{4}");
 
   /** "Formato de código postal" of c_Pais for the countries other than MEX that have one. */
   static final Map<String, Pattern> POSTAL_CODE_FORMATS =
@@ -179,16 +181,24 @@ public final class ComercioExteriorPartyRules {
   /**
    * CCE-014 to CCE-016: Estado of the country, and Municipio and Localidad of the Estado. With
    * {@code typed} the schema already checks that each value is a key of its catalog (the emisor's
-   * address), so only keys of the wrong Estado or country are reported.
+   * address), so only keys of the wrong Estado or country are reported. When those keys are
+   * right, CCE-034 and CCE-035 check the Colonia and CodigoPostal: the emisor's Colonia is always
+   * a key, the others only when they are four digits.
    */
   private static void mexicanAddress(
       Element domicilio, String pais, boolean typed, List<Finding> findings) {
     if (!estado(domicilio, pais, typed, findings)) {
       return;
     }
+    int before = findings.size();
     String estado = domicilio.getAttribute("Estado").strip();
     key(domicilio, "Municipio", estado, Catalogs.MUNICIPIOS, typed, FindingCode.CCE_015, findings);
     key(domicilio, "Localidad", estado, Catalogs.LOCALIDADES, typed, FindingCode.CCE_016, findings);
+    if (findings.size() == before) {
+      boolean colonia =
+          typed || COLONIA_KEY.matcher(domicilio.getAttribute("Colonia").strip()).matches();
+      PostalCodes.check(domicilio, colonia, FindingCode.CCE_034, FindingCode.CCE_035, findings);
+    }
   }
 
   /** CCE-014; {@code true} if the Estado is a key of the country (or free text is allowed). */

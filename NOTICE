@@ -112,7 +112,10 @@ cfdi-core/src/main/resources/dev/crisscott/cfdi/rules/c_Municipio.txt and
 c_Localidad.txt, come from the sheets c_Estado, C_Municipio and C_Localidad of
 catCFDI_V_4_20261204.xls. The postal code patterns for CAN and USA in
 ComercioExteriorPartyRules.java come from the "Formato de código postal" column
-of its c_Pais sheet.
+of its c_Pais sheet. The c_Estado, c_Municipio and c_Localidad columns of its
+c_CodigoPostal_Parte_1 and c_CodigoPostal_Parte_2 sheets are copied in
+c_CodigoPostal.txt, and the c_Colonia and c_CodigoPostal columns of its
+C_Colonia_1 to C_Colonia_3 sheets in c_Colonia.txt, both in the same folder.
 
 The ImpoExpo column of the c_RegimenAduanero sheet of the public SAT workbook
 CatalogosCartaPorte31.xls is copied in CartaPorteRules.java, and the "Clave

@@ -575,6 +575,7 @@ public enum Fixture {
         Element domicilio = Cfdis.cceElement(document, "Domicilio", 1);
         domicilio.setAttribute("Pais", "MEX");
         domicilio.setAttribute("Estado", "CMX");
+        domicilio.setAttribute("CodigoPostal", "06000");
         domicilio.removeAttribute("Municipio");
       })),
   CCE_019_NUM_REG_PATRON("cce-019/num-reg-patron.xml",
@@ -637,6 +638,17 @@ public enum Fixture {
   CCE_033_VALOR_DOLARES_ADUANA("cce-033/valor-dolares-aduana.xml",
       () -> BrokenCfdis.withCceEdit(document ->
           Cfdis.cceElement(document, "Mercancia", 1).setAttribute("CantidadAduana", "6"))),
+  /** Colonia 0002, which is not a colonia of the emisor's postal code 42000. */
+  CCE_034_COLONIA("cce-034/colonia.xml",
+      () -> BrokenCfdis.withCceEdit(document -> {
+        Element domicilio = Cfdis.cceElement(document, "Domicilio", 0);
+        domicilio.setAttribute("CodigoPostal", "42000");
+        domicilio.setAttribute("Colonia", "0002");
+      })),
+  /** Emisor in Hidalgo with the postal code 20000 of Aguascalientes. */
+  CCE_035_CODIGO_POSTAL("cce-035/codigo-postal.xml",
+      () -> BrokenCfdis.withCceEdit(document -> Cfdis.cceElement(document, "Domicilio", 0)
+          .setAttribute("CodigoPostal", "20000"))),
   CCP_001_PAGO("ccp-001/pago.xml",
       () -> BrokenCfdis.withChanges(BrokenCfdis.withCcp(Cfdis.pago()))),
   CCP_002_DOS_COMPLEMENTOS("ccp-002/dos-complementos.xml",
@@ -878,6 +890,12 @@ public enum Fixture {
           "TipoFigura", "02",
           "RFCFigura", Cfdis.EMISOR_RFC,
           "NombreFigura", "PROPIETARIO DE PRUEBA"))),
+  /** Colonia 0002, which is not a colonia of the origin's postal code 42000. */
+  CCP_061_COLONIA("ccp-061/colonia.xml",
+      () -> BrokenCfdis.withCcpChanges("Domicilio", "Colonia", "0002")),
+  /** Origin in Hidalgo with the postal code 06000 of Mexico City. */
+  CCP_062_CODIGO_POSTAL("ccp-062/codigo-postal.xml",
+      () -> BrokenCfdis.withCcpChanges("Domicilio", "CodigoPostal", "06000")),
   /** IVA of the comprobante 232.15 instead of 232.14 (totals adjusted to match). */
   IMP_001_TRASLADO(
       "imp-001/traslado.xml",

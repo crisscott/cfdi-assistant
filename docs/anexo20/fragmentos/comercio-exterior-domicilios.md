@@ -237,7 +237,8 @@ VALIDACIÓN" y "ERROR"):
 - Los 16 municipios con inicio de vigencia en 2026 se aceptan en cualquier fecha: el catálogo no
   tiene fechas de fin y la regla no compara con la `Fecha` del comprobante.
 - `NumRegIdTrib` con país MEX se reporta como `CCE-018`; la verificación en línea ("Lista del
-  SAT") y la de `c_Colonia` y `c_CodigoPostal` quedan fuera de esta spec.
+  SAT") queda fuera de alcance; la de `c_Colonia` y `c_CodigoPostal` la cubre la spec 023 (ver
+  [domicilios-codigo-postal.md](domicilios-codigo-postal.md)).
 - `CCE133` se lee con el `cfdi:Receptor/@Rfc`: XEXX010101000 exige
   `cce20:Receptor/@NumRegIdTrib` y cualquier otro RFC lo prohíbe.
 - El `NumRegIdTrib` de un destinatario se compara con el país de su primer domicilio.

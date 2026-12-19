@@ -67,7 +67,14 @@ class ComercioExteriorPartyRulesTest {
             List.of(finding(FindingCode.CCE_020, RECEPTOR + "/cce20:Domicilio/@CodigoPostal",
                 "[0-9]{5}(-[0-9]{4})?", "TX-787"))),
         Arguments.of(Fixture.CCE_021_DOS_DESTINATARIOS,
-            List.of(finding(FindingCode.CCE_021, CCE + "/cce20:Destinatario[2]", "1", "2"))));
+            List.of(finding(FindingCode.CCE_021, CCE + "/cce20:Destinatario[2]", "1", "2"))),
+        Arguments.of(Fixture.CCE_034_COLONIA,
+            List.of(finding(FindingCode.CCE_034, EMISOR + "/cce20:Domicilio/@Colonia", "42000",
+                "0002"))),
+        Arguments.of(Fixture.CCE_035_CODIGO_POSTAL,
+            List.of(finding(FindingCode.CCE_035, EMISOR + "/cce20:Domicilio/@CodigoPostal",
+                "Estado AGU, Municipio 001, Localidad 01",
+                "Estado HID, Municipio 048, Localidad 03"))));
   }
 
   @ParameterizedTest
@@ -113,6 +120,35 @@ class ComercioExteriorPartyRulesTest {
                 "Austin"),
             finding(FindingCode.CCE_016, RECEPTOR + "/cce20:Domicilio/@Localidad", "CMX",
                 "Centro"));
+  }
+
+  @Test
+  void aReceptorColoniaIsCheckedOnlyWhenItHasFourDigits() {
+    Element comprobante = comprobante(Fixture.CCE_018_NUM_REG_MEX.read());
+    cce(comprobante, "Receptor", 0).removeAttribute("NumRegIdTrib");
+    cfdi(comprobante, "Receptor").setAttribute("Rfc", "URE180429TM6");
+    Element domicilio = cce(comprobante, "Domicilio", 1);
+    domicilio.setAttribute("Colonia", "Centro");
+
+    assertThat(rules.check(comprobante)).isEmpty();
+
+    domicilio.setAttribute("Colonia", "0001");
+
+    assertThat(rules.check(comprobante))
+        .containsExactly(
+            finding(FindingCode.CCE_034, RECEPTOR + "/cce20:Domicilio/@Colonia", "06000",
+                "0001"));
+
+    domicilio.setAttribute("Colonia", "0838");
+
+    assertThat(rules.check(comprobante)).isEmpty();
+
+    domicilio.setAttribute("CodigoPostal", "00999");
+
+    assertThat(rules.check(comprobante))
+        .containsExactly(
+            finding(FindingCode.CCE_035, RECEPTOR + "/cce20:Domicilio/@CodigoPostal",
+                "c_CodigoPostal", "00999"));
   }
 
   @Test
@@ -164,6 +200,7 @@ class ComercioExteriorPartyRulesTest {
 
     cce(comprobante, "Domicilio", 0).setAttribute("Pais", "MEX");
     cce(comprobante, "Domicilio", 0).setAttribute("Estado", "NLE");
+    cce(comprobante, "Domicilio", 0).setAttribute("CodigoPostal", "66600");
     assertThat(rules.check(comprobante))
         .extracting(Finding::code)
         .containsExactly(FindingCode.CCE_019, FindingCode.CCE_018);
