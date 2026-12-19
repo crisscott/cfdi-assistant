@@ -244,22 +244,31 @@ public final class CartaPorteUbicacionRules {
       return;
     }
     for (Element domicilio : domicilios) {
-      String pais = domicilio.getAttribute("Pais").strip();
-      Set<String> estados = Catalogs.ESTADOS.get(pais);
-      if (estados == null) {
-        continue;
-      }
-      String estado = domicilio.getAttribute("Estado").strip();
-      if (!estados.contains(estado)) {
-        findings.add(
-            Finding.at(FindingCode.CCP_026, NodePaths.attribute(domicilio, "Estado"))
-                .withValues(pais, domicilio.getAttribute("Estado")));
-        continue;
-      }
-      if (MEX.equals(pais)) {
-        key(domicilio, "Municipio", estado, Catalogs.MUNICIPIOS, FindingCode.CCP_027, findings);
-        key(domicilio, "Localidad", estado, Catalogs.LOCALIDADES, FindingCode.CCP_028, findings);
-      }
+      keys(domicilio, findings);
+    }
+  }
+
+  /**
+   * CCP-026 to CCP-028 for a Carta Porte address (of an ubicacion or a figura): in Mexico, the
+   * United States or Canada the Estado is a c_Estado key of the country, and in Mexico the
+   * Municipio and Localidad are keys of the Estado.
+   */
+  static void keys(Element domicilio, List<Finding> findings) {
+    String pais = domicilio.getAttribute("Pais").strip();
+    Set<String> estados = Catalogs.ESTADOS.get(pais);
+    if (estados == null) {
+      return;
+    }
+    String estado = domicilio.getAttribute("Estado").strip();
+    if (!estados.contains(estado)) {
+      findings.add(
+          Finding.at(FindingCode.CCP_026, NodePaths.attribute(domicilio, "Estado"))
+              .withValues(pais, domicilio.getAttribute("Estado")));
+      return;
+    }
+    if (MEX.equals(pais)) {
+      key(domicilio, "Municipio", estado, Catalogs.MUNICIPIOS, FindingCode.CCP_027, findings);
+      key(domicilio, "Localidad", estado, Catalogs.LOCALIDADES, FindingCode.CCP_028, findings);
     }
   }
 

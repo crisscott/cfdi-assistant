@@ -37,6 +37,10 @@ public enum Fixture {
       () -> BrokenCfdis.withChanges(Cfdis.cartaPorte())),
   CARTA_PORTE_MARITIMO_VALIDO("valid/carta-porte-maritimo.xml",
       () -> BrokenCfdis.withChanges(Cfdis.cartaPorteMaritimo())),
+  CARTA_PORTE_AEREO_VALIDO("valid/carta-porte-aereo.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.cartaPorteAereo())),
+  CARTA_PORTE_FERROVIARIO_VALIDO("valid/carta-porte-ferroviario.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.cartaPorteFerroviario())),
   COMERCIO_EXTERIOR_VALIDO("valid/comercio-exterior.xml",
       () -> CfdiXml.sign(Cfdis.comercioExterior(), TestCsd.EKU9003173C9)),
   XML_001_TRUNCADO("xml-001/truncado.xml", BrokenCfdis::truncated),
@@ -753,12 +757,16 @@ public enum Fixture {
   CCP_035_SIN_CVE_MATERIAL("ccp-035/sin-cve-material.xml",
       () -> BrokenCfdis.withCcpChanges(
           "Mercancia", "BienesTransp", "12131500",
-          "Mercancia", "MaterialPeligroso", "Sí")),
+          "Mercancia", "MaterialPeligroso", "Sí",
+          "Seguros", "AseguraMedAmbiente", "ASEGURADORA AMBIENTAL DE PRUEBA",
+          "Seguros", "PolizaMedAmbiente", "POL-AMB-0001")),
   CCP_036_SIN_EMBALAJE("ccp-036/sin-embalaje.xml",
       () -> BrokenCfdis.withCcpChanges(
           "Mercancia", "BienesTransp", "12131500",
           "Mercancia", "MaterialPeligroso", "Sí",
-          "Mercancia", "CveMaterialPeligroso", "0004")),
+          "Mercancia", "CveMaterialPeligroso", "0004",
+          "Seguros", "AseguraMedAmbiente", "ASEGURADORA AMBIENTAL DE PRUEBA",
+          "Seguros", "PolizaMedAmbiente", "POL-AMB-0001")),
   /** Sector 04 (sustancias tóxicas) with NomQuimico but without NumCAS. */
   CCP_037_COFEPRIS("ccp-037/cofepris.xml",
       () -> BrokenCfdis.withCcpChanges(
@@ -816,6 +824,60 @@ public enum Fixture {
         Element detalle = Cfdis.ccpElement(document, "DetalleMercancia", 0);
         detalle.getParentNode().removeChild(detalle);
       })),
+  /** Environmental insurance without any hazardous mercancía. */
+  CCP_050_SEGURO_AMBIENTAL("ccp-050/seguro-ambiental.xml",
+      () -> BrokenCfdis.withCcpChanges(
+          "Seguros", "AseguraMedAmbiente", "ASEGURADORA AMBIENTAL DE PRUEBA",
+          "Seguros", "PolizaMedAmbiente", "POL-AMB-0001")),
+  /** A tractor with semitrailer (T3S2, Remolque column 1) without Remolques. */
+  CCP_051_SIN_REMOLQUES("ccp-051/sin-remolques.xml",
+      () -> BrokenCfdis.withCcpChanges("IdentificacionVehicular", "ConfigVehicular", "T3S2")),
+  CCP_052_SIN_PERMISO_NAVEGACION("ccp-052/sin-permiso-navegacion.xml",
+      () -> BrokenCfdis.withCcpMaritimoEdit(document ->
+          Cfdis.ccpElement(document, "TransporteMaritimo", 0)
+              .setAttribute("NacionalidadEmbarc", "USA"))),
+  /** A standard 20 ft container (CM005) with the IdCCPRelacionado of a ferry. */
+  CCP_053_CONTENEDOR_FERRI("ccp-053/contenedor-ferri.xml",
+      () -> BrokenCfdis.withCcpMaritimoEdit(document -> Cfdis.ccpChild(
+          Cfdis.ccpElement(document, "TransporteMaritimo", 0), "Contenedor",
+          "TipoContenedor", "CM005",
+          "MatriculaContenedor", "ABCU1234567",
+          "NumPrecinto", "PRE-00001",
+          "IdCCPRelacionado", "CCC12345-1234-1234-1234-123456789ABC"))),
+  CCP_054_SIN_NUM_REG_ID_TRIB("ccp-054/sin-num-reg-id-trib.xml",
+      () -> BrokenCfdis.withCcpEdit(Cfdis.cartaPorteAereo(), document ->
+          Cfdis.ccpElement(document, "TransporteAereo", 0).removeAttribute("RFCEmbarcador"))),
+  /** A 50 kg container in a car of 0.100 t (intermodal service TS02). */
+  CCP_055_TONELADAS("ccp-055/toneladas.xml",
+      () -> BrokenCfdis.withCcpEdit(Cfdis.cartaPorteFerroviario(), document -> {
+        Cfdis.ccpElement(document, "TransporteFerroviario", 0)
+            .setAttribute("TipoDeServicio", "TS02");
+        Cfdis.ccpChild(
+            Cfdis.ccpElement(document, "Carro", 0), "Contenedor",
+            "TipoContenedor", "TC01",
+            "PesoContenedorVacio", "2000.000",
+            "PesoNetoMercancia", "50.000");
+      })),
+  CCP_056_SIN_CONTENEDOR("ccp-056/sin-contenedor.xml",
+      () -> BrokenCfdis.withCcpEdit(Cfdis.cartaPorteFerroviario(), document ->
+          Cfdis.ccpElement(document, "TransporteFerroviario", 0)
+              .setAttribute("TipoDeServicio", "TS02"))),
+  /** Road transport whose only figura is a notified party (04), not an operator. */
+  CCP_057_SIN_OPERADOR("ccp-057/sin-operador.xml",
+      () -> BrokenCfdis.withCcpChanges(
+          "TiposFigura", "TipoFigura", "04",
+          "TiposFigura", "NumLicencia", null)),
+  CCP_058_SIN_LICENCIA("ccp-058/sin-licencia.xml",
+      () -> BrokenCfdis.withCcpChanges("TiposFigura", "NumLicencia", null)),
+  CCP_059_SIN_NUM_REG_ID_TRIB("ccp-059/sin-num-reg-id-trib.xml",
+      () -> BrokenCfdis.withCcpChanges("TiposFigura", "RFCFigura", null)),
+  /** An owner figura (02) without PartesTransporte. */
+  CCP_060_SIN_PARTES("ccp-060/sin-partes.xml",
+      () -> BrokenCfdis.withCcpEdit(document -> Cfdis.ccpChild(
+          Cfdis.ccpElement(document, "FiguraTransporte", 0), "TiposFigura",
+          "TipoFigura", "02",
+          "RFCFigura", Cfdis.EMISOR_RFC,
+          "NombreFigura", "PROPIETARIO DE PRUEBA"))),
   /** IVA of the comprobante 232.15 instead of 232.14 (totals adjusted to match). */
   IMP_001_TRASLADO(
       "imp-001/traslado.xml",

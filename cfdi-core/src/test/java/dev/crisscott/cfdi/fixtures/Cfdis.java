@@ -688,24 +688,117 @@ public final class Cfdis {
         "PesoBruto", "120.500",
         "PesoNeto", "100.000",
         "PesoTara", "20.500");
-    Element autotransporte = ccpElement(document, "Autotransporte", 0);
-    Element maritimo =
-        document.createElementNS(CCP31_NS, "cartaporte31:TransporteMaritimo");
-    String[] attributes = {
-      "TipoEmbarcacion", "B01",
-      "Matricula", "MAT-0001234",
-      "NumeroOMI", "IMO1234567",
-      "NacionalidadEmbarc", "MEX",
-      "UnidadesDeArqBruto", "1500.000",
-      "TipoCarga", "CGS",
-      "NombreAgenteNaviero", "AGENTE NAVIERO DE PRUEBA",
-      "NumAutorizacionNaviero", "ANC001/2023"
-    };
-    for (int i = 0; i < attributes.length; i += 2) {
-      maritimo.setAttribute(attributes[i], attributes[i + 1]);
-    }
-    autotransporte.getParentNode().replaceChild(maritimo, autotransporte);
+    replace(
+        document,
+        "TransporteMaritimo",
+        "TipoEmbarcacion", "B01",
+        "Matricula", "MAT-0001234",
+        "NumeroOMI", "IMO1234567",
+        "NacionalidadEmbarc", "MEX",
+        "UnidadesDeArqBruto", "1500.000",
+        "TipoCarga", "CGS",
+        "NombreAgenteNaviero", "AGENTE NAVIERO DE PRUEBA",
+        "NumAutorizacionNaviero", "ANC001/2023");
     return document;
+  }
+
+  /**
+   * {@link #cartaPorte()} by air instead of by road: from the Mexico City airport to the Monterrey
+   * airport, with the value of the mercancía.
+   *
+   * <pre>
+   *   Ubicaciones: EA0426 Benito Juárez (01) → EA0448 General Mariano Escobedo (03)
+   *   Mercancía 43211500: valor 1000.00 MXN
+   *   TransporteAereo: concesión TPTA01, transportista CA001, embarcador con RFC
+   * </pre>
+   */
+  public static Document cartaPorteAereo() {
+    Document document = cartaPorte();
+    ccpElement(document, "CartaPorte", 0).removeAttribute("TotalDistRec");
+    String[][] aeropuertos = {
+      {"EA0426", "Benito Juárez", "01", "CMX", "017", "15620"},
+      {"EA0448", "General Mariano Escobedo", "03", "NLE", "006", "66600"}
+    };
+    for (int i = 0; i < aeropuertos.length; i++) {
+      Element ubicacion = ccpElement(document, "Ubicacion", i);
+      ubicacion.removeAttribute("DistanciaRecorrida");
+      ubicacion.setAttribute("NumEstacion", aeropuertos[i][0]);
+      ubicacion.setAttribute("NombreEstacion", aeropuertos[i][1]);
+      ubicacion.setAttribute("TipoEstacion", aeropuertos[i][2]);
+      Element domicilio = ccpElement(document, "Domicilio", i);
+      domicilio.setAttribute("Estado", aeropuertos[i][3]);
+      domicilio.setAttribute("Municipio", aeropuertos[i][4]);
+      domicilio.setAttribute("CodigoPostal", aeropuertos[i][5]);
+    }
+    Element mercancia = ccpElement(document, "Mercancia", 0);
+    mercancia.setAttribute("ValorMercancia", "1000.00");
+    mercancia.setAttribute("Moneda", "MXN");
+    replace(
+        document,
+        "TransporteAereo",
+        "PermSCT", "TPTA01",
+        "NumPermisoSCT", "PERM-AEREO-01",
+        "NumeroGuia", "GUIA-AEREA-001",
+        "CodigoTransportista", "CA001",
+        "RFCEmbarcador", EMISOR_RFC);
+    return document;
+  }
+
+  /**
+   * {@link #cartaPorte()} by rail instead of by road: one car from Pachuca to Mexico City with
+   * four intermediate stations, as the rail instructions show.
+   *
+   * <pre>
+   *   Ubicaciones: Origen (01) → 4 intermedias (02, sin domicilio) → destino final (03)
+   *   Distancias: 4 × 20.00 + 15.50 = TotalDistRec 95.50 km
+   *   TransporteFerroviario: carros ferroviarios (TS01), un carro de 0.100 t = PesoNetoTotal
+   * </pre>
+   */
+  public static Document cartaPorteFerroviario() {
+    Document document = cartaPorte();
+    Element origen = ccpElement(document, "Ubicacion", 0);
+    origen.setAttribute("TipoEstacion", "01");
+    Element destino = ccpElement(document, "Ubicacion", 1);
+    destino.setAttribute("TipoEstacion", "03");
+    destino.setAttribute("IDUbicacion", "DE000005");
+    destino.setAttribute("DistanciaRecorrida", "15.50");
+    for (int i = 1; i <= 4; i++) {
+      Element intermedia =
+          ccpChild(
+              (Element) destino.getParentNode(),
+              "Ubicacion",
+              "TipoUbicacion", "Destino",
+              "IDUbicacion", "DE00000" + i,
+              "RFCRemitenteDestinatario", EMISOR_RFC,
+              "FechaHoraSalidaLlegada",
+              String.format("2026-11-30T%02d:%02d:00", 8 + i / 2, i % 2 * 30),
+              "TipoEstacion", "02",
+              "DistanciaRecorrida", "20.00");
+      destino.getParentNode().insertBefore(intermedia, destino);
+    }
+    ccpElement(document, "Mercancias", 0).setAttribute("PesoNetoTotal", "0.100");
+    Element ferroviario =
+        replace(
+            document, "TransporteFerroviario", "TipoDeServicio", "TS01", "TipoDeTrafico", "TT01");
+    ccpChild(
+        ferroviario,
+        "Carro",
+        "TipoCarro", "TC01",
+        "MatriculaCarro", "CARRO-0001",
+        "GuiaCarro", "GUIA-0001",
+        "ToneladasNetasCarro", "0.100");
+    return document;
+  }
+
+  /** Replaces the Autotransporte with a {@code cartaporte31:<name>} with the given attributes. */
+  private static Element replace(Document document, String name, String... attributes) {
+    Element autotransporte = ccpElement(document, "Autotransporte", 0);
+    Element other = document.createElementNS(CCP31_NS, "cartaporte31:" + name);
+    for (int i = 0; i < attributes.length; i += 2) {
+      other.setAttribute(attributes[i], attributes[i + 1]);
+    }
+    autotransporte.getParentNode().replaceChild(other, autotransporte);
+    return other;
   }
 
   /** Appends a {@code cartaporte31:<name>} child with the given attribute pairs. */
