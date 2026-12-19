@@ -329,6 +329,13 @@ final class BrokenCfdis {
     return CfdiXml.sign(document, TestCsd.EKU9003173C9);
   }
 
+  /** Applies {@code edit} to {@link Cfdis#cartaPorteMaritimo()} and signs the result. */
+  static String withCcpMaritimoEdit(Consumer<Document> edit) {
+    Document document = Cfdis.cartaPorteMaritimo();
+    edit.accept(document);
+    return CfdiXml.sign(document, TestCsd.EKU9003173C9);
+  }
+
   /** Moves the complement of {@link Cfdis#cartaPorte()} into {@code document}, unsigned. */
   static Document withCcp(Document document) {
     Element ccp = Cfdis.ccpElement(Cfdis.cartaPorte(), "CartaPorte", 0);

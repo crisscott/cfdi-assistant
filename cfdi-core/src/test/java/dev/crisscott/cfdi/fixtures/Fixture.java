@@ -35,6 +35,8 @@ public enum Fixture {
   /** An export of two goods in USD with the comercio exterior 2.0 complement. */
   CARTA_PORTE_VALIDO("valid/carta-porte.xml",
       () -> BrokenCfdis.withChanges(Cfdis.cartaPorte())),
+  CARTA_PORTE_MARITIMO_VALIDO("valid/carta-porte-maritimo.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.cartaPorteMaritimo())),
   COMERCIO_EXTERIOR_VALIDO("valid/comercio-exterior.xml",
       () -> CfdiXml.sign(Cfdis.comercioExterior(), TestCsd.EKU9003173C9)),
   XML_001_TRUNCADO("xml-001/truncado.xml", BrokenCfdis::truncated),
@@ -728,6 +730,92 @@ public enum Fixture {
       () -> BrokenCfdis.withCcpChanges("Domicilio", "Municipio", "999")),
   CCP_028_LOCALIDAD("ccp-028/localidad.xml",
       () -> BrokenCfdis.withCcpChanges("Domicilio", "Localidad", "99")),
+  CCP_029_SIN_TRANSPORTE("ccp-029/sin-transporte.xml",
+      () -> BrokenCfdis.withCcpEdit(document -> {
+        Element auto = Cfdis.ccpElement(document, "Autotransporte", 0);
+        auto.getParentNode().removeChild(auto);
+        Cfdis.ccpElement(document, "CartaPorte", 0).removeAttribute("TotalDistRec");
+        Cfdis.ccpElement(document, "Ubicacion", 1).removeAttribute("DistanciaRecorrida");
+      })),
+  CCP_030_PESO_BRUTO("ccp-030/peso-bruto.xml",
+      () -> BrokenCfdis.withCcpChanges("Mercancias", "PesoBrutoTotal", "121.000")),
+  CCP_031_PESO_NETO("ccp-031/peso-neto.xml",
+      () -> BrokenCfdis.withCcpMaritimoEdit(document -> Cfdis.ccpElement(document, "Mercancias", 0)
+          .setAttribute("PesoNetoTotal", "90.000"))),
+  CCP_032_LOGISTICA_MARITIMO("ccp-032/logistica-maritimo.xml",
+      () -> BrokenCfdis.withCcpMaritimoEdit(document -> Cfdis.ccpElement(document, "Mercancias", 0)
+          .setAttribute("LogisticaInversaRecoleccionDevolucion", "Sí"))),
+  CCP_033_NUM_TOTAL("ccp-033/num-total.xml",
+      () -> BrokenCfdis.withCcpChanges("Mercancias", "NumTotalMercancias", "2")),
+  /** Mercancía 12131500 (explosivos), whose Material peligroso column is 1, without the flag. */
+  CCP_034_SIN_MATERIAL_PELIGROSO("ccp-034/sin-material-peligroso.xml",
+      () -> BrokenCfdis.withCcpChanges("Mercancia", "BienesTransp", "12131500")),
+  CCP_035_SIN_CVE_MATERIAL("ccp-035/sin-cve-material.xml",
+      () -> BrokenCfdis.withCcpChanges(
+          "Mercancia", "BienesTransp", "12131500",
+          "Mercancia", "MaterialPeligroso", "Sí")),
+  CCP_036_SIN_EMBALAJE("ccp-036/sin-embalaje.xml",
+      () -> BrokenCfdis.withCcpChanges(
+          "Mercancia", "BienesTransp", "12131500",
+          "Mercancia", "MaterialPeligroso", "Sí",
+          "Mercancia", "CveMaterialPeligroso", "0004")),
+  /** Sector 04 (sustancias tóxicas) with NomQuimico but without NumCAS. */
+  CCP_037_COFEPRIS("ccp-037/cofepris.xml",
+      () -> BrokenCfdis.withCcpChanges(
+          "Mercancia", "SectorCOFEPRIS", "04",
+          "Mercancia", "NomQuimico", "Sustancia de prueba")),
+  CCP_038_PERMISO_NACIONAL("ccp-038/permiso-nacional.xml",
+      () -> BrokenCfdis.withCcpChanges("Mercancia", "PermisoImportacion", "P00001")),
+  CCP_039_SIN_MONEDA("ccp-039/sin-moneda.xml",
+      () -> BrokenCfdis.withCcpChanges("Mercancia", "ValorMercancia", "1000.00")),
+  CCP_040_TIPO_MATERIA_NACIONAL("ccp-040/tipo-materia-nacional.xml",
+      () -> BrokenCfdis.withCcpChanges("Mercancia", "TipoMateria", "01")),
+  CCP_041_SIN_DOCUMENTACION("ccp-041/sin-documentacion.xml",
+      () -> BrokenCfdis.withCcpEdit(document -> {
+        internacional(document, "Entrada");
+        regimen(document, "IMD");
+      })),
+  CCP_042_PEDIMENTO_SALIDA("ccp-042/pedimento-salida.xml",
+      () -> BrokenCfdis.withCcpEdit(document -> {
+        internacional(document, "Salida");
+        regimen(document, "EXD");
+        documento(document, "TipoDocumento", "01");
+      })),
+  CCP_043_SIN_NUM_PEDIMENTO("ccp-043/sin-num-pedimento.xml",
+      () -> BrokenCfdis.withCcpEdit(document -> {
+        internacional(document, "Entrada");
+        regimen(document, "IMD");
+        documento(document, "TipoDocumento", "01");
+      })),
+  CCP_044_SIN_IDENT_DOC("ccp-044/sin-ident-doc.xml",
+      () -> BrokenCfdis.withCcpEdit(document -> {
+        internacional(document, "Entrada");
+        regimen(document, "IMD");
+        documento(document, "TipoDocumento", "02");
+      })),
+  CCP_045_SIN_RFC_IMPO("ccp-045/sin-rfc-impo.xml",
+      () -> BrokenCfdis.withCcpEdit(document -> {
+        internacional(document, "Entrada");
+        regimen(document, "IMD");
+        documento(document, "TipoDocumento", "01", "NumPedimento", Fixture.PEDIMENTO);
+      })),
+  /** A traslado of packaging (31181701) without GuiasIdentificacion. */
+  CCP_046_SIN_GUIAS("ccp-046/sin-guias.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.cartaPorte(), "Concepto", "ClaveProdServ", "31181701")),
+  CCP_047_ID_ORIGEN("ccp-047/id-origen.xml",
+      () -> BrokenCfdis.withCcpEdit(document -> Cfdis.ccpChild(
+          Cfdis.ccpElement(document, "Mercancia", 0), "CantidadTransporta",
+          "Cantidad", "10", "IDOrigen", "OR000009", "IDDestino", "DE000001"))),
+  CCP_048_CVES_TRANSPORTE("ccp-048/cves-transporte.xml",
+      () -> BrokenCfdis.withCcpEdit(document -> Cfdis.ccpChild(
+          Cfdis.ccpElement(document, "Mercancia", 0), "CantidadTransporta",
+          "Cantidad", "10", "IDOrigen", "OR000001", "IDDestino", "DE000001",
+          "CvesTransporte", "01"))),
+  CCP_049_SIN_DETALLE("ccp-049/sin-detalle.xml",
+      () -> BrokenCfdis.withCcpMaritimoEdit(document -> {
+        Element detalle = Cfdis.ccpElement(document, "DetalleMercancia", 0);
+        detalle.getParentNode().removeChild(detalle);
+      })),
   /** IVA of the comprobante 232.15 instead of 232.14 (totals adjusted to match). */
   IMP_001_TRASLADO(
       "imp-001/traslado.xml",
@@ -933,13 +1021,24 @@ public enum Fixture {
   /** Folder of the fixtures, relative to the classpath and to {@code src/test/resources}. */
   public static final String ROOT = "dev/crisscott/cfdi/fixtures/cfdi/";
 
-  /** Makes the Carta Porte international (TranspInternac Sí) in the given direction, unsigned. */
+  /**
+   * Makes the Carta Porte international (TranspInternac Sí) in the given direction, with the
+   * TipoMateria of its mercancía, unsigned.
+   */
   static void internacional(Document document, String direccion) {
+    Cfdis.ccpElement(document, "Mercancia", 0).setAttribute("TipoMateria", "01");
     Element ccp = Cfdis.ccpElement(document, "CartaPorte", 0);
     ccp.setAttribute("TranspInternac", "Sí");
     ccp.setAttribute("EntradaSalidaMerc", direccion);
     ccp.setAttribute("PaisOrigenDestino", "USA");
     ccp.setAttribute("ViaEntradaSalida", "01");
+  }
+
+  /** Adds a DocumentacionAduanera with the given attribute pairs to the mercancía, unsigned. */
+  static void documento(Document document, String... attributes) {
+    Element mercancia = Cfdis.ccpElement(document, "Mercancia", 0);
+    Element documento = Cfdis.ccpChild(mercancia, "DocumentacionAduanera", attributes);
+    mercancia.insertBefore(documento, mercancia.getFirstChild());
   }
 
   /** Adds RegimenesAduaneros with one regime as the first node of the Carta Porte, unsigned. */

@@ -8,7 +8,7 @@
                   LugarExpedicion="42501"
                   Moneda="XXX"
                   NoCertificado="30001000000500003416"
-                  Sello="IglBzK89XolU/xscq58zDTZAJ/Ha3oMttn3TYrVev/BwJMZB4hkTMUkdo/tbARHLfI/r50QSLvwluMcgXnlMy3JJJ7vDfXELWm0aodTehpI8WPM0WAG03klvkvvxpef5fRviPKQ2IqpX//WVwgO3CgW6d8TeUA28SDJ9ExMEM0mbKPyeyY2d2QTttHkkYkn7RLrxb2Mu7Y0mUknt+eDTs2RXFk0aD3ErZ4A+e73q5UM/NMsc2z+cILtABLq6a4a2VrwaLifrqD+pl7+C867RlRWUKgETQONwrgxPyLcMqP3gnWK/v28QVF3EW07GPzXwPP4LJ9nZKbAX4AfIodJMng=="
+                  Sello="rcBvqI/1KTR8VIbAQqb3vRscNm5aFIuHtCQUsyYa9qE3c4UieBhAMzM5LaPFCUQWQHfG8E5c8eh4iWNrvrly9/iELH5Mp4gw00E95Nr5uFmODzKIJafjsUcRZ9XJqQ59nJ4yOg+ZCG882vj1RMIbcvn1YVC52HgAqGX/paoFYeZPeGlkLCKEtcqJplsDQapiIKAdXmdwV0XdNHzDcpaxIAuDbaeUW3685M2C9gr1lXQelWv/owwjfbtA5NZSYDbu65LnFBpPpSOaINSG7c9DIvqSeR9bXurbOU4hyGk0PbuU1C69RDBFUn9CNY03hhBVfdT17ZYbMGI/2MZR0WrPkg=="
                   Serie="T"
                   SubTotal="0"
                   TipoDeComprobante="T"
@@ -68,7 +68,8 @@
                                     Cantidad="10"
                                     ClaveUnidad="H87"
                                     Descripcion="Computadoras (dato de prueba)"
-                                    PesoEnKg="120.500"/>
+                                    PesoEnKg="120.500"
+                                    TipoMateria="01"/>
             <cartaporte31:Autotransporte NumPermisoSCT="SIN-PERMISO" PermSCT="TPAF02">
                <cartaporte31:IdentificacionVehicular AnioModeloVM="2024"
                                                      ConfigVehicular="C2"
