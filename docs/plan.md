@@ -179,3 +179,16 @@ Igual que v0.7: una spec de Spec Kit por cambio en `specs/NNN-*/`. El complement
 - [x] **README y notas** (`docs/v0.8`). Tabla de códigos del README, `docs/releases/v0.8.0.md` y este plan.
 - [x] **Release v0.8.0**. Tag `v0.8.0` en `main`.
   - Hecho: release [`v0.8.0`](https://github.com/crisscott/cfdi-assistant/releases/tag/v0.8.0) del 2026-12-18 (CLI 10.3 MB, MCP 14.1 MB; `SHA256SUMS` verificado). La versión en desarrollo pasa a `0.9.0-SNAPSHOT`.
+
+# Plan: Asistente CFDI v0.9
+
+Igual que v0.8: una spec de Spec Kit por cambio en `specs/NNN-*/`. Cubre los candidatos de `c_Colonia` y `c_CodigoPostal` que quedaban en las Matrices de comercio exterior y Carta Porte.
+
+## Fase 20 · Colonia y código postal
+
+- [x] **Spec 023 · Domicilios en México** (`feat/domicilios-codigo-postal`, #59). `CCE-034`, `CCE-035`, `CCP-061` y `CCP-062`; las coberturas de comercio exterior y Carta Porte quedan sin candidatos.
+
+## Fase 21 · Publicación
+
+- [x] **README y notas** (`docs/v0.9`). `docs/releases/v0.9.0.md` y este plan (la tabla de códigos del README se actualizó en #59).
+- [ ] **Release v0.9.0**. Tag `v0.9.0` en `main`.
