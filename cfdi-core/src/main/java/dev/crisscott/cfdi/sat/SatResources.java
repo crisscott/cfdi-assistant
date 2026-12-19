@@ -37,6 +37,8 @@ public final class SatResources {
   static final String NOMINA12_XSD = "http://www.sat.gob.mx/sitio_internet/cfd/nomina/nomina12.xsd";
   static final String CCE20_XSD =
       "http://www.sat.gob.mx/sitio_internet/cfd/ComercioExterior20/ComercioExterior20.xsd";
+  static final String CCP31_XSD =
+      "http://www.sat.gob.mx/sitio_internet/cfd/CartaPorte/CartaPorte31.xsd";
   static final String CADENA_ORIGINAL_40_XSLT =
       "http://www.sat.gob.mx/sitio_internet/cfd/4/cadenaoriginal_4_0/cadenaoriginal_4_0.xslt";
 
@@ -51,7 +53,7 @@ public final class SatResources {
   /**
    * The CFDI 4.0 schema ({@code cfdv40.xsd} with its catalog and data-type imports) together with
    * the schemas of the complements whose content is validated ({@code Pagos20.xsd}, {@code
-   * nomina12.xsd} and {@code ComercioExterior20.xsd}).
+   * nomina12.xsd}, {@code ComercioExterior20.xsd} and {@code CartaPorte31.xsd}).
    */
   public static Schema cfdi40Schema() {
     return SchemaHolder.SCHEMA;
@@ -115,7 +117,11 @@ public final class SatResources {
         factory.setResourceResolver(new OfflineSchemaResolver());
         return factory.newSchema(
             new Source[] {
-              source(CFDI40_XSD), source(PAGOS20_XSD), source(NOMINA12_XSD), source(CCE20_XSD)
+              source(CFDI40_XSD),
+              source(PAGOS20_XSD),
+              source(NOMINA12_XSD),
+              source(CCE20_XSD),
+              source(CCP31_XSD)
             });
       } catch (SAXException e) {
         throw new SatResourceException("Cannot load " + CFDI40_XSD, e);

@@ -384,6 +384,36 @@ public enum FindingCode {
   CCE_032("CCE-032", Severity.ERROR),
   /** A ValorDolares outside CantidadAduana times ValorUnitarioAduana. */
   CCE_033("CCE-033", Severity.ERROR),
+  /** The Carta Porte complement in a comprobante other than I or T. */
+  CCP_001("CCP-001", Severity.ERROR),
+  /** A Carta Porte complement outside cfdi:Complemento, or more than one. */
+  CCP_002("CCP-002", Severity.ERROR),
+  /** A complement that may not sit next to Carta Porte. */
+  CCP_003("CCP-003", Severity.ERROR),
+  /** With Carta Porte, a traslado not in XXX or an ingreso in XXX. */
+  CCP_004("CCP-004", Severity.ERROR),
+  /** With Carta Porte, a concepto ObjetoImp outside 01 to 05. */
+  CCP_005("CCP-005", Severity.ERROR),
+  /** A traslado with Carta Porte to a receptor other than the emisor. */
+  CCP_006("CCP-006", Severity.ERROR),
+  /** An ingreso with Carta Porte without a freight transport service key. */
+  CCP_007("CCP-007", Severity.ERROR),
+  /** An intermodal service key with fewer than two means of transport. */
+  CCP_008("CCP-008", Severity.ERROR),
+  /** A traslado with Carta Porte whose UsoCFDI is not S01. */
+  CCP_009("CCP-009", Severity.ERROR),
+  /** RegimenesAduaneros without international transport. */
+  CCP_010("CCP-010", Severity.ERROR),
+  /** A RegimenAduanero missing, or not for the direction of EntradaSalidaMerc. */
+  CCP_011("CCP-011", Severity.ERROR),
+  /** EntradaSalidaMerc, PaisOrigenDestino or ViaEntradaSalida against TranspInternac. */
+  CCP_012("CCP-012", Severity.ERROR),
+  /** TotalDistRec missing with autotransporte or ferroviario, or present without them. */
+  CCP_013("CCP-013", Severity.ERROR),
+  /** TotalDistRec other than the sum of the destinations' DistanciaRecorrida. */
+  CCP_014("CCP-014", Severity.ERROR),
+  /** UbicacionPoloOrigen or UbicacionPoloDestino against RegistroISTMO. */
+  CCP_015("CCP-015", Severity.ERROR),
   /** An ingreso to "PUBLICO EN GENERAL" (XAXX010101000) without the InformacionGlobal node. */
   GLOBAL_001("GLOBAL-001", Severity.ERROR),
   /** {@code Meses} does not match {@code Periodicidad}: 13–18 for bimonthly (05), else 01–12. */

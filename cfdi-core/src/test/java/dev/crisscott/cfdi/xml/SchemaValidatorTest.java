@@ -129,6 +129,33 @@ class SchemaValidatorTest {
   }
 
   @Test
+  void validatesTheCartaPorteComplementAgainstItsSchema() {
+    assertThat(validator.validate(parse(Fixture.CARTA_PORTE_VALIDO))).isEmpty();
+
+    List<Finding> findings = validator.validate(parse(Fixture.XSD_003_CCP_SIN_PESO));
+
+    assertThat(findings).hasSize(1);
+    Finding finding = findings.getFirst();
+    assertThat(finding.code()).isEqualTo(FindingCode.XSD_003);
+    assertThat(finding.path())
+        .isEqualTo(
+            "/cfdi:Comprobante/cfdi:Complemento/cartaporte31:CartaPorte/cartaporte31:Mercancias");
+    assertThat(finding.detail()).contains("PesoBrutoTotal");
+  }
+
+  @Test
+  void aCartaPorteKeyOutsideItsCatalogIsASchemaError() {
+    String xml =
+        Fixture.CARTA_PORTE_VALIDO
+            .read()
+            .replace("ConfigVehicular=\"C2\"", "ConfigVehicular=\"ZZ\"");
+
+    assertThat(validator.validate(parse(xml)))
+        .extracting(Finding::code)
+        .containsOnly(FindingCode.XSD_003);
+  }
+
+  @Test
   void pointsAtTheInvalidAttributeInsideThePaymentsComplement() {
     String xml = Fixture.PAGO_VALIDO.read().replace("Monto=\"1160.00\"", "Monto=\"mil\"");
 

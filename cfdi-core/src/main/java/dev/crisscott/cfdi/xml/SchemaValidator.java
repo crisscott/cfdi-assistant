@@ -39,9 +39,11 @@ public final class SchemaValidator {
   public static final String PAGOS20_NS = "http://www.sat.gob.mx/Pagos20";
   public static final String NOMINA12_NS = "http://www.sat.gob.mx/nomina12";
   public static final String CCE20_NS = "http://www.sat.gob.mx/ComercioExterior20";
+  public static final String CCP31_NS = "http://www.sat.gob.mx/CartaPorte31";
 
   /** Namespaces of complements validated against their own schema (see {@code SatResources}). */
-  static final Set<String> VALIDATED_COMPLEMENTS = Set.of(PAGOS20_NS, NOMINA12_NS, CCE20_NS);
+  static final Set<String> VALIDATED_COMPLEMENTS =
+      Set.of(PAGOS20_NS, NOMINA12_NS, CCE20_NS, CCP31_NS);
 
   /** Stops collecting after this many schema errors: the rest are almost always consequences. */
   static final int MAX_SCHEMA_FINDINGS = 50;

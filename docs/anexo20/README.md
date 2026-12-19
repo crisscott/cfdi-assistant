@@ -84,6 +84,33 @@ Los catálogos del complemento (`c_INCOTERM`, `c_FraccionArancelaria`, `c_Unidad
 
 Su cobertura está en [cobertura-comercio-exterior.md](cobertura-comercio-exterior.md).
 
+### Complemento Carta Porte 3.1
+
+Desde v0.8 también se usan los documentos del complemento Carta Porte, publicados en <http://omawww.sat.gob.mx/tramitesyservicios/Paginas/complemento_carta_porte.htm>:
+
+```bash
+cd docs/anexo20/original
+for f in Carta_Porte_31.pdf Matriz_Errores_CCP_V31.xls CatalogosCartaPorte31.xls \
+  Instructivo_ComplementoCartaPorte_Autotransporte_31.pdf Instructivo_ComplementoCartaPorte_Maritimo_31.pdf \
+  Instructivo_ComplementoCartaPorte_Aereo_31.pdf Instructivo_ComplementoCartaPorte_Ferroviario_31.pdf; do
+  curl -fSLO "http://omawww.sat.gob.mx/tramitesyservicios/Paginas/documentos/$f"
+done
+```
+
+| Archivo | Qué es | SHA-256 (descargado el 2026-12-18) |
+|---|---|---|
+| `Carta_Porte_31.pdf` | Estándar del complemento Carta Porte 3.1 | `6c35f136351ed75901908adbd42cb2cb586f0ff430d6fb437c7174b71ad1cd11` |
+| `Matriz_Errores_CCP_V31.xls` | Matriz de errores del complemento Carta Porte 3.1 | `5435ed272510461ff24f22ab675a7dd86013894fdb9cb98e4ae0655b6246c5c3` |
+| `CatalogosCartaPorte31.xls` | Catálogos del complemento Carta Porte 3.1 | `7ded79c0e86b0e4fc71bc236c5eea3042d3700c1cbc53ed6f4c9aef383be3a5f` |
+| `Instructivo_ComplementoCartaPorte_Autotransporte_31.pdf` | Instructivo de llenado para autotransporte | `f8dbff71bf9d383d6d739f4b24701deda5f636344287ae56c4e512fa7fad6b7d` |
+| `Instructivo_ComplementoCartaPorte_Maritimo_31.pdf` | Instructivo de llenado para transporte marítimo | `51288b570143171126c0d4153cec2c6ff50be70548a680082d67402fa58efa9b` |
+| `Instructivo_ComplementoCartaPorte_Aereo_31.pdf` | Instructivo de llenado para transporte aéreo | `66f44bac8e2ca9badec01f44284f8cffde10b97754704a5eafb381d8c46fac69` |
+| `Instructivo_ComplementoCartaPorte_Ferroviario_31.pdf` | Instructivo de llenado para transporte ferroviario | `5f2108d88d9a521c11826febf0aa4b13f9d66467dea6f01d3ad1f9882b5b86d5` |
+
+Las claves de los catálogos las revisa `catCartaPorte.xsd`; del `.xls` solo se copian las columnas que el XSD no trae (por ejemplo "ImpoExpo" de `c_RegimenAduanero`).
+
+Su cobertura está en [cobertura-carta-porte.md](cobertura-carta-porte.md).
+
 Si el SAT publica una versión nueva, actualiza la tabla en el mismo PR que ajuste las reglas afectadas.
 
 ## Cómo se usan
@@ -109,3 +136,5 @@ Los fragmentos son texto oficial publicado en el Diario Oficial de la Federació
 | [`fragmentos/comercio-exterior-comprobante.md`](fragmentos/comercio-exterior-comprobante.md) | 016 | `CCE-001` a `CCE-011` |
 | [`fragmentos/comercio-exterior-domicilios.md`](fragmentos/comercio-exterior-domicilios.md) | 017 | `CCE-012` a `CCE-021` |
 | [`fragmentos/comercio-exterior-mercancias.md`](fragmentos/comercio-exterior-mercancias.md) | 018 | `CCE-022` a `CCE-033` |
+| [`cobertura-carta-porte.md`](cobertura-carta-porte.md) | 019 | Cada código de la Matriz de errores de Carta Porte 3.1 contra las reglas del proyecto |
+| [`fragmentos/carta-porte-comprobante.md`](fragmentos/carta-porte-comprobante.md) | 019 | `CCP-001` a `CCP-015` |

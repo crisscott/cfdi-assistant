@@ -33,6 +33,8 @@ public enum Fixture {
   PAGO_VALIDO("valid/pago.xml", () -> CfdiXml.sign(Cfdis.pago(), TestCsd.EKU9003173C9)),
   NOMINA_VALIDO("valid/nomina.xml", () -> CfdiXml.sign(Cfdis.nomina(), TestCsd.EKU9003173C9)),
   /** An export of two goods in USD with the comercio exterior 2.0 complement. */
+  CARTA_PORTE_VALIDO("valid/carta-porte.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.cartaPorte())),
   COMERCIO_EXTERIOR_VALIDO("valid/comercio-exterior.xml",
       () -> CfdiXml.sign(Cfdis.comercioExterior(), TestCsd.EKU9003173C9)),
   XML_001_TRUNCADO("xml-001/truncado.xml", BrokenCfdis::truncated),
@@ -49,6 +51,8 @@ public enum Fixture {
   /** The comercio exterior complement without its required TotalUSD. */
   XSD_003_CCE_SIN_TOTAL_USD("xsd-003/comercio-exterior-sin-total-usd.xml",
       () -> BrokenCfdis.withCceChanges("ComercioExterior", "TotalUSD", null)),
+  XSD_003_CCP_SIN_PESO("xsd-003/carta-porte-sin-peso.xml",
+      () -> BrokenCfdis.withCcpChanges("Mercancias", "PesoBrutoTotal", null)),
   SELLO_001_CERTIFICADO_INVALIDO("sello-001/certificado-invalido.xml", BrokenCfdis::invalidCertificate),
   SELLO_002_NO_CERTIFICADO_DISTINTO("sello-002/no-certificado-distinto.xml", BrokenCfdis::wrongNoCertificado),
   SELLO_003_SELLO_ALTERADO("sello-003/sello-alterado.xml", BrokenCfdis::alteredSello),
@@ -627,6 +631,57 @@ public enum Fixture {
   CCE_033_VALOR_DOLARES_ADUANA("cce-033/valor-dolares-aduana.xml",
       () -> BrokenCfdis.withCceEdit(document ->
           Cfdis.cceElement(document, "Mercancia", 1).setAttribute("CantidadAduana", "6"))),
+  CCP_001_PAGO("ccp-001/pago.xml",
+      () -> BrokenCfdis.withChanges(BrokenCfdis.withCcp(Cfdis.pago()))),
+  CCP_002_DOS_COMPLEMENTOS("ccp-002/dos-complementos.xml",
+      () -> BrokenCfdis.withCcpEdit(document -> {
+        Element ccp = Cfdis.ccpElement(document, "CartaPorte", 0);
+        ccp.getParentNode().appendChild(ccp.cloneNode(true));
+      })),
+  CCP_003_OTRO_COMPLEMENTO("ccp-003/otro-complemento.xml",
+      () -> BrokenCfdis.withCcpEdit(document -> {
+        Element divisas = document.createElementNS(
+            "http://www.sat.gob.mx/divisas", "divisas:Divisas");
+        divisas.setAttribute("version", "1.0");
+        divisas.setAttribute("tipoOperacion", "venta");
+        Cfdis.ccpElement(document, "CartaPorte", 0).getParentNode().appendChild(divisas);
+      })),
+  CCP_004_MONEDA_TRASLADO("ccp-004/moneda-traslado.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.cartaPorte(), "Comprobante", "Moneda", "MXN")),
+  CCP_005_OBJETO_IMP("ccp-005/objeto-imp.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.cartaPorte(), "Concepto", "ObjetoImp", "06")),
+  CCP_006_RECEPTOR_TRASLADO("ccp-006/receptor-traslado.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.cartaPorte(),
+          "Receptor", "Rfc", Cfdis.RECEPTOR_RFC,
+          "Receptor", "Nombre", Cfdis.RECEPTOR_NOMBRE,
+          "Receptor", "DomicilioFiscalReceptor", Cfdis.RECEPTOR_CP)),
+  /** An ingreso with Carta Porte whose conceptos are not freight transport services. */
+  CCP_007_CLAVE_INGRESO("ccp-007/clave-ingreso.xml",
+      () -> BrokenCfdis.withChanges(BrokenCfdis.withCcp(Cfdis.ingreso()))),
+  CCP_008_INTERMODAL("ccp-008/intermodal.xml",
+      () -> BrokenCfdis.withChanges(BrokenCfdis.withCcp(Cfdis.ingreso()),
+          "Concepto", "ClaveProdServ", "78101900")),
+  CCP_009_USO_CFDI("ccp-009/uso-cfdi.xml",
+      () -> BrokenCfdis.withChanges(Cfdis.cartaPorte(), "Receptor", "UsoCFDI", "G03")),
+  CCP_010_REGIMENES_NACIONAL("ccp-010/regimenes-nacional.xml",
+      () -> BrokenCfdis.withCcpEdit(document -> regimen(document, "IMD"))),
+  /** A definitive import regime (IMD) for goods leaving the country. */
+  CCP_011_REGIMEN_SALIDA("ccp-011/regimen-salida.xml",
+      () -> BrokenCfdis.withCcpEdit(document -> {
+        internacional(document, "Salida");
+        regimen(document, "IMD");
+      })),
+  CCP_012_SIN_ENTRADA_SALIDA("ccp-012/sin-entrada-salida.xml",
+      () -> BrokenCfdis.withCcpEdit(document -> {
+        internacional(document, "Salida");
+        Cfdis.ccpElement(document, "CartaPorte", 0).removeAttribute("EntradaSalidaMerc");
+      })),
+  CCP_013_SIN_DISTANCIA("ccp-013/sin-distancia.xml",
+      () -> BrokenCfdis.withCcpChanges("CartaPorte", "TotalDistRec", null)),
+  CCP_014_DISTANCIA("ccp-014/distancia.xml",
+      () -> BrokenCfdis.withCcpChanges("CartaPorte", "TotalDistRec", "100.00")),
+  CCP_015_POLO_SIN_ISTMO("ccp-015/polo-sin-istmo.xml",
+      () -> BrokenCfdis.withCcpChanges("CartaPorte", "UbicacionPoloOrigen", "01")),
   /** IVA of the comprobante 232.15 instead of 232.14 (totals adjusted to match). */
   IMP_001_TRASLADO(
       "imp-001/traslado.xml",
@@ -831,6 +886,23 @@ public enum Fixture {
 
   /** Folder of the fixtures, relative to the classpath and to {@code src/test/resources}. */
   public static final String ROOT = "dev/crisscott/cfdi/fixtures/cfdi/";
+
+  /** Makes the Carta Porte international (TranspInternac Sí) in the given direction, unsigned. */
+  static void internacional(Document document, String direccion) {
+    Element ccp = Cfdis.ccpElement(document, "CartaPorte", 0);
+    ccp.setAttribute("TranspInternac", "Sí");
+    ccp.setAttribute("EntradaSalidaMerc", direccion);
+    ccp.setAttribute("PaisOrigenDestino", "USA");
+    ccp.setAttribute("ViaEntradaSalida", "01");
+  }
+
+  /** Adds RegimenesAduaneros with one regime as the first node of the Carta Porte, unsigned. */
+  static void regimen(Document document, String clave) {
+    Element ccp = Cfdis.ccpElement(document, "CartaPorte", 0);
+    Element regimenes = Cfdis.ccpChild(ccp, "RegimenesAduaneros");
+    Cfdis.ccpChild(regimenes, "RegimenAduaneroCCP", "RegimenAduanero", clave);
+    ccp.insertBefore(regimenes, ccp.getFirstChild());
+  }
 
   /**
    * Changes for a foreign receptor (XEXX010101000) resident in the USA, followed by {@code

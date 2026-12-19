@@ -17,7 +17,9 @@ están cubiertos por la licencia MIT.
   de nómina 1.2 (nomina12.xsd) y su catálogo (catNomina.xsd), se descargaron
   el 2026-12-14, también sin modificaciones. El del complemento de comercio
   exterior 2.0 (ComercioExterior20.xsd) y su catálogo (catComExt.xsd) se
-  descargaron el 2026-12-15, sin modificaciones.
+  descargaron el 2026-12-15, sin modificaciones. El del complemento Carta
+  Porte 3.1 (CartaPorte31.xsd) y su catálogo (catCartaPorte.xsd) se
+  descargaron el 2026-12-18, sin modificaciones.
   Ubicación: cfdi-core/src/main/resources/dev/crisscott/cfdi/sat/
   Lista completa con SHA-256: docs/sat-resources.md
 
@@ -63,6 +65,14 @@ están cubiertos por la licencia MIT.
   Ubicación: docs/anexo20/fragmentos/comercio-exterior-*.md y
   docs/anexo20/cobertura-comercio-exterior.md
 
+- Fragmentos del Estándar del complemento Carta Porte 3.1, de su Matriz de
+  errores y de su libro de catálogos, copiados sin cambios para respaldar
+  reglas de validación.
+  Origen: http://omawww.sat.gob.mx/tramitesyservicios/Paginas/complemento_carta_porte.htm
+  Descargados: 2026-12-18.
+  Ubicación: docs/anexo20/fragmentos/carta-porte-*.md y
+  docs/anexo20/cobertura-carta-porte.md
+
 SAT catalog excerpts
 --------------------
 cfdi-core/src/main/java/dev/crisscott/cfdi/rules/Catalogs.java copies the
@@ -103,3 +113,6 @@ c_Localidad.txt, come from the sheets c_Estado, C_Municipio and C_Localidad of
 catCFDI_V_4_20261204.xls. The postal code patterns for CAN and USA in
 ComercioExteriorPartyRules.java come from the "Formato de código postal" column
 of its c_Pais sheet.
+
+The ImpoExpo column of the c_RegimenAduanero sheet of the public SAT workbook
+CatalogosCartaPorte31.xls is copied in CartaPorteRules.java.

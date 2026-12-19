@@ -41,7 +41,8 @@ class CfdiValidatorTest {
             Fixture.GLOBAL_VALIDO,
             Fixture.PAGO_VALIDO,
             Fixture.NOMINA_VALIDO,
-            Fixture.COMERCIO_EXTERIOR_VALIDO)) {
+            Fixture.COMERCIO_EXTERIOR_VALIDO,
+            Fixture.CARTA_PORTE_VALIDO)) {
       EXPECTED.put(valid, List.of());
     }
     EXPECTED.put(Fixture.XML_001_TRUNCADO, List.of(FindingCode.XML_001));
@@ -120,6 +121,7 @@ class CfdiValidatorTest {
     EXPECTED.put(Fixture.PAGO_023_SIN_TIPO_CAD_PAGO, List.of(FindingCode.PAGO_023));
     EXPECTED.put(Fixture.XSD_003_NOMINA_SIN_CURP, List.of(FindingCode.XSD_003));
     EXPECTED.put(Fixture.XSD_003_CCE_SIN_TOTAL_USD, List.of(FindingCode.XSD_003));
+    EXPECTED.put(Fixture.XSD_003_CCP_SIN_PESO, List.of(FindingCode.XSD_003));
     EXPECTED.put(Fixture.NOM_001_INGRESO_CON_NOMINA, List.of(FindingCode.NOM_001));
     EXPECTED.put(Fixture.NOM_002_SIN_NOMINA, List.of(FindingCode.NOM_002));
     EXPECTED.put(Fixture.NOM_003_EXPORTACION, List.of(FindingCode.NOM_003));
@@ -209,6 +211,22 @@ class CfdiValidatorTest {
     EXPECTED.put(Fixture.CCE_031_SIN_CANTIDAD_ADUANA, List.of(FindingCode.CCE_031));
     EXPECTED.put(Fixture.CCE_032_VALOR_UNITARIO_ADUANA, List.of(FindingCode.CCE_032));
     EXPECTED.put(Fixture.CCE_033_VALOR_DOLARES_ADUANA, List.of(FindingCode.CCE_033));
+    EXPECTED.put(Fixture.CCP_001_PAGO, List.of(FindingCode.CCP_001));
+    EXPECTED.put(Fixture.CCP_002_DOS_COMPLEMENTOS, List.of(FindingCode.CCP_002));
+    EXPECTED.put(
+        Fixture.CCP_003_OTRO_COMPLEMENTO, List.of(FindingCode.XSD_002, FindingCode.CCP_003));
+    EXPECTED.put(Fixture.CCP_004_MONEDA_TRASLADO, List.of(FindingCode.CCP_004));
+    EXPECTED.put(Fixture.CCP_005_OBJETO_IMP, List.of(FindingCode.CCP_005));
+    EXPECTED.put(Fixture.CCP_006_RECEPTOR_TRASLADO, List.of(FindingCode.CCP_006));
+    EXPECTED.put(Fixture.CCP_007_CLAVE_INGRESO, List.of(FindingCode.CCP_007));
+    EXPECTED.put(Fixture.CCP_008_INTERMODAL, List.of(FindingCode.CCP_008));
+    EXPECTED.put(Fixture.CCP_009_USO_CFDI, List.of(FindingCode.CCP_009));
+    EXPECTED.put(Fixture.CCP_010_REGIMENES_NACIONAL, List.of(FindingCode.CCP_010));
+    EXPECTED.put(Fixture.CCP_011_REGIMEN_SALIDA, List.of(FindingCode.CCP_011));
+    EXPECTED.put(Fixture.CCP_012_SIN_ENTRADA_SALIDA, List.of(FindingCode.CCP_012));
+    EXPECTED.put(Fixture.CCP_013_SIN_DISTANCIA, List.of(FindingCode.CCP_013));
+    EXPECTED.put(Fixture.CCP_014_DISTANCIA, List.of(FindingCode.CCP_014));
+    EXPECTED.put(Fixture.CCP_015_POLO_SIN_ISTMO, List.of(FindingCode.CCP_015));
     EXPECTED.put(Fixture.PAGO_024_SIN_IMPUESTOS_DR, List.of(FindingCode.PAGO_024));
     EXPECTED.put(Fixture.PAGO_025_OBJETO_01, List.of(FindingCode.PAGO_025));
     EXPECTED.put(Fixture.PAGO_026_IMPUESTOS_DR_VACIO, List.of(FindingCode.PAGO_026));
