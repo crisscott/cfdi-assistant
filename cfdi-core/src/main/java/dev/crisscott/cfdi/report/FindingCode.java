@@ -414,6 +414,32 @@ public enum FindingCode {
   CCP_014("CCP-014", Severity.ERROR),
   /** UbicacionPoloOrigen or UbicacionPoloDestino against RegistroISTMO. */
   CCP_015("CCP-015", Severity.ERROR),
+  /** Fewer Origen or Destino ubicaciones than the means of transport needs. */
+  CCP_016("CCP-016", Severity.ERROR),
+  /** An ubicacion without IDUbicacion when a mercancia has CantidadTransporta. */
+  CCP_017("CCP-017", Severity.ERROR),
+  /** NumRegIdTrib against the generic foreign RFC of the ubicacion. */
+  CCP_018("CCP-018", Severity.ERROR),
+  /** ResidenciaFiscal against NumRegIdTrib, or MEX. */
+  CCP_019("CCP-019", Severity.ERROR),
+  /** NumEstacion with road transport only, or of another means of transport. */
+  CCP_020("CCP-020", Severity.ERROR),
+  /** NombreEstacion without NumEstacion, or not its c_Estaciones description. */
+  CCP_021("CCP-021", Severity.ERROR),
+  /** NavegacionTrafico against TransporteMaritimo. */
+  CCP_022("CCP-022", Severity.ERROR),
+  /** TipoEstacion against the means of transport and foreign stations. */
+  CCP_023("CCP-023", Severity.ERROR),
+  /** DistanciaRecorrida outside the Destino ubicaciones of road or rail transport. */
+  CCP_024("CCP-024", Severity.ERROR),
+  /** An ubicacion without Domicilio, or with one at an intermediate railway station. */
+  CCP_025("CCP-025", Severity.ERROR),
+  /** An ubicacion Estado in Mexico, the USA or Canada outside c_Estado of the country. */
+  CCP_026("CCP-026", Severity.ERROR),
+  /** An ubicacion Municipio in Mexico outside c_Municipio of the Estado. */
+  CCP_027("CCP-027", Severity.ERROR),
+  /** An ubicacion Localidad in Mexico outside c_Localidad of the Estado. */
+  CCP_028("CCP-028", Severity.ERROR),
   /** An ingreso to "PUBLICO EN GENERAL" (XAXX010101000) without the InformacionGlobal node. */
   GLOBAL_001("GLOBAL-001", Severity.ERROR),
   /** {@code Meses} does not match {@code Periodicidad}: 13–18 for bimonthly (05), else 01–12. */

@@ -682,6 +682,52 @@ public enum Fixture {
       () -> BrokenCfdis.withCcpChanges("CartaPorte", "TotalDistRec", "100.00")),
   CCP_015_POLO_SIN_ISTMO("ccp-015/polo-sin-istmo.xml",
       () -> BrokenCfdis.withCcpChanges("CartaPorte", "UbicacionPoloOrigen", "01")),
+  /** Both ubicaciones are destinations: no origin for the road transport. */
+  CCP_016_SIN_ORIGEN("ccp-016/sin-origen.xml",
+      () -> BrokenCfdis.withCcpChanges(
+          "Ubicacion", "TipoUbicacion", "Destino",
+          "Ubicacion", "IDUbicacion", "DE000002",
+          "Ubicacion", "DistanciaRecorrida", "10.00",
+          "CartaPorte", "TotalDistRec", "105.50")),
+  CCP_017_SIN_ID_UBICACION("ccp-017/sin-id-ubicacion.xml",
+      () -> BrokenCfdis.withCcpEdit(document -> {
+        Cfdis.ccpChild(Cfdis.ccpElement(document, "Mercancia", 0), "CantidadTransporta",
+            "Cantidad", "10", "IDOrigen", "OR000001", "IDDestino", "DE000001");
+        Cfdis.ccpElement(document, "Ubicacion", 0).removeAttribute("IDUbicacion");
+      })),
+  CCP_018_SIN_NUM_REG_ID_TRIB("ccp-018/sin-num-reg-id-trib.xml",
+      () -> BrokenCfdis.withCcpEdit(document -> Cfdis.ccpElement(document, "Ubicacion", 1)
+          .setAttribute("RFCRemitenteDestinatario", "XEXX010101000"))),
+  CCP_019_RESIDENCIA_MEX("ccp-019/residencia-mex.xml",
+      () -> BrokenCfdis.withCcpEdit(document -> {
+        Element destino = Cfdis.ccpElement(document, "Ubicacion", 1);
+        destino.setAttribute("RFCRemitenteDestinatario", "XEXX010101000");
+        destino.setAttribute("NumRegIdTrib", "123456789");
+        destino.setAttribute("ResidenciaFiscal", "MEX");
+      })),
+  CCP_020_ESTACION_AUTOTRANSPORTE("ccp-020/estacion-autotransporte.xml",
+      () -> BrokenCfdis.withCcpChanges(
+          "Ubicacion", "NumEstacion", "PM001",
+          "Ubicacion", "NombreEstacion", "Rosarito")),
+  CCP_021_NOMBRE_SIN_ESTACION("ccp-021/nombre-sin-estacion.xml",
+      () -> BrokenCfdis.withCcpChanges("Ubicacion", "NombreEstacion", "Rosarito")),
+  CCP_022_NAVEGACION_AUTOTRANSPORTE("ccp-022/navegacion-autotransporte.xml",
+      () -> BrokenCfdis.withCcpChanges("Ubicacion", "NavegacionTrafico", "Altura")),
+  CCP_023_TIPO_ESTACION_AUTOTRANSPORTE("ccp-023/tipo-estacion-autotransporte.xml",
+      () -> BrokenCfdis.withCcpChanges("Ubicacion", "TipoEstacion", "01")),
+  CCP_024_DISTANCIA_ORIGEN("ccp-024/distancia-origen.xml",
+      () -> BrokenCfdis.withCcpChanges("Ubicacion", "DistanciaRecorrida", "10.00")),
+  CCP_025_SIN_DOMICILIO("ccp-025/sin-domicilio.xml",
+      () -> BrokenCfdis.withCcpEdit(document -> {
+        Element domicilio = Cfdis.ccpElement(document, "Domicilio", 0);
+        domicilio.getParentNode().removeChild(domicilio);
+      })),
+  CCP_026_ESTADO("ccp-026/estado.xml",
+      () -> BrokenCfdis.withCcpChanges("Domicilio", "Estado", "TX")),
+  CCP_027_MUNICIPIO("ccp-027/municipio.xml",
+      () -> BrokenCfdis.withCcpChanges("Domicilio", "Municipio", "999")),
+  CCP_028_LOCALIDAD("ccp-028/localidad.xml",
+      () -> BrokenCfdis.withCcpChanges("Domicilio", "Localidad", "99")),
   /** IVA of the comprobante 232.15 instead of 232.14 (totals adjusted to match). */
   IMP_001_TRASLADO(
       "imp-001/traslado.xml",

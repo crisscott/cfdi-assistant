@@ -107,7 +107,7 @@ done
 | `Instructivo_ComplementoCartaPorte_Aereo_31.pdf` | Instructivo de llenado para transporte aéreo | `66f44bac8e2ca9badec01f44284f8cffde10b97754704a5eafb381d8c46fac69` |
 | `Instructivo_ComplementoCartaPorte_Ferroviario_31.pdf` | Instructivo de llenado para transporte ferroviario | `5f2108d88d9a521c11826febf0aa4b13f9d66467dea6f01d3ad1f9882b5b86d5` |
 
-Las claves de los catálogos las revisa `catCartaPorte.xsd`; del `.xls` solo se copian las columnas que el XSD no trae (por ejemplo "ImpoExpo" de `c_RegimenAduanero`).
+Las claves de los catálogos las revisa `catCartaPorte.xsd`; del `.xls` solo se copian las columnas que el XSD no trae (por ejemplo "ImpoExpo" de `c_RegimenAduanero` y la clave de transporte y la descripción de `c_Estaciones`).
 
 Su cobertura está en [cobertura-carta-porte.md](cobertura-carta-porte.md).
 
@@ -136,5 +136,6 @@ Los fragmentos son texto oficial publicado en el Diario Oficial de la Federació
 | [`fragmentos/comercio-exterior-comprobante.md`](fragmentos/comercio-exterior-comprobante.md) | 016 | `CCE-001` a `CCE-011` |
 | [`fragmentos/comercio-exterior-domicilios.md`](fragmentos/comercio-exterior-domicilios.md) | 017 | `CCE-012` a `CCE-021` |
 | [`fragmentos/comercio-exterior-mercancias.md`](fragmentos/comercio-exterior-mercancias.md) | 018 | `CCE-022` a `CCE-033` |
-| [`cobertura-carta-porte.md`](cobertura-carta-porte.md) | 019 | Cada código de la Matriz de errores de Carta Porte 3.1 contra las reglas del proyecto |
+| [`cobertura-carta-porte.md`](cobertura-carta-porte.md) | 019 y 020 | Cada código de la Matriz de errores de Carta Porte 3.1 contra las reglas del proyecto |
 | [`fragmentos/carta-porte-comprobante.md`](fragmentos/carta-porte-comprobante.md) | 019 | `CCP-001` a `CCP-015` |
+| [`fragmentos/carta-porte-ubicaciones.md`](fragmentos/carta-porte-ubicaciones.md) | 020 | `CCP-016` a `CCP-028` |

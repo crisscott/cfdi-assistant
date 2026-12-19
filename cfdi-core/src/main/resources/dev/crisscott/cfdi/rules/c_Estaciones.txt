@@ -1,0 +1,5280 @@
+PM001	02	Rosarito
+PM002	02	La Misión
+PM003	02	El Sauzal
+PM004	02	Marina Coral
+PM005	02	Ensenada
+PM006	02	Punta China
+PM007	02	San Quintín
+PM008	02	Isla Cedros
+PM009	02	Venustiano Carranza
+PM010	02	Bahía de los Ángeles
+PM011	02	Puertecitos
+PM012	02	San Felipe
+PM013	02	Costa Azul
+PM014	02	Bahía Colonet
+PM015	02	La Paz
+PM016	02	Pichilingue
+PM017	02	Puerto de Loreto
+PM018	02	Puerto de Santa Rosalía
+PM019	02	Puerto Escondido
+PM020	02	San Carlos
+PM021	02	Cabo San Lucas
+PM022	02	Guerrero Negro
+PM023	02	Santa María
+PM024	02	Isla San Marcos
+PM025	02	Adolfo López Mateos
+PM026	02	San Juan de la Costa
+PM027	02	Punta prieta
+PM028	02	San José del Cabo
+PM029	02	Los Barriles
+PM030	02	Mulege
+PM031	02	Isla del Carmen
+PM032	02	Campeche
+PM033	02	Cayo Arcas
+PM034	02	Seybaplaya
+PM035	02	Isla Arena
+PM036	02	San Francisco
+PM037	02	Lerma
+PM038	02	Champotón
+PM039	02	Sabancuy
+PM040	02	Isla Aguada
+PM041	02	Emiliano Zapata
+PM042	02	Nuevo Campechito
+PM043	02	Takuntah
+PM044	02	Yúum K'ak Naab
+PM045	02	Puerto Chiapas
+PM046	02	Manzanillo
+PM047	02	San Pedrito
+PM048	02	Laguna de Cuyutlán
+PM049	02	Acapulco
+PM050	02	Zihuatanejo
+PM051	02	Butaba
+PM052	02	Vicente Guerrero
+PM053	02	Puerto Marqués
+PM054	02	Puerto Vallarta
+PM055	02	Barra de Navidad
+PM056	02	Lázaro Cárdenas
+PM057	02	San Blas
+PM058	02	Nuevo Vallarta
+PM059	02	Cruz de Huanacaxtle
+PM060	02	Chacala
+PM061	02	Salina Cruz
+PM062	02	Bahías de Huatulco
+PM063	02	Puerto Escondido
+PM064	02	Puerto Angel
+PM065	02	Puerto Juárez
+PM066	02	Isla Mujeres isla
+PM067	02	Cancún
+PM068	02	Puerto Morelos
+PM069	02	Playa del Carmen
+PM070	02	Punta Venado
+PM071	02	Puerta Aventuras
+PM072	02	Punta Allen
+PM073	02	Majahual
+PM074	02	La Aguada
+PM075	02	Xcalac
+PM076	02	Chetumal
+PM077	02	Holbox
+PM078	02	Mazatlán
+PM079	02	Topolobampo
+PM080	02	Altata
+PM081	02	El Sábalo
+PM082	02	Escuinapa
+PM083	02	Teacapan
+PM084	02	Guaymas
+PM085	02	Puerto Peñasco
+PM086	02	Golfo de Santa Clara
+PM087	02	Bahía Kino
+PM088	02	Yavaros
+PM089	02	Puerto Libertad
+PM090	02	General Rodolfo Sánchez Toboada
+PM091	02	San Carlos
+PM092	02	Dos Bocas
+PM093	02	Frontera
+PM094	02	Chiltepec
+PM095	02	Sanchez Magallanes
+PM096	02	Puerto Altamira
+PM097	02	Puerto Tampico
+PM098	02	Puerto Matamoros
+PM099	02	La Pesca
+PM100	02	Puerto de Veracruz
+PM101	02	Tuxpan
+PM102	02	Coatzacoalcos
+PM103	02	Pajaritos
+PM104	02	Alvarado
+PM105	02	Tlacotalpan
+PM106	02	Nautla
+PM107	02	Tecolutla
+PM108	02	Puerto Progreso
+PM109	02	Celestún
+PM110	02	Sisal
+PM111	02	Chuburná
+PM112	02	Yucalpetén
+PM113	02	Telchac
+PM114	02	Chabihau
+PM115	02	Dzilam de Bravo
+PM116	02	San Felipe
+PM117	02	Río Lagartos
+PM118	02	Las Coloradas
+PM119	02	El Cuyo
+PM120	02	Extranjera
+PM121	02	Cozumel isla
+PM122	02	Cozumel municipio
+PM123	02	Isla Mujeres municipio
+EA0001	03	Konrad Adenauer
+EA0002	03	Rhein-Ruhr
+EA0003	03	Münster/Osnabrück
+EA0004	03	Rhein-Main
+EA0005	03	Hannover
+EA0006	03	Fuhlsbüttel
+EA0007	03	Frankfurt-Hahn
+EA0008	03	Franz Josef Strauss
+EA0009	03	Nürnberg
+EA0010	03	Prince Mohammad Bin Abdulaziz
+EA0011	03	Ingeniero Aeronáutico Ambrosio L.V. Taravella
+EA0012	03	Ministro Pistarini
+EA0013	03	Astor Piazzolla
+EA0014	03	Gobernador Francisco Gabrielli
+EA0015	03	Teniente General Benjamín Matienzo
+EA0016	03	Vienna
+EA0017	03	Grand Bahamas
+EA0018	03	Lynden Pindling
+EA0019	03	San Salvador
+EA0020	03	Grantley Adams
+EA0021	03	Brussels
+EA0022	03	Liege
+EA0023	03	Ostend-Brugge
+EA0024	03	Philip S.W. Goldson
+EA0025	03	Jorge Wilsterman
+EA0026	03	El Trompillo
+EA0027	03	Viru Viru
+EA0028	03	Presidente Juscelino Kubitschek
+EA0029	03	Adalberto Mendes Da Silva
+EA0030	03	Carutapera
+EA0031	03	Afonso Pena
+EA0032	03	Pinto Martins
+EA0033	03	Antonio Carlos Jobim
+EA0034	03	Governador Andre Franco Montoro
+EA0035	03	Manaus
+EA0036	03	Santos Dumont
+EA0037	03	Salgado Filho
+EA0038	03	Guararapes
+EA0039	03	Santos Dumont
+EA0040	03	Professor Urbano Ernesto Stumpf
+EA0041	03	Deputado Luis Eduardo Magalhaes
+EA0042	03	Viracopos-Campinas
+EA0043	03	Gladman Point
+EA0044	03	Sault Ste. Marie
+EA0045	03	Canadian Forces Base Shearwater
+EA0046	03	Canadian Forces Base Bagotville
+EA0047	03	Brandon Municipal
+EA0048	03	Edmonton
+EA0049	03	Fredericton
+EA0050	03	John C. Munro
+EA0051	03	Robert L. Stanfield
+EA0052	03	Region Of Waterloo
+EA0053	03	Kelowna
+EA0054	03	Mary's Harbour
+EA0055	03	Fort Mcmurray
+EA0056	03	Montreal-Mirabel
+EA0057	03	Macdonald-Cartier
+EA0058	03	Jean Lesage
+EA0059	03	Windsor
+EA0060	03	Lethbridge County
+EA0061	03	Greater Moncton
+EA0062	03	Canadian Forces Base Comox
+EA0063	03	Regina
+EA0064	03	Thunder Bay
+EA0065	03	Gander
+EA0066	03	Sudbury
+EA0067	03	Saint John
+EA0068	03	Billy Bishop
+EA0069	03	Pierre Elliott Trudeau
+EA0070	03	Rouyn-Noranda
+EA0071	03	Vancouver
+EA0072	03	James Armstrong Richardson
+EA0073	03	John G. Diefenbaker
+EA0074	03	Prince George
+EA0075	03	London
+EA0076	03	Abbotsford
+EA0077	03	Calgary
+EA0078	03	Victoria
+EA0079	03	Canadian Forces Base Goose Bay
+EA0080	03	St. John's
+EA0081	03	Lester B. Pearson
+EA0082	03	Andres Sabella
+EA0083	03	Carriel Sur
+EA0084	03	Diego Aracena
+EA0085	03	Arturo Merino Benítez
+EA0086	03	Baiyun
+EA0087	03	Changle
+EA0088	03	Xiaoshan
+EA0089	03	Lishe
+EA0090	03	Nanjing Lukou
+EA0091	03	Capital
+EA0092	03	Pudong
+EA0093	03	Gaoqi
+EA0094	03	Gustavo Rojas Pinilla
+EA0095	03	Ernesto Cortissoz
+EA0096	03	El Nuevo Dorado
+EA0097	03	Alfonso Bonilla Aragón
+EA0098	03	Rafael Nuñez
+EA0099	03	Jose Maria Córdova
+EA0100	03	Montelibano
+EA0101	03	Daniel Oduber Quiros
+EA0102	03	Juan Santamaría
+EA0103	03	Jardines Del Rey
+EA0104	03	Ignacio Agramonte
+EA0105	03	Vilo Acuña
+EA0106	03	Jose Martí
+EA0107	03	Frank País
+EA0108	03	Antonio Maceo
+EA0109	03	Abel Santamaría
+EA0110	03	Juan Gualberto Gomez
+EA0111	03	Aalborg
+EA0112	03	Billund
+EA0113	03	København
+EA0114	03	Mariscal Lamar
+EA0115	03	Jose Joaquín De Olmdeo
+EA0116	03	Eloy Alfaro
+EA0117	03	General Ulpiano Páez
+EA0118	03	Mitad Del Mundo
+EA0119	03	Monseñor Oscar Arnulfo Romero
+EA0120	03	Al Maktoum
+EA0121	03	El Prat
+EA0122	03	Adolfo Suarez Madrid–Barajas
+EA0123	03	Son Sant Joan
+EA0124	03	Manises
+EA0125	03	Zaragoza
+EA0126	03	Albuquerque International
+EA0127	03	Atlantic City International
+EA0128	03	Addison
+EA0129	03	Joint Base Andrews
+EA0130	03	Alexandria International
+EA0131	03	Fort Worth Alliance
+EA0132	03	Albany International
+EA0133	03	Waterloo Regional
+EA0134	03	Rick Husband Amarillo International
+EA0135	03	Anniston Regional
+EA0136	03	Ted Stevens
+EA0137	03	Talladega Municipal
+EA0138	03	Hartsfield - Jackson Atlanta International
+EA0139	03	Appleton International
+EA0140	03	Augusta State
+EA0141	03	Austin-Bergstrom International
+EA0142	03	Asheville Regional
+EA0143	03	Phoenix-Mesa Gateway
+EA0144	03	Kalamazoo/Battle Creek International
+EA0145	03	Bradley International
+EA0146	03	Laurence G Hanscom
+EA0147	03	Boeing Field/King County International
+EA0148	03	Meadows Field
+EA0149	03	Bangor International
+EA0150	03	Birmingham-Shuttlesworth
+EA0151	03	Biggs
+EA0152	03	West Michigan Regional
+EA0153	03	Central Il Regional Airport
+EA0154	03	Nashville International
+EA0155	03	General Edward Lawrence Logan International
+EA0156	03	Rafael Hernandez
+EA0157	03	Brownsville/South Padre Island International
+EA0158	03	W K Kellogg
+EA0159	03	Bert Mooney
+EA0160	03	Buffalo Niagara International
+EA0161	03	Warren County Regional
+EA0162	03	Balt/Wash International Thurgood Marshall
+EA0163	03	Columbia Metropolitan
+EA0164	03	Akron-Canton Regional
+EA0165	03	Lovell
+EA0166	03	Charleston International
+EA0167	03	The Eastern Iowa
+EA0168	03	Cleveland-Hopkins International
+EA0169	03	Easterwood
+EA0170	03	Charlotte/Douglas International
+EA0171	03	John Glenn Columbus International
+EA0172	03	University Of Illinois
+EA0173	03	Aeropuerto de Columbia
+EA0174	03	Columbia Regional
+EA0175	03	Corpus Christi International
+EA0176	03	Columbus
+EA0177	03	Cincinnati/Northern Kentucky International
+EA0178	03	Dallas Love
+EA0179	03	James M Cox Dayton International
+EA0180	03	Ronald Reagan
+EA0181	03	Denver International
+EA0182	03	Dallas-Fort Worth International
+EA0183	03	De Kalb Taylor Municipal
+EA0184	03	Duluth International
+EA0185	03	Dupage
+EA0186	03	Del Rio International
+EA0187	03	Des Moines International
+EA0188	03	Denton Enterprise
+EA0189	03	Detroit Metropolitan
+EA0190	03	Eagle County Regional
+EA0191	03	South Arkansas Regional
+EA0192	03	El Paso International
+EA0193	03	Evansville Regional
+EA0194	03	Newark Liberty International
+EA0195	03	Héctor International
+EA0196	03	Fresno Yosemite International
+EA0197	03	Frederick Regional
+EA0198	03	Fort Lauderdale
+EA0199	03	Bishop International
+EA0200	03	Topeka Regional
+EA0201	03	Joe Foss
+EA0202	03	Fort Wayne International
+EA0203	03	Greeneville-Greene County Municipal
+EA0204	03	Grand Forks International
+EA0205	03	Grand Junction Regional
+EA0206	03	Arlington Municipal
+EA0207	03	Greenville Mid-Delta
+EA0208	03	Central Nebraska Regional
+EA0209	03	Gordon Municipal
+EA0210	03	Gerald R Ford International
+EA0211	03	Piedmont Triad International
+EA0212	03	Greenville Spartanburg International
+EA0213	03	Donaldson
+EA0214	03	Gary/Chicago International
+EA0215	03	Hagerstown Regional
+EA0216	03	Hawkins
+EA0217	03	Hickory Regional
+EA0218	03	Helena Regional
+EA0219	03	Daniel K Inouye International
+EA0220	03	William P Hobby
+EA0221	03	Valley International
+EA0222	03	Boone County
+EA0223	03	Carl T Jones Field
+EA0224	03	Tri-State/Milton J Ferguson
+EA0225	03	Terre Haute Regional
+EA0226	03	Washington Dulles
+EA0227	03	Niagara Falls International
+EA0228	03	George Bush Intercontinental
+EA0229	03	Dwight D Eisenhower National
+EA0230	03	Ankeny Regional
+EA0231	03	Wilmington International
+EA0232	03	Wilmington Air Park
+EA0233	03	Immokalee Regional
+EA0234	03	Indianapolis International
+EA0235	03	Jackson Hole
+EA0236	03	Jackson-Evers International
+EA0237	03	Jacksonville International
+EA0238	03	Jefferson City Memorial
+EA0239	03	John F Kennedy International
+EA0240	03	Capital Region International
+EA0241	03	Mccarran International
+EA0242	03	Los Angeles International
+EA0243	03	Lubbock Preston Smith International
+EA0244	03	Rickenbacker International
+EA0245	03	Blue Grass
+EA0246	03	Lafayette Regional
+EA0247	03	Laguardia
+EA0248	03	Long Beach
+EA0249	03	Lagrange-Callaway
+EA0250	03	Bill And Hillary Clinton National
+EA0251	03	Facility
+EA0252	03	Louisville Winston County
+EA0253	03	Bowman
+EA0254	03	Laredo International
+EA0255	03	La Crosse Regional
+EA0256	03	Cincinnati Municipal
+EA0257	03	Lawrenceville-Vincennes International
+EA0258	03	Gwinnett County
+EA0259	03	Mbs International
+EA0260	03	Kansas City International
+EA0261	03	Orlando International
+EA0262	03	Chicago Midway International
+EA0263	03	Key
+EA0264	03	Memphis International
+EA0265	03	Mansfield Lahm Regional
+EA0266	03	Mcallen Miller International
+EA0267	03	Michigan City Municipal
+EA0268	03	Montgomery Regional
+EA0269	03	Miami International
+EA0270	03	Charles B Wheeler Downtown
+EA0271	03	General Mitchell International
+EA0272	03	Quad City International
+EA0273	03	Mobile Regional
+EA0274	03	Smyrna
+EA0275	03	Maury County
+EA0276	03	Dane County Regional
+EA0277	03	Minneapolis-St. Paul International
+EA0278	03	Louis Armstrong New Orleans International
+EA0279	03	Montrose Regional
+EA0280	03	Myrtle Beach International
+EA0281	03	Metropolitan Oakland International
+EA0282	03	Ogden-Hinckley
+EA0283	03	Will Rogers
+EA0284	03	Kokomo Municipal
+EA0285	03	Nogales
+EA0286	03	Eppley
+EA0287	03	Ontario International
+EA0288	03	Miami-Opa Locka Executive
+EA0289	03	Chicago O'hare International
+EA0290	03	Norfolk International
+EA0291	03	Orlando Executive
+EA0292	03	Oscoda-Wurtsmith
+EA0293	03	Ottumwa Regional
+EA0294	03	Palm Beach International
+EA0295	03	Portage Creek
+EA0296	03	Portland International
+EA0297	03	Newport News/Williamsburg International
+EA0298	03	Philadelphia International
+EA0299	03	Phoenix Sky Harbor
+EA0300	03	General Downing - Peoria International
+EA0301	03	Pittsburgh International
+EA0302	03	Mid-Ohio Valley Regional
+EA0303	03	Pease International
+EA0304	03	Palm Springs International
+EA0305	03	Oakland County International
+EA0306	03	Theodore Francis Green
+EA0307	03	Portland International
+EA0308	03	Vail Van Service
+EA0309	03	Ellsworth Air Force Base
+EA0310	03	Raleigh-Durham International
+EA0311	03	Chicago/Rockford International
+EA0312	03	Richmond International
+EA0313	03	Reno/Tahoe International
+EA0314	03	Greater Rochester International
+EA0315	03	Rochester International
+EA0316	03	Southwest Florida International
+EA0317	03	Rocky Mount-Wilson Regional
+EA0318	03	Santa Fe Municipal
+EA0319	03	San Diego International
+EA0320	03	San Antonio International
+EA0321	03	San Bernardino International
+EA0322	03	South Bend International
+EA0323	03	Louisville International
+EA0324	03	Brown Field Municipal
+EA0325	03	Seattle-Tacoma International
+EA0326	03	Orlando Sanford International
+EA0327	03	San Francisco International
+EA0328	03	Sugar Land Regional
+EA0329	03	Stuttgart Municipal
+EA0330	03	Shreveport Regional
+EA0331	03	San José International
+EA0332	03	Luis Muñoz Marin
+EA0333	03	Kelly
+EA0334	03	Griffing Sandusky
+EA0335	03	Salt Lake City International
+EA0336	03	Sacramento International
+EA0337	03	Santa Monica Municipal
+EA0338	03	John Wayne Airport
+EA0339	03	St. Louis Lambert International
+EA0340	03	Spirit Of St. Louis
+EA0341	03	Statesville Regional
+EA0342	03	Stewart International
+EA0343	03	Catalina Island
+EA0344	03	Syracuse Hancock International
+EA0345	03	Tuscaloosa Regional
+EA0346	03	Person County
+EA0347	03	Teterboro
+EA0348	03	Tullahoma Regional
+EA0349	03	Toledo Express
+EA0350	03	Tampa International
+EA0351	03	Raleigh Exec Jetport
+EA0352	03	Tulsa International
+EA0353	03	Tupelo Regional
+EA0354	03	Tucson International
+EA0355	03	Texarkana Regional
+EA0356	03	Mcghee Tyson
+EA0357	03	Quincy Regional
+EA0358	03	University-Oxford
+EA0359	03	Van Nuys
+EA0360	03	Mcguire
+EA0361	03	Willow Run
+EA0362	03	Youngstown-Warren Regional
+EA0363	03	Yuma International
+EA0364	03	Vantaa
+EA0365	03	Euroairport Basel Mulhouse Freiburg
+EA0366	03	Felix Eboue
+EA0367	03	Charles De Gaulle
+EA0368	03	Euroairport Basel Mulhouse Freiburg
+EA0369	03	Martinique Aime Cesaire
+EA0370	03	Lyon St-Exupery
+EA0371	03	Euroairport Basel Mulhouse Freiburg
+EA0372	03	Marseille Provence
+EA0373	03	Côte D'azur
+EA0374	03	Atlantique
+EA0375	03	Orly
+EA0376	03	Le Raizet
+EA0377	03	Toulouse Blagnac
+EA0378	03	Mundo Maya
+EA0379	03	La Aurora
+EA0380	03	Antoine-Simon
+EA0381	03	Toussaint Louverture
+EA0382	03	Goloson
+EA0383	03	Juan Manuel Gálvez
+EA0384	03	Ramón Villeda Morales
+EA0385	03	Toncontin
+EA0386	03	Chek Lap Kok
+EA0387	03	Budapest
+EA0388	03	Vadodara
+EA0389	03	Dublín
+EA0390	03	Shannon
+EA0391	03	Keflavik
+EA0392	03	Owen Roberts
+EA0393	03	Ben Gurion
+EA0394	03	Bologna
+EA0395	03	Cagliari-Elmas
+EA0396	03	Ciampino-Giovan Battista Pastine
+EA0397	03	Leonardo Da Vinci
+EA0398	03	Genoa Cristoforo Colombo
+EA0399	03	Malpensa
+EA0400	03	Caselle
+EA0401	03	Marco Polo
+EA0402	03	Villafranca
+EA0403	03	Norman Manley
+EA0404	03	Sangster
+EA0405	03	New Sapporo
+EA0406	03	Hachijojima
+EA0407	03	Kansai
+EA0408	03	Narita
+EA0409	03	Sendai
+EA0410	03	Luxembourg
+EA0411	03	Licenciado Jesus Teran Peredo
+EA0412	03	General Alberto L. Salinas C.
+EA0413	03	General Rodolfo Sanchez Taboada
+EA0414	03	General Abelardo L. Rodriguez
+EA0415	03	Cabo San Lucas
+EA0416	03	General Manuel Marquez De Leon
+EA0417	03	Loreto
+EA0418	03	Los Cabos
+EA0419	03	Ciudad Del Carmen
+EA0420	03	Ingeniero Alberto Acuña Ongay
+EA0421	03	Palenque
+EA0422	03	Tapachula
+EA0423	03	Angel Albino Corzo
+EA0424	03	Abraham González
+EA0425	03	General Roberto Fierro Villalobos
+EA0426	03	Benito Juárez
+EA0427	03	Ciudad Acuña
+EA0428	03	Venustiano Carranza
+EA0429	03	Piedras Negras
+EA0430	03	Plan De Guadalupe
+EA0431	03	Francisco Sarabia
+EA0432	03	Licenciado Miguel De La Madrid
+EA0433	03	Playa De Oro
+EA0434	03	General Guadalupe Victoria
+EA0435	03	Base Aérea Militar No.1 Santa Lucia
+EA0436	03	Licenciado Adolfo Lopez Mateos
+EA0437	03	Guanajuato
+EA0438	03	General Juan N. Alvarez
+EA0439	03	Ixtapa Zihuatanejo
+EA0440	03	Don Miguel Hidalgo Y Costilla
+EA0441	03	Francisco Primo De Verdad
+EA0442	03	Licenciado Gustavo Díaz Ordaz
+EA0443	03	Lázaro Cárdenas
+EA0444	03	General Francisco J. Mujica
+EA0445	03	Licenciado Y General Ignacio Lopez Rayón
+EA0446	03	General Mariano Matamoros
+EA0447	03	Amado Nervo
+EA0448	03	General Mariano Escobedo
+EA0449	03	Aeropuerto Del Norte
+EA0450	03	Bahías De Huatulco
+EA0451	03	Ixtepec
+EA0452	03	Xoxocotlan
+EA0453	03	Puerto Escondido
+EA0454	03	Estación Aeronaval De Salina Cruz
+EA0455	03	Hermanos Serdán
+EA0456	03	Ingeniero Fernando Espinoza Gutiérrez
+EA0457	03	Chetumal
+EA0458	03	Cancún
+EA0459	03	Cozumel
+EA0460	03	Ponciano Arriaga
+EA0461	03	Tamuin
+EA0462	03	Federal De Bachigualato
+EA0463	03	Federal Del Valle Del Fuerte
+EA0464	03	General Rafael Buelna
+EA0465	03	Ciudad Obregón
+EA0466	03	General Jose Maria Yáñez
+EA0467	03	General Ignacio Pesqueira Garcia
+EA0468	03	Nogales
+EA0469	03	Punta Peñasco
+EA0470	03	C.P.A. Carlos Rovirosa Perez
+EA0471	03	General Pedro J. Méndez
+EA0472	03	General Servando Canales
+EA0473	03	Quetzalcóatl
+EA0474	03	General Lucio Blanco
+EA0475	03	General Francisco Javier Mina
+EA0476	03	El Lencero
+EA0477	03	Minatitlán
+EA0478	03	El Tajín
+EA0479	03	General Heriberto Jara Corona
+EA0480	03	Chichen Itzá
+EA0481	03	Licenciado Manuel Crescencio Rejón
+EA0482	03	General Leobardo C. Ruiz
+EA0483	03	Ing. Juan Guillermo Villasana
+EA0484	03	Piedras Negras
+EA0485	03	Aeropuerto Internacional de San Felipe
+EA0486	03	Bravo
+EA0487	03	Aero Agrícola El Caimanero
+EA0488	03	La Mezcalera
+EA0489	03	Agropecuaria Amparan
+EA0490	03	Ambas Aguas
+EA0491	03	Alisitos
+EA0492	03	Albatros Residencial Aéreo
+EA0493	03	Campo Berlín
+EA0494	03	Aeródromo Cabo Cortes
+EA0495	03	Cabo Cortés
+EA0496	03	Carneros
+EA0497	03	El Novillo De Guerrero
+EA0498	03	San Antonio Chablé
+EA0499	03	Aero Club Valle De Bravo, A.C.
+EA0500	03	Aeródromo Cutzarondiro
+EA0501	03	Col. Alamillo
+EA0502	03	Acaponeta
+EA0503	03	Acatita
+EA0504	03	Cucuyulapa
+EA0505	03	Divisadero Barrancas
+EA0506	03	Agrodesarrollo Carbonera
+EA0507	03	Las Adjuntas
+EA0508	03	Acuagranjas
+EA0509	03	Del Mayo
+EA0510	03	Club Aereo Del Yaqui
+EA0511	03	Aerodeportes
+EA0512	03	Ejido González
+EA0513	03	El Jefe
+EA0514	03	El Mázate
+EA0515	03	Aerolandia
+EA0516	03	El Socorro
+EA0517	03	Rancho El Tinieblo
+EA0518	03	Pista Aerodiaz
+EA0519	03	Aerofumigaciones Castro
+EA0520	03	Aero Fumigaciones Cessna
+EA0521	03	Club Aéreo Francisco Lobo
+EA0522	03	Aerofumigaciones Maranatu
+EA0523	03	Fertifum
+EA0524	03	Aguaje Blanco
+EA0525	03	Agrícola Y Ganadera Gusalo
+EA0526	03	Los Algodones
+EA0527	03	Lorenzos
+EA0528	03	Aguaje Del Monte
+EA0529	03	San Agustín
+EA0530	03	El Guayabo
+EA0531	03	Agua Zarca De San Lucas
+EA0532	03	El Ahijadero
+EA0533	03	Husky
+EA0534	03	Agrícola Las Isabeles
+EA0535	03	Jova Agrícola
+EA0536	03	Casa Acapulco
+EA0537	03	Álamos
+EA0538	03	Rancho Las Borregas
+EA0539	03	Algodonera De Tapachula
+EA0540	03	La Paz Sky Park
+EA0541	03	Aerofumigaciones LÓpez
+EA0542	03	Las Cartucheras
+EA0543	03	Los Ojuelos
+EA0544	03	Alizal
+EA0545	03	Almoloya
+EA0546	03	AmatlÁn De Jora
+EA0547	03	Las Alamandas
+EA0548	03	Los Mezquites
+EA0549	03	Amaculi
+EA0550	03	Aero Club Manitoba
+EA0551	03	General Miguel Alemán
+EA0552	03	And Port
+EA0553	03	Anna
+EA0554	03	Aéreo Servicio Nuñez
+EA0555	03	Acocotla
+EA0556	03	Apozolco
+EA0557	03	Mieleras
+EA0558	03	Aeropista Deportiva Tapalpa
+EA0559	03	Los Sapos
+EA0560	03	Pancho Villa
+EA0561	03	Rancho El Armadillo
+EA0562	03	Aeromar
+EA0563	03	Aerofumigaciones Sarabia
+EA0564	03	Aerofumigaciones Solís
+EA0565	03	Alicia
+EA0566	03	Santa Inés
+EA0567	03	Cabo Sky Tours
+EA0568	03	Alfonsina'S Resort
+EA0569	03	Rancho El Casco
+EA0570	03	Hacienda San Rafael (Proyecto)
+EA0571	03	Aguascalientes
+EA0572	03	Aerofumigaciones Nayarit
+EA0573	03	Aeroservicios La Victoria
+EA0574	03	Agrícola Santa Veneranda
+EA0575	03	Tierra Blanca
+EA0576	03	Aeródromo De Tonala, Chiapas
+EA0577	03	Atotonilco
+EA0578	03	Tigrito
+EA0579	03	Autlán De Navarro
+EA0580	03	Aeródromo Villa Hidalgo
+EA0581	03	Los Ayuches
+EA0582	03	Ayuquila
+EA0583	03	La Azufrosa I
+EA0584	03	Gral. Pablo L. Sidar
+EA0585	03	El Zopilote
+EA0586	03	Los Aztecas
+EA0587	03	El Azulejo
+EA0588	03	Baborigame
+EA0589	03	Bacadehuachi
+EA0590	03	La Tuna De Badiraguato
+EA0591	03	Barajas
+EA0592	03	Barranca Honda
+EA0593	03	Bacis
+EA0594	03	El Bajío
+EA0595	03	Bacoachí
+EA0596	03	Bamopa
+EA0597	03	Los Barrancos
+EA0598	03	Babunica
+EA0599	03	Aeródromo Bahía De Los Ángeles
+EA0600	03	Banarey
+EA0601	03	Rancho Bbb
+EA0602	03	Barbechitos
+EA0603	03	BahÍa De Las Ballenas
+EA0604	03	El Báculo
+EA0605	03	El Baztán
+EA0606	03	Banco Chinchorro
+EA0607	03	Bacubirito
+EA0608	03	Bacayopa
+EA0609	03	Bacayopa Ii
+EA0610	03	El Bajío Del Oso
+EA0611	03	Las Brisas
+EA0612	03	Las Bugambilias
+EA0613	03	Bahía
+EA0614	03	Bahía Kino
+EA0615	03	Bachoco
+EA0616	03	El Centenario
+EA0617	03	Pista Brekamaje
+EA0618	03	Leo
+EA0619	03	Aterrizaje De Muñoz
+EA0620	03	El Bolson
+EA0621	03	Balder
+EA0622	03	El Bramadero
+EA0623	03	Bahía Mujeres
+EA0624	03	Barra De Navidad
+EA0625	03	Benny
+EA0626	03	Los Brasiles
+EA0627	03	El Barbechito
+EA0628	03	Borders
+EA0629	03	Las Brechas
+EA0630	03	El Barro
+EA0631	03	El Brasil
+EA0632	03	Bazonopita De Abajo
+EA0633	03	Bahía Soledad
+EA0634	03	Bastantita
+EA0635	03	Bahía Asuncion
+EA0636	03	Pista Aérea Batan
+EA0637	03	Batopito
+EA0638	03	Betty
+EA0639	03	Buenavista
+EA0640	03	Buenavista De Atascaderos
+EA0641	03	Club De Aviones Ultraligeros De Hermosillo
+EA0642	03	La Campanilla
+EA0643	03	Canelas
+EA0644	03	Canoas (Proyecto)
+EA0645	03	La Campana
+EA0646	03	Santa Barbara
+EA0647	03	Campo Victoria
+EA0648	03	La Ceiba
+EA0649	03	Cerro Bola
+EA0650	03	Cerro Bola
+EA0651	03	Cabrera
+EA0652	03	Calabazas
+EA0653	03	Camargo
+EA0654	03	Ciudad Constitución
+EA0655	03	Casa Colorada
+EA0656	03	Casimiro Castillo
+EA0657	03	La Concordia
+EA0658	03	Casa Colorada
+EA0659	03	Cuatro Caminos
+EA0660	03	Campo Cuatro
+EA0661	03	Campo Cortes
+EA0662	03	Carricitos
+EA0663	03	Carlos Diaz Becerril
+EA0664	03	El Cedro
+EA0665	03	Chupadero Del Caballo
+EA0666	03	Gral. Roberto Fierro
+EA0667	03	Campo Diez
+EA0668	03	Cadeje
+EA0669	03	Las Huastecas
+EA0670	03	Cedro Solo
+EA0671	03	Colorado
+EA0672	03	Cedros
+EA0673	03	Ciénega Del Toro
+EA0674	03	Campo David
+EA0675	03	Cerro De Enmedio
+EA0676	03	Copa De Oro
+EA0677	03	Capitán Birotres
+EA0678	03	Cerros Colorados
+EA0679	03	Cedros
+EA0680	03	Los Cerritos
+EA0681	03	El Crucero
+EA0682	03	La Ciénega
+EA0683	03	Cap. Eduardo A. Toledo
+EA0684	03	Rancho Santa María
+EA0685	03	Rincón De María
+EA0686	03	La Cieneguita
+EA0687	03	Cacaraguas
+EA0688	03	Campo Gaxiola
+EA0689	03	Cap.P.A. José Covarrubias Pérez
+EA0690	03	Charole
+EA0691	03	Chicorrabias
+EA0692	03	Chiconcuac
+EA0693	03	Chilicote
+EA0694	03	Chapotan
+EA0695	03	Chilpancingo
+EA0696	03	Meza Y Tinaja
+EA0697	03	Cusihuiriachi
+EA0698	03	Chicuras
+EA0699	03	La Cholla
+EA0700	03	Chamela
+EA0701	03	Cahuisori
+EA0702	03	Chínipas
+EA0703	03	Chavarín
+EA0704	03	Coahuayana
+EA0705	03	Chivato Bay
+EA0706	03	Rancho El Cíbolo
+EA0707	03	Ciénega De Araujo
+EA0708	03	La Ciénega
+EA0709	03	La Ciruelilla
+EA0710	03	Cuixmala
+EA0711	03	El Cajoncito
+EA0712	03	Jiménez
+EA0713	03	Colonia Juárez Nuevo
+EA0714	03	Cuajinicuilapa
+EA0715	03	El Caracol
+EA0716	03	La Colonia
+EA0717	03	Cinco Llagas
+EA0718	03	Pablo L. Sidar
+EA0719	03	Coluta
+EA0720	03	Mosqueda
+EA0721	03	5 De Mayo
+EA0722	03	Camagüey
+EA0723	03	Hacienda Cuajomulco
+EA0724	03	Rancho La Mezquitosa
+EA0725	03	Cemetam
+EA0726	03	Centro Medico Nacional 20 De Noviembre
+EA0727	03	Cumpas
+EA0728	03	El Camarón
+EA0729	03	Cananea
+EA0730	03	Ciénega De Los Beltrán
+EA0731	03	Cielito Lindo
+EA0732	03	Ciénega De Nuestra Señora
+EA0733	03	Ciénega De Los Acosta
+EA0734	03	Ciénega Prieta
+EA0735	03	Las Canteras
+EA0736	03	Las Cañas
+EA0737	03	El Cobano
+EA0738	03	Cerro De Ortega
+EA0739	03	Costalegre
+EA0740	03	Concheros
+EA0741	03	Pista Colorado
+EA0742	03	Insurgente Marcos Escobedo
+EA0743	03	Comedero
+EA0744	03	Campo Arcadia
+EA0745	03	Campo Pesquero El Castillo
+EA0746	03	El Capiro
+EA0747	03	Campo 107
+EA0748	03	Campo Puerto Rico
+EA0749	03	Copalquin
+EA0750	03	Club De Paracaidismo Atlixco
+EA0751	03	Campo La Primavera
+EA0752	03	Campo El Porvenir
+EA0753	03	Cerros Prietos
+EA0754	03	Candelaria
+EA0755	03	Carrizalejo
+EA0756	03	El Carrizo Ahome
+EA0757	03	Curachitos
+EA0758	03	El Carrizo
+EA0759	03	Carrizal
+EA0760	03	El Caimanero
+EA0761	03	El Carrizo De La Petaca
+EA0762	03	El Corral Falso
+EA0763	03	El Control
+EA0764	03	Ing. Juan Antonio Perdomo Diaz
+EA0765	03	El Cristo
+EA0766	03	El Carrizal
+EA0767	03	Campo Ceuta
+EA0768	03	La Constancia
+EA0769	03	Rancho Las Palmas
+EA0770	03	Cabo San Lucas
+EA0771	03	Chapotito
+EA0772	03	Campo Santa Aurora
+EA0773	03	Cuestecitas
+EA0774	03	Ciénega De Silva
+EA0775	03	Campo San Javier
+EA0776	03	Chino De Los López
+EA0777	03	Canoitas
+EA0778	03	El Contadero
+EA0779	03	El Centenario
+EA0780	03	Chantol
+EA0781	03	Rancho Coyotillos
+EA0782	03	Centro Turístico Mauros
+EA0783	03	Constitucionalista
+EA0784	03	Cuautla
+EA0785	03	La Curva
+EA0786	03	Covadonga
+EA0787	03	Calaveras
+EA0788	03	Campo Verde
+EA0789	03	Casa Vieja
+EA0790	03	Calera
+EA0791	03	Campo San Pablo
+EA0792	03	Campeche
+EA0793	03	Cap. Rogelio Castillo
+EA0794	03	El Cayal
+EA0795	03	Rancho El Coyote
+EA0796	03	El Colomo Y La Arena
+EA0797	03	Coyotes
+EA0798	03	La Coyotera
+EA0799	03	Cosalá
+EA0800	03	Rancho El Durangueño
+EA0801	03	Dos Amigos
+EA0802	03	Rancho Dublán
+EA0803	03	Ganadería 21 De Enero, S.A. De C.V.
+EA0804	03	El Diamante Del Mar
+EA0805	03	Delicias
+EA0806	03	Rubén Prieto Chacón
+EA0807	03	Desierto De Sonora
+EA0808	03	De Fontes
+EA0809	03	San Diego
+EA0810	03	Rancho De Lauro
+EA0811	03	Dolores
+EA0812	03	Los Terreros
+EA0813	03	Dolores Nay
+EA0814	03	Dificultades
+EA0815	03	El Duraznito
+EA0816	03	El Saucito
+EA0817	03	El Álamo
+EA0818	03	El Águila Ranch
+EA0819	03	Aguaje
+EA0820	03	Elmore And Sthal
+EA0821	03	El Álamo
+EA0822	03	El Bajío
+EA0823	03	El Blanquillo
+EA0824	03	El Barril
+EA0825	03	Rancho El Bajío
+EA0826	03	El Bonito
+EA0827	03	El Buen Pastor
+EA0828	03	El Cedrito
+EA0829	03	El Cedroso
+EA0830	03	Enrique Cárdenas González
+EA0831	03	Esmeralda Comaltitlán
+EA0832	03	Los Encinos
+EA0833	03	El Capullo
+EA0834	03	El Coyote
+EA0835	03	El Dos De Abril
+EA0836	03	El Duraznito De Choix
+EA0837	03	El Dorado
+EA0838	03	El Cortijo De Guanetipa
+EA0839	03	El Llano De La Vega Del Oso
+EA0840	03	El Desemboque
+EA0841	03	El Dury
+EA0842	03	El Alto Del Tejocote
+EA0843	03	El Divisadero
+EA0844	03	El Encino
+EA0845	03	La Ensenada
+EA0846	03	Ejido Eréndira
+EA0847	03	El Frater
+EA0848	03	Nuevo Ciudad Acuña
+EA0849	03	El Fortín
+EA0850	03	El Guamúchil
+EA0851	03	La Herradura De México
+EA0852	03	El Huerfanito
+EA0853	03	Ex Hacienda Sinaloa
+EA0854	03	El Chapote
+EA0855	03	El Huajuco
+EA0856	03	Rancho El Infante
+EA0857	03	El Capulín
+EA0858	03	Ejido Juan Álvarez
+EA0859	03	Mesa De San Rafael
+EA0860	03	Ejido Oaxaca
+EA0861	03	Rancho El Jaralito
+EA0862	03	El Capitán
+EA0863	03	El Arenoso
+EA0864	03	El Borrego
+EA0865	03	El Coche
+EA0866	03	Aerofumigaciones La 300
+EA0867	03	El Limón De Los Peña
+EA0868	03	El Cardal
+EA0869	03	El Muchacho
+EA0870	03	El Pelón
+EA0871	03	C.P.A Jesús Ernesto Lozano Jiménez
+EA0872	03	El Rosario
+EA0873	03	El Salto
+EA0874	03	El Toro
+EA0875	03	El Viejo
+EA0876	03	El Potrero
+EA0877	03	El Limonal
+EA0878	03	El Mambo
+EA0879	03	Ejido Mondongo
+EA0880	03	El Amate
+EA0881	03	El Maguey Coyol
+EA0882	03	El Maguey
+EA0883	03	Las Encantadas
+EA0884	03	El Encinal
+EA0885	03	La Encantada
+EA0886	03	Palo Blanco
+EA0887	03	Platanar
+EA0888	03	El Pino Castañeda
+EA0889	03	El Palmar
+EA0890	03	El Pinto
+EA0891	03	El Pinal
+EA0892	03	El Potrero
+EA0893	03	El Puma
+EA0894	03	El Pinalito
+EA0895	03	La Esperanza
+EA0896	03	El Rodeo
+EA0897	03	El Ranchito
+EA0898	03	Eréndira
+EA0899	03	El Paraíso
+EA0900	03	El Rodríguez
+EA0901	03	Estrella
+EA0902	03	Escárcega
+EA0903	03	El Seco
+EA0904	03	El Sauzal
+EA0905	03	La Estrella
+EA0906	03	El Tigre
+EA0907	03	Rancho El Tiro
+EA0908	03	El Trapiche
+EA0909	03	El Tigre
+EA0910	03	Los Eucaliptos
+EA0911	03	El Tule
+EA0912	03	El Vikingo
+EA0913	03	El Varal
+EA0914	03	Guamúchil Évora
+EA0915	03	El Verano
+EA0916	03	El Carrizal
+EA0917	03	El Zamora
+EA0918	03	El Zorrillo
+EA0919	03	El Carrizo
+EA0920	03	Fumigaciones Aéreas De Abasolo
+EA0921	03	Fernando Amaya
+EA0922	03	Fumigaciones Aéreas Pérez
+EA0923	03	Pista Aérea José Galindo
+EA0924	03	Francisco Bruno Barrera
+EA0925	03	Familia Baldenebro Jaimes
+EA0926	03	Campo De Aviación Parral
+EA0927	03	Felipe Carrillo Puerto
+EA0928	03	Rancho Los Flores
+EA0929	03	Fertilizantes Y Fumigaciones Del Valle
+EA0930	03	Pista El Álamo
+EA0931	03	Alhué
+EA0932	03	Finca La Isla
+EA0933	03	Las Flores
+EA0934	03	El Fresnal
+EA0935	03	El Fénix
+EA0936	03	La Alameda Mocorito
+EA0937	03	Feria
+EA0938	03	El Frijolar
+EA0939	03	Farallón
+EA0940	03	El Freno
+EA0941	03	José Ángel Espinoza Ferrusquilla
+EA0942	03	Francisco Sarabia
+EA0943	03	Felipe Terrones Acosta
+EA0944	03	El Fuerte
+EA0945	03	La Fortuna
+EA0946	03	La Platanera
+EA0947	03	La Fortaleza
+EA0948	03	Rancho Santa Rosa
+EA0949	03	Ganadería Cimarrón
+EA0950	03	Los Gavilanes
+EA0951	03	El Gargaliote
+EA0952	03	Guayaberos
+EA0953	03	Gatos Bravos
+EA0954	03	Guachochi
+EA0955	03	Guamúchil
+EA0956	03	La Gran China
+EA0957	03	Pista Gerónimo
+EA0958	03	Hualul
+EA0959	03	La Gloria
+EA0960	03	La Giralda (Poceso Cierre)
+EA0961	03	El Gallito
+EA0962	03	La Gloria Ii
+EA0963	03	Club Aerodeporte De Mazatlán
+EA0964	03	Guadalupe Ocotan
+EA0965	03	Granados
+EA0966	03	Aeropuerto Regional De Guerrero Negro
+EA0967	03	El Grullo
+EA0968	03	Galancita
+EA0969	03	Golfo De Santa Clara
+EA0970	03	Ganadería Santo Domingo
+EA0971	03	La Guarida
+EA0972	03	El Gavilán
+EA0973	03	La Grulla
+EA0974	03	Guayparime Ii
+EA0975	03	Santa Amelia
+EA0976	03	Almater
+EA0977	03	Centro Medico Abc Santa Fe
+EA0978	03	Rancho Mariquita
+EA0979	03	Ava-Dim
+EA0980	03	Ángeles Espinosa Yglesias
+EA0981	03	Atún Vi
+EA0982	03	Agua
+EA0983	03	Hospital General Ajusco Medio
+EA0984	03	Helipuerto Agencia Estatal De Investigaciones Mty.
+EA0985	03	Punta Estrella
+EA0986	03	Atilano Castaño
+EA0987	03	Hospital Ángeles De Xalapa
+EA0988	03	Aristos México
+EA0989	03	Hospital Ángeles De Las Lomas
+EA0990	03	Los Pirules
+EA0991	03	Triangulo Las Animas
+EA0992	03	Aero Servicios
+EA0993	03	El Hato
+EA0994	03	Universidad De Las Américas
+EA0995	03	Torre Bosques
+EA0996	03	Atún X
+EA0997	03	Unitec Acapulco
+EA0998	03	Américas Country
+EA0999	03	Plaza Corporativo Banamex
+EA1000	03	Helipuerto Big Brother
+EA1001	03	Centro Bancomer
+EA1002	03	Bonnie
+EA1003	03	Vgi Helipuerto
+EA1004	03	Helipuerto Bicentenario Municipio Aguascalientes
+EA1005	03	Plataforma Autoelevable Grijalva
+EA1006	03	Plataforma Autoelevable Tonalá
+EA1007	03	Plataforma Autoelevable Panuco
+EA1008	03	Plataforma Autoelevable Tuxpan
+EA1009	03	Casa Blanca
+EA1010	03	Ángeles De Torreón
+EA1011	03	Bachoco
+EA1012	03	Coorporativo Blanco
+EA1013	03	Buenaventura I
+EA1014	03	Buenaventura Ii
+EA1015	03	El Conchal
+EA1016	03	Centro Corporativo Bosques
+EA1017	03	Coca Cola
+EA1018	03	Donna Cristina
+EA1019	03	Opción Santa Fe Iii
+EA1020	03	Cooperativa Ensenada De Aviación
+EA1021	03	Conquista
+EA1022	03	Centro Insurgentes
+EA1023	03	Cabo San Lucas
+EA1024	03	Cabo Real
+EA1025	03	Hotel Coral
+EA1026	03	Torre Chiapas
+EA1027	03	Hospital Muguerza
+EA1028	03	Helipuerto Montemayor
+EA1029	03	Car One
+EA1030	03	Cinépolis
+EA1031	03	Plaza Caracol Dos
+EA1032	03	Parque Reforma
+EA1033	03	Centro Corporativo Santander
+EA1034	03	Unitec Campus Ecatepec
+EA1035	03	Torre Citadel (Proyecto)
+EA1036	03	Sunset
+EA1037	03	Club De Golf Cuernavaca
+EA1038	03	Pegaso-Cozumel
+EA1039	03	Hacienda El Caballo
+EA1040	03	Hospital Cima
+EA1041	03	Destiladeras Cabo Este
+EA1042	03	Dirección General De Seguridad Publica
+EA1043	03	Hermod
+EA1044	03	Hospital Ángeles De Ciudad Juárez
+EA1045	03	Huerta De Los Carrillo
+EA1046	03	Irla (Antes Drul)
+EA1047	03	Dirección De Seguridad Pública Municipal
+EA1048	03	Damián Carmona
+EA1049	03	Haddad Siria
+EA1050	03	Bardahl Ajusco
+EA1051	03	Palacio De Hierro Durango
+EA1052	03	Helituna
+EA1053	03	Editora
+EA1054	03	Creel
+EA1055	03	El Dorado
+EA1056	03	Espinosa Yglesias
+EA1057	03	Empaques Novedosos
+EA1058	03	Torre Empresarial
+EA1059	03	Huejotitan
+EA1060	03	Elektra
+EA1061	03	Helipuerto Estado De México
+EA1062	03	El Edén
+EA1063	03	Los Encinos
+EA1064	03	Compañía Periodística Esto
+EA1065	03	Hacienda El Refugio
+EA1066	03	Servicios Aéreos De Estado De México
+EA1067	03	Torre Esmeralda Ii
+EA1068	03	El Universal
+EA1069	03	Ficonsa
+EA1070	03	Televisa Chapultepec
+EA1071	03	Fideicomiso 869
+EA1072	03	Punta Santa Fe
+EA1073	03	Femsa
+EA1074	03	Lomas Altas
+EA1075	03	Francisco Garza
+EA1076	03	Estación Pfp Iztapalapa
+EA1077	03	Maíz Transforma
+EA1078	03	Fiesta Americana
+EA1079	03	Farallón
+EA1080	03	Helipuerto El Florido (Proyecto)
+EA1081	03	Polígono 3
+EA1082	03	Magnocentro 26
+EA1083	03	Hotel Plaza Mónaco
+EA1084	03	Fundición Residencial
+EA1085	03	Sea Fox 2
+EA1086	03	Mónica
+EA1087	03	Fiscalía Del Estado De Chiapas
+EA1088	03	Franz
+EA1089	03	Las Gaviotas
+EA1090	03	Hospital Ángeles León
+EA1091	03	Cuartel General
+EA1092	03	Centro Medico Del Potosí
+EA1093	03	Cerro De La Corona
+EA1094	03	Hospital General De 120 Camas (Proyecto)
+EA1095	03	Hospital Ángeles Del Carmen
+EA1096	03	Hospital Regional De Alta Especialidad Del Bajío
+EA1097	03	Helipuerto Guadalajara
+EA1098	03	Palacio De Gobierno
+EA1099	03	Rancho Buena Suerte
+EA1100	03	María Delia
+EA1101	03	Torre Gan
+EA1102	03	Higuera Gorda
+EA1103	03	Gnp
+EA1104	03	Helipuerto Tango
+EA1105	03	Hospital General De Alta Resolución
+EA1106	03	Grupo Rio San Juan (Proyecto)
+EA1107	03	Tlaxcala
+EA1108	03	Hacienda Guadalupe
+EA1109	03	Gral. Guadalupe Victoria
+EA1110	03	Casa De Gobierno Tamaulipas
+EA1111	03	Granja El Ángel
+EA1112	03	Hospital Ángeles
+EA1113	03	Hospital Ángeles De Tijuana
+EA1114	03	Hospital Dalinde
+EA1115	03	Hotel Camino Real
+EA1116	03	Corporativo 261
+EA1117	03	Helipuerto Hacienda Huajuco
+EA1118	03	Holiday Inn Express Puebla
+EA1119	03	Torre Equss Sur
+EA1120	03	Torre Equss Norte
+EA1121	03	Humberto Lobo Morales
+EA1122	03	Altos Hornos De México
+EA1123	03	Secretaría de Marina (Oper. Civil En Emergencia)
+EA1124	03	Torre Medica Hospital Puebla
+EA1125	03	Hospital General De 24 Camas
+EA1126	03	Camino Real México
+EA1127	03	Hospital San José
+EA1128	03	Issste Tultitlan
+EA1129	03	Rancho El Girasol
+EA1130	03	Hospital Issste Morelia
+EA1131	03	Aero Turquesa Cozumel
+EA1132	03	La Primavera
+EA1133	03	Inmobiliaria Arcos Bosques (Proyecto)
+EA1134	03	Huajimic
+EA1135	03	Torre Ii
+EA1136	03	Inite
+EA1137	03	Interlomas Motors
+EA1138	03	Itam Santa Teresa
+EA1139	03	Itam Rio Hondo
+EA1140	03	Centenario Gr
+EA1141	03	Bicentenario
+EA1142	03	Huachichil
+EA1143	03	Centro Internacional De Medicina De Puebla
+EA1144	03	Mundo Infantil
+EA1145	03	Hospital ABC
+EA1146	03	Industria Del Hierro
+EA1147	03	Infored
+EA1148	03	Huerta Los Sauces
+EA1149	03	Hsbc
+EA1150	03	Issste Veracruz
+EA1151	03	Iusa Ii
+EA1152	03	Hospital De Alta Especialidad Ixtapaluca
+EA1153	03	Tlatelolco Ii
+EA1154	03	Issste Querétaro
+EA1155	03	Ajalpa
+EA1156	03	Edificio De Justicia Estatal
+EA1157	03	Hospital San Javier
+EA1158	03	Judith
+EA1159	03	Jeannine
+EA1160	03	Juan María De Salvatierra
+EA1161	03	Hospital San José Tec De Monterrey
+EA1162	03	Júpiter I
+EA1163	03	J.W. Marriott
+EA1164	03	Akalan Ii
+EA1165	03	La Cascada
+EA1166	03	K.N.
+EA1167	03	Coca Cola Femsa
+EA1168	03	Panzacola
+EA1169	03	Arkos Ii Chiapas
+EA1170	03	Elektra Ii
+EA1171	03	Plaza Kukulcán
+EA1172	03	Edificio Viviendas 1 Y 2
+EA1173	03	Edificio Falcon
+EA1174	03	Edificio Telcel
+EA1175	03	Edificio Zúrich
+EA1176	03	León
+EA1177	03	Mario López Valdez
+EA1178	03	La Diferencia
+EA1179	03	Torre Libertad
+EA1180	03	Lupe Del Mar
+EA1181	03	Lic. Adolfo López Mateos
+EA1182	03	Terracota Cien
+EA1183	03	La Paloma Company
+EA1184	03	Las Delicias
+EA1185	03	Torre Lomas
+EA1186	03	Hospital Ángeles Lindavista
+EA1187	03	María De La Paz
+EA1188	03	Gpm Aeroservicio
+EA1189	03	Torre Banorte
+EA1190	03	Mazpesca 2
+EA1191	03	Milenio Diario Antes Novedades Editores
+EA1192	03	Moliere 222
+EA1193	03	María Fernanda
+EA1194	03	Embarcadero (Cambio De Designador) Hmb
+EA1195	03	María Rossana
+EA1196	03	Moliere Dos22
+EA1197	03	Playa Mujeres Resort
+EA1198	03	Mazatun
+EA1199	03	Mocel
+EA1200	03	María Del Mar
+EA1201	03	Moliere 222 Ii
+EA1202	03	Madeira
+EA1203	03	Medica Sur
+EA1204	03	Torre Morelos
+EA1205	03	María Verónica
+EA1206	03	Torre Mayor
+EA1207	03	María Luisa
+EA1208	03	Moras
+EA1209	03	Micare
+EA1210	03	Chac Mool
+EA1211	03	Hospital Muguerza Saltillo
+EA1212	03	Nair I
+EA1213	03	Nutec (Proyecto)
+EA1214	03	Comandancia Norte
+EA1215	03	Comisión Nacional Del Agua
+EA1216	03	Torre Motomex
+EA1217	03	Hotel Nikko
+EA1218	03	Yautepec Nieto
+EA1219	03	Helipuerto Hospiten Cancún
+EA1220	03	La Prensa
+EA1221	03	Nair Ii
+EA1222	03	Nacozari
+EA1223	03	Torre Medica Ángeles (Torre Clínica)
+EA1224	03	Akumal
+EA1225	03	Najucal
+EA1226	03	Manzanilla
+EA1227	03	Olas Altas
+EA1228	03	Dos Bocas
+EA1229	03	Constituyentes
+EA1230	03	Agua Dulce
+EA1231	03	Organización Editorial Mexicana
+EA1232	03	Opción Santa Fe Iv
+EA1233	03	Holbox
+EA1234	03	Omega
+EA1235	03	Hospital Ángeles De Puebla
+EA1236	03	Misión Del Sol
+EA1237	03	Villa Ángeles I
+EA1238	03	Puebla 2000
+EA1239	03	Hotel Centro Histórico
+EA1240	03	Helipuerto Cruz Azul
+EA1241	03	Huizopa De Dolores
+EA1242	03	Park Plaza I
+EA1243	03	Plaza Insurgentes Sur (3)
+EA1244	03	Plaza Insurgentes Sur (4)
+EA1245	03	Gobierno Del Estado De Chiapas
+EA1246	03	Puebla Inversionista
+EA1247	03	Plaza Insurgentes Sur (2) (Proyecto)
+EA1248	03	Torre Ejecutiva Pemex
+EA1249	03	Nestlé
+EA1250	03	Cabo De Peñas
+EA1251	03	Rancho La Parroquia
+EA1252	03	Safe Regency
+EA1253	03	Peñasquito
+EA1254	03	Paseo Tec
+EA1255	03	Huajupa
+EA1256	03	Plaza Cuicuilco
+EA1257	03	Gobierno Del Estado De Puebla
+EA1258	03	Plaza Scotiabank
+EA1259	03	Polycel
+EA1260	03	Azteca 1
+EA1261	03	Azteca 2
+EA1262	03	Azteca 3
+EA1263	03	Azteca 4
+EA1264	03	Azteca 5
+EA1265	03	Azteca 6
+EA1266	03	Azteca 7
+EA1267	03	Azteca 8
+EA1268	03	Azteca 9
+EA1269	03	Azteca 10
+EA1270	03	Pesca Azteca
+EA1271	03	Clipperton
+EA1272	03	Hanna
+EA1273	03	Reforma 211-213
+EA1274	03	El Roble
+EA1275	03	Hércules
+EA1276	03	Camino Real Monterrey
+EA1277	03	Helipuerto Reforma
+EA1278	03	Hernández Ranch
+EA1279	03	Rancho La Fortuna
+EA1280	03	El Realito
+EA1281	03	Arkos I Chiapas
+EA1282	03	Samaria-Luna
+EA1283	03	Revolución
+EA1284	03	Reforma Plus
+EA1285	03	Reforma 115
+EA1286	03	Marítima Y Servicios
+EA1287	03	Residencial Del Bosque Ii
+EA1288	03	Hotel Riu Palace (Proyecto)
+EA1289	03	Reforma 222
+EA1290	03	Torrey
+EA1291	03	Santa Fe 443 (Proyecto)
+EA1292	03	Atún Vii
+EA1293	03	El Sol De Durango
+EA1294	03	Selecciones De Color
+EA1295	03	San Francisco
+EA1296	03	Sarabia
+EA1297	03	Helicopters Air Space
+EA1298	03	Hacienda San Juan
+EA1299	03	Atún I
+EA1300	03	Hotel Solaris
+EA1301	03	Helipuerto Secretaria De Seguridad Publica
+EA1302	03	Sind. Nacional De Los Trabajadores De La Educación
+EA1303	03	Helipuerto Sefuver
+EA1304	03	Palmore
+EA1305	03	Seguridad Publica De Cancún
+EA1306	03	Selder
+EA1307	03	Centro Nacional De Rehabilitación
+EA1308	03	Alsavision
+EA1309	03	Secretaria De Seguridad Pública
+EA1310	03	Skytex
+EA1311	03	Safe Hibernia
+EA1312	03	Torre Acuario
+EA1313	03	Torre Del Bosque
+EA1314	03	Torre Caballito
+EA1315	03	Bardahl Toluca
+EA1316	03	Trans Caribe Cozumel
+EA1317	03	Torre Esmeralda
+EA1318	03	Torre Acueducto
+EA1319	03	Hospital 120 Camas Tláhuac
+EA1320	03	Toro Viejo
+EA1321	03	Helipuerto Tuxtla Gutiérrez (Proyecto)
+EA1322	03	Unitec Guadalajara
+EA1323	03	Torre Del Castillo
+EA1324	03	Titanic
+EA1325	03	Tribunal Superior De Justicia
+EA1326	03	Macel
+EA1327	03	Televisa Santa Fe
+EA1328	03	Huetamo
+EA1329	03	Hotel Tecnoparque
+EA1330	03	Trans Caribe Nichupte
+EA1331	03	Torre Optima
+EA1332	03	Aeroturquesa Cancún
+EA1333	03	Pinfra (Antes Tribasa)
+EA1334	03	Tlalpan
+EA1335	03	Transpais
+EA1336	03	Hotel Terranova
+EA1337	03	Torre Providencia (Proyecto)
+EA1338	03	Televisa San Ángel
+EA1339	03	Torre Telmex
+EA1340	03	El Tejocotal
+EA1341	03	Huexca
+EA1342	03	Banco Del Bajío
+EA1343	03	Unefón
+EA1344	03	Unitec Campus Sur
+EA1345	03	María Antonieta
+EA1346	03	Radio Capital
+EA1347	03	Inmobiliaria Montes Urales 770
+EA1348	03	Comandancia Sur
+EA1349	03	Huapaverachi
+EA1350	03	Helipuerto Royal
+EA1351	03	Marina Vallarta
+EA1352	03	Villa Ángeles
+EA1353	03	San Vicente
+EA1354	03	Verónica
+EA1355	03	Punto Central
+EA1356	03	Casa Marlín
+EA1357	03	Hospital Ángeles De Villahermosa
+EA1358	03	Theresa Janene
+EA1359	03	Amatitlán
+EA1360	03	Helivan
+EA1361	03	Villa Ángeles Ii
+EA1362	03	Huizopa
+EA1363	03	Vertientes
+EA1364	03	Variedades
+EA1365	03	Villalta
+EA1366	03	Vz Flights
+EA1367	03	Atunera Gabiero
+EA1368	03	I.M.S.S.
+EA1369	03	Centro Corporativo World Plaza
+EA1370	03	Rio Blanco
+EA1371	03	María Guadalupe
+EA1372	03	Xitle
+EA1373	03	Moctezuma
+EA1374	03	Ixcun
+EA1375	03	Perla
+EA1376	03	Senado De La Republica
+EA1377	03	Scorpio
+EA1378	03	Hospital General De Veracruz
+EA1379	03	Corporativo Santa Fe 505
+EA1380	03	Cartadedeces
+EA1381	03	Huaynamota
+EA1382	03	Toyota
+EA1383	03	Helimaz
+EA1384	03	El Huizache
+EA1385	03	Aero Anáhuac
+EA1386	03	Huazamota
+EA1387	03	Torre Zentrum
+EA1388	03	Hospital Cristus Muguerza
+EA1389	03	Lic. Adolfo Ruiz Cortinez
+EA1390	03	Tv Azteca
+EA1391	03	Huatabampo
+EA1392	03	El Estribo
+EA1393	03	Icarus
+EA1394	03	Isla Cedros
+EA1395	03	Isla Del Carmen
+EA1396	03	Isaac Castro Sahade
+EA1397	03	Isla Del Toro
+EA1398	03	Laboratorio Del Desierto
+EA1399	03	Club De Vuelo Cadereyta S.C.
+EA1400	03	San Ignacio 2
+EA1401	03	El Igualamo
+EA1402	03	Ingenio De Huixtla
+EA1403	03	Pista Iñiguez Ii
+EA1404	03	Las Islas
+EA1405	03	San Marcos
+EA1406	03	Isla Natividad
+EA1407	03	Islita
+EA1408	03	Ixtlán Ii
+EA1409	03	Jagüeyes
+EA1410	03	Aeródromo Jbs
+EA1411	03	Jbt
+EA1412	03	El Jacal
+EA1413	03	Jazmines De Coyultita
+EA1414	03	Jesús Javier Castro Soto
+EA1415	03	El Jardín
+EA1416	03	Jorge Efraín
+EA1417	03	Pista Leo
+EA1418	03	Farías
+EA1419	03	El Cuervo
+EA1420	03	El Jagüey
+EA1421	03	Jalisquillo
+EA1422	03	Jorge Llerenas Silva
+EA1423	03	Jesús María
+EA1424	03	Jesús María
+EA1425	03	José Magdaleno Jalavera Reyes
+EA1426	03	Juan Murillo
+EA1427	03	La Huerta (Antes El Paraíso)
+EA1428	03	Mesa Loma Prieta
+EA1429	03	El Janeño
+EA1430	03	Janitzio
+EA1431	03	San Jorge
+EA1432	03	José De Jesús Palacios López
+EA1433	03	Pista De Jalpan
+EA1434	03	San José Del Progreso
+EA1435	03	Juan Perdomo Medina
+EA1436	03	Las Cruces
+EA1437	03	José Galindo Ruiz
+EA1438	03	San Juanito
+EA1439	03	Pista Juárez Hermanos
+EA1440	03	Ju-Bar
+EA1441	03	La Chijolosa
+EA1442	03	Campo San Javier
+EA1443	03	La Joya
+EA1444	03	La Joya Brun
+EA1445	03	Cuautla De Huitzililla
+EA1446	03	Kohunlinch
+EA1447	03	La Base
+EA1448	03	La Laguna
+EA1449	03	La Joya
+EA1450	03	Las Lajas
+EA1451	03	Las Américas
+EA1452	03	La Misión
+EA1453	03	Los Ángeles
+EA1454	03	La Sierrita
+EA1455	03	Las Arenas
+EA1456	03	Las Azoteas
+EA1457	03	Las Águilas
+EA1458	03	La Brisca
+EA1459	03	Los Bravos De Bonfil
+EA1460	03	La Begoña
+EA1461	03	Loma Blanca
+EA1462	03	Los Brasiles
+EA1463	03	Los Barajas
+EA1464	03	Los Lobos
+EA1465	03	La Campana
+EA1466	03	La Candelaria Borders
+EA1467	03	La Caridad
+EA1468	03	Los Canarios
+EA1469	03	La Candelaria
+EA1470	03	Las Carreras
+EA1471	03	Las Cruces
+EA1472	03	Los Cuates
+EA1473	03	Las Cuevas
+EA1474	03	Las Cuevas
+EA1475	03	Los Cerones
+EA1476	03	El Limón De Badiraguato
+EA1477	03	Limón De Los Castañeda
+EA1478	03	General Jesús Agustín Castro
+EA1479	03	Lo De Diarte
+EA1480	03	Lindavista
+EA1481	03	La Esmeralda
+EA1482	03	La Esperanza I
+EA1483	03	La Lechuguilla
+EA1484	03	Leon'S
+EA1485	03	La Escuadra
+EA1486	03	Los Ébanos
+EA1487	03	La Florida
+EA1488	03	Los Fresnos
+EA1489	03	Los Frailes
+EA1490	03	Las Flores
+EA1491	03	La Gloria De Coahuila
+EA1492	03	Las Glorias
+EA1493	03	Llano Grande
+EA1494	03	Los González
+EA1495	03	La Ciénega Del Ojito
+EA1496	03	Los Gloriosos
+EA1497	03	La Gloria
+EA1498	03	La Guajolota
+EA1499	03	Los González De Gorongoros
+EA1500	03	La Laguna
+EA1501	03	La Guacamaya
+EA1502	03	La Herradura
+EA1503	03	Los Halcones
+EA1504	03	La Hermandad
+EA1505	03	La Chalina
+EA1506	03	La Horqueta
+EA1507	03	C.P.A. Leonardo López Hernández
+EA1508	03	El Liebrero
+EA1509	03	Las Ilusiones
+EA1510	03	El Limón De Copalquin
+EA1511	03	El Limoncito
+EA1512	03	Los Pilares
+EA1513	03	La Jaiba
+EA1514	03	Represito De Lujan
+EA1515	03	La Coma
+EA1516	03	La Calera
+EA1517	03	Las Cruces
+EA1518	03	El Llano
+EA1519	03	La Laguna
+EA1520	03	La Laguna
+EA1521	03	El Limón Las Coloradas
+EA1522	03	La Lomita (Acreditación Propietario)
+EA1523	03	Los Llanos
+EA1524	03	La Loma
+EA1525	03	La Lagunita
+EA1526	03	La Manga
+EA1527	03	Rancho La Misión
+EA1528	03	Los Mártires
+EA1529	03	Las Mulas
+EA1530	03	La Misión
+EA1531	03	La Misión
+EA1532	03	Lic. Francisco Primo De Verdad Y Ramos
+EA1533	03	Lampazos
+EA1534	03	Las Palmas De Guasave
+EA1535	03	La Mesa Del Rodeo
+EA1536	03	La Miseria
+EA1537	03	Rancho La Margarita
+EA1538	03	Las Macayas
+EA1539	03	La Mesa
+EA1540	03	Loma Linda
+EA1541	03	La Anacua
+EA1542	03	Rancho La Encantada
+EA1543	03	La Nueva Esperanza
+EA1544	03	Las Ninfas
+EA1545	03	Aerofumigaciones La Nanchi
+EA1546	03	Los Pintos
+EA1547	03	Las Norias
+EA1548	03	Rancho La Nutria
+EA1549	03	Rancho Laguna Vista
+EA1550	03	Los Lobos
+EA1551	03	Los Olivos
+EA1552	03	San Bernardino De Milpillas Chico
+EA1553	03	Los Pipos
+EA1554	03	Longoria
+EA1555	03	Los Limones
+EA1556	03	Lorena
+EA1557	03	Pista López
+EA1558	03	San Lorenzo Acuña
+EA1559	03	Los Charcos
+EA1560	03	Los Vasitos
+EA1561	03	El Loreto
+EA1562	03	La Piedad
+EA1563	03	La Pesca Base Aeronaval
+EA1564	03	La Paloma
+EA1565	03	La Pichihuila
+EA1566	03	La Poza
+EA1567	03	La Palma
+EA1568	03	Los Pinitos
+EA1569	03	La Palmosa
+EA1570	03	La Laguna Del Palmar
+EA1571	03	La Pajarera
+EA1572	03	La Paz
+EA1573	03	Los Pericos
+EA1574	03	La Pitaya
+EA1575	03	Liquidambar
+EA1576	03	La Campana De San Quintín
+EA1577	03	Las Reynas
+EA1578	03	Reyna Diana
+EA1579	03	Lagarto
+EA1580	03	Laguna Del Rey
+EA1581	03	La Soledad
+EA1582	03	Las Higueras
+EA1583	03	Laguna Seca
+EA1584	03	Las Mesas
+EA1585	03	Los Perros
+EA1586	03	La Sierrita
+EA1587	03	La Angostura
+EA1588	03	La Trinidad
+EA1589	03	La Trinidad
+EA1590	03	Las Trancas
+EA1591	03	Lomas Tristes
+EA1592	03	Regional De Los Tuxtlas
+EA1593	03	La Burra
+EA1594	03	El Laurel
+EA1595	03	El Cohete
+EA1596	03	La Luna
+EA1597	03	La Victoria
+EA1598	03	La Villita
+EA1599	03	La Vainilla
+EA1600	03	Leona Vicario
+EA1601	03	La Yesca De Hermosillo
+EA1602	03	La Yesca
+EA1603	03	La Suiza
+EA1604	03	Lorenzos De Baja
+EA1605	03	Lázaro Cárdenas
+EA1606	03	Los Aztecas I
+EA1607	03	Mesa Bonita
+EA1608	03	Magdalena
+EA1609	03	Pista Magaña
+EA1610	03	Mesa Del Nayar
+EA1611	03	Gral. Gonzalo Curiel García
+EA1612	03	Malvinas
+EA1613	03	Miguel Alemán
+EA1614	03	Marina Beach
+EA1615	03	Mubarqui
+EA1616	03	Manuel Benavides
+EA1617	03	Macho Bayo
+EA1618	03	María Beatriz
+EA1619	03	Manjarrez De Caborca
+EA1620	03	Pista Municipal De Ciudad Cuauhtémoc
+EA1621	03	Meza Del Barranco
+EA1622	03	Santa Rosalía
+EA1623	03	Mesa De Fronteras
+EA1624	03	Montañas Del Gualul
+EA1625	03	Mesa De Los Huicholes
+EA1626	03	Mesa De Calera
+EA1627	03	Mesa Del Álamo
+EA1628	03	Mecatillo
+EA1629	03	Mesa Del Huracán
+EA1630	03	Mina Dolores
+EA1631	03	Mineral De Polanco
+EA1632	03	Mesa De Los Saucedo
+EA1633	03	Mesa De Los Toros
+EA1634	03	Las Carmenes
+EA1635	03	El Mezquite
+EA1636	03	Toro Bravo
+EA1637	03	Las Margaritas
+EA1638	03	Molango
+EA1639	03	Margaritas
+EA1640	03	Los Mangos
+EA1641	03	La Michoacana
+EA1642	03	Mochicahui
+EA1643	03	Miguel Hidalgo
+EA1644	03	Mahahual
+EA1645	03	Miramar (Fallecimiento De Titular)
+EA1646	03	El Milagro De San José
+EA1647	03	Mesa Del Jarillal
+EA1648	03	Santa Monika
+EA1649	03	Mesa Larga
+EA1650	03	Muller
+EA1651	03	San Manolo
+EA1652	03	Minera La Perla
+EA1653	03	Campo Montelargo
+EA1654	03	Los Miles
+EA1655	03	Melgoza
+EA1656	03	Masahiashi
+EA1657	03	Medina
+EA1658	03	Meling
+EA1659	03	Meliton Albañez
+EA1660	03	Moctezuma
+EA1661	03	Moctezuma
+EA1662	03	El Mochomo
+EA1663	03	Rancho La Montaña
+EA1664	03	Morelos
+EA1665	03	Santa María De Otaez
+EA1666	03	Matarachi
+EA1667	03	Marabasco
+EA1668	03	Mireles Hermanos
+EA1669	03	Morris
+EA1670	03	Marte R. Gómez
+EA1671	03	Maran
+EA1672	03	Moralar
+EA1673	03	Mirador Santa Rosa
+EA1674	03	Mazfly S.C.
+EA1675	03	Mesa Del Frijol
+EA1676	03	La Mesa De San Juan
+EA1677	03	Valle De Los Ahuehuetes
+EA1678	03	Mesa Tortugas
+EA1679	03	Matancitas
+EA1680	03	Mata Larga
+EA1681	03	Ing. Manuel Moreno Torres
+EA1682	03	Maran Tijuana
+EA1683	03	Montemorelos
+EA1684	03	Rancho Medio Sitio
+EA1685	03	Monterrey
+EA1686	03	Mututicachi
+EA1687	03	Muzquiz
+EA1688	03	Monteverde
+EA1689	03	El Mixteco
+EA1690	03	Mesa Colorada
+EA1691	03	Mezquital
+EA1692	03	Pista Mezquital
+EA1693	03	Los Napuchis
+EA1694	03	Nacori Chico
+EA1695	03	Nido De Águilas
+EA1696	03	Náhuatl
+EA1697	03	El Sinaí
+EA1698	03	El Naranjito
+EA1699	03	Nicolas Bravo
+EA1700	03	Nuevo Casas Grandes
+EA1701	03	Pista San Fernando
+EA1702	03	Los Nogales
+EA1703	03	Nahual (Pista Del Estero De Juan José Ríos)
+EA1704	03	El Naranjo
+EA1705	03	San Nicolas
+EA1706	03	Nueva Laguna Blanca, S.A. De C.V.
+EA1707	03	No Le Hace
+EA1708	03	Nuevo México
+EA1709	03	La Noria
+EA1710	03	Norogachi
+EA1711	03	Los Novillos
+EA1712	03	Norotal
+EA1713	03	San José Independencia
+EA1714	03	Nuestra Señora De Loreto
+EA1715	03	Nuevo Santa Rosa
+EA1716	03	Nuevo Temalacaco
+EA1717	03	Nuevo Horizonte
+EA1718	03	Navojoa
+EA1719	03	Pista Nuevo León Baja Ii
+EA1720	03	El Pretexto
+EA1721	03	El Escondido
+EA1722	03	Oro Blanco
+EA1723	03	El Ochenta
+EA1724	03	Los Ocaliptos
+EA1725	03	San Luis De Ocosingo
+EA1726	03	Ocotlán
+EA1727	03	San Carlos
+EA1728	03	Ojito De Camellones
+EA1729	03	Campo El Patole
+EA1730	03	Santa Patricia
+EA1731	03	Oro Verde
+EA1732	03	Isla Frontón
+EA1733	03	Pista Aérea Cadenas
+EA1734	03	La Palma
+EA1735	03	El Paraíso
+EA1736	03	El Paija
+EA1737	03	Paco
+EA1738	03	El Paraíso Villalobos
+EA1739	03	Palmillas Del Rodeo
+EA1740	03	Cap. P.A. Roberto Chávez Balderas
+EA1741	03	San Lorenzo
+EA1742	03	Pavlovich Aviación
+EA1743	03	Pista Aérea Ton
+EA1744	03	Pista Baja
+EA1745	03	Punta Bufeo
+EA1746	03	Pista Base Huatabampo
+EA1747	03	Pueblito
+EA1748	03	Pista Base Navojoa
+EA1749	03	Bonfil
+EA1750	03	Pueblo Yaqui
+EA1751	03	Playa Del Carmen
+EA1752	03	Punta Chivato
+EA1753	03	Pista Calamajue
+EA1754	03	La Pochoteca
+EA1755	03	Punta Colorada
+EA1756	03	Puente De Camotlán
+EA1757	03	Punta China
+EA1758	03	Pericos
+EA1759	03	Punta Colonet
+EA1760	03	Potrero De Bejaranos
+EA1761	03	Pista Del Centro
+EA1762	03	La Piedrera
+EA1763	03	Portugués De Gálvez
+EA1764	03	Palos Dulces
+EA1765	03	Promesa
+EA1766	03	Platanar De Coluta
+EA1767	03	Paredes
+EA1768	03	Parras El Alto
+EA1769	03	Pie De La Cuesta De La Bajada
+EA1770	03	Pista Elizalde
+EA1771	03	La Peñita
+EA1772	03	Pie De La Cuesta De San Jerónimo
+EA1773	03	Pista El Roció
+EA1774	03	Punta Final
+EA1775	03	Peña Flor
+EA1776	03	Pfp
+EA1777	03	Las Praderas
+EA1778	03	El Pedregal
+EA1779	03	Del Pacifico
+EA1780	03	El Purgatorio
+EA1781	03	Pista Coahuila
+EA1782	03	El Pichol
+EA1783	03	Palo Chino
+EA1784	03	Pista Huachinera
+EA1785	03	La Pista De Balancan
+EA1786	03	Piedra De Cal
+EA1787	03	Pista Aeroagricola Guayparime
+EA1788	03	Las Pilas
+EA1789	03	Los Pinos
+EA1790	03	El Pinocho
+EA1791	03	Solidaridad Cajeme
+EA1792	03	La Pinta
+EA1793	03	Villa Juárez
+EA1794	03	Pajacuaran
+EA1795	03	Palmarejo
+EA1796	03	La Pequeña Joya
+EA1797	03	Picacho
+EA1798	03	Plan Bonito
+EA1799	03	Rancho Productor De Leche Villa Ahumada
+EA1800	03	Piélagos
+EA1801	03	Palmarejito
+EA1802	03	Potrerillos
+EA1803	03	El Palmar Ranch
+EA1804	03	Las Plomosas
+EA1805	03	Palula
+EA1806	03	Plátano
+EA1807	03	Pista Lázaro Cárdenas
+EA1808	03	Playa De Magdalena
+EA1809	03	Pista Macuiles
+EA1810	03	La Palma
+EA1811	03	Pista Morgan
+EA1812	03	El Palmoso
+EA1813	03	Potrero Del Mascabresto
+EA1814	03	Pista Morelos
+EA1815	03	Pista Aérea Agrícola Mayacoba
+EA1816	03	El Pedernal
+EA1817	03	La Pinosa
+EA1818	03	Piedras Blancas
+EA1819	03	Hacienda Panoaya
+EA1820	03	El Potrero
+EA1821	03	Huapoca
+EA1822	03	Potrerillo
+EA1823	03	Potrero De Los Medina
+EA1824	03	Popota
+EA1825	03	Portezuelo
+EA1826	03	El Pozo
+EA1827	03	Punta Pescadero
+EA1828	03	Punta Pájaros
+EA1829	03	Pista Querétaro
+EA1830	03	Puertecitos
+EA1831	03	Paredones
+EA1832	03	Progreso
+EA1833	03	La Perla
+EA1834	03	El Porvenir
+EA1835	03	La Providencia De Acapetahua
+EA1836	03	La Presa
+EA1837	03	Pista Sonora
+EA1838	03	Santa Elena
+EA1839	03	Punta San Francisquito
+EA1840	03	Punta San Carlos
+EA1841	03	Punta Solimán
+EA1842	03	Perseverancia
+EA1843	03	Pista Juárez
+EA1844	03	Las Potrancas
+EA1845	03	Santa Teresa
+EA1846	03	Campo Patricia
+EA1847	03	El Petacal
+EA1848	03	El Patrocinio
+EA1849	03	El Puerto
+EA1850	03	Pista Ocampo
+EA1851	03	Pista Troncón
+EA1852	03	Potosí
+EA1853	03	La Pista
+EA1854	03	Pulticub
+EA1855	03	Patria Vieja
+EA1856	03	Purépecha
+EA1857	03	Pueblo Yaqui
+EA1858	03	La Pava
+EA1859	03	Ejido Pueblo Viejo
+EA1860	03	Pista Valdez
+EA1861	03	Aeródromo Vw
+EA1862	03	Palma Sola
+EA1863	03	Pista Campeche
+EA1864	03	Pista Pancho Villa
+EA1865	03	Palizada
+EA1866	03	Pista Zacatecas
+EA1867	03	La Panza
+EA1868	03	Aerofumigaciones Quila
+EA1869	03	Rancho Agua Blanca
+EA1870	03	Rancho Agua Dulce
+EA1871	03	Rancho San Rafael
+EA1872	03	Pista Rosales
+EA1873	03	Rancho San Antonio
+EA1874	03	Rancho Alto Bonito
+EA1875	03	C.P.A. Rodolfo Amparan Rosales
+EA1876	03	Rancho Alejandrina
+EA1877	03	Agua Zarca
+EA1878	03	Rancho El Bernal
+EA1879	03	Rancho Bravo
+EA1880	03	Rancho Buenos Aires
+EA1881	03	Los Bayos
+EA1882	03	Rancho Del Carmen
+EA1883	03	Carboneras
+EA1884	03	El Cuarenta
+EA1885	03	Aeropista De La Región Carbonífera
+EA1886	03	El Cangrejal
+EA1887	03	Rancho El Campanero
+EA1888	03	Real Del Castillo
+EA1889	03	Rancho El Comandante
+EA1890	03	El Llano
+EA1891	03	Rancho Cerro Blanco
+EA1892	03	Rancho San Cristóbal
+EA1893	03	Rancho De Burgos
+EA1894	03	Delta
+EA1895	03	El Roble Gordo
+EA1896	03	Rancho Don Ricardo
+EA1897	03	Rancho De Luna
+EA1898	03	Hermanos Rodríguez
+EA1899	03	Rancho Ébanos
+EA1900	03	Rancho La Escondida
+EA1901	03	El Jaralito
+EA1902	03	Las Abejas
+EA1903	03	Rancho El Piloto
+EA1904	03	Los Remedios
+EA1905	03	Los Ajos
+EA1906	03	San Rafael
+EA1907	03	La Reforma De Guerrero
+EA1908	03	Rancho San Francisco
+EA1909	03	El Refugio
+EA1910	03	Guadalupe De Llera
+EA1911	03	Rancho Grande
+EA1912	03	Aguachile
+EA1913	03	Guadalupe
+EA1914	03	Rancho El Guaje
+EA1915	03	Rincón De Los Garza
+EA1916	03	Rancho La Joya
+EA1917	03	Rancho Las Hermanas
+EA1918	03	El Rincón
+EA1919	03	Rancho El Jabalí
+EA1920	03	Rancho Viejo
+EA1921	03	Rancho Joali
+EA1922	03	Rancho San José De Pedrero
+EA1923	03	Rancho San Juan
+EA1924	03	Hacienda Tulapan
+EA1925	03	Rancho Casa Roja
+EA1926	03	La Azufrosa
+EA1927	03	Rancho La Costa
+EA1928	03	Rancho Los Chirriones
+EA1929	03	La Escondida
+EA1930	03	Rancho La Gacha
+EA1931	03	La Herradura
+EA1932	03	Rancho Las Pilas
+EA1933	03	Los Manueles
+EA1934	03	Rancho La Peña
+EA1935	03	Las Norias
+EA1936	03	Rancho La Rosita
+EA1937	03	Loma Roja
+EA1938	03	La Nueva Realidad
+EA1939	03	Rancho Los Sosa
+EA1940	03	Rancho Loma Blanca
+EA1941	03	La Equis
+EA1942	03	Ramon López Velarde
+EA1943	03	El Llorón
+EA1944	03	Manantiales
+EA1945	03	Mesa De Cartujanos
+EA1946	03	Rancho Madero
+EA1947	03	Rancho Medio Kilo
+EA1948	03	Rancho El Milagro
+EA1949	03	Rogman
+EA1950	03	Miradores
+EA1951	03	Rancho María 4
+EA1952	03	Rancho Marina Vieja
+EA1953	03	Rancho Marter
+EA1954	03	Rancho San Matías
+EA1955	03	La Mezquitosa
+EA1956	03	Rancho San Antonio
+EA1957	03	El Rincón
+EA1958	03	Rinconada
+EA1959	03	Rancho Puerto Ángel
+EA1960	03	Rancho La Nogalera
+EA1961	03	Rancho Santo Niño
+EA1962	03	Rancho Santa Ana
+EA1963	03	El Rodeo
+EA1964	03	Rancho El Caracol
+EA1965	03	El Roció
+EA1966	03	Rancho Oaxaca
+EA1967	03	Rancho El Pato
+EA1968	03	Los Pecos
+EA1969	03	Rancho El Papalote
+EA1970	03	El Pillaje
+EA1971	03	Rancho El Prior
+EA1972	03	Rancho La Paloma
+EA1973	03	Rancho Los Pinos
+EA1974	03	Rancho El Porvenir
+EA1975	03	Rancho Peñitas
+EA1976	03	Rancho Providencia
+EA1977	03	Rancho Agua Buena
+EA1978	03	Rancho Don Roberto
+EA1979	03	Rancho Rio Grande
+EA1980	03	Rancho San Isidro
+EA1981	03	El Romance
+EA1982	03	La Marismeña
+EA1983	03	Rancho Corrales
+EA1984	03	La Rosa
+EA1985	03	Rancho Sierra Hermosa
+EA1986	03	Rancho San José
+EA1987	03	Rancho San Francisco
+EA1988	03	Rancho Santa María
+EA1989	03	Rancho San José
+EA1990	03	Rancho El Salado
+EA1991	03	Rancho Santa Anita
+EA1992	03	Rancho El Retiro
+EA1993	03	Rancho El Trofis
+EA1994	03	Rancho El Tule
+EA1995	03	El Rodeo De Tamazula
+EA1996	03	El Retoño
+EA1997	03	El Tule
+EA1998	03	Rancho El 13
+EA1999	03	Rancho El Chicural
+EA2000	03	Las Vegas
+EA2001	03	Revolución De 1910
+EA2002	03	El Preson
+EA2003	03	Campo Rio Verde
+EA2004	03	La Raya
+EA2005	03	Rancho Zapata
+EA2006	03	Rancho La Zorra
+EA2007	03	Rancho Lanzarote
+EA2008	03	Rodríguez
+EA2009	03	San Ángel
+EA2010	03	Sahuaripa
+EA2011	03	Sahuaripa 2
+EA2012	03	Las Salvias
+EA2013	03	San António
+EA2014	03	Santa Ana Maloapan
+EA2015	03	San Antonio El Russio
+EA2016	03	Santa Cruz
+EA2017	03	Los Chirriones (Proyecto)
+EA2018	03	Santa Blanca
+EA2019	03	San Blas
+EA2020	03	Santa Cecilia
+EA2021	03	Rancho San Carlos
+EA2022	03	El Socorrito
+EA2023	03	Santiago De Los Caballeros
+EA2024	03	Secretaria De Comunicaciones Y Transportes
+EA2025	03	Santa Clara
+EA2026	03	Santa Cruz
+EA2027	03	San Miguel De Cruces
+EA2028	03	Sierrita De Barraza
+EA2029	03	San Juan De Camarones
+EA2030	03	Rancho Santo Domingo
+EA2031	03	Santo Domingo
+EA2032	03	San José De Los Leones
+EA2033	03	Santa Efigenia
+EA2034	03	Santa Fe
+EA2035	03	San Fernando (Proyecto)
+EA2036	03	San Fernando
+EA2037	03	San Francisco
+EA2038	03	San Fernando
+EA2039	03	San Francisco
+EA2040	03	Pista San Francisco
+EA2041	03	San Fernando
+EA2042	03	Santa Christine
+EA2043	03	San Fernando
+EA2044	03	San Gregorio De Bozos
+EA2045	03	San Gabriel
+EA2046	03	Saucito De Araujo
+EA2047	03	Rancho San Gerardo
+EA2048	03	San Gabriel
+EA2049	03	San Ignacio
+EA2050	03	San Gregorio
+EA2051	03	Santiago
+EA2052	03	Santo Domingo
+EA2053	03	La Mota
+EA2054	03	Santa Cruz
+EA2055	03	Sierrita
+EA2056	03	San Ignacio
+EA2057	03	San Isidro Labrador
+EA2058	03	La Simiente
+EA2059	03	Santa Inés
+EA2060	03	Sianori Ii
+EA2061	03	Loma Bonita De Puerta Azul
+EA2062	03	Silva
+EA2063	03	Sianori
+EA2064	03	San Ignacio
+EA2065	03	San José
+EA2066	03	San Juan De Frailes
+EA2067	03	San Joaquín Redo
+EA2068	03	San Jacinto
+EA2069	03	San José Del Llano
+EA2070	03	San José
+EA2071	03	San Juan Peyotan
+EA2072	03	San Jacinto Tlacotepec
+EA2073	03	San Juan Nepomuceno
+EA2074	03	San José De Valenzuela
+EA2075	03	San Juan De Norotal
+EA2076	03	San Juan Iztapalapa
+EA2077	03	Santa Teresa
+EA2078	03	Isla
+EA2079	03	Solidaridad
+EA2080	03	San Luis Rio Colorado
+EA2081	03	San Miguel De Allende
+EA2082	03	San Martin De Bolaños
+EA2083	03	San Miguel Del Alto
+EA2084	03	Santa María Paras
+EA2085	03	Santa María De Mulege
+EA2086	03	San Martin
+EA2087	03	Rancho Santa Mónica
+EA2088	03	San Mateo Yucutindoo
+EA2089	03	Santa María Agrícola
+EA2090	03	San Jorge
+EA2091	03	Santa Fe
+EA2092	03	San Marcos
+EA2093	03	San Joaquín
+EA2094	03	Santa Ana De Vanegas
+EA2095	03	San Antonio
+EA2096	03	Santa Anita Del Yaqui
+EA2097	03	Sofia
+EA2098	03	Sisoguichi
+EA2099	03	Sianori
+EA2100	03	La Soledad
+EA2101	03	San Pedro Del Gallo
+EA2102	03	San José Produce
+EA2103	03	Sergio Perez De León
+EA2104	03	San Pantaleón
+EA2105	03	San Pedro De Azafranes
+EA2106	03	San Pedro
+EA2107	03	Saucito De Pérez
+EA2108	03	San Pedro De La Cueva
+EA2109	03	Sierra Santa
+EA2110	03	San Roberto
+EA2111	03	Santa Rosa De Hopelchén
+EA2112	03	San Rafael
+EA2113	03	Santa Rosa
+EA2114	03	Santa Rosa De Lima
+EA2115	03	Santa Rosa
+EA2116	03	Santa Rita
+EA2117	03	San Rafael
+EA2118	03	Santa Anita Sereasa
+EA2119	03	San Sebastián
+EA2120	03	San Isidro Sereasa
+EA2121	03	San José De Salsipuedes
+EA2122	03	S. Coop. De Servicios Agropecuarios Tamaulipecos
+EA2123	03	Santa Barbara
+EA2124	03	El Siete
+EA2125	03	Santa María
+EA2126	03	Santa Teresa
+EA2127	03	Santa Rita
+EA2128	03	Santo Niño
+EA2129	03	Santa Rosa
+EA2130	03	Santo Tomas
+EA2131	03	Santa María De Los Remedios
+EA2132	03	Santa Elena
+EA2133	03	San Luis
+EA2134	03	Surutato
+EA2135	03	Saul'Es
+EA2136	03	San Valentín
+EA2137	03	San Juan Viejo
+EA2138	03	San Vicente
+EA2139	03	Santa Cecilia
+EA2140	03	San Pedro Xicoras
+EA2141	03	Soyupa
+EA2142	03	Aeródromo Municipal De Tepatitlán
+EA2143	03	Tres Amigos De Guerrero
+EA2144	03	Rancho El Gato
+EA2145	03	El Centenario
+EA2146	03	Cabo Rojo
+EA2147	03	Base Tamazula
+EA2148	03	Taxicaringa
+EA2149	03	Tayoltita
+EA2150	03	Tumbiscatio
+EA2151	03	Pista Toboloto
+EA2152	03	Tanchijol
+EA2153	03	Tecuixiapa
+EA2154	03	Tecubichi
+EA2155	03	Terminal
+EA2156	03	Tecolotlan
+EA2157	03	Tepachoipa
+EA2158	03	Tequesquitengo
+EA2159	03	Terrero De Basonopa
+EA2160	03	Tres Encinos
+EA2161	03	Rancho El 24
+EA2162	03	El Tigre
+EA2163	03	La Tigrera
+EA2164	03	Tigre
+EA2165	03	Tampachiche
+EA2166	03	El Tigre
+EA2167	03	Tizayuca (Fallecimiento De Titular)
+EA2168	03	La Gloria
+EA2169	03	Turismo Lago Guerrero
+EA2170	03	Trinidad Ramos Valdez
+EA2171	03	Tameapa
+EA2172	03	Temoris (Proyecto)
+EA2173	03	Tancholin
+EA2174	03	Topila
+EA2175	03	Rancho El Tulillo
+EA2176	03	Topia
+EA2177	03	Torreón
+EA2178	03	Tortugas (Proyecto)
+EA2179	03	Tío Juan
+EA2180	03	Tapias
+EA2181	03	El Tapacal
+EA2182	03	Tepozanes
+EA2183	03	Tequila
+EA2184	03	La Tasajera
+EA2185	03	El Trigo
+EA2186	03	Kilo
+EA2187	03	Terrero
+EA2188	03	Transpacífico
+EA2189	03	El Terrero
+EA2190	03	Trampa Santa Rosa
+EA2191	03	Terrenates
+EA2192	03	Teras
+EA2193	03	El Tasicuri
+EA2194	03	Todos Santos
+EA2195	03	El Tulillo
+EA2196	03	Tototan
+EA2197	03	Tututepec
+EA2198	03	La Tuna
+EA2199	03	Tulum Base Aeronaval
+EA2200	03	Aeropista Tuxpan
+EA2201	03	Tamazula
+EA2202	03	El Temazcal
+EA2203	03	Tancuzay
+EA2204	03	Unitec Campus Atizapán
+EA2205	03	Ultraligeros Del Desierto
+EA2206	03	Unión De Ejidos (Proyecto)
+EA2207	03	Úrsulo Galván
+EA2208	03	Unión De Granjas Elizabeth
+EA2209	03	El Jabalí
+EA2210	03	Vista Alegre
+EA2211	03	Las Varas
+EA2212	03	Valentín Barrera
+EA2213	03	Valle De Banderas
+EA2214	03	Valle Bonito
+EA2215	03	Los Venados
+EA2216	03	Venecia
+EA2217	03	El Vergel
+EA2218	03	Vallecillos
+EA2219	03	Válgame Dios
+EA2220	03	Vascogil
+EA2221	03	Vista Hermosa
+EA2222	03	San José De Viborillas
+EA2223	03	Valle Colombia
+EA2224	03	Vallecitos
+EA2225	03	El Vallado
+EA2226	03	Villas Mar De Cortez
+EA2227	03	Las Gemelas
+EA2228	03	Villa De Ocampo
+EA2229	03	La Vega Del Oso
+EA2230	03	Vaquerías
+EA2231	03	Valle Del Rosario
+EA2232	03	Los Veneros
+EA2233	03	Viñedos San José
+EA2234	03	Los Violines Poniente
+EA2235	03	Rancho San Lorenzo
+EA2236	03	Valle De Tapachula
+EA2237	03	El Verano
+EA2238	03	Viento Y Sol
+EA2239	03	Vizcaino
+EA2240	03	Hermanos Wong Cozain
+EA2241	03	Héctor Raúl Bátiz Meza
+EA2242	03	Paraíso (Proyecto)
+EA2243	03	Xcalac
+EA2244	03	Xicoténcatl
+EA2245	03	Huixiopa De La Loma Colorada
+EA2246	03	Xpujil
+EA2247	03	Xóchilt La Sabana
+EA2248	03	Cruz Negra
+EA2249	03	Xiquipilli
+EA2250	03	Xcaret
+EA2251	03	Francisco Sarabia Yajalon
+EA2252	03	Yack
+EA2253	03	Yecora
+EA2254	03	La Rivera
+EA2255	03	Yalcok
+EA2256	03	Yamoriba
+EA2257	03	Yoquivo
+EA2258	03	Yopori Norte
+EA2259	03	Yucatán
+EA2260	03	Zamora
+EA2261	03	Zacacoyuca
+EA2262	03	El Zalate
+EA2263	03	Zapotiltic
+EA2264	03	Zacapu
+EA2265	03	El Zapatero
+EA2266	03	Zoquipan
+EA2267	03	Zarupa
+EA2268	03	Augusto Cesar Sandino
+EA2269	03	Flesland
+EA2270	03	Oslo
+EA2271	03	Sola
+EA2272	03	Vaernes
+EA2273	03	Woodbourne
+EA2274	03	Schiphol
+EA2275	03	Reina Beatrix
+EA2276	03	Hato
+EA2277	03	Princess Juliana
+EA2278	03	Panamá Pacifico
+EA2279	03	Enrique Malek
+EA2280	03	Tocumen
+EA2281	03	Sálamo
+EA2282	03	Guaraní
+EA2283	03	Carlos Miguel Jiménez
+EA2284	03	Capitán Fap José A. Quiñones González
+EA2285	03	Jorge Chávez
+EA2286	03	Capitán Fap Renán Elías Olivera
+EA2287	03	Frederic Chopin
+EA2288	03	Humberto Delgado
+EA2289	03	Francisco Sa Carneiro
+EA2290	03	Santa María
+EA2291	03	Aeroporto Das Lajes
+EA2292	03	Hamad
+EA2293	03	L.F. Wade
+EA2294	03	Belfast
+EA2295	03	George Best
+EA2296	03	Birmingham
+EA2297	03	Bournemouth
+EA2298	03	Bristol
+EA2299	03	Cardiff
+EA2300	03	Doncaster Sheffield
+EA2301	03	Edinburgh
+EA2302	03	East Midlands
+EA2303	03	Exeter
+EA2304	03	Abbotsinch
+EA2305	03	Leeds Bradford
+EA2306	03	London City
+EA2307	03	Gatwick
+EA2308	03	Heathrow
+EA2309	03	Raf Lakenheath
+EA2310	03	Ringway
+EA2311	03	Newcastle
+EA2312	03	Providenciales
+EA2313	03	Stansted
+EA2314	03	Vaclav Havel
+EA2315	03	Incheon
+EA2316	03	Samana El Catey
+EA2317	03	Casa De Campo
+EA2318	03	Gregorio Luperón
+EA2319	03	Punta Cana
+EA2320	03	Las Américas
+EA2321	03	Domodedovo
+EA2322	03	Pulkovo
+EA2323	03	Sheremetyevo
+EA2324	03	Vnukovo
+EA2325	03	O.R. Tambo
+EA2326	03	Arlanda
+EA2327	03	Landvetter
+EA2328	03	Kalmar
+EA2329	03	Kallax
+EA2330	03	Kungsängen
+EA2331	03	Umeå
+EA2332	03	Zürich-Kloten
+EA2333	03	Tainan
+EA2334	03	Piarco International
+EA2335	03	Carrasco/General Cesareo L. Berisso
+EA2336	03	General José Antonio Anzoátegui
+EA2337	03	Jacinto Lara
+EA2338	03	Simón Bolívar
+EA2339	03	Josefa Camejo
+EA2340	03	La Chinita
+EA2341	03	Santiago Mariño
+EA2342	03	General Manuel Carlos Piar
+EA2343	03	Las Flecheras
+EA2344	03	Juan Pablo Pérez Alfonso
+EA2345	03	Arturo Michelena International
+EA2346	03	Extranjera
+Q0736	04	SANTO NINO
+SC283	04	HUAXTITLA
+Q0486	04	TERRERO
+VC117.2	04	SAN COSME
+M271.1	04	ADELEIDA
+TM7.2	04	AMARILLO
+TG0	04	NAVOJOA
+N490.7	04	ARISTEO
+RD170	04	LA VIBORA
+Q0513	04	ATAROS
+I0154	04	LA BARCA
+I569.6	04	PERIQUILLO
+F87.2	04	LOMA
+TI032	04	NAVOLATO
+IB97.1	04	YARECUATO
+Z194.9	04	IVES
+G0042	04	MOTZORONGO
+DA234.9	04	EJIDO MONTERREY
+A1879	04	RANCHERIA
+H116.1	04	SANTIAGO
+B0866	04	EL COBRE
+IB116.6	04	ERONGARICUARO
+LA040	04	NARANJAL
+DC2.5	04	CENTRAL CAMIONERA
+TA299	04	CALABAZAS
+IB17.5	04	TRES MEZQUITES
+S0165	04	HUAMANTLA
+DE54.2	04	RIO CHICO
+LA33.4	04	ZUCIGA
+V0999	04	VERACRUZ ICAVE
+A1642.8	04	MOLINAR
+FA684	04	YIXMUCUY
+A1417.3	04	LA ENRAMADA
+I0498	04	ALZADA
+G0254	04	LOS TIGRES
+L0556	04	LAS PALMAS
+B0915	04	SALTILLO
+N340.8	04	EL PLAN
+TA139	04	VILLA VERDE
+FX37	04	VALLADOLID
+C167.3	04	HERMOSA
+A1120	04	MIELERAS
+A513.3	04	DOBLE
+Q0708	04	TEMORIS
+VK123	04	CUAUTLA
+I0197	04	PONCITLAN
+EB24.2	04	SAN NICOLAS
+QA476.7	04	BARREAL
+H108.7	04	OTLIMULCO
+B174	04	EL ZAPOTE
+A0830	04	CEDRO
+A664	04	TLACOTES
+M0327	04	GARZA VALDEZ
+IB111.7	04	PUACUARO
+Morelos145.6	04	POLOTITLAN
+L0625	04	CHIJOL
+BG35.1	04	MELVILLE
+FD88	04	KANKABCHEN
+T0802	04	LEON FONSECA
+T0937	04	ROSALES
+S286.8	04	TENANGO DE RIO BLA
+Q0523	04	TREVINO
+DE93	04	LOS ARTICULOS
+DC34.1	04	GUADIANA
+K435.7	04	CONGREGACION REFORMA
+G0173	04	LOMA BONITA
+V0182	04	TECOAC
+T1607	04	IXTLAN
+A0616	04	PABELLON
+A443.9	04	SAN BARTOLO
+VC134.4	04	ATOTONILCO
+GB15.2	04	NOPALTEPEC
+F236.8	04	BARITA
+AC11.2	04	LOS LOBOS
+VK060	04	AYAPANGO
+R0324	04	ESPINAZO
+M764.3	04	POMONA
+V63.8	04	OXTOTIPAC
+IN078	04	ZACAPU
+RD155.1	04	MAGUEYAL
+A46.5	04	HUEHUETOCA NM
+P72.6	04	EJIDO QUERITA
+LJ246	04	QUERETARO
+R89.2	04	SILENCIO
+BF026	04	ESCOBEDO
+DC151.1	04	FRIO
+C255.7	04	COCULA
+VB184	04	CARMELA
+B1274	04	SANCHEZ
+S145.6	04	TOCHA
+XX1.6	04	RIO PANUCO
+Juárez76.1	04	TULA
+RD199.8	04	AMERICANOS
+K209	04	MOJARRAS
+TP8.7	04	APASCO
+K319.3	04	LA PLAYA
+A0576	04	ARELLANO
+Q0722	04	JULIO ORNELAS
+T434.6	04	PIEDRA
+V446.6	04	LOMA DE IGUANA
+M0445	04	VAQUEROS
+C171.6	04	VIDAL
+FA89.3	04	HEROE DE MACOZARI
+TA094	04	MOLINA
+O83.9	04	CURUNGUEO
+S0334	04	POTRERO
+HE4.2	04	SANTA ROSA
+RD50.4	04	BOQUILLAS
+A1769.8	04	EL SUECO
+DC118.3	04	CANUTILLO
+B0073	04	CALERA
+T0535	04	CIUDAD OBREGON
+DC236.1	04	TETILLAS
+R0199	04	HERMANAS
+VC142.5	04	PRODUCTORA NACIONAL
+N171	04	PUERTO DE MEDINA
+IN104	04	ZIRONDARO
+C245	04	METLAPA
+FA298.4	04	LA GLORIA
+N0546	04	ALBERTO ARENAL BANUET
+G0065	04	MARTINICA
+L0377	04	LAS TABLAS
+A0191	04	SAN JUAN DEL RIO
+N51.6	04	JAJALPA
+A0080	04	TULA
+DC128.5	04	LODEMENA
+UB33.4	04	VALLE REDONDO
+MA46	04	GENERAL VILLA
+T0400	04	MAYTORENA
+DE118.1	04	COYOTES
+N0285	04	ACAMBARO
+H0039	04	TEMASCALAPA
+N0295	04	LA COSTURA
+V0381	04	PALMAR
+M464.6	04	SAN JUAN
+DE6.4	04	BARAVITO
+C274.1	04	OLEA
+N322.7	04	CORO
+DB136.2	04	EL JAGUEY
+DB71.3	04	LOS PINOS
+VB167	04	CHIAPA
+N0414	04	FONTEZUELA
+FA712	04	PLACA KM FA-712
+M523.5	04	MONTERREY
+B0265	04	HERCULES
+E344.2	04	MAGDALENA
+MA14	04	LA CONCHA
+M596	04	EL MILAGRO
+V0271	04	RUBIN
+SH13	04	TECAMAC
+Q374.3	04	BUSTILLOS
+QA118.2	04	LAS VARAS
+VC19.4	04	FRAILES
+FN1.9	04	CHUBURNA
+V0343	04	LOS BERROS
+L0292	04	SILOS
+V0089	04	JALTEPEC
+V0237	04	TEPEYAHUALCO
+BG52.4	04	SAN CARLOS
+N0011	04	NAUCALPAN
+A1718.3	04	ARADOS
+EA0	04	NUEVO CARNERO
+M500.3	04	CERRITO LA SILLA
+QA235.9	04	CABALLO
+L30.9	04	GALLARDO
+E0029	04	TRES JAGUEYES
+IB31.6	04	LOPEZ
+FA695.2	04	UAYAMON
+UB8.5	04	GAS MEX TIJUANA
+G0209	04	MASOCO
+T514.7	04	CORRAL
+R0229	04	AGUSTIN ESPINOZA
+N0006	04	TACUBA
+A0363	04	COPALILLO
+V0351	04	PACHO
+FA642.2	04	SAN JUAN CARPIZO
+R0282	04	DEZAGO
+IB7.8	04	BARAJAS
+IB106.2	04	OPONQUIO
+E379.2	04	EL TULE
+A1887.1	04	CANDELARIA
+A0660	04	BERRIOZABAL
+M0040	04	CERVANTES
+AB040	04	GENERAL ZARAGOZA
+FA362.3	04	PLACA KM FA-363
+N93	04	SANTA JUANA
+UA000	04	CALEXICO
+IB48.7	04	MAGDACUARO
+SC235.6	04	JESUS NAZARENO
+N0204	04	LOS LIRIOS
+F0265	04	RIO BRAVO
+E224.7	04	TECOMAVACA
+S115.7	04	CALDERON
+H132.2	04	LAGUNA DEL CERRITO
+S11.6	04	ESPUELA LA VILLA
+RA118	04	CIUDAD ACURA
+T0941	04	COLORADA
+B0833	04	LEDEZMA
+IB132	04	SANTA CLARA (ESTACION)
+A1374	04	JIMENEZ
+M0290	04	TINAJAS
+H70	04	SAN ANTONIO OZTOYUCA
+F68.8	04	ALTAVISTA
+DM6	04	ASARCO
+GB30.7	04	NUEVO COCUITE
+F100.1	04	BARRETOSA
+FD102.6	04	CAMARA
+A1069	04	LOS TRIZAR
+Z0046	04	AZUFRERA
+Q0471	04	LA UNION
+FA266.5	04	PINO SUAREZ
+M512.2	04	LINDAVISTA
+SA029	04	ZACATELCO
+FP148.4	04	XOY
+K292.8	04	JERICO
+A375.8	04	EL CERRITO
+SC267	04	PUENTA COLORADO
+Q881.6	04	SUFRAGIO CHP
+B0894	04	ENCANTADA
+DN41	04	ENCINAL
+M251.6	04	CERAMICA
+L0459	04	CAFETAL
+N0038	04	SAN MARTIN
+C156.1	04	TREINTA
+N0319	04	HUINGO
+QA104.6	04	RINCON
+L593.2	04	VELASCO
+TL51.9	04	AMECA
+RC39.2	04	MUZQUIZ
+IB77.6	04	ZACAPU
+U457.4	04	LA PERA
+S0139	04	APIZACO
+L0429	04	LA LABOR
+I0328	04	SANTA ANA
+H138.9	04	PANFILO
+L470.1	04	LA CHANGA
+A0365	04	VIEYRA
+DM8.4	04	VELARDERA
+F0163	04	OCHOA
+Z271.6	04	GUICHIBE
+Z0097	04	MEDIAS AGUAS
+T55	04	CUMERAL
+N0213	04	POMOCA
+I168.8	04	SANTA INESIA
+NE183	04	EL CAYACAL
+U522.7	04	BENJAMIN HILL
+E118	04	PATIO NUEVO CARNERO
+DB203.8	04	EL PRESIDIO
+FA494.1	04	CANDELARIA
+Z0010	04	BERTA
+A0292	04	CELAYA
+S6	04	TENAYUCA
+ZA008	04	GUANOMEX
+FN32.3	04	PROGRESO
+F4.8	04	SAN NICOLAS
+V0997	04	VERACRUZ APIVER
+B196	04	MERCADOR
+IC14.1	04	LA LABOR VIEJA
+N0227	04	MARAVATIO OCAMPO
+S0344	04	LAS PALOMAS
+S0217	04	SAN JUAN ATENCO
+B294.4	04	COSIO
+U0470	04	TRINCHERAS
+M50.9	04	LOS ENTEROS
+UB13.2	04	GARCIA
+Z264.5	04	COMITANCILLO
+Q0779	04	AGUACALIENTE
+HA019	04	TELLEZ
+V0276	04	CRUZ BLANCA
+S0348	04	PASO DEL MACHO
+TA305.4	04	SAN NICOLAS
+DE122.1	04	BAJIO ATASCOSO
+DB112.2	04	NUEVO IDEAL
+L390.7	04	EL DURO
+J28.2	04	EL FRESNO
+M67	04	LOS PLATANOS
+A1472	04	AURELIO
+M0887	04	FERROALEACIONES
+RD225.5	04	PRESA
+N208.9	04	PATEO
+LB056	04	LAS CRUCES
+DA21	04	MALAGA
+TM23	04	LA CALABAZA
+A429.1	04	EL POTRERITO
+R0428	04	ROJAS FXE
+T360.1	04	TAPIA
+FA721.9	04	CAMPECHE
+G151.6	04	LAS PIÑAS
+A409.3	04	FAUSTO RODRIGUEZ
+DE76.9	04	COCONA
+Q0322	04	SANTA ISABEL
+B0495	04	JESUS MARIA
+A0077	04	TOLTECA
+QA309.2	04	SAN DIEGO
+Z102.4	04	ADOLFO RUIZ CORTINES
+VC120	04	ATLACAHUALOYA
+RD17.3	04	NADADORES
+L55.9	04	BIMBALETES
+FD41.5	04	CACALCHEN
+UB51.4	04	LADERO PINELLI
+V0391	04	APAZAPAM
+B0675	04	LA MAROMA
+A1049	04	PERALTA
+NB9.1	04	MANZANA
+I0441	04	ZAPOTILTIC
+S69.5	04	XALA
+FD66.6	04	IZAMAL
+L0315	04	MONTANA
+FA797.1	04	DZITBALCHE
+BC073	04	PRESA DE LA CEBADA
+HE0.1	04	SOTOTLAN
+A0840	04	EDMUNDO
+FD150.3	04	ESPITA
+RC3.6	04	CELIA
+TB016	04	CANANEA
+K221.4	04	TRES PICOS
+Q0624	04	INGENIERO FRANCISCO M TOGNO
+DA244.8	04	RIO NAZAS
+N102.7	04	TOXICO
+Z217.5	04	ALMOLOYA
+P59.2	04	MORITA
+T797.4	04	ZOPILOTE
+K194.2	04	LA POLKA
+T0992	04	ALHUATE
+TA078	04	LA BOTA
+F0312	04	SANDOVAL
+DC205.4	04	PASTELERA
+N546.1	04	HOYO DEL AIRE
+T0483	04	VICAM
+TA280.8	04	TURICACHI
+FA739.7	04	HAMPOLDI
+S0189	04	MOCTEZUMA
+DE110.6	04	CRUZ DE PIEDRA
+G0005	04	AMATLAN
+HC005	04	LA TRINIDAD
+A592	04	PLACA KM A-592
+N33.5	04	LAUREL
+A0706	04	ZACATECAS
+FN9	04	XCANATUN
+IB74.9	04	JAUJA
+K279.1	04	EL CARMEN
+T1159	04	REDO
+FS56.8	04	SOTUTA
+NE150	04	EL PANAMA
+RD334.2	04	ESCALON
+VB033	04	NANACAMILPA
+RD27.2	04	CELEMANIA
+U0399	04	CABORCA
+BD019	04	SAN MIGUEL ALLENDE
+DA249.3	04	TORREON
+JM047	04	HUEHUETOCA
+FA74.5	04	RUEDA
+N151.2	04	TEPEOLILCO
+FP99.3	04	AKIL
+T1342.7	04	MOTAJE
+TA61.6	04	ZORRILLA
+M793.3	04	LA SECCION
+S0210	04	ALJIBES
+A0851	04	LA COLORADA
+PA008	04	SANTA BARBARA
+DA173.3	04	PEDRICEÑA
+N287	04	GENERAL FELIPE ANGELES
+U0043	04	VICTORIA
+AC22.7	04	VALLE DE SANTIAGO
+U206	04	GUSTAVO SOTELO
+A1523	04	MEOQUI
+A1019.5	04	DARIAS
+VK074	04	TEPETLIXPA
+A0307	04	CORTAZAR
+N0433	04	PATZCUARO
+M855.2	04	SANTA TERESA
+Q0622	04	DIVISADERO
+U523.4	04	BENJAMIN HILL SBC
+FA478.9	04	PARAISO
+DE94.9	04	EL TORO
+DB210.8	04	CARRERAS
+S0268	04	BOTA
+F0271	04	CELULOSA
+A13	04	TLANEPANTLA
+IB106	04	GUASCUARO DE MUJICA
+RD267.7	04	QUIMBALETE
+F43.8	04	SAN JUAN
+A0431	04	POTRERO
+IB110.7	04	MERCADO
+J36.9	04	LA FE
+N0057	04	MACLOVIO HERRERA
+TI006	04	LAS FLORES
+A1927	04	SAMALAYUCA
+A0012	04	VALLE DE MEXICO
+RD116.1	04	LOS BELLOC
+DC109.2	04	GUALTERIO
+N0010	04	NAUCALPAN
+QA317.5	04	COLONIA MADERO
+B0884	04	AGUA NUEVA
+S0409	04	TEJERIA
+S0235	04	JESUS DE NAZARENO
+A1697	04	PARRITA
+C154.3	04	SAN MIGUEL TREINTA
+RC3.5	04	BARROTERAN
+O50.5	04	OCAMPO
+L641.3	04	EL CLARON
+VC123.1	04	LOYOLA
+VK110	04	ATLATLAHUCAN
+L0138	04	ESPIRITU SANTO
+IB125	04	PLACA KM IB-125
+N396.3	04	NORIEGA
+S0333	04	ESMERALDA
+IC15.1	04	MARGARO
+Z277.7	04	JORDAN
+FA84.6	04	EL GUANAL
+T1392	04	RUIZ
+K417.4	04	TAPACHULA
+E322.6	04	LAS BEDAS
+M629.7	04	FRAUSTRO
+K459	04	CIUDAD HIDALGO
+V0133	04	SANZ
+T1460	04	IGNACIO BORREGO
+S0146	04	TOCHAC
+M45	04	SAN CARLITOS
+N458.8	04	AJAMBARAN
+IB91.8	04	ANGEL
+Z212.4	04	NIZA CONEJO
+N267.1	04	ARROYO DE LA LUNA
+H14.2	04	CAJIBA
+M200.1	04	LAVIN
+L0673	04	ARBOL GRANDE
+SA021	04	MAGDALENA
+DB157	04	PLACA KM DB-157
+F215	04	LOS ALTOS
+E0051	04	ZOYAPETLAYOCA
+DC200.6	04	VIRATA
+U256.5	04	IRIGOYEN
+S0298	04	MOLINO
+DB74	04	DON HILARIO
+G0017	04	CUICHAPA
+N0345	04	QUIRIO
+Q697.5	04	SOLEDAD
+GA046	04	EL RODEO
+IN116	04	ERONGARICUARO
+A5.6	04	CEYLÁN CARGA
+S0361	04	CAMARON
+RA63.4	04	TRASQUILLA
+VB163	04	GRAJALES
+C110.8	04	RAMON
+L123.6	04	SOTOL
+K202.1	04	AMATES
+A1727.8	04	MOCHO
+RA18.3	04	ZARAGOZA
+P52	04	LA MANSA
+T1706	04	AMATITAN
+A0496	04	LOS SALAS
+I0242	04	LADRILLERA
+NB013	04	SAN CRISTOBAL
+N411.6	04	LA CAJA
+B1116	04	VILLALDAMA
+Q866.9	04	VEGA
+G0167	04	OBISPO
+FA779.3	04	HECELCHAKAN
+A1794	04	MOCTEZUMA
+BA19	04	DELGADILLO
+A0037	04	TEOLOYUCAN
+SA014	04	CONTLA
+L0285	04	PEOTILLOS
+QA35.7	04	SANTO TOMAS
+G0190	04	DOBLADERO
+T806.2	04	BAMDA
+DE45.8	04	PALOS COLORADOS
+K276	04	EL PROGRESO
+RD292.7	04	CARRILLO NUEVO
+R0261	04	BOCATOCHE
+B0699	04	CATORCE
+S103.4	04	TETLEPAYAC
+GA089	04	ESTANZUELA
+O73.7	04	PURUA
+N330.6	04	QUERENDARO
+T0298	04	DYNATECH
+QA521.3	04	MEZQUITE
+MA77.2	04	LA BONITA
+A0462	04	LOMA
+LA042	04	RIO VERDE
+T1053.8	04	TANQUES
+I0486	04	TONILITA
+B49	04	LIMITE TERRITORIAL
+AE016	04	NOCHE BUENA
+FA92.3	04	GAYTAN
+A453.8	04	CORRAL BLANCO
+G0061	04	ACATLAN
+U0174	04	LOPEZ CALLADA
+V0461	04	TAMSA
+GA072	04	JOACHIN
+Q0304	04	PALOMAS
+A519.4	04	SAN JUAN LOS LAGOS
+H79.8	04	ANIMAS
+P146.6	04	PALOMA
+B1027.3	04	CORTAVIA 9
+R62.6	04	LOS ROSALES
+F0061	04	AYANCUAL
+Z0069	04	CORREA
+LA018	04	PASTORA
+FD128	04	SANTA ROSA
+AK010	04	DINAMITA
+QA241.5	04	BELLAVISTA
+FA499.1	04	PEJE LAGARTO
+DN8.4	04	EL TANQUE
+GB8	04	CAROLINA
+L0584	04	CELIS
+RA46.4	04	TERESITA
+G0211	04	GARZA BLANCA
+FP78	04	PUSTUNICH
+N41.7	04	SALAZAR
+K341.1	04	ACAPETAHUA
+TL42.4	04	MATUTE
+Z242.8	04	LA MATA
+B0691	04	WADLEY
+G0030	04	LA ZAFRA
+EA040	04	SAN ANTONIO SOLEDAD
+FP108.6	04	TEKAK
+A0322	04	UNIVEX
+UB71.4	04	LINEA DIVISORIA SUR
+Q0000	04	OJINAGA
+A439.4	04	GUANAJAL
+C28.3	04	CONTRERAS
+L0079	04	TAURO
+M0643	04	JOSEFA
+S0327	04	PARAJE NUEVO
+BA50.9	04	SAN LUIS DE LA PAZ
+Q321	04	ARAIZA
+T1088.3	04	OLAJE
+L130	04	EL JAIBITO
+BA31	04	LOURDES
+M0811	04	BENAVIDES
+Q0406	04	ESCAPE KM Q-406
+FA773.1	04	POMUCH
+N439.8	04	PARCO
+B0943	04	APASCO RAMOS
+A1169.6	04	MARAVASCO
+FA178.7	04	JOAQUIN GUTIERREZ
+TJ22.1	04	EL DORADO
+S0287	04	RIO BLANCO
+FA221.4	04	TACOTALPA
+B0128	04	ESCANDON
+RD147.3	04	LAS MONJAS
+I514.1	04	ESTANCIA
+Z0	04	COATZACOALCOS
+T0821	04	CAPOMAS
+SA011	04	SANTA CRUZ
+FA007	04	INGENIERO A LIR ARCINIEGA
+H0050	04	TEZONTEPEC
+K163	04	SAN ANTOLIN
+Juárez245	04	LITION
+E276	04	ALMOLOYAS
+K256	04	NANCINAPA
+NB5.2	04	BETTI
+A1456.3	04	LA SECCION
+M0582	04	ARISTA
+C0005	04	JULIA
+A719.4	04	PIMIENTA
+L495.6	04	LAS CRUCITAS
+T0926	04	VITARUTO
+HD13.5	04	XOCOPA
+B50	04	HUEHUETOCA
+Q0253	04	MULLER
+K455.7	04	EL CAMPITO
+U0032	04	DELTA
+M0602	04	RAMOS
+Q14.6	04	SAN URIEL
+MA051	04	EL MANTE
+IB99.3	04	ESCOBILLAS
+Q267.5	04	CHIHUAHUA
+G0071	04	CAMALOTE
+TA235	04	CIMA
+K447.3	04	TRES HERMANOS
+Z0020	04	HORACIO P SANCHEZ
+UB33.9	04	REDONDO
+B922	04	ZINCAMEX
+AM008	04	BAJIO FXE
+Q460.8	04	MINACA
+AE9	04	LA CUESTA
+M0026	04	ALTAMIRA
+VB175	04	MANANTIALES
+U0336	04	LAS ENCHILAYAS
+B1055	04	SALINAS VICTORIA
+Morelos46.5	04	HUEHUETOCA
+A0736	04	VICTOR ROSALES
+A1815.5	04	VADO
+K392	04	HUEHUETAN
+N0090	04	PUERTA MEXICO
+K389.4	04	CUYAMIAPA
+NF451	04	AJUNO
+E0066	04	TECAMACHALCO
+A0029	04	CUAUTITLAN
+SA035	04	PANZACOLA
+VK9.8	04	SAN JUAN DE ARAGON
+FA812	04	BECAL
+MA105.6	04	PALMITO
+TA248.3	04	ELIAS CALLES
+P134.1	04	CATARINAS
+Q0268	04	CHICHP
+DB216.7	04	TEPEHUANES
+TA254	04	FRONTERAS
+R99.3	04	PUENTE NEGRO
+V432.2	04	SALMORAL
+NE998	04	APM LAZARO
+VC76.5	04	MATAMORES
+K240	04	JOAQUIN AMARON
+A1359	04	LOLITA
+M0219	04	ROSA
+E331.3	04	TELIXTLAHUACA
+U0142	04	TORRES B
+K97.9	04	LAS ANONAS
+T729.9	04	FENOCHIO
+TA268.9	04	COCHUTA
+S0084	04	ACOPINALCO
+F0038	04	LOBOS
+S0283	04	SANTA ROSA
+AB005	04	ITURBIDE
+NA009	04	TLALNEPANTLA
+FA639.1	04	SAN DIMAS
+V53.2	04	ANTONIO
+SA0	04	APIZACO
+A1104.1	04	NAZARENO
+NB47.1	04	CACALOTE
+A1854.6	04	LUCERO
+VB074	04	BALTASAR
+VC31.5	04	PORTEZUELO
+L315	04	MONTAÑA
+N0335	04	ZINZIMEO
+FA745.5	04	MANAGUA
+C237.1	04	IGUALA
+DC0	04	DURANGO
+L0502	04	QUINIENTOS
+E338.8	04	SULCHIQUITONGO
+NE138	04	EL SALVADOR
+DB204.7	04	ESCAPE PRESIDIO
+B65	04	CERRO JARDIN
+M0310	04	CARRIZOS
+T0976	04	SAN RAFAEL
+P27.6	04	TROYA
+B0506	04	INTERPUERTO
+TL15.4	04	REFUGIO
+F227	04	SINAI
+EA45.2	04	AMOZOQUILLO
+M798.6	04	MINERVA
+M215	04	ZORRILLA
+XX46.7	04	LA PUENTE
+I0461	04	ATENQUIQUE
+G0110	04	LA GRANJA
+VB070	04	SAN MARTIN
+A1202.3	04	PERONAL
+N591.8	04	MAGUIZABAL
+M0884	04	VINEDO
+T1407.7	04	YAGO
+FA671.5	04	HOOL
+V0201	04	MAZARRAZA
+IB7.7	04	DIONISIA
+N0099	04	DEL RIO
+M0868	04	PORVENIR
+E292.8	04	SANTA CATARINA
+Q0839	04	EL FUERTE
+FD46.7	04	BOKOBA
+G0147	04	ESCAPE EL HULE
+FA656	04	PLACA KM FA-656
+V298.1	04	NEGRO
+F0147	04	ZACATE
+E354	04	MAGOTE
+E335.5	04	HUITZO
+G75.9	04	EL CARAVERAL
+BC053	04	PUERTO CARROZAS
+R313.5	04	SIERRA AZUL
+L0424	04	ESCONTRIA
+UB13.9	04	ESTACION GARCIA
+IB116.7	04	CHUCANDIRAN
+V0429	04	CARDEL
+B0979	04	SOLEDAD
+TG043	04	HUATABAMPO
+G0048	04	TEZONAPA
+B118.6	04	RANCHO NUEVO
+E193	04	ALDAMA
+XX74.4	04	MINCUINI
+V49.7	04	CHIPILTEPEC
+TL31.7	04	LA VEGA
+N0141	04	ATLACOMULCO
+G0271	04	JUANITA
+FA186.7	04	PICHUCALCO
+V436.3	04	LA POSTA
+L0259	04	VENTURA
+C212.2	04	VISTA
+E385.1	04	GUELECE
+A1603	04	MORSE
+RD67.4	04	CUATRO CIENEGAS
+R0083	04	PEYOTES
+FA660	04	SANTA CRUZ
+U0093	04	EL DOCTOR
+P104.3	04	EMPALME DISTRITO FRISCO
+GB34	04	CHACAL TIANGUIS
+T0915	04	CAIMANERO
+HB024	04	CIUDAD SAHAGUN
+GA100.5	04	TIERRA BLANCA
+F0110	04	HERRERAS
+I455.7	04	QUITO
+V354.8	04	ROMA
+LM245	04	LITION
+SC296.2	04	MEZQUITE
+S0260	04	ALTA LUZ
+IB138	04	LOS REYES DE SALGADO
+G0115	04	LAS YAGUAS
+I0071	04	OLIVA
+L0356	04	SAN BARTOLO
+N48.1	04	FRESNO
+N0165	04	TULTENANGO
+T0	04	LINEA DIVISORIA
+IB10.2	04	VERDUZCO
+J31.5	04	GILITA
+N0279	04	MIGUEL G NAVARRO
+I529.3	04	COQUIMATLAN
+T0864	04	ACATITA
+S0304	04	SUMIDERO
+VB043	04	CONTADERO
+T1427	04	PANI
+C14.6	04	SAN PEDRO DE LOS PINOS
+Q325.7	04	BAEZA
+XX68.1	04	OZULUAMA
+Juárez102.3	04	DAXTHI
+N2	04	EL ROSARIO
+R351.3	04	CARLOS PEREYRA
+B0871	04	BENJAMIN MENDEZ
+N0421	04	CHAPULTEPEC
+T1281	04	GACHO
+TM12.6	04	PORTES GIL
+Juárez135	04	PACHUQUILLA
+BD011	04	MIGUEL HIDALGO
+RD12.7	04	MANUEL AGUIRRE
+VC66.3	04	LA BALARZA
+DE73.3	04	EL FUERTE
+NE034	04	LIMONCITO
+F0244	04	REYNOSA
+H74.9	04	TECAJETE
+FD164.1	04	CALOTHUL
+RD37.6	04	LAMADRID
+P93.5	04	FLUORITA
+DA135.2	04	CHUPADEROS
+A0416	04	LEON
+Q0910	04	SANTA ROSA
+H0019	04	JALTOCAN
+Z0057	04	TEXISTEPEC
+IB131.7	04	SALITRE
+N629.6	04	APATZINGAN
+QA332	04	NUEVO CASAS GRANDES
+N351.1	04	CHARO
+C183.7	04	CACAHUAMILPA
+H104.2	04	LOS ROMEROS
+I0377	04	ATOYAC
+B0510	04	LA PILA
+C219.1	04	PIMENTEL
+V94.7	04	MAL PAIS
+MA021	04	XICOHTENCATL
+DC87.5	04	VICENTE GUERRERO
+I0	04	IRAPUATO
+K272.2	04	ECHEGARAY
+VB110	04	PUEBLA
+SC249.5	04	SN ANTONIO SOLEDAD
+AB009	04	EMBARCADERO CENTRAL
+T422	04	EMPALME SHOP
+A1778.7	04	CHAVATITO
+HC019	04	CADENA
+VB149	04	CITLALTEPEC
+Q0636	04	SAN RAFAEL
+E257.2	04	TOMELLIN
+E0061	04	HUIXCOLOTLA
+U495.8	04	RUIZ DIAZ
+V231.4	04	TITIPANAPA
+Q359.3	04	ALDANA
+Z186	04	MOGOÑE
+EB11.6	04	ZAACHILA
+U418	04	LA VENTANA
+B1222	04	ANAHUAC
+L0310	04	LA JOYA
+E0049	04	SAN SIMON
+L24.6	04	JALTOMATE
+SC276	04	VAQUERIA I
+FP137.7	04	TZUCACAB
+T1025	04	OBISPO
+M840.3	04	GURZA
+A0063	04	MELCHOR OCAMPO
+M54.5	04	CUAHUTEMOC
+E0113	04	CUAYUCATEPEC
+I0470	04	PLATANARILLO
+B56.3	04	SAN SEBASTIAN
+V0397	04	EL CARRIZAL
+AC28	04	BRANDE
+N618.8	04	PARACUARO
+I551.2	04	EL ROSARIO
+QA154.7	04	CEBADILLA
+N0444	04	BONILLA
+G0143	04	CIUDAD GENERAL ALEMAN
+AE12.6	04	TERESA
+SA025	04	GOMEZ
+FD108.3	04	QUINTANA ROO
+Juárez183.5	04	SAN JUAN DEL RIO
+LJ248	04	QUERETARO SID
+P82.9	04	MATURANA
+O45.2	04	LA JUNTA
+I0615	04	MANZANILLO
+L0437	04	LAS CANOAS
+BC063	04	SAN JOSE ITURBIDE
+F294.6	04	CONTROL
+I0451	04	TUXPAN
+FA240.5	04	LOMAS TRISTES
+MA24.7	04	GUAYALEJO
+T0603	04	NAVOJOA
+FN4.6	04	CORDEMEX
+A0645	04	ADAMES
+M0776	04	TALIA
+I0085	04	CORTES
+U0000	04	PASCUALITOS
+TA41.8	04	SAN LAZARO
+R290.4	04	BAJAN
+FA328.8	04	PALENQUE
+N195.7	04	COLORADO
+IB78.2	04	EL GUAYABO
+QA140.3	04	MADERA
+NB058	04	BAJIO
+Q0127	04	FALOMIR
+XX71.1	04	PLACETAS
+Juárez166.9	04	PALMILLAS
+B0941	04	KIMBERLY RAMOS
+I323.9	04	MASCOTA
+AC31.4	04	LA BOLSA
+MA10.5	04	EL CONEJO
+O42.4	04	EL SANUDO
+DB15.7	04	CASA BLANCA
+S0114	04	CERRITO
+M435.5	04	TERAN
+A0795	04	GUTIERREZ
+T1657.3	04	QUEMADA
+Morelos245.1	04	QUERETARO
+AK2.7	04	AEDO
+RD187.5	04	MATRIMONIO
+FA471.9	04	LA MICOTEA
+A1137	04	ALIANZA
+T1584	04	MARQUESADO
+G0152	04	LAS PINAS
+GB048	04	SAN CRISTOBAL
+V125.2	04	LA LUZ
+L0530	04	VALLES
+K299.3	04	LEON BRINDIS
+Q476	04	GONZALEZ
+VK090	04	NEPOPUALCO
+AC24.9	04	COVADONGA
+M0863	04	ABELARDO RODRIGUEZ
+L0252	04	TECHA
+V0302	04	CRUZ VERDE
+HC026	04	PACHUCA DE SOTO
+FA443.9	04	SAN PEDRO
+T604.3	04	BACABACHI
+RH0.7	04	PALAU
+N457.3	04	COPANDARO
+MA28.9	04	EL EJIDO
+A1905.7	04	LOS MEDANOS
+GF001	04	BANANO
+GF006	04	GELA
+QA490	04	PLACA KM QA-490
+N20.7	04	MONTE
+N0063	04	DONA ROSA
+QA71	04	MATACHIC
+K331.5	04	LA BONANZA
+DE79.2	04	EL CHICLE
+E0055	04	ROSENDO MARQUEZ
+FA51.5	04	TANCOCHAPA
+B189.9	04	CAMBALACHE
+Z109.3	04	LAS TRES GARDENIAS
+R246	04	FIERRO
+M70.8	04	CHOCOY
+Q0165	04	COLONIAS
+NE088	04	LOS CHIVOS
+E0026	04	SANTA ROSA
+N0270	04	JUAN J FRANCO
+GA051	04	TLALIXCOYAN
+T738.5	04	SAN BLAS
+BG62.3	04	AVALOS
+OA3.9	04	ANGUANGEO
+RA91.6	04	NUEVA PALESTINA
+N45	04	CARRETERA
+NB052	04	OJO SECO
+K92.5	04	CABESTRADA
+VB085	04	ANALCO
+HC015	04	LA SOLEDAD
+A529	04	PLACA KM A-529
+NB21.3	04	LA RANCHERITA
+B0070	04	VITO
+FP87	04	YHOTOLIN
+DE68.2	04	JAROCHO
+Q0613	04	NACAIBO
+QA201.6	04	DRAKE
+V0293	04	DAVID S ALONSO
+L0481	04	RASCON
+K335.6	04	SOCOMUSCO
+A1039	04	EL CENTINELA
+QA568	04	EMPALME FF CC NM
+XX38.7	04	CEBADILLA
+R0007	04	CANTU
+L0516	04	SAN MATEO
+DC43.3	04	TUITAN
+N0573	04	HUARENITZIO
+RB3	04	ROSITA
+N552.8	04	TIPITARO
+XX18.9	04	AGRARIOS
+IB69.9	04	MORENO
+TP0	04	CERRO DE LA CRUZ
+A904	04	LA SECCION
+F0133	04	ALDAMAS
+B0230	04	LA FUENTE
+G0004	04	SAN MIGUELITO
+T880.2	04	PALON BLANCOS
+F117.7	04	LA PALMITA
+A0370	04	VILLALOBOS
+I313	04	VALENCIA
+FA535.9	04	HARD
+I0308	04	MAZATEPEC
+E252.3	04	CUICATLAN
+N0125	04	TEPETITLAN
+S0318	04	CORDOBA
+R0000	04	PIEDRAS NEGRAS
+A1446.4	04	SANTA ROSALIA CAMARGO
+Q0757	04	DESCANSO
+Z179.6	04	BIXIDU
+T1501	04	PANTANAL
+RD208.6	04	EL REY
+VC2.5	04	CARCARA
+S0251	04	BOCA DEL MONTE
+U0019	04	CERRO PRIETO
+E399.3	04	TLACOLULA
+Z0083	04	GENERAL MIGUEL ALEMAN
+T165.5	04	QUEROBABI
+V240.6	04	PIZARRO
+NF476	04	TINGAMBATO
+QA502.6	04	MEDANOS
+QA160.8	04	LA HERRADURA
+H0037	04	MAGUIXCO
+NE101	04	LAS CRUCES
+L0110	04	SALINAS
+AB026	04	VALENTIN
+I284.3	04	LOMAS DE TEJEDA
+R270.9	04	GLORIA
+UB0.6	04	COMERCIAL
+T1325	04	NUEVO ACAPONETA
+SC303	04	TECAMALUCAN
+V0338	04	JALAPA
+A0876	04	PACHECO
+B163.3	04	SAN JOSE DE ATLAN
+FX8.1	04	BALATUN
+E366.5	04	OAXACA
+Juárez130.9	04	DAZU
+FA254.5	04	MACUSPANA
+M0353	04	BENITEZ
+S0310	04	FORTIN
+RD9.5	04	POZUELOS
+NB60.8	04	MILPA VIEJA
+VK025	04	EMPALME DISTRITO TEXCOCO
+RL13.7	04	MARTIN G RODRIGUEZ
+K17	04	JUCHITAN
+K437.4	04	EL MANZANO
+B1221	04	RODRIGUEZ
+FD54.8	04	TEKANTO
+S0245	04	ESPERANZA
+XX29.7	04	LAGARTERO
+IB21.3	04	FALCONI
+HD20.3	04	CIMA DE TOGO
+T0209	04	CARBO
+A0518	04	SANTA MARIA DE ENMEDIO
+E0088	04	TLACOTEPEC
+SC249.3	04	SAN ANTONIO SOLEDAD
+MA41.2	04	ALVARO OBREGON
+DA162.3	04	AGUA VIEJA
+C230.6	04	NARANJO
+N360.6	04	ATAPANEO
+T1210.1	04	LABRADOS
+R0361	04	ANHELO
+L0400	04	LA CINTA
+A503	04	PLACA KM A-503
+B969.6	04	LOS FIERROS
+NF458	04	AGUA VERDE
+DA238	04	VILLA JUAREZ
+K7.7	04	IXTALTEPEC
+A0319	04	MOLINO SARABIA
+M104.7	04	EL BERNAL
+T0189	04	POZA
+Z134	04	SUCHILAPA
+N0369	04	EL PIPILA
+C138.6	04	EMILIANO ZAPATA
+UB60.1	04	CERVECERIA TECATE
+Z0017	04	CALZADAS
+AB038	04	ROSAL
+XX59.1	04	TANCEME
+DC247	04	LAS CUATROCIENEGAS
+FD29.7	04	EUAN
+DN28.3	04	CIENEGA DE LOS CABALLOS
+T1560	04	CONDE
+VB124	04	SIGNORET
+I0271	04	INCALPA
+VC34.1	04	SAN AGUSTIN HUIXAXTLA
+T457	04	ALGODON
+T1237.1	04	ASTENGO
+B240	04	NORIA
+F303.1	04	CAPOTE
+EA18.9	04	CABRAS
+VC104.5	04	LAGUNILLAS
+JM120	04	ARAGON
+G0069	04	LA MARGARITA
+P141.8	04	PILONCILLOS
+L378.1	04	LOS ANTEOJOS
+T0297	04	WILLARD
+FD134.2	04	XUILUB
+HD8.4	04	HUEYAPAN
+S0129	04	MUNOZ
+FA294.4	04	DOS ARROYOS
+A0634	04	PUNTA
+K62.4	04	SIDAR
+U0311	04	EL SAHUARO
+K186.2	04	ESMERALDA
+K386.9	04	CHAMULAPA
+G0295	04	CAMPO NUEVO
+H145.5	04	TONALIXCO
+T0441	04	GUASIMAS
+DN55.2	04	REBOCIJO
+L454.6	04	ZACATE
+GB19.8	04	ALFREDO
+BA12.1	04	MONTELONGO
+EB21.9	04	ZIMATLAN
+DC136.1	04	LA PARADA
+A1601	04	ALBERTO
+I0227	04	LA CAPILLA
+Q0575	04	SANCHEZ
+XX5	04	PEBERNALES
+L82.8	04	LA HONDA
+T0308	04	VEGA
+DC122.6	04	VERGELITOS
+FS22.3	04	HOCABA
+S0399	04	MATA LOMA
+C119.6	04	CUERNAVACA
+I0600	04	TEPALCATES
+T0983	04	COSTA RICA
+B0539	04	PENASCO
+DB198.4	04	SANDIAS
+RD217.8	04	AVANTE AHMSA
+H148.7	04	PEJAY
+C192.1	04	EL SUREÑO
+O10.1	04	CAREDO
+Q0648	04	CHIHUAHUICAME
+FA806.9	04	TEPAKAM
+I0493	04	FERNANDEZ
+FA624.3	04	PUSTUNICH
+L274.4	04	POZO
+T1619	04	NUEVO GRACIA
+VC80.8	04	MIER
+I80.4	04	LA MARAÑA
+Q0763	04	LOS POZOS
+Q0056	04	LAGUNITAS
+M0185	04	SAN FRANCISCO
+DN13.9	04	TECUAN
+N0219	04	TUNGAREO
+IB22.7	04	LOS ANGELES
+S0285	04	NOGALES
+AC17	04	GARMA
+T1305.2	04	COPALES
+T0020	04	AGUA ZARCA
+AB055	04	TECAMATL
+B0303	04	JOCOQUI
+T0881	04	PALOS BLANCOS
+FN18.6	04	SAN IGNACIO
+E302.4	04	ANONA
+GA69.4	04	OTAPA
+L385.3	04	EL DIVISADERO
+FA417.2	04	MACTUN
+V0331	04	BANDERILLA
+GA020	04	EL TEJAR
+C126	04	PLACA KM C-126
+N476.9	04	PARANGUITIRO
+LB077	04	EL GUANAME
+DB191.3	04	MANQUEROS
+BB37.4	04	LA CABRA
+FA473.5	04	EL NARANJO
+F0076	04	RAMONES
+Q261.9	04	TABALAOPA CHP
+TA204	04	EMPALME AGUA PRIETA
+BG38.5	04	LAS COTUCHAS
+A1423.5	04	FLORIDO
+A267.4	04	COACHITI
+A0511	04	CASTRO
+T1314	04	CONCHA
+T0391	04	SANTA ROSA
+T0067	04	IMURIS
+HB015	04	TLANALAPA
+FA354.1	04	SAN AGUSTIN
+C107	04	ALARCON
+DB105.9	04	ALISOS
+RA33.6	04	NOGALERA
+L173.8	04	ARENAL
+I98	04	LA MULA
+T1721	04	ARENAL
+L0345	04	LA BORREGUITA
+DA219	04	PLACA KM DA-219
+F2.9	04	LAS PUENTES
+N0522	04	ZIRACUARETIRO
+J71.7	04	VIESCA
+DB180.1	04	HERVIDEROS
+VB075	04	MOYOTZINGO
+QA271	04	CUEVITAS
+T0956	04	CULIACAN
+JM146	04	POLOTITLAN
+EB29.5	04	SANTA INES YATZECHI
+S0413	04	EL LAURELAL
+A537.2	04	ENCARNACIÓN
+XX36.4	04	CHAPANCAL
+I0612	04	CAMPOS
+FA002	04	COATZACOALCOS
+EB15.4	04	TRINIDAD
+B0951	04	HIGUERAS
+IC17.6	04	RANCHO VIEJO
+NB56.1	04	TAMAYO
+AE024	04	GUANAJUATO
+FA376.3	04	ZAPATA
+A425	04	LA MORA
+N0176	04	ALBERTO GARDUNOC
+U0121	04	LOS PIONEROS
+HC018	04	LAS COLONIAS
+A0333	04	SALAMANCA
+L444.9	04	ESPINAZO DE DIABLO
+N0551	04	TOMENDAN
+Q490.3	04	VERGEL
+M9.8	04	GERMINAL
+T1175	04	MAZATLAN
+IB91.2	04	COMANJA
+B0994	04	ALKALI
+L0657	04	TAMOS
+Q0564	04	CREEL
+T1295	04	PALMAR
+BB15.9	04	SAN ISIDRO
+A1412	04	DIAZ
+T504.9	04	BACUM
+VC108.6	04	ORGANO
+IC22.8	04	EL ZORRILLO
+VC69.4	04	CARALES
+Q0551	04	BOCOYNA
+G0089	04	CHICALON
+NE012	04	GAMBARA
+E234.2	04	QUIOTEPEC
+B705.6	04	POBLAZON
+TA146	04	CUAUHTEMOC
+TA157.6	04	MINA ORO
+Q747.2	04	JESUS CRUZ
+B1012	04	LEONA
+B0926	04	ROJAS
+VC17.6	04	TECUANIPAN
+VC50.1	04	TRONCONAL
+B0847	04	GOMEZ FARIAS
+U48.8	04	RIO COLORADO
+B1036	04	TOPO
+JM215	04	FERROSERVICIOS
+Q461.1	04	MIRACA
+K354.3	04	ZACUALPA
+DB51.3	04	LA GRANJA
+VB120	04	AMALUCAN
+NE046	04	LOS RANCHOS
+V0285	04	LAS VIGAS
+S0221	04	SAN ANDRES
+L417.5	04	LA BOMBA
+IN030	04	VILLACHUATO
+O60.3	04	TUXPAN
+E382.9	04	GUENDULAIN
+ZA012	04	MINATITLAN
+QA225.1	04	CUMBRE
+S0033	04	TEPEXPAN
+VB094	04	CORONANGO
+I0106	04	PATTI
+QA17.6	04	SAN ISIDRO
+VB051	04	DOLORES
+K315	04	BARRANCON
+XX22	04	PALACHO
+A808.1	04	EL SAUCILLO
+DB30.3	04	CARPINTERO
+T1547	04	CERRO PELON
+FX14.2	04	TINUN
+B1142	04	GOLONDRINA
+SA44.8	04	PUEBLA
+BC159.7	04	SAN FELIPE
+TS008	04	CERRO LA CRUZ
+RD314.3	04	MERCURIO
+FA840.9	04	KOPOMA
+I0167	04	LIMON
+R0417	04	RIO
+VC35.5	04	TEJALUCA
+A1135	04	TORREON
+R165.6	04	LECHUGUILLA
+IC24	04	GASPAR
+A1225	04	CONEJOS
+M0551	04	ABASOLITO
+L0059	04	LORETO
+I0565	04	TECOMAN
+A1066	04	JIMULCO
+IN057	04	PANINDICUARO
+K52	04	SAN DIONICIO
+HD28.6	04	AHUAZOTEPEC
+FA651.8	04	ARELLANO
+A1149	04	NOE
+Morelos0	04	BUENAVISTA
+DE128	04	LOS NEGROS
+R0158	04	AURA
+T0417	04	EMPALME
+DB64.4	04	POZOLE
+F21.1	04	PALMA
+H0028	04	XOLOX
+T591.2	04	MARGARITA
+DB147.8	04	HUIZACHE
+FA425.4	04	EL AGUILA
+T1196	04	PRESIDIO
+K319.9	04	SESECAPA
+B0314	04	ESCOBEDO
+Q586.4	04	FEDERICO LOPEZ
+M338.3	04	CIMA
+E0032	04	CARTAGO
+B0320	04	COMONFORT
+A1490	04	SAUCILLO
+U141.1	04	TORRES BURCIGA
+Q0760	04	INGENIERO LUIS COVA
+T1491	04	TEPIC
+P155.1	04	ROSARIO
+NB72.9	04	SANTA RITA
+QA223.2	04	AGUILAR
+VC29.6	04	MOLINOS
+L473.7	04	ABACATAN
+R334	04	LA POPA
+A1499	04	ARMENDARIZ
+G0056	04	LA ESTRELLA
+T67	04	PIERSON
+B838.5	04	LA ZACATERA
+V0448	04	VARGAS
+I137.9	04	VILLA NUEVA
+H126	04	HUAPALCALCO
+I0118	04	MONTELEON
+RD82.6	04	DIVISADERO
+A1621	04	CUILTY
+M0478	04	PEDRO C MORALES
+M654.4	04	SAUCEDA
+FA016	04	EL CHAPO
+P119.7	04	BORJAS
+E314.6	04	ESCONDIDA
+M548	04	CHIMPINQUE
+L0021	04	CANADA
+U0057	04	COAHUILA
+C73.2	04	TEZOYO
+M0872	04	GREGORIO GARCIA
+C180.4	04	PUENTE DE IXTLA
+L40.5	04	SAN JUAN DEL RIO
+V0455	04	SANTA FE AMIGO
+QA81.3	04	MAULAS
+IC25	04	LA ESPERANZA
+Z0076	04	ALMAGRES
+TA013	04	MASCARENAS
+NE072	04	LAS CANAS
+L0051	04	SAN GIL
+F112.7	04	LA LAJA
+V0253	04	TOTALCO
+RD323.2	04	LORENZO
+GA0	04	VERACRUZ
+G108	04	GRANJA
+BC154	04	MELCHOR
+B253.4	04	CONEXION LINEA MORELOS
+S0153	04	ACOCOTLA
+N0534	04	TARETAN
+M0277	04	CRUZ Y CRUZ
+M0259	04	OTILLO MONTANO
+DC126.1	04	SAN PASCUAL
+QA10.3	04	BASUCHIL
+O39.9	04	OYAMEL
+N593.6	04	EL MARQUES
+ND9.8	04	EL ORO
+U120.5	04	LOS PIOMEROS
+BC029	04	CHICHIMEQUILLAS
+A1561	04	FRANCISCO VILLA
+Q549.3	04	POBLADO BOCOYNA
+N232.9	04	NICOLASITO
+G0229	04	BARRANCA
+B105.4	04	MAGUA
+EB52.2	04	LA CIMA
+M48	04	EL ESFUERZO
+BF009	04	LOS GARCIA
+R0117	04	SABINAS
+UB60.5	04	TECATE
+FA802.4	04	CALKINI
+S411.7	04	LAURELAL
+DA54.8	04	FRANCISCO I MADERO
+C61.4	04	CIMA
+Q0921	04	LOS MOCHIS
+GF011	04	SILVERIO
+VB153	04	IXTENCO
+AB022	04	TETEPANGO
+I149.6	04	SALAMEA
+S0045	04	TEOTIHUACAN
+MA84.7	04	ATASCADOR
+B86.6	04	NUEVO CARRASCO
+NB13.9	04	CHAMACUARO
+DC52.4	04	BREÑA
+R0144	04	BARROTERAN
+NB040	04	LA MONCADA
+A564.3	04	PERUELAS
+V153.6	04	MENA
+IN076	04	VISCOSA
+TA288	04	VIGIA
+BG43.6	04	JAZMINAL
+RC20.1	04	EL CEDRO
+G0052	04	REFUGIO
+Q881.5	04	SUFRAGIO
+L0367	04	VIEJO
+RD228.5	04	EMPALME SIERRA MOJADA
+T1413	04	NANCHI
+DB131.7	04	CHINACATES
+TA223	04	CABULLONA
+Q0423	04	CIMA
+S0226	04	SAN PEDRO
+A1134.2	04	TORREON PASS
+M0398	04	HUERTAS
+DC22.6	04	REGISTRO
+F307.3	04	TIMONES
+DA252.7	04	ALIANZA
+FA701.6	04	MUCUYCHACAN
+N216.6	04	APEO
+DC253.8	04	LA VIEJA
+BB34.9	04	LAS TUZAS
+UB59.8	04	ESTACION TECATE
+J45.5	04	CLAUDIO
+IN092	04	COMANJA
+T0129	04	LLANO
+M0266	04	SANTA ENGRACIA
+N0391	04	JACUARO
+E0094	04	TLACOYALCO
+QA463.5	04	SAN BLAS
+E386.9	04	ABASOLO
+VC38.3	04	ATLIXCO
+A1158.8	04	NOE
+NB67.2	04	BOULEVARD CELAYA
+FA154.8	04	CAMOAPA
+DA97.4	04	LUIS MOYA
+TI009	04	BACHIGUALATO
+A1671.6	04	PIRALE
+Morelos135	04	PACHUQUILLA
+V0162	04	XICOTENCATL
+IB65.5	04	VILLA JIMENEZ
+K375	04	HUIXTLA
+A914.9	04	DPAL
+U0239	04	PUERTO PENASCO
+RK15.9	04	SIERRA MOJADA/ESMERALDA
+S0282	04	ENCINAR
+M146.4	04	ESCANDON
+QA215.9	04	CHICO
+I0559	04	CALERAS
+I0423	04	CIUDAD GUZMAN
+B0214	04	SAN NICOLAS
+C74.1	04	TRES CUMBRES
+B0814	04	HURON
+RD233.5	04	RINCON
+V393	04	TIGRILLOS
+QA244.9	04	AGUAJE
+TA324.5	04	NACOZARI
+IB62.6	04	ZIPIMEO
+K14.8	04	LA PLANTA
+A1309	04	ASUNSOLO
+L0190	04	JULIAN CARRILLO
+TA024	04	SANTA BARBARA
+DA147.7	04	PASAJE
+L349	04	EL TEJOCOTE
+L0301	04	VILLAR
+E283.2	04	VENADO
+I0180	04	OCOTLAN
+QA446.8	04	GUZMAN
+V0062	04	METEPEC
+IB46.4	04	CURIMEO
+A0448	04	PEDRITO
+Z175.8	04	SARABIA
+G0099	04	EL CIEN
+FA387.1	04	BOCA DEL CERRO
+GB24.9	04	EL ROBLE
+EA15.5	04	CARMEN
+G0014	04	CERRO BLANCO
+C146	04	TETECALITA
+TH030	04	GUASAVE
+TA312.2	04	PURICA
+V26.5	04	SAN VICENTE
+NB070	04	OCTOPAN
+FA894.4	04	MERIDA
+EA30.6	04	LA DEFENSA
+A0263	04	MARISCALA
+T0505	04	LAGUNA
+NB080	04	SAN JUAN DE LA VEGA
+V29	04	CUAUTLALPAN
+A0861	04	URBIETA
+K453.5	04	LOS FIDELES
+K26	04	GENERAL CHARIS
+P0	04	CONEXION DISTRITO PARRAL
+R0220	04	ADJUNTAS
+V0416	04	TAMARINDO
+NB032	04	CORRAL
+V0218	04	ORIENTAL
+EB26.5	04	SAN PABLO
+K143	04	AURORA
+QA189.2	04	OJO
+N221.3	04	EL JEJERO
+N620.5	04	EL JUNCO
+R397.8	04	LOS IXTLES
+G0201	04	AZUETA
+GA095	04	FULGENCIO D VASQUEZ
+I465.8	04	PLATANAR
+N524.7	04	PATUAM
+N0222	04	MELCHOR OCAMPO
+Z0072	04	OLGLICA
+A1588.9	04	MAPULA
+FA168.9	04	JUAREZ
+IB87.8	04	EL CORTIJO
+S0201	04	RINCONADA
+EB53.7	04	TAVICHE
+C189.5	04	CAJONES
+DB128.4	04	LAS FLORES
+M166.8	04	FORLON
+EB19.2	04	CIENEGA DE LOS CABALLOS
+A0383	04	SILAO
+R0304	04	JOYA
+G0078	04	TETELA
+Z302.1	04	SALINA CRUZ
+DC143.7	04	ABREGO
+N615.5	04	ANTUNEZ
+Q329.9	04	NOPALERA
+V244.6	04	ARTESIANO
+A1709	04	OJO LAGUNA
+MA0	04	CALLES
+S0093	04	APAN
+VB080	04	LA POSTA
+Q503	04	PICHACHIC
+N539.7	04	LA PURISIMA
+T0770	04	ZEFERINO PAREDES
+FN12.4	04	YAXCHE
+EB9.8	04	JALPAN
+M0422	04	MONTEMORELOS
+A708.2	04	EL BRILLO
+L0662	04	PRIETO
+FD73	04	SITILPECH
+L0545	04	EL ABRA
+B100	04	ENDO
+VC94.3	04	CHIETLA
+T0721	04	CANEDO
+B0853	04	SAN MIGUEL
+C264.2	04	TLANIPANTLAN
+Q0822	04	INGENIERO HERIBERTO VALDEZ
+P122.5	04	RONSESVALLES
+V107.9	04	VELOZ
+O34	04	ALVARADO
+FA106.5	04	MOSQUITERO
+K347.9	04	ZORRILLO
+IB86.6	04	LA SOLEDAD
+E0043	04	AJAJALPAN
+N0040	04	LA CIMA
+T0106	04	SANTA ANA
+C57.2	04	PARRES
+L89.3	04	LA OLMA
+IN066	04	VILLA JIMENEZ
+Z143.1	04	UBERO
+F0190	04	NUEVO CADILLO
+O54	04	HERNANDEZ
+F0330	04	MATAMOROS
+I303.6	04	CRUZ VIEJA
+SA026	04	TEOLOCHOLCO
+N0486	04	CONUY
+A1095	04	PICARDIAS
+C200.7	04	SANTA FE
+R0254	04	DOLOMITA
+GF5.6	04	BELA
+IN0	04	PENJAMO
+DA26.8	04	EL SALVADOR
+FA615.7	04	CARRILLO PUERTO
+M0786	04	CERES
+FD173.8	04	TIZIMIN NUEVO
+TF008	04	GUAYMAS
+XX26	04	QUEBRACHE
+N403.8	04	SAN JOSE COAPA
+QA314.8	04	ACHONDO
+B150	04	MEJIA
+RD304.5	04	LA MORITA
+N0145	04	MANTO
+F0008	04	LAGRANGE
+PB012	04	SAN FRANCISCO DEL O
+VC57.2	04	TERUEL
+F0199	04	VALADECES
+E150	04	LIMITE TERRITORIAL
+Q0856	04	NOROTES
+M534.2	04	GENERAL ESCOBEDO
+GA67.4	04	COSPALAPAM
+B0918	04	ALMACENES
+LJ230	04	LA GRIEGA
+B0525	04	SAN LUIS POTOSI
+Z164.3	04	PASO DE BUQUES
+L70	04	GENARO
+B0485	04	VILLA DE REYES
+BB5.8	04	VANEGAS DE ABAJO
+Z19.5	04	HORACIO P. SANCHEZ
+A0779	04	MENDOZA
+RA29.9	04	DAVILA
+I0013	04	COVARRUBIAS
+A0565	04	PENUELAS
+DB165.5	04	SANTIAGO PAPASQUIARO
+T0688	04	DON
+P75	04	BOMERA
+DC77.8	04	PARRILLA
+A62.3	04	EL SALTO
+C194.5	04	CASAHUATLAN
+B0631	04	CHARCAS
+I300.7	04	TEPETATES
+GA042	04	GUAYABO
+Q114.3	04	PULPITO
+L487	04	SAN DIEGUITO
+B0924	04	RUBEN JARAMILLO
+BB46.5	04	MATEHUALA
+K450.4	04	LA GLORIA
+S0394	04	MANLIO FAVIO ALTAMIRANO
+VB050	04	LAGUNITAS
+A0686	04	SAN GERONIMO
+B682.6	04	CORONADOS
+T0321	04	TORRES
+DB192.4	04	LOS CORRALES
+VC125.8	04	GARCIA
+R0039	04	NAVAS
+Q381.6	04	COLONIA ANAHUAC
+TC000	04	AGUA PRIETA
+E0102	04	TEMALACAYUCA
+B1261	04	JARITA
+BC128	04	PARRITAS
+A431.9	04	SAN FRANCISCO DEL
+QA183.1	04	BABICORA
+EB39	04	OCOTLAN
+L574.5	04	EL COCO
+E244.3	04	LOS OBOS
+SA030	04	AYOMETLA
+I0159	04	FELICIANO
+M132.1	04	PRETIL
+F50.7	04	MILPA
+LJ058	04	HIDALGO TILH
+M262.2	04	MARTINEZ
+FP130	04	KAXAYTUC
+K329.3	04	EL PATASTE
+N0015	04	RIO HONDO
+Z283.5	04	TEHUANTEPEC
+R78.6	04	LAS BLANCAS
+UB32.6	04	ESPUELA STAR GAS
+QA171.3	04	COLONIA AÑO DE HIDALGO
+T0224	04	SELVA
+I0435	04	HUESCALAPA
+M0733	04	TIZOC
+K364.3	04	SALTILLO
+J22.8	04	AGUANAVAL
+RD140.6	04	AROCHA
+E173.9	04	NOPALA
+V98.8	04	CAMPERO
+M700.6	04	BRISA
+B21.7	04	LECHERÍA
+VB038	04	ARROYO
+I0092	04	LA PIEDAD
+DE17	04	PLACA KM DE-17
+L277.9	04	LOS VENADITOS
+Q0074	04	VOLCANES
+M883.8	04	VIREDO
+FS35.2	04	HUHI
+A0722	04	MORELOS
+DC166.3	04	EL ARENAL
+G0054	04	RANCHO TABLAS
+H128.4	04	SOTOTLAN
+AB031	04	EL GORRION
+DB101	04	ESFUERZOS UNIDOS
+FA364.3	04	CHACAMAX
+M0743	04	CACAMA
+Z157.8	04	TOLOSITA
+G0058	04	GUADALUPE DE REYES
+K231.2	04	RICARDO FLORES MAGON
+V383.6	04	SOUTER
+IN134.8	04	AJUNO
+I267.5	04	MOJONERA
+R406.7	04	ZERTUCHE
+FA347.7	04	LACANDON
+T0757	04	ALGODON
+T1666	04	MAGDALENA
+B1042	04	LEAL
+R0133	04	SAN FERNANDO
+F317	04	LA GLORIA
+V0228	04	VARELA
+FA871.8	04	UMAN
+I472.7	04	HIGUERA
+B0595	04	MOCTEZUMA
+RA113	04	CUEVITAS
+E0105	04	TEPANCO
+T1444	04	CORTE
+S0323	04	PENUELA
+E166.3	04	SAN SEBASTIAN
+B0999	04	DURAZNO
+T1280.6	04	BACHO
+E309	04	PARIAN
+DB35.4	04	EL SABALO
+XX23.3	04	CARBONO
+B0078	04	BOJAY
+A0600	04	CHICALOTE
+FP75	04	TICUL
+T0563	04	FUNDICION
+DA101.8	04	PROGRESO
+L93.7	04	PERON BLANCO
+FP27.5	04	ACANCEH
+QA301.4	04	MAYA ORTIZ
+FP10	04	KANASIN
+Q0791	04	LORETO
+G0237	04	RODRIGUEZ CLARA
+MA126.6	04	TAMUIN
+JM077	04	TULA
+M500	04	LIMITE TERRITORIAL
+Z0064	04	OJAPA
+A1750.3	04	GALLEGO
+I215.6	04	CORONA
+SC289	04	ACULTZINGO
+L0565	04	TAMUIN
+I0024	04	JOAQUIN
+T1015	04	OSO
+HE19.8	04	APULCO
+Z165.1	04	PALOMARES
+F141.2	04	DOCTOS COSS
+K430.6	04	LOS TOROS
+A1550	04	BACHIMBA
+M0452	04	EMILIANO CARRANZA
+Z232	04	PLACA KM Z-232
+L507.8	04	PAGO PAGO
+T0257	04	ZAMORA
+I547.2	04	MADRID
+DC228	04	INDIOS
+FA275.7	04	EL CEIBO
+T1121	04	POZOLE
+EA39.2	04	SN ANTONIO SOLEDAD
+T1262	04	ESCUINAPA
+RD247.7	04	ESTANQUE
+VC5.4	04	CHOLULA
+Q0413	04	CASA COLORADA
+S0232	04	SANTA MARIA TECHICALCO
+B0160	04	HUICHAPAN
+S0104	04	TETLAPAYAC
+VC35.2	04	SAN FELIX
+I571.3	04	ARMERIA
+UB4.7	04	AGUA CALIENTE
+DN5.6	04	NAVIOS VIEJOS
+V47	04	AZTECA
+DN26.5	04	LA VENADA
+A0279	04	APASEO
+TE018	04	LA CAMPANA
+A0982	04	SYMON
+Q0681	04	IRIGOYEN
+G0028	04	OMEALCA
+FA340.7	04	SAN MARCOS
+A357.9	04	ARANDAS
+E265.2	04	ORGANAL
+N385	04	COINZTZIO
+Z105.4	04	MACAYA
+G0159	04	BENEMERITO JUAREZ
+T0011	04	ENCINA
+FA0	04	POXILA
+V423.6	04	PASO DE VARAS
+P0109	04	EMPALME DISTRITO SANTA BARBARA
+K284.1	04	MARGARITAS
+S235.6	04	JESUS NAZARENO
+K452	04	EL DORADO
+V0045	04	ROBLES
+O66.6	04	SIRAHUATO
+A1300	04	ESCALON
+DB85.5	04	LAS OLAS
+TM33.6	04	ETZATLAN
+VC87.2	04	COLON
+TM010	04	EL CARMEN
+TA054	04	SANTA CRUZ
+NE128	04	INGENIERO J M AGUIRRE
+VB024	04	TEPUENTE
+XX44.2	04	SAN CARLOS
+TA86	04	ALAMO GORDO
+C46.2	04	AJUSCO
+M822.2	04	NAZAS
+B1121.3	04	BUSTAMANTE
+K53.9	04	LA RIQUEZA
+B0901	04	ANGOSTURA
+G0264	04	LA CEIBA
+FA596.1	04	PIXOYAL
+V294.7	04	LOMA DE TABLAS
+S0015	04	XALOSTOC
+EB3.1	04	XOXO
+K383.7	04	ISLAMAPA
+GA073	04	MORENO NORTE
+I141.4	04	EL ALVARESO
+V0323	04	DEHESA
+B0930	04	RAMOS ARIZPE
+QA293.8	04	SANTA ROSA
+G0038	04	EL PARAISO
+B50.5	04	EMBARCADERO
+FA714	04	CHINA
+N0504	04	CALTZONTZIN
+A1973	04	CIUDAD JUAREZ
+H121.9	04	TULANCINGO
+A1142	04	GOMEZ PALACIO
+K80	04	REFORMA
+L37.4	04	VILLA JUAREZ
+A0053	04	TLALTEPOXCO
+E340.1	04	MIXTECA
+RD138.8	04	ZACATOZA
+RD166.6	04	LA CURVA
+N0304	04	ALVAREZ
+T1455	04	MANGO
+M0626	04	LAS MORAS
+H0061	04	SAN AGUSTIN
+V175.4	04	KIUMICHO
+M0566	04	VILLA MINA
+K259	04	URBINA
+TA314	04	HIDALGO
+S0307	04	METLAC
+DC9.9	04	DALILA
+T1596	04	AHUACATLAN
+B0084	04	TEOCALCO
+B0027	04	CUAUTITLAN
+B0554	04	PINTO
+VC24.5	04	SAN MARTIN TLAMAPA
+T150	04	BEJAMIN HILL
+C21.9	04	OLIVAR
+K123.3	04	ELIAS CASTRO ORTEGA
+A451.1	04	CAROLINA
+T1355	04	BONITA
+L0639	04	CHILA
+FD18.6	04	TIXPEUAL
+S0256	04	GALERA
+DE85.2	04	PURISIMA
+NB17.7	04	SAN AGUSTIN
+IN047	04	CURIMEO
+FA830.9	04	MAXCANU
+A1854.8	04	JUAN JOSE
+A0021	04	LECHERIA
+B0329	04	RINCONCILLO
+QA86.7	04	TEMOSACHIC
+A0681	04	TRANCOSO
+G13	04	LOS ANGELES
+T1764.5	04	GUADALAJARA FCP
+A289.5	04	CRUCERO A CELAYA
+VB139	04	ACAJETE
+M0372	04	LINARES
+B1010	04	SANTA CATARINA
+GA083	04	JICARO
+JM055	04	TLALTEPOXCO
+Q349	04	SAN ANDRES
+IC34.4	04	ATOTONILCO
+I407.3	04	NICOLAS
+N543	04	CHUPANGUJO
+FA515.3	04	LUNA
+S0278	04	BALASTRERA
+T0526	04	ESPERANZA
+Q625.9	04	POSADA BARRANCAS
+L646.9	04	OCHOA
+A1248	04	YERMO
+T450.2	04	MAPOLI
+FP59.8	04	HUNASCHEN
+K444.3	04	EJIDO 20 DE NOVIEMBRE
+GF020	04	PRESIDENTE JUAREZ
+A0271	04	EL TUNAL
+FA555.9	04	ESCARCEGA
+O3.4	04	CHAMUCO
+E0118	04	CARNERO
+V0317	04	SAN MIGUEL
+A80	04	TULA CGA
+L0163	04	IPINA
+QA260.2	04	RIBA
+Juárez57.4	04	TLALTEPOXCO
+K216.3	04	ANDRES
+I112.7	04	MIRANDILLAS
+FA111.8	04	ZANAPA
+FA315.6	04	LA UNION
+Q0381	04	ANAHUAC
+A1006	04	LA MANCHA
+RD59	04	PLACA KM AD-59
+N555.6	04	LAS PILAS
+T0558	04	VELDERRAIN
+FP49	04	XCANCHAKAN
+S164.4	04	HUAMATLAN
+TA167	04	NACO
+HD5.6	04	CUAUTEPEC
+G0033	04	POCITOS
+DC192.6	04	SANTA MONICA
+G0076	04	EL CANAVERAL
+HD33.4	04	BERISTAIN
+K449.8	04	EL SILENCIO
+M254.3	04	CARBONERO
+A1027	04	CALVO
+Z0037	04	CHINAMECA
+FA396.3	04	TENOSIQUE
+NB021	04	GUZMAN
+MB18	04	PUERTO INDUST. ALTAMIRA
+N446.3	04	SAN PABLO
+K404.7	04	22 DE MAYO
+M240.9	04	LA MISION
+F0257	04	ALACRANES
+M0711	04	MARTE
+E0078	04	LAS ANIMAS
+NB029	04	SALVATIERRA
+B988.2	04	GARCIA
+B0721	04	VANEGAS
+EA23.5	04	LLANO GRANDE DE LINARES
+HD0.3	04	VENTOQUIPA
+T0006	04	NOGALES
+T1762	04	GUADALAJARA
+B246.7	04	CRUCERO A VIBORILLAS
+A0585	04	AGUASCALIENTES
+T0889	04	TECHA
+M0055	04	CUAUHTEMOC
+S0292	04	ORIZABA
+EB6.1	04	SAN ISIDRO
+P38	04	BACA
+J51.2	04	OJO DE AGUA
+V76.3	04	EL MAGUEYAL
+DA114	04	PLACA KM DA-114
+N455.3	04	LAGO ZIRAHUEN
+V0469	04	VERACRUZ
+QA100.3	04	YEPOMERA
+A1544.2	04	HONDONADA
+M0539	04	MONTERREY FERROMEX
+TL22.5	04	CUICILLOS
+I0050	04	PENJAMO
+VB169.5	04	SEBMA
+I0192	04	EL GRANDE
+J26	04	ESPUELA ARENERA
+VC51.9	04	CHAMPUSCO
+T0291	04	CALERA
+UB0.2	04	TIJUANA
+Z0031	04	HIBUERAS
+N400.1	04	TIRIPETIO
+G0059	04	SIERRA MOJARRA
+G299.9	04	MEDIAS AGUAS
+Morelos215.5	04	AHORCADO
+B248.6	04	LA GRIEGA
+Q0237	04	ALDAMA
+S0272	04	MALTRATA
+NE184	04	LAZARO CARDENAS
+Q0533	04	SAN JUANITO
+L178.6	04	EL VIEJO
+GF016	04	TUXTEPEC
+DE102.7	04	LLANO PIOCODE
+M722.7	04	VENUS
+M313.1	04	GRANDE
+Z0061	04	MINA MANA
+I530.6	04	CONQUINATLAN PUEBLO
+V0078	04	AGUATEPEC
+S0110	04	SOLTEPEC
+N0187	04	CONTEPEC
+N0082	04	PALMILLAS
+DC91.4	04	SAN JOSE DEL MOLINO
+B0893	04	DERRAMADERO
+TG25	04	BACOBAMPO
+FA486.7	04	PAJARAL
+DC100.9	04	EL SUCHIL
+DB58.3	04	CANATLAN
+Z0014	04	BERNAL DIAZ
+Q0907	04	CERRILLOS
+V0032	04	GENERAL GONZALEZ
+TA3	04	PORTEZUELO
+N566.8	04	NUEVO URECHP
+LB109	04	CHARCOS
+I410.6	04	MANZANO
+RD127.3	04	JUNCAL
+DA38	04	EL CHORRO
+A1318	04	RELLANO
+FP34.9	04	TECOH
+H143.1	04	CANALES
+MA30.4	04	LAS OVEJAS
+A949	04	FUERTES
+FA880.8	04	CIUDAD INDUSTRIAL
+B0711	04	COLLADO
+VB147	04	LOS PINALES
+B0113	04	SAYULA
+G0246	04	JIMBA
+G0093	04	TIERRA BLANCA
+RA78.8	04	SAN CARLOS
+M385.8	04	ALTA
+O38.2	04	ARGUELLO
+Z237.6	04	NIZANDA
+L624.3	04	CHI JOL
+U370.4	04	LOS SAPOS
+L0605	04	AUZA
+B0737	04	LA TRUEBA
+DC237.8	04	PICOTELLO
+NB77.6	04	MENDOZA
+VB088	04	XOXTLA
+FS47.8	04	XLETRA
+M591.4	04	IXTLE
+N609.3	04	EL CERIDOR
+E0098	04	PAZOLTEPEC
+A1192.2	04	SIERRITA
+L0036	04	EL TULE
+Q174.5	04	ENCANTADA
+FA853.6	04	CHOCHOLA
+M0483	04	CADEREYTA
+T0286	04	CIUDAD INDUSTRIAL
+I0364	04	SAN MIGUEL DEL ZAPOTE
+VC32.4	04	TOTOMETLA DE JUAREZ
+B0170	04	INGENIERO ANTONIO GUTIERR
+DF3.6	04	RAMON BARAJAS
+N119.1	04	VAQUERIA
+H148.9	04	AMAPOLAS
+A1328.2	04	MUGOZ
+N257.6	04	ARENA BLANCA
+B256	04	LA PEDRERA
+VK063	04	AMECAMECA
+Q0451	04	LA JUNTA
+B0793	04	SAN SALVADOR
+P123.6	04	PEINADO
+B863	04	GUILLERMO
+V0207	04	VEGA
+E180.2	04	VENTA SALADA
+J56.8	04	HORNOS
+Q0367	04	MESA
+AE7	04	CUARTA PARTE
+Q0540	04	CUESTA PRIETA
+Q0531	04	PINERIA
+H82.9	04	SAN VICENTE
+Z0080	04	EL AZUFRE
+R102.1	04	BLANCO
+G144.6	04	PAPALOPAN
+A1144.6	04	EL VERGEL
+A924.5	04	CARLOS
+E0046	04	BUENAVENTURA
+A1267	04	CEBALLOS
+VC60.1	04	TEPEOJURA
+I0260	04	GUADALAJARA
+MA60.5	04	QUINTERO
+Morelos183.5	04	SAN JUAN DEL RIO
+P64.3	04	ADELA
+UB19.2	04	MATANUCO
+DN49.7	04	LA CRUZ
+T0087	04	MAGDALENA
+NE168	04	LAS MINAS
+A0604	04	SAN FRANCISCO DE LOS ROMO
+F252	04	CORRALES
+G0134	04	TRES VALLES
+IB126	04	LOMITAS
+P80	04	GENERAL ANGELES
+IB87.9	04	COTIJA
+GF017	04	ADOLFO LOPEZ MATEOS
+S0176	04	TAMARIZ
+A0071	04	CRUZ AZUL
+M0609	04	PAREDON
+M465	04	SAN JUAN1
+S0022	04	ECATEPEC
+DB175.4	04	BARRAZAS
+IB81.5	04	ORTEGA
+N557.8	04	EL JABALI
+RD226.8	04	EL ORO
+DB183	04	LOS HERRERAS
+S0338	04	ATOYAC
+TA274	04	ESQUEDA
+RD31	04	POLKA
+N561.6	04	MIRADOR
+N0357	04	LA GOLETA
+K310.9	04	MAPASTEPEC
+I567.2	04	LA BASCULA
+FA144.9	04	EL PORVENIR
+A0624	04	RINCON DE ROMOS
+Q727.3	04	TACUINA
+RC8.4	04	LAS ESPERANZAS
+H115.3	04	FABRICA
+QA571.7	04	CIUDAD JUAREZ
+TA104	04	SAUCEDA
+BD042	04	JOSEFA ORTIZ DE DOMINGUEZ
+A1652	04	TERRAZAS
+FA282.2	04	SALTO DE AGUA
+Morelos245	04	FERROSERVICIOS
+VC97.4	04	ATENCINGO
+T143.8	04	NORIA
+N577	04	CASILDA
+A1162.6	04	CADENA
+E341.5	04	LACHIXOLANA
+B0168	04	ATLAN
+Q0044	04	LA MULA
+S322.4	04	PERUELA
+F287	04	LOS OLMOS
+HC009	04	XOCHIHUACAN
+IB75.5	04	VISCOSA
+E200	04	IGNACIO MEJIA
+T0352	04	MORENO
+DA21.1	04	DURANGO
+DC178.3	04	EL MIRASOL
+I135	04	LOS PILARES
+GF008	04	BARTOLOME
+M0893	04	GENERAL BANDA
+RD76	04	PLACA KM RD-76
+NB8.2	04	MONTE PRIETO
+G0199	04	GARROBO
+T1224.2	04	MATADERO
+DB200.8	04	LA CANDELA
+A708.8	04	EL GRILLO
+R0018	04	RIO ESCONDIDO
+IB70.2	04	TARIACURI
+M318.3	04	CAMPOAMOR
+DA163	04	LAS MERCEDES
+I0204	04	CONSTANCIA
+N0061	04	LERMA
+VB170	04	SESMA
+G0221	04	ISLA
+N0074	04	TOLUCA
+Q292.4	04	SALAS
+T1614	04	GRACIA
+C261.3	04	APIPILULCO
+E118.3	04	NUEVO CARNERO
+V192.4	04	CERON
+K199.4	04	CABAÑA
+F0231	04	ANZALDUAS
+V0147	04	LA TRASQUILA
+Q530.3	04	PINERA
+L630.2	04	MENDEZ
+VB092	04	ZOQUIAPAN
+FS15.8	04	XUCU
+FA127.1	04	INGENIERO ROBERTO AYALA
+FD119.8	04	DZITAS
+B0182	04	RAYON
+H86.6	04	SOMORRIEL
+L0339	04	EL GATO
+C30.7	04	ESLAVA
+FA14.8	04	CHAPO
+NE021	04	CAPIRIO
+A1779	04	CHIVATITO
+VK094	04	SAN SEBASTIAN
+B0046	04	HUEHUETOCA
+QA287.5	04	RUCIO
+N471.5	04	TARASCON
+IC19.2	04	ALCALDE
+Q192.2	04	MORREON
+N312.1	04	ANDOCUTIN
+P111	04	LA VENCEDORA
+R0052	04	ALLENDE
+SC257	04	LA CANADA MORELOS
+M0504	04	SAN MIGUEL
+DB9.7	04	PEDRERA KM DB-10
+L620.3	04	FERRONALES
+VB179	04	VICENCIO
+K301.9	04	VALDIVIA
+R401.4	04	HIGO
+M0664	04	MIMO
+TI0	04	CULIACAN
+F0273	04	TENACITAS
+Q0899	04	CONSTANCIA
+Q0602	04	PITORREAL
+AE13	04	SANTA TERESA
+A1942	04	DESIERTO
+RA48.3	04	BORRADOS
+IB56.1	04	PANINDICUARO
+A548.4	04	EL TIGRE
+FA160.7	04	CARDONA
+T1534	04	BORBOLLON
+Q0030	04	CHAPO
+VC27.7	04	TLAMAPA
+G0161	04	GUADA VICTOR
+N22.8	04	SAN BARTOLITO
+B0534	04	NICOLASITO
+B195.3	04	MERCADER
+M850.2	04	LA DALIA
+VK027	04	LOS REYES
+A0475	04	LAGOS DE MORENO
+A0433	04	SAN FRANCISCO DEL R
+M0535	04	TOPO GRANDE
+DN22.8	04	LOS BANCOS
+IB84.6	04	GUARACHA
+T0786	04	NARANJO
+DA103.2	04	COLONIA INDEPENDENCIA
+N0193	04	AGUA BUENA
+E0128	04	TEHUACAN
+HB028	04	IROLO
+A0007	04	PANTACO
+BG58.6	04	SAN MIGUEL
+M494	04	BELLA VISTA
+S55.4	04	OTUMBA MEXICANO
+N62.8	04	DOÑA ROSA
+C8.2	04	LOS MORALES
+AB042	04	BENITO JUAREZ
+A0814	04	FELIPE PESCADOR
+FA787.1	04	POCBOC
+N11.3	04	MOLINITO
+B1145	04	CERRO COLORADO
+T1137.5	04	MARMOL
+SC256.1	04	LA CAÑADA MORELOS
+C77.7	04	EL PARQUE
+T0907	04	RETES
+O18.7	04	TARIMORO
+G82.9	04	LAS PRIETAS
+DC163.6	04	FELIPE CARRILLO PUERTO
+GB29.2	04	COCUITE
+A1832	04	CARRIZAL
+M0847	04	CONCORDIA
+HB011	04	SANTA INES
+B1244	04	HUIZACHITO
+AB048	04	TLAXIACA
+FA836.5	04	SAN BERNARDO
+F153.9	04	ARROYO LOBO
+IB49	04	ARIO
+E373.8	04	NEGRITOS
+Juárez0	04	BUENAVISTA
+DA241	04	C F E
+U441.1	04	LA VERBENA
+G0262	04	ANGOSTURA
+Q0807	04	LA LAGUNA
+FP152.8	04	PETO
+N586.5	04	LOMBARDIA
+I0350	04	ZACOALCO
+VK1.8	04	XALOSTOC
+K225.6	04	INDALECIO
+T1372	04	MORADA
+TA50.1	04	DOMINGUEZ
+T1679	04	CUERVO
+E0083	04	RANCHO CHICO
+O16.3	04	SEGUIO
+U0352	04	EL COYOTE
+RK0	04	EMPALME SIERRA MOJADA
+BB24.1	04	CEDRAL
+F0180	04	CAMARGO
+HE12.1	04	TORTUGAS
+M0097	04	GONZALEZ
+DC219.2	04	RIO GRANDE
+L448.7	04	VENASTEQUI
+B0279	04	LAS ADJUNTAS
+RK21.5	04	MINAS
+K46.9	04	YOLANDA
+RD325.2	04	LA INDIA
+G0104	04	AMAPA
+GA033	04	LOS ROBLES
+T1743	04	LA VENTA
+N0239	04	SAN ANTONIO
+Juárez57	04	HIDALGO TILH
+G0070	04	VICENTE
+B11.4	04	VALLE DE MEXICO
+B1290	04	NUEVO LAREDO
+E357.7	04	HACIENDA BLANCA
+M0017	04	MIRAMAR
+IB52.8	04	DAVALOS
+VK055	04	TENANGO
+A1538	04	CONSUELO
+Q0426	04	PEDERNALES
+M860.6	04	SANTO NIÑO
+P0046	04	DORADO
+A1215	04	BANDERAS
+Z292.7	04	PEARSON
+QA128.1	04	EL PRESON
+EA33.6	04	CAÑADA
+A1179	04	BERMEJILLO
+I0340	04	CATARINA
+F0298	04	RAMIREZ
+RK16	04	SIERRA MOJADA
+EA50.3	04	ESPERANZA
+Q885	04	CHARAY
+M0141	04	CALLES
+XX12.5	04	TOPILA
+V0423	04	GUAYABAL
+Z285.1	04	REOLOTECA
+N482.6	04	ZURUMUCAPIO
+RF0.9	04	AGUJITA
+RA10	04	MORELOS
+O88.3	04	ZITACUARO
+A1127.2	04	LA PERLA
+V0358	04	ALBORADA
+LA012	04	LA ANGOSTURA
+E0149	04	SANCHEZ
+M409.9	04	PARAS
+N378.2	04	LA HUERTA
+B0614	04	VENADO
+K324.1	04	ULAPA
+H150.2	04	HONEY
+VB019	04	MAZAPA
+FA546.9	04	DIVISION NORTE
+E0038	04	TEPEACA
+I0039	04	CORRALEJO
+V0266	04	PEROTE
+VL12.2	04	SAN RAFAEL
+A0067	04	DORANTES
+IB93.4	04	BARRIO ALTO
+GA24.2	04	PASO TORO
+QA151.3	04	EL RASTRO
+DC173.5	04	CANTUNA
+Q0092	04	CHILICOTE
+IB118.1	04	TINGUINDIN
+Q0282	04	FRESNO
+FA34	04	PUEBLO VIEJO
+B926.6	04	RAMIRO E MARTINEZ
+NF486	04	SAN ANDRES
+FA507.4	04	MIGUEL ALEMAN
+Q44	04	LA HULA
+S0238	04	LOS REYES
+VB103	04	LA UNION
+I0508	04	SALVADOR
+QA59.6	04	TEJOLOCACHIC
+H0009	04	TULTEPEC
+I308.4	04	LOS BAÑOS
+B0141	04	NOPALA
+DA76.8	04	GUADALUPE VICTORIA
+B1191	04	NARANJO
+XX63.7	04	CORONEL MASCAREÑAS
+I0033	04	ABASOLO
+L0464	04	TAMASOPO
+T1756	04	JOCOTAN
+G0145	04	PAPALOAPAN
+J12.7	04	SAN JULIAN
+B133	04	ARAGON
+DE60.6	04	OTINAPA
+V361.3	04	EL CHICO
+XX55.1	04	LOS MANANTIALES
+G0276	04	BELLACO
+B0580	04	ENRAMADA
+I196.8	04	POCITLAN
+N53.5	04	OCOYOACAC
+L0674	04	DONA CECILIA
+BG74.1	04	MARGARITA
+IB14.5	04	LA CALLE
+I173.2	04	EL PEDREGAL
+F0319	04	ROSITA
+A1607.6	04	TABALAOPA NM
+TA301	04	EL TAJO
+IB15.3	04	LAS FUENTES
+DB145.5	04	FRANCISCO JAVIER LEYVA
+VC118.1	04	COAYUCA
+L0415	04	CARDENAS
+A1483	04	CONCHO
+B0937	04	SANTA MARIA
+NE113	04	INFIERNILLO
+VB058	04	TLALOC
+DC181.6	04	SAIN ALTO
+VC102.2	04	AHUEHUETZINGO
+A1090	04	AMADOR
+T451.7	04	NAPOLI
+B658.9	04	BERRENDO
+RK10.8	04	LA PUERTA
+F0016	04	APODACA
+B0258	04	LA CANADA
+QA48	04	PLACA KM DA-48
+L633	04	LAZARO CARDENAS
+N0252	04	ZIRIZICUARO
+VK18.2	04	XOCHIACA
+A1077.6	04	JALISCO
+A1329	04	MUNOZ
+DC121	04	EL CERRITO
+TA121	04	DEL RIO
+T0244	04	PESQUEIRA
+K135.4	04	SAN RAMON
+L0450	04	EL BALCON
+SC311.5	04	ENCINAR
+IB61.4	04	CHAVINDA
+F0280	04	CANALES
+M0548	04	CHIPINQUE
+IB28.7	04	TORCAZAS
+M0674	04	HIPOLITO
+DB26	04	RANCHOYA
+N158.6	04	VENTA DEL AIRE
+V0998	04	VERACRUZ CICE
+DB18.7	04	MORCILLO
+VC83.5	04	ZOLOQUIAPA
+FA149.8	04	LA CRIMEA
+L0242	04	ALONSO
+M0754	04	MADERO
+A1514	04	LAS DELICIAS
+S0342	04	SAN ALEJO
+N244	04	GIGANTES
+B0246	04	VIBORILLAS
+FD85.9	04	UALACTUN
+I256	04	GUADALAJARA CARGA
+A1957	04	MESETA
+K253.2	04	COLONIA CENTRAL
+U0285	04	ALMEJAS
+L0548	04	TANINUL
+Q0401	04	CUAUHTEMOC
+TL003	04	ORENDAIN
+H91	04	SAN JOAQUIN
+T1104	04	DIMAS
+FA430.2	04	BARITA
+T471.5	04	OROZ
+RL0	04	EL REY
+FA40.9	04	CARDENAS
+V0418	04	CHICHICAXTLE
+FD24.1	04	TIXKOKOB
+T0702	04	FRANCISCO
+KA13.8	04	PUERTO MADERO
+V441.3	04	PUREZA
+BC009	04	CONEXION VIBORILLAS
+C248.3	04	MEXTITLAN
+TA172	04	LA CALERA
+A1579	04	LOS MARTINEZ
+A1504	04	ROSETILLA
+VC10	04	TEHUILOYOCA
+O6	04	CAMPO HERMOSO
+A21	04	LECHERIA
+DC262.1	04	FELIPE PESCADOR
+RG1.4	04	CLOETE
+JM216	04	AHORCADO
+E0096	04	LIBERTAD
+V0454	04	SANTA FE
+Q0916	04	JIQUILPAN
+I0288	04	TLAJOMULCO
+E195.4	04	SAN ANTONIO
+G60.8	04	ACATLAN DE PREZ F
+VK109.3	04	ATLATLAHUACAN
+IC26.2	04	NAVARRO
+F276.6	04	CHARCO AZUL
+K442.5	04	CAHUACAN
+M874.6	04	LUJAN
+T0807	04	BAMOA
+FA231.5	04	POANA
+L204.7	04	OJO ZARCO
+IB042	04	ZAMORA DE HIDALGO
+XX76.5	04	MAGOSAL
+Z125.9	04	JESUS CARRANZA
+E342.5	04	DON BENITO
+A0696	04	RAFAEL S MARTINEZ
+RD102.6	04	SOCORRO
+A1682	04	ENCINALLAS
+FD177.2	04	TIZIMIN
+R0006	04	VILLA DE FUENTE
+H71.5	04	PUEBLILLA
+N535.9	04	PLAN SEXENAL
+HA005	04	DIEC DE MARZO
+EA11	04	MIAHUATLAN
+K351.3	04	LA ACACIA
+A1743	04	LOAEZA
+U0063	04	RIITO
+FA207.2	04	TEAPA
+Q0942	04	TOPOLOBAMPO
+FP39.7	04	LEPAN
+VC48.4	04	GAVANA
+FA578.1	04	COLORADO
+A0999	04	ACACIO
+L0669	04	TAMPICO
+V0117	04	ITURBE
+T0376	04	ORTIZ
+IB59.2	04	SAN ELIAS
+H135	04	ANITA
+TH0	04	NARANJO
+Morelos130.9	04	DAÑU
+K232.1	04	LOS PATOS
+I0524	04	BALCON
+B0519	04	ESPANITA
+R29	04	PLACA KM R-29
+Morelos166.9	04	PALMILLAS
+TI024	04	YEVAVITO
+RC12.7	04	MANUEL AGUIRRE
+DA88.9	04	IGNACIO ALLENDE
+DB177.6	04	EL BARRIAL
+B1032	04	RAMON TREVINO
+FS9.9	04	SEYE
+A0538	04	ENCARNACION
+UB33.2	04	ESPUELA Z GAS
+IB11.2	04	CIENEGUITAS
+T0042	04	CASITA
+AB063	04	CONCEPCION
+I0395	04	SAYULA
+A0353	04	IRAPUATO
+L0153	04	TOLOSA
+A990.6	04	RYVAS
+F211.4	04	VENECIA
+FA261.1	04	AGUA BLANCA
+T1341.3	04	MONTAJE
+IC9.9	04	ZULA
+K440.4	04	LA SOLEDAD
+I0219	04	ATEQUIZA
+I0253	04	LA JUNTA
+K264.1	04	PIJIJIAPAN
+B624.7	04	LABORCILLA
+HB005	04	VENTA DE CRUZ
+IB29.3	04	VILLACHUATO
+E392.9	04	GUELAVIA
+N0374	04	MORELIA
+RD89.7	04	DOBLONES
+Q0662	04	CUITECO
+F0028	04	PESQUERIA
+A1670	04	SAUZ
+B0658	04	EL CUBO
+FA408.3	04	ESPERANZA
+M499.5	04	CERRO DE LA SILLA
+M0248	04	CABALLEROS
+R0238	04	CIUDAD FRONTERA
+FP119	04	TICUM
+T0277	04	HERMOSILLO
+RL16.2	04	QUIMICA DEL REY
+B824.8	04	SANTA ELENA
+N0428	04	TZURUMUTARO
+FA136.9	04	MEZCALAPA
+A1454.3	04	LA CRUZ
+A1843	04	AHUMADA
+R0186	04	MANUEL M RODRIGUEZ
+B0806	04	LA VENTURA
+VK105	04	SAN JUAN TEXCALPAN
+F34.1	04	FRANCISCO VILLA PESQUERIA
+NC006	04	URUAPAN
+V454.6	04	LIMITE TERRITORIAL SANTA FE
+FX23.8	04	UAYMA
+A610.6	04	GARABATO
+QA550	04	MENDEZ
+I527.9	04	COQUIMATLAN PUEBLO
+T1469	04	AGUIRRE
+T0742	04	SUFRAGIO
+A1636	04	CORRAL
+A0673	04	PALMIRA
+BB40.2	04	SAN JOSE DE LAS TROJES
+M493.8	04	BELLAVISTA
+I277.5	04	OROZCO
+N28	04	DOS RIOS
+FA269.6	04	EL ZOPO
+H5.7	04	CARTAGENA
+B0205	04	BERNAL
+A1614	04	CHIHUAHUA
+A0764	04	FRESNILLO
+K288.9	04	POLMORADA
+V69.6	04	OTUMBA
+NE999	04	HPH LAZARO
+C132.1	04	MANGO
+Z286	04	LA CANTERA
+DC175.2	04	EL FRESNO
+V0407	04	LOS IDOLOS
+T1438	04	ROSETA
+I370	04	TECHALUTA
+R377	04	BRAVO
+A1804.5	04	LAS MINAS
+I296.4	04	FLORES
+DE27.6	04	CIENEGUITA
+M0686	04	LETONA
+S0382	04	SOLEDAD
+AC036	04	JARAL DEL PROGRESO
+V0039	04	TEXCOCO
+K29.7	04	SALINERAS
+FA29.9	04	ACALAPA
+IB10.3	04	ATARJEA
+DE36.6	04	NEVERIA
+V35.9	04	CHAPINGO
+R65.6	04	CALATRAVA
+N0155	04	BASSOCO
+G0008	04	LA PATRONA
+Q139.5	04	PICACHOS
+N480.2	04	LAS PALOMAS
+I0126	04	YURECUARO
+S39.4	04	XOMETLA
+Z255.4	04	IXTEPEC
+FA524.3	04	DON SAMUEL
+H0054	04	RELINAS
+S381.8	04	SOLEDAD DE DOBLADO
+G0148	04	EMPALME DISTRITO PRESIDENTE JUAREZ
+RC29.5	04	EMPALME PALAU
+Z226.2	04	CHIVELA
+A0936	04	CAMACHO
+LA023	04	CIRIO
+U0129	04	SANCHEZ ISLAS
+C67	04	TORO
+VK042	04	HUITZILZINGO
+RC19.2	04	RANCHERIA
+L474.5	04	TAMBACA
+E159.3	04	ALTEPEXI
+K371.4	04	MONTECRISTO
+Juárez119.7	04	ARAGON
+DA11.7	04	LABOR
+VB128	04	AMOZOC
+E0142	04	LA HUERTA
+SA017	04	SANTA ANA
+DB186.9	04	PEDRERA KM DB-187
+B956.4	04	LA MARIPOSA
+I0134	04	VILLANUEVA
+FD94.9	04	TUNKAS
+A1566.1	04	HORCASITAS
+A0804	04	MEZQUITE
+FA28.4	04	CUICHAPA
+E0053	04	PORRERO RUBIN
+QA532.4	04	SAPELLO
+B0770	04	EL SALADO
+DE101.8	04	BORCELANO
+FA461.7	04	EL TRIUNFO
+GB39.3	04	CASOMALDAPAN
+B1164	04	BRASIL
+Q0340	04	CHAVARRIA
+BB7.9	04	TEPICHE
+Z0025	04	GUASUNTLAN
+RK14.5	04	QUIMICA DEL REY
+L290	04	SAN IGNACIO
+A0390	04	SILAO FERROMEX
+Z203.1	04	MATIAS ROMERO
+DA228.8	04	LA GOMA
+RD290.7	04	ESCAPE CARRILLO
+DC26.5	04	CENTAURO
+S0116	04	CALDERON NORTE
+M0007	04	CIUDAD MADERO
+B0753	04	SAN VICENTE
+K175.2	04	TONALA
+BC098	04	INGENIERO BUCHANAN LOPEZ
+RB3.3	04	SABINAS
+V190.3	04	SANTO DOMINGO
+E0	04	AMOZOC
+S129	04	MUROZ
+P100.4	04	ZENZONTLE
+A0750	04	OJUELOS
+K457.4	04	LA PLATANERA
+F0221	04	ARGUELLES
+VK097	04	LA CANADA
+SA008	04	SAN MANUEL
+DB189.3	04	PASCUALES
+L505.3	04	MICOS
+I0478	04	VILLEGAS
+K379.1	04	TUZANTAN
+H0046	04	OCOTITLAN
+FA817.4	04	HALACHO
+S0373	04	MATA DE AGUA
+DA198.9	04	DIEGO
+BC112	04	PIEDRA DE LUMBRE
+EB34.2	04	SANTIAGO
+M0880	04	EL COMPAS
+Q550.2	04	BOCOYNA POBLADO
+IB42.8	04	EL SABINO
+I386.7	04	CARMELITA
+V0365	04	CHAVARRILLO
+C142.6	04	TEZOYUCA
+F0208	04	GUSTAVO DIAZ ORDAZ
+I413.1	04	PROVIDENCIA
+V93.6	04	SANTA CLARA
+FA585.5	04	5 DE FEBRERO
+R384.5	04	MESILLAS
+B220.1	04	LA LLAVE
+E0070	04	ALSESECA
+B0287	04	MARISCALA
+B1176	04	LAMPAZOS
+A0521	04	SAN JUAN DE LOS LAGOS
+N602.1	04	CUSSI
+T1574	04	VALLE VERDE
+C223.9	04	LOS AMANTES
+FA250	04	GONZALEZ
+I0147	04	NEGRETE
+G0	04	CORDOBA
+TI013	04	AGUARUTO
+R0209	04	TAPADO
+N0605	04	CORONDIRO
+GA025	04	PASO DEL TORO
+E255.5	04	SAN PEDRITO
+I319.5	04	BALASTRE
+A1057.3	04	OTTO
+L672.8	04	DORA CECILIA
+MA40.2	04	EL LIMON
+FA309.6	04	LOS LLANOS
+Q0669	04	BAHUICHIVO
+L0212	04	ESTANZUELA
+M636	04	PLACA KM M-636
+N30.4	04	NAVA
+NE029	04	BALSAS
+TA36.3	04	MARTINEZ
+VK96.7	04	LA CARADA
+FA440.3	04	EL POZO
+T1239	04	EL ROSARIO
+E236.3	04	TANQUE KM E-237
+DA82.1	04	CALIXTO CONTRERAS
+H97.5	04	LAS LAJAS
+DC211.8	04	FELIPE
+S113.5	04	COBRITO
+T1524	04	COMPOSTELA
+B0502	04	LOGISTIK
+S0405	04	SANTA RITA
+N0112	04	IXTLAHUACA
+AB015	04	TLAXCOAPAN
+BG19.8	04	SALITRE
+HA4.5	04	19 DE MARZO
+O31.3	04	APORO
+I407.7	04	NICOLAS BRAVO
+N518.7	04	CANACHA
+T175.3	04	CAMOU
+V0438	04	ANTIGUA
+T1658	04	LA QUEMADA
+A373.6	04	PICO DE ORO
+V442	04	MATILLO
+G0024	04	XUCHILES
+DA123.9	04	YERBANIS
+VB157.2	04	JARA
+B1064	04	MORALES
+A1239.1	04	EL BOLSON
+I0584	04	CUYUTLAN
+BC171	04	PRONAPADE
+BA22.8	04	SIETE REALES
+I0235	04	EL CASTILLO
+A1374.8	04	EMPALME DISTRITO DE PARRAL
+FA245.2	04	CHANGO SANTO
+FA011	04	CANGREJERA
+M0834	04	SAN PEDRO
+Q210.5	04	TRANCAS
+Q437.6	04	ROSARIO
+B1276.7	04	SECCION SANCHEZ
+M618.3	04	AMARGOS
+RC13.2	04	MOTA
+IB104	04	ZIRONDARO
+DB91.3	04	LA SOLEDAD
+A0895	04	ALAMILLO
+T1076	04	LA CRUZ
+S0182	04	SAN MARCOS
+UA14	04	PASCUALITOS
+L650.2	04	FERROAUTLAN
+A0310	04	VILLAGRAN
+VB103.5	04	UNION
+Z30.1	04	HIGUERAS
+UA004	04	MEXICALI
+P129.7	04	CUEVAS
+VB136	04	TEPATLAXCO
+T1507	04	COSTILLA
+GA056	04	PIEDRAS NEGRAS
+FS28.1	04	SANAHCAT
+L0614	04	EBANO
+RD160.2	04	BOOSTER
+Q686.6	04	PARAJES
+C257.7	04	EL PUENTE
+RD290.8	04	CARRILLO VIEJO
+L0328	04	CERRITOS
+VC56.3	04	TEYUCA
+S0124	04	GUADALUPE
+U239	04	PUERTO PERASCO
+V42.8	04	SAN ANDRES
+HE8.4	04	ACOCUL
+E204.3	04	MEJIA VIEJO
+MA71.9	04	LA GAVIA
+GA060	04	MADEREROS
+B0648	04	LAGUNA SECA
+A0959	04	SAN ISIDRO
+IN018	04	TRES MEZQUITES
+QA77.6	04	LOMA
+N0598	04	NUEVA ITALIA
+QA23.7	04	GIRASOL
+GB11.3	04	COYOL
+T1039	04	ABUYA
+N0260	04	TARANDACUAO
+I0541	04	JALA
+P0090	04	PARRAL
+FA138.9	04	SAN MANUEL
+DN35.4	04	ARDILLON
+FP90.4	04	OXKUTZCAB
+L269.1	04	CORCOVADA
+UB18.7	04	MADERERÍA ACEVEDO
+T1628	04	BARRANCAS
+R0341	04	GENERAL COSS
+BA60.4	04	POZOS
+L196	04	PALMAR PRIMERO
+Q0698	04	CEROCAHUI
+P42.6	04	MARPORTIN
+C161.2	04	JUAN PAGAZA
+P68.6	04	EL COBERO
+R0396	04	ROCA
+FA761.6	04	TENABO
+H0041	04	EMPALME EL REY
+K66.3	04	LAS PALMAS
+E348.6	04	ETLA
+M35.4	04	COLONIA
+B0093	04	CARRASCO
+M0081	04	MANUEL
+NE063	04	LA VINATA
+I0212	04	SAN JACINTO
+N511.9	04	CIENFUEGOS
+A0402	04	TRINIDAD
+E216.7	04	LOS CUES
+B0946	04	OJO CALIENTE
+DB93.8	04	GUATIMAPE
+B132.9	04	CONEXION ARAGON
+G0286	04	ACHOTAL
+T0585	04	KM T585
+V0307	04	JILOTEPEC
+S0068	04	OMETUSCO
+K246.7	04	SAN ISIDRO
+TG24.6	04	BACOBAMBO
+RC3	04	PALAU
+L185.7	04	EL CORTE
+MA12.6	04	EL CONEJITO
+DB49.3	04	LUCIA
+T0150	04	BENJAMIN HILL
+N0135	04	FLOR DE MARIA
+E318	04	PLACA KM E-318
+BJ8.4	04	NUEVO LAREDO
+NE997	04	LC LOGISTICA GPS
+VC14.3	04	MARIA
+FA736.8	04	KOBEN
+RA105.2	04	EL PILAR
+B0965	04	RINCONADA
+TL14	04	TALA
+MA35.7	04	LAS AGUILAS
+UB0.3	04	ESTACION TIJUANA
+DA209.5	04	CHOCOLATE
+A1447	04	SANTA ROSALIA CAMAR
+A0047	04	HUEHUETOCA
+T1693	04	TEQUILA
+C204.2	04	SAMANO
+I532	04	CONQUINATLAN
+K152.2	04	ARRIAGA
+A388.1	04	NAPOLES
+B1154.6	04	CANDELA
+Z213	04	LAGUNAS
+G0183	04	ARROYO CLARO
+S0062	04	LA PALMA
+DE90	04	PLACA KM DE-90
+F202.1	04	LOS VILLARREAS
+A1285	04	ZAVALZA
+C253.4	04	XONACATLA
+O24.7	04	IRIMBO
+GA079	04	MORENO SUR
+Z154.9	04	DONAJI
+G0035	04	PRESIDIO
+DF8.6	04	SOMBRERETE
+B1083	04	EL PUERTO
+RD3	04	ESCALON
+K112.5	04	CHAHUITES
+VB010	04	CALPULALPAN
+N3.2	04	TLATILCO
+T0843	04	GUAMUCHIL
+I16.2	04	RIVERA
+V52.2	04	XOMETLA
+A1842.9	04	AHUAMADA
+T1477	04	MORA
+RC36.6	04	ZAMORA
+A1393.3	04	LA REFORMA
+TM019	04	AHUALULCO DE MERCADO
+Z0086	04	JUILE
+TI018	04	SAN PEDRO
+Morelos229.1	04	LA GRIEGA
+V0170	04	VELASCO
+K37.1	04	UNION HIDALGO
+R0173	04	OBAYOS
+EB45.6	04	GUEBESCHE
+T0646	04	MASIACA
+K361.6	04	DESPOBLADO
+H0067	04	TEPA
+A0300	04	CRESPO
+H0034	04	PAULA
+Q151.7	04	SAN SOSTENES
+VC114.7	04	AXOCHIAPAN
+RD176.2	04	PEDRO ORTEGON
+EA43.1	04	EL SALADO
+M457	04	CAÑA
+B0567	04	BOCAS
+A0344	04	CHICO
+B36	04	TEOLOYUCAN
+TG033	04	ETCHOJOA
+M300.5	04	PUERTO DEL AIRE
+V58	04	PIRAMIDES
+A1555.9	04	ABRAHAM GONZALEZ
+R118.3	04	MEZQUITAL
+P13	04	LA CUADRILLA
+VB101	04	LOS ARCOS
+M0118	04	ROSILLO
+DB172.2	04	TAMBOR
+GF004	04	TORO BRAVO
+UB69.8	04	LINDERO
+EA41.5	04	GARCIAS
+A1340	04	CORRALITOS
+T1646	04	AGUA FRIA
+A1608	04	TABALAOPA
+Z0043	04	JALTIPAN
+A0915	04	OPAL
+GB40.8	04	SAN GABRIEL
+DB122.6	04	ANGELITA
+Z71.2	04	OLOLICA
+F283.3	04	EBANITO NUEVO
+T333.6	04	LUJAN
+JM103	04	DAXTHI
+T1729	04	EMPALME DE ORENDAIN
+DC61.2	04	POANAS
+NB41.4	04	PANALES
+LB013	04	EL COLORADO
+M358.8	04	MAGUIRAS
+S77.9	04	IROLO MEXICANO
+DA155.7	04	EL CENTRO
+T1008	04	QUILA
+Z115	04	SUCHIL
+GA014	04	ESPARTAL
+Q127	04	FALOMIA
+MA95	04	CLAVO DE ORO
+R0257	04	CASTANOS
+I0520	04	COLIMA
+T0576	04	SANTINI
+M0157	04	IGNACIO ZARAGOZA
+LJ254	04	TLACOTE
+H60.4	04	SAN AGUSTIN ZAPOTL
+RI0	04	HERCULES
+RD25.5	04	AGUILA
+DB43.8	04	NICOLAS BRAVO
+B560.9	04	ARRIOLA
+E250.2	04	LA VENTA
+B0067	04	APAXCO
+N0469	04	JUJUCATO
+T243.2	04	PESQUERIA
+L417.1	04	LA PRESA
+I0361	04	VERDIA
+K358.9	04	VILLA DE COMALTITLAN
+DA188.5	04	HUARICHI
+B1022	04	MONTERREY
+Q757	04	DESCANGO
+U0413	04	PITIQUITO
+VB94	04	SANTA CLARA
+VL1.8	04	ESPUELA HARINERA
+MA116.7	04	CEIBA
+I0182	04	CAMCEL
+M0235	04	CIUDAD VICTORIA
+IB38.3	04	TUNILLAS
+M0558	04	HIDALGO
+T906.1	04	REYES
+B720.8	04	VENEGAS
+JM167	04	PALMILLAS
+A483.1	04	MIRA
+L27.2	04	AMAPOLA DEL RIO
+A1063	04	LA FLOR
+B1104	04	ALAMO
+T0666	04	LUIS
+N0407	04	LAGUNILLAS
+V0102	04	SAN LORENZO
+EF0001	04	Extranjera

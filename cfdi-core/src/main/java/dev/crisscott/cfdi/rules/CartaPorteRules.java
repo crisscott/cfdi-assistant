@@ -24,7 +24,8 @@ import org.w3c.dom.NodeList;
  */
 public final class CartaPorteRules {
 
-  private static final Set<String> TIPOS = Set.of("I", "T");
+  /** The types of comprobante that may carry the complement (CP114). */
+  static final Set<String> TIPOS_PERMITIDOS = Set.of("I", "T");
   private static final String INGRESO = "I";
   private static final String TRASLADO = "T";
   private static final String XXX = "XXX";
@@ -103,7 +104,7 @@ public final class CartaPorteRules {
     }
     Element cartaPorte = inComplemento.getFirst();
     String tipo = comprobante.getAttribute("TipoDeComprobante").strip();
-    if (!TIPOS.contains(tipo)) {
+    if (!TIPOS_PERMITIDOS.contains(tipo)) {
       findings.add(
           Finding.at(FindingCode.CCP_001, NodePaths.of(cartaPorte)).withValues("I, T", tipo));
       return findings;
