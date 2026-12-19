@@ -235,7 +235,7 @@ final class Catalogs {
   /** The 3 423 keys of c_PatenteAduanal; the sheet has no end dates. */
   static final Set<String> PATENTES_ADUANALES = lines("c_PatenteAduanal.txt");
 
-  private static Set<String> lines(String resource) {
+  static Set<String> lines(String resource) {
     InputStream stream =
         Optional.ofNullable(Catalogs.class.getResourceAsStream(resource))
             .orElseThrow(() -> new IllegalStateException("Missing catalog " + resource));

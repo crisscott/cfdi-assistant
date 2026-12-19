@@ -115,4 +115,7 @@ ComercioExteriorPartyRules.java come from the "Formato de código postal" column
 of its c_Pais sheet.
 
 The ImpoExpo column of the c_RegimenAduanero sheet of the public SAT workbook
-CatalogosCartaPorte31.xls is copied in CartaPorteRules.java.
+CatalogosCartaPorte31.xls is copied in CartaPorteRules.java, and the "Clave
+identificación", "Clave transporte" and "Descripción" columns of its
+c_Estaciones sheet in
+cfdi-core/src/main/resources/dev/crisscott/cfdi/rules/c_Estaciones.txt.
