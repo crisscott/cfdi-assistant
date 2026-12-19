@@ -120,4 +120,7 @@ identificación", "Clave transporte" and "Descripción" columns of its
 c_Estaciones sheet in
 cfdi-core/src/main/resources/dev/crisscott/cfdi/rules/c_Estaciones.txt. The
 keys of its c_ClaveProdServCP sheet whose "Material Peligroso" column is 1 or
-0,1 are copied in c_ClaveProdServCP_MaterialPeligroso.txt, next to it.
+0,1 are copied in c_ClaveProdServCP_MaterialPeligroso.txt, next to it. The
+"Remolque" column of its c_ConfigAutotransporte sheet and the "Contenedor"
+column of its c_TipoDeServicio sheet are copied in
+CartaPorteTransporteRules.java.

@@ -162,3 +162,19 @@ Igual que v0.6: una spec de Spec Kit por cambio en `specs/NNN-*/`. El complement
 - [x] **README y notas** (`docs/v0.7`). Tabla de códigos del README, `docs/releases/v0.7.0.md` y este plan.
 - [x] **Release v0.7.0**. Tag `v0.7.0` en `main`.
   - Hecho: release [`v0.7.0`](https://github.com/crisscott/cfdi-assistant/releases/tag/v0.7.0) del 2026-12-15 (CLI 10.0 MB, MCP 13.8 MB; `SHA256SUMS` verificado). La versión en desarrollo pasa a `0.8.0-SNAPSHOT`.
+
+# Plan: Asistente CFDI v0.8
+
+Igual que v0.7: una spec de Spec Kit por cambio en `specs/NNN-*/`. El complemento elegido es Carta Porte 3.1; después siguen los candidatos de `c_Colonia` y `c_CodigoPostal` de comercio exterior y Carta Porte.
+
+## Fase 18 · Complemento Carta Porte 3.1
+
+- [x] **Spec 019 · Esquema y comprobante** (`feat/ccp-esquema`, #53). `XSD-003` y `CCP-001` a `CCP-015`.
+- [x] **Spec 020 · Ubicaciones** (`feat/ccp-ubicaciones`, #54). `CCP-016` a `CCP-028`; `CP143` y `CP147` (catálogos `c_Colonia` y `c_CodigoPostal`) quedan como candidatos.
+- [x] **Spec 021 · Mercancías** (`feat/ccp-mercancias`, #55). `CCP-029` a `CCP-049`; `ADUANA-001` a `ADUANA-004` revisan también `NumPedimento`.
+- [x] **Spec 022 · Transporte y figuras** (`feat/ccp-transporte`, #56). `CCP-050` a `CCP-060`; `CP200` y `CP204` quedan como candidatos y `CP188` y `CP195` (l_RFC) fuera de alcance.
+
+## Fase 19 · Publicación
+
+- [x] **README y notas** (`docs/v0.8`). Tabla de códigos del README, `docs/releases/v0.8.0.md` y este plan.
+- [ ] **Release v0.8.0**. Tag `v0.8.0` en `main`.
