@@ -177,4 +177,5 @@ Igual que v0.7: una spec de Spec Kit por cambio en `specs/NNN-*/`. El complement
 ## Fase 19 · Publicación
 
 - [x] **README y notas** (`docs/v0.8`). Tabla de códigos del README, `docs/releases/v0.8.0.md` y este plan.
-- [ ] **Release v0.8.0**. Tag `v0.8.0` en `main`.
+- [x] **Release v0.8.0**. Tag `v0.8.0` en `main`.
+  - Hecho: release [`v0.8.0`](https://github.com/crisscott/cfdi-assistant/releases/tag/v0.8.0) del 2026-12-18 (CLI 10.3 MB, MCP 14.1 MB; `SHA256SUMS` verificado). La versión en desarrollo pasa a `0.9.0-SNAPSHOT`.
