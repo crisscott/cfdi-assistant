@@ -64,7 +64,12 @@ class CartaPorteUbicacionRulesTest {
         Arguments.of(Fixture.CCP_027_MUNICIPIO,
             finding(FindingCode.CCP_027, DOMICILIO + "/@Municipio", "HID", "999")),
         Arguments.of(Fixture.CCP_028_LOCALIDAD,
-            finding(FindingCode.CCP_028, DOMICILIO + "/@Localidad", "HID", "99")));
+            finding(FindingCode.CCP_028, DOMICILIO + "/@Localidad", "HID", "99")),
+        Arguments.of(Fixture.CCP_061_COLONIA,
+            finding(FindingCode.CCP_061, DOMICILIO + "/@Colonia", "42000", "0002")),
+        Arguments.of(Fixture.CCP_062_CODIGO_POSTAL,
+            finding(FindingCode.CCP_062, DOMICILIO + "/@CodigoPostal",
+                "Estado CMX, Municipio 015", "Estado HID, Municipio 048")));
   }
 
   @ParameterizedTest

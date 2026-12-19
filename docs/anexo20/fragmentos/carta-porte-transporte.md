@@ -225,4 +225,5 @@ Ninguna de esas claves tiene fecha de fin de vigencia. Las listas son cortas y v
   revisa que no sea `MEX`.
 - `CP201` a `CP203`: los domicilios de las figuras se revisan con las mismas reglas y códigos que
   los de las ubicaciones (`CCP-026` a `CCP-028`). `CP200` (`c_Colonia`) y `CP204`
-  (`c_CodigoPostal`) quedan como candidatos, igual que `CP143` y `CP147`.
+  (`c_CodigoPostal`), igual que `CP143` y `CP147`, los cubre la spec 023 (ver
+  [domicilios-codigo-postal.md](domicilios-codigo-postal.md)).

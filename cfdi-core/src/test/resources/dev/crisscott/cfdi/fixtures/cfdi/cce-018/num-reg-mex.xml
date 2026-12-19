@@ -10,7 +10,7 @@
                   MetodoPago="PUE"
                   Moneda="USD"
                   NoCertificado="30001000000500003416"
-                  Sello="rP0qkppjFJ33vp91xKKLG3Hh8wQFiTO8BFWKgkMQn+zV8b8qXEgCHf2MqjhW9KdkQtjiObKAckK7IY2rGo69NfDixiFM61+0n4QbNgmYzTsiT+3YZwQnpxOcgKhuLLQwm0nt/Dvez9twUzMIHRJb94Il9rgXMhloJMLCV7qNKNQEwYSORNmJUkp+I0oF9joyEblvcSu2QFxyGwXmO06ORT+BM8yTTfkvWNblVhw9tASATSmncfo/yDvxxUKqdXscfLpkOnA52yoCwlUOzqXuiknBKoUMIoN+1nWrwyBOKy9Kn9FXF+ZLQperxbpW/Mp8G/286NFLjFU1NpfJ2KmjRw=="
+                  Sello="QH1C39H4qWTIx1Kctq1MJIupLYeugoxXkihTg222EiMI7kRW1KHj+oiNoxzySSZX7eViazThD9tYnRSKeMP4L6yRra8si05kJJnmJN5Xfh2xLuzLAchkTvSfVwi/gK0VYfpRwDVqX9Et1hYhEc/y9b7FQPESKDgLy7LhfUWwpQsvpdPGOsFeYqhwCpY9Pc+K/sDCGncYTkzTBTxIzxqln2Nck9Q8PuGs73G3Z4p/ihgMkBwCajcTdgv6PxheQ2jiGL9sZCp3QhloBsFbIcvrueJMaBKtNoDry/n7A/GH3ucW5g9Jhr8VeyhzM7RJB/TT1yB/rxsivP6+JxIve/kHdA=="
                   Serie="E"
                   SubTotal="1250.00"
                   TipoCambio="20.00"
@@ -96,7 +96,7 @@
          </cce20:Emisor>
          <cce20:Receptor NumRegIdTrib="123456789">
             <cce20:Domicilio Calle="Test Street"
-                             CodigoPostal="78701"
+                             CodigoPostal="06000"
                              Estado="CMX"
                              NumeroExterior="200"
                              Pais="MEX"/>

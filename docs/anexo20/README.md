@@ -132,12 +132,13 @@ Los fragmentos son texto oficial publicado en el Diario Oficial de la Federació
 | [`cobertura.md`](cobertura.md) | todas | Cada código de la Matriz de errores contra las reglas del proyecto |
 | [`fragmentos/informacion-global.md`](fragmentos/informacion-global.md) | v0.2 §3.2 | `GLOBAL-*` |
 | [`fragmentos/impuestos-concepto.md`](fragmentos/impuestos-concepto.md) | v0.2 §3.3 | `IMP-005`, `IMP-006` |
-| [`cobertura-comercio-exterior.md`](cobertura-comercio-exterior.md) | 016 a 018 | Cada código de la Matriz de errores de comercio exterior 2.0 contra las reglas del proyecto |
+| [`cobertura-comercio-exterior.md`](cobertura-comercio-exterior.md) | 016 a 018 y 023 | Cada código de la Matriz de errores de comercio exterior 2.0 contra las reglas del proyecto |
 | [`fragmentos/comercio-exterior-comprobante.md`](fragmentos/comercio-exterior-comprobante.md) | 016 | `CCE-001` a `CCE-011` |
 | [`fragmentos/comercio-exterior-domicilios.md`](fragmentos/comercio-exterior-domicilios.md) | 017 | `CCE-012` a `CCE-021` |
 | [`fragmentos/comercio-exterior-mercancias.md`](fragmentos/comercio-exterior-mercancias.md) | 018 | `CCE-022` a `CCE-033` |
-| [`cobertura-carta-porte.md`](cobertura-carta-porte.md) | 019 a 022 | Cada código de la Matriz de errores de Carta Porte 3.1 contra las reglas del proyecto |
+| [`cobertura-carta-porte.md`](cobertura-carta-porte.md) | 019 a 023 | Cada código de la Matriz de errores de Carta Porte 3.1 contra las reglas del proyecto |
 | [`fragmentos/carta-porte-comprobante.md`](fragmentos/carta-porte-comprobante.md) | 019 | `CCP-001` a `CCP-015` |
 | [`fragmentos/carta-porte-ubicaciones.md`](fragmentos/carta-porte-ubicaciones.md) | 020 | `CCP-016` a `CCP-028` |
 | [`fragmentos/carta-porte-mercancias.md`](fragmentos/carta-porte-mercancias.md) | 021 | `CCP-029` a `CCP-049` |
 | [`fragmentos/carta-porte-transporte.md`](fragmentos/carta-porte-transporte.md) | 022 | `CCP-050` a `CCP-060`; domicilios de figuras con `CCP-026` a `CCP-028` |
+| [`fragmentos/domicilios-codigo-postal.md`](fragmentos/domicilios-codigo-postal.md) | 023 | `CCE-034`, `CCE-035`, `CCP-061` y `CCP-062` |

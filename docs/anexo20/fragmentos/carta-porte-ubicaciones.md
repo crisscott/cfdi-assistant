@@ -173,4 +173,5 @@ Hoja `c_TipoEstacion`: 01 "Origen Nacional", 02 "Intermedia", 03 "Destino Final 
 - `CP144` a `CP146` usan las claves de `c_Estado`, `c_Municipio` y `c_Localidad` que el proyecto
   ya tiene (`catCFDI_V_4_20261204.xls`).
 - `CP132` (l_RFC) queda fuera de alcance; `CP143` (`c_Colonia`) y `CP147` (`c_CodigoPostal`)
-  quedan como candidatos.
+  quedaron como candidatos y los cubre la spec 023 (ver
+  [domicilios-codigo-postal.md](domicilios-codigo-postal.md)).
