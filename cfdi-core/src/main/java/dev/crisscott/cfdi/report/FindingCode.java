@@ -440,6 +440,48 @@ public enum FindingCode {
   CCP_027("CCP-027", Severity.ERROR),
   /** An ubicacion Localidad in Mexico outside c_Localidad of the Estado. */
   CCP_028("CCP-028", Severity.ERROR),
+  /** A Mercancias node without a transport node. */
+  CCP_029("CCP-029", Severity.ERROR),
+  /** PesoBrutoTotal other than the sum of the weights of the mercancias. */
+  CCP_030("CCP-030", Severity.ERROR),
+  /** PesoNetoTotal missing or other than the sum of the net weights. */
+  CCP_031("CCP-031", Severity.ERROR),
+  /** LogisticaInversaRecoleccionDevolucion without road transport. */
+  CCP_032("CCP-032", Severity.ERROR),
+  /** NumTotalMercancias other than the number of Mercancia nodes. */
+  CCP_033("CCP-033", Severity.ERROR),
+  /** MaterialPeligroso against the Material peligroso column of c_ClaveProdServCP. */
+  CCP_034("CCP-034", Severity.ERROR),
+  /** CveMaterialPeligroso against MaterialPeligroso Sí. */
+  CCP_035("CCP-035", Severity.ERROR),
+  /** Embalaje against CveMaterialPeligroso. */
+  CCP_036("CCP-036", Severity.ERROR),
+  /** A COFEPRIS attribute missing for the sector, or present without it. */
+  CCP_037("CCP-037", Severity.ERROR),
+  /** An import attribute against TranspInternac, EntradaSalidaMerc and SectorCOFEPRIS. */
+  CCP_038("CCP-038", Severity.ERROR),
+  /** ValorMercancia missing with air transport, or Moneda missing with ValorMercancia. */
+  CCP_039("CCP-039", Severity.ERROR),
+  /** TipoMateria against TranspInternac, or DescripcionMateria against TipoMateria 05. */
+  CCP_040("CCP-040", Severity.ERROR),
+  /** DocumentacionAduanera missing for goods coming in, or present in a national transport. */
+  CCP_041("CCP-041", Severity.ERROR),
+  /** A pedimento (TipoDocumento 01) for goods leaving the country. */
+  CCP_042("CCP-042", Severity.ERROR),
+  /** NumPedimento against an incoming pedimento (TipoDocumento 01). */
+  CCP_043("CCP-043", Severity.ERROR),
+  /** IdentDocAduanero against a TipoDocumento other than 01. */
+  CCP_044("CCP-044", Severity.ERROR),
+  /** RFCImpo against NumPedimento. */
+  CCP_045("CCP-045", Severity.ERROR),
+  /** A traslado of packaging or pallets without GuiasIdentificacion. */
+  CCP_046("CCP-046", Severity.ERROR),
+  /** IDOrigen or IDDestino that is not the IDUbicacion of an origin or destination. */
+  CCP_047("CCP-047", Severity.ERROR),
+  /** CvesTransporte against more than one means of transport. */
+  CCP_048("CCP-048", Severity.ERROR),
+  /** DetalleMercancia against maritime transport. */
+  CCP_049("CCP-049", Severity.ERROR),
   /** An ingreso to "PUBLICO EN GENERAL" (XAXX010101000) without the InformacionGlobal node. */
   GLOBAL_001("GLOBAL-001", Severity.ERROR),
   /** {@code Meses} does not match {@code Periodicidad}: 13–18 for bimonthly (05), else 01–12. */

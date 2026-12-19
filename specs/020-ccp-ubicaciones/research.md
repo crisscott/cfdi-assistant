@@ -23,7 +23,7 @@
 | Fixture | Cambio | Hallazgo |
 |---|---|---|
 | `ccp-016/sin-origen.xml` | dos destinos y ningún origen | `CCP-016` |
-| `ccp-017/sin-id-ubicacion.xml` | `CantidadTransporta` y origen sin `IDUbicacion` | `CCP-017` |
+| `ccp-017/sin-id-ubicacion.xml` | `CantidadTransporta` y origen sin `IDUbicacion` | `CCP-017` (y `CCP-047` desde la spec 021) |
 | `ccp-018/sin-num-reg-id-trib.xml` | destino con RFC genérico extranjero sin `NumRegIdTrib` | `CCP-018` |
 | `ccp-019/residencia-mex.xml` | `ResidenciaFiscal` MEX | `CCP-019` |
 | `ccp-020/estacion-autotransporte.xml` | estación con solo autotransporte | `CCP-020` |

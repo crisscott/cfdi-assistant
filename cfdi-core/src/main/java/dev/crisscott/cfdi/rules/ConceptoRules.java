@@ -70,6 +70,14 @@ public final class ConceptoRules {
     if (comercioExterior) {
       findings.add(Finding.at(FindingCode.ADUANA_005, path).withValues(null, pedimento));
     }
+    parts(pedimento, path, fecha, findings);
+  }
+
+  /**
+   * ADUANA-001 to ADUANA-004: the year, aduana, patente and consecutive number of a pedimento
+   * number at {@code path}; also used for the NumPedimento of Carta Porte.
+   */
+  static void parts(String pedimento, String path, LocalDate fecha, List<Finding> findings) {
     String value = pedimento.strip();
     if (!PEDIMENTO.matcher(value).matches()) {
       return;
@@ -148,7 +156,7 @@ public final class ConceptoRules {
   }
 
   /** The date of an xs:dateTime such as {@code 2026-11-30T10:00:00}, or null if unreadable. */
-  private static LocalDate date(String fecha) {
+  static LocalDate date(String fecha) {
     try {
       return fecha.length() < 10 ? null : LocalDate.parse(fecha.substring(0, 10));
     } catch (DateTimeParseException e) {

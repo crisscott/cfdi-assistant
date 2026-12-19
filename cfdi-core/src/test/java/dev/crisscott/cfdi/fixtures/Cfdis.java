@@ -651,6 +651,63 @@ public final class Cfdis {
     return document;
   }
 
+  /**
+   * {@link #cartaPorte()} by sea (cabotaje) instead of by road: from the port of Veracruz to the
+   * port of Tampico, with the weights of each mercancía in DetalleMercancia.
+   *
+   * <pre>
+   *   Ubicaciones: Origen PM100 Puerto de Veracruz (01) → Destino PM097 Puerto Tampico (03)
+   *   Mercancía 43211500: bruto 120.500, neto 100.000, tara 20.500 kg
+   *   TransporteMaritimo: B01, bandera MEX, carga general suelta (CGS)
+   * </pre>
+   */
+  public static Document cartaPorteMaritimo() {
+    Document document = cartaPorte();
+    ccpElement(document, "CartaPorte", 0).removeAttribute("TotalDistRec");
+    String[][] puertos = {
+      {"PM100", "Puerto de Veracruz", "01", "VER", "193", "91700"},
+      {"PM097", "Puerto Tampico", "03", "TAM", "038", "89000"}
+    };
+    for (int i = 0; i < puertos.length; i++) {
+      Element ubicacion = ccpElement(document, "Ubicacion", i);
+      ubicacion.removeAttribute("DistanciaRecorrida");
+      ubicacion.setAttribute("NumEstacion", puertos[i][0]);
+      ubicacion.setAttribute("NombreEstacion", puertos[i][1]);
+      ubicacion.setAttribute("TipoEstacion", puertos[i][2]);
+      ubicacion.setAttribute("NavegacionTrafico", "Cabotaje");
+      Element domicilio = ccpElement(document, "Domicilio", i);
+      domicilio.setAttribute("Estado", puertos[i][3]);
+      domicilio.setAttribute("Municipio", puertos[i][4]);
+      domicilio.setAttribute("CodigoPostal", puertos[i][5]);
+    }
+    ccpElement(document, "Mercancias", 0).setAttribute("PesoNetoTotal", "100.000");
+    ccpChild(
+        ccpElement(document, "Mercancia", 0),
+        "DetalleMercancia",
+        "UnidadPesoMerc", "KGM",
+        "PesoBruto", "120.500",
+        "PesoNeto", "100.000",
+        "PesoTara", "20.500");
+    Element autotransporte = ccpElement(document, "Autotransporte", 0);
+    Element maritimo =
+        document.createElementNS(CCP31_NS, "cartaporte31:TransporteMaritimo");
+    String[] attributes = {
+      "TipoEmbarcacion", "B01",
+      "Matricula", "MAT-0001234",
+      "NumeroOMI", "IMO1234567",
+      "NacionalidadEmbarc", "MEX",
+      "UnidadesDeArqBruto", "1500.000",
+      "TipoCarga", "CGS",
+      "NombreAgenteNaviero", "AGENTE NAVIERO DE PRUEBA",
+      "NumAutorizacionNaviero", "ANC001/2023"
+    };
+    for (int i = 0; i < attributes.length; i += 2) {
+      maritimo.setAttribute(attributes[i], attributes[i + 1]);
+    }
+    autotransporte.getParentNode().replaceChild(maritimo, autotransporte);
+    return document;
+  }
+
   /** Appends a {@code cartaporte31:<name>} child with the given attribute pairs. */
   static Element ccpChild(Element parent, String name, String... attributes) {
     Element element =
