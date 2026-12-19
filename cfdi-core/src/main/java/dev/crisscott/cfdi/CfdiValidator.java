@@ -7,6 +7,7 @@ import dev.crisscott.cfdi.report.Report;
 import dev.crisscott.cfdi.rules.AmountRules;
 import dev.crisscott.cfdi.rules.CartaPorteMercanciaRules;
 import dev.crisscott.cfdi.rules.CartaPorteRules;
+import dev.crisscott.cfdi.rules.CartaPorteTransporteRules;
 import dev.crisscott.cfdi.rules.CartaPorteUbicacionRules;
 import dev.crisscott.cfdi.rules.CatalogRules;
 import dev.crisscott.cfdi.rules.ComercioExteriorMercanciaRules;
@@ -77,6 +78,7 @@ public final class CfdiValidator {
   private final CartaPorteRules cartaPorte = new CartaPorteRules();
   private final CartaPorteUbicacionRules cartaPorteUbicaciones = new CartaPorteUbicacionRules();
   private final CartaPorteMercanciaRules cartaPorteMercancias = new CartaPorteMercanciaRules();
+  private final CartaPorteTransporteRules cartaPorteTransporte = new CartaPorteTransporteRules();
 
   public CfdiValidator() {
     this(ReadOptions.DEFAULTS);
@@ -119,6 +121,7 @@ public final class CfdiValidator {
     findings.addAll(cartaPorte.check(comprobante));
     findings.addAll(cartaPorteUbicaciones.check(comprobante));
     findings.addAll(cartaPorteMercancias.check(comprobante));
+    findings.addAll(cartaPorteTransporte.check(comprobante));
     return new Report(findings, DataExtractor.extract(comprobante));
   }
 }

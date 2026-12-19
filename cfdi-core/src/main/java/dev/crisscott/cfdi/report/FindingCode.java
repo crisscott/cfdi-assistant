@@ -434,11 +434,11 @@ public enum FindingCode {
   CCP_024("CCP-024", Severity.ERROR),
   /** An ubicacion without Domicilio, or with one at an intermediate railway station. */
   CCP_025("CCP-025", Severity.ERROR),
-  /** An ubicacion Estado in Mexico, the USA or Canada outside c_Estado of the country. */
+  /** A Carta Porte address Estado in Mexico, the USA or Canada outside c_Estado of the country. */
   CCP_026("CCP-026", Severity.ERROR),
-  /** An ubicacion Municipio in Mexico outside c_Municipio of the Estado. */
+  /** A Carta Porte address Municipio in Mexico outside c_Municipio of the Estado. */
   CCP_027("CCP-027", Severity.ERROR),
-  /** An ubicacion Localidad in Mexico outside c_Localidad of the Estado. */
+  /** A Carta Porte address Localidad in Mexico outside c_Localidad of the Estado. */
   CCP_028("CCP-028", Severity.ERROR),
   /** A Mercancias node without a transport node. */
   CCP_029("CCP-029", Severity.ERROR),
@@ -482,6 +482,28 @@ public enum FindingCode {
   CCP_048("CCP-048", Severity.ERROR),
   /** DetalleMercancia against maritime transport. */
   CCP_049("CCP-049", Severity.ERROR),
+  /** Environmental insurance against hazardous goods. */
+  CCP_050("CCP-050", Severity.ERROR),
+  /** Remolques against the Remolque column of c_ConfigAutotransporte. */
+  CCP_051("CCP-051", Severity.ERROR),
+  /** PermisoTempNavegacion against a foreign flag. */
+  CCP_052("CCP-052", Severity.ERROR),
+  /** A container attribute or RemolquesCCP against a ferry (CM011). */
+  CCP_053("CCP-053", Severity.ERROR),
+  /** The foreign tax id or residence of the shipper of air transport. */
+  CCP_054("CCP-054", Severity.ERROR),
+  /** ToneladasNetasCarro other than the net weight of its containers in tonnes. */
+  CCP_055("CCP-055", Severity.ERROR),
+  /** Carro:Contenedor against the Contenedor column of c_TipoDeServicio. */
+  CCP_056("CCP-056", Severity.ERROR),
+  /** Road transport without an operator (TipoFigura 01) in FiguraTransporte. */
+  CCP_057("CCP-057", Severity.ERROR),
+  /** NumLicencia against the operator figura (TipoFigura 01). */
+  CCP_058("CCP-058", Severity.ERROR),
+  /** The foreign tax id or residence of a figura. */
+  CCP_059("CCP-059", Severity.ERROR),
+  /** PartesTransporte against the owner or lessor figura (TipoFigura 02 or 03). */
+  CCP_060("CCP-060", Severity.ERROR),
   /** An ingreso to "PUBLICO EN GENERAL" (XAXX010101000) without the InformacionGlobal node. */
   GLOBAL_001("GLOBAL-001", Severity.ERROR),
   /** {@code Meses} does not match {@code Periodicidad}: 13–18 for bimonthly (05), else 01–12. */

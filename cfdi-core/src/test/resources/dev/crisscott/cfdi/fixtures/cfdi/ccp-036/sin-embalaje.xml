@@ -8,7 +8,7 @@
                   LugarExpedicion="42501"
                   Moneda="XXX"
                   NoCertificado="30001000000500003416"
-                  Sello="R+AsbD6kiP2scTC6cLAKa4fW9gMzcV5y1unCp5txT8Xc7mmvS42F+0rgDwR0DAfTnOSBsUCdDS+nEZbtoCc3iS67acgMrVkt5OOdWkBhhKElqJiXgopbl1wE8Q1KVxNclFNCZcoOhWWpXibXtn/kll+Rchs6VJuQzzVdcxH++9Yjk/cYkcFE6MSsnth4fZcLoJ6ViVUVw8P+fqL/hPNOGx851+tmjkCDQyh5kM8iNBKVgcEco3iC5JwbP9c14xFdFDq6zMz9x+8Zd6Qcuv/OQQwRpm6TpCtry5fF0Lli3erqwnFo5X8Gc/xW03hygHgYahyxx9Ea4+o7AYvzTWRYkw=="
+                  Sello="eyqeF0TERsBsGYUNWjFcxMyQ4+VlZOpsS88NYYmVy84dNoJWFPJL06FOK2xHjdGPyY1J9NuWRX6SEom039PiiJbifNY/W9uwh9Abr/A88OcZ05RRbSnXGhTzdSeaF00vD5+1adYtN/Q+7uf5Pz12W+oezvm+58rEG6Lcbk6y2EtHCz4Urrvi8LXQ2b/xlYvC+TAIkn/R0h3mpxxy6SFSGrCntIay8WIMGtSheapFCtn6VpacxtcurvuamKVoyHh4nuhABTQ6Vzvm0ZpTvh0YHfWStwfRzjk/y31tUnJihf0dqo22rurmXrH//6joAuoZ67FCeZ7SqyTzjOUZxaMTPQ=="
                   Serie="T"
                   SubTotal="0"
                   TipoDeComprobante="T"
@@ -74,7 +74,10 @@
                                                      ConfigVehicular="C2"
                                                      PesoBrutoVehicular="7.50"
                                                      PlacaVM="ABC123A"/>
-               <cartaporte31:Seguros AseguraRespCivil="ASEGURADORA DE PRUEBA" PolizaRespCivil="POL-0001"/>
+               <cartaporte31:Seguros AseguraMedAmbiente="ASEGURADORA AMBIENTAL DE PRUEBA"
+                                     AseguraRespCivil="ASEGURADORA DE PRUEBA"
+                                     PolizaMedAmbiente="POL-AMB-0001"
+                                     PolizaRespCivil="POL-0001"/>
             </cartaporte31:Autotransporte>
          </cartaporte31:Mercancias>
          <cartaporte31:FiguraTransporte>

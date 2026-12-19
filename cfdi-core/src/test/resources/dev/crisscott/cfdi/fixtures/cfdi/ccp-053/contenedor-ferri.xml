@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  Certificado="MIIFsDCCA5igAwIBAgIUMzAwMDEwMDAwMDA1MDAwMDM0MTYwDQYJKoZIhvcNAQELBQAwggErMQ8wDQYDVQQDDAZBQyBVQVQxLjAsBgNVBAoMJVNFUlZJQ0lPIERFIEFETUlOSVNUUkFDSU9OIFRSSUJVVEFSSUExGjAYBgNVBAsMEVNBVC1JRVMgQXV0aG9yaXR5MSgwJgYJKoZIhvcNAQkBFhlvc2Nhci5tYXJ0aW5lekBzYXQuZ29iLm14MR0wGwYDVQQJDBQzcmEgY2VycmFkYSBkZSBjYWxpejEOMAwGA1UEEQwFMDYzNzAxCzAJBgNVBAYTAk1YMRkwFwYDVQQIDBBDSVVEQUQgREUgTUVYSUNPMREwDwYDVQQHDAhDT1lPQUNBTjERMA8GA1UELRMIMi41LjQuNDUxJTAjBgkqhkiG9w0BCQITFnJlc3BvbnNhYmxlOiBBQ0RNQS1TQVQwHhcNMjMwNTE4MTE0MzUxWhcNMjcwNTE4MTE0MzUxWjCB1zEnMCUGA1UEAxMeRVNDVUVMQSBLRU1QRVIgVVJHQVRFIFNBIERFIENWMScwJQYDVQQpEx5FU0NVRUxBIEtFTVBFUiBVUkdBVEUgU0EgREUgQ1YxJzAlBgNVBAoTHkVTQ1VFTEEgS0VNUEVSIFVSR0FURSBTQSBERSBDVjElMCMGA1UELRMcRUtVOTAwMzE3M0M5IC8gVkFEQTgwMDkyN0RKMzEeMBwGA1UEBRMVIC8gVkFEQTgwMDkyN0hTUlNSTDA1MRMwEQYDVQQLEwpTdWN1cnNhbCAxMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtmecO6n2GS0zL025gbHGQVxznPDICoXzR2uUngz4DqxVUC/w9cE6FxSiXm2ap8Gcjg7wmcZfm85EBaxCx/0J2u5CqnhzIoGCdhBPuhWQnIh5TLgj/X6uNquwZkKChbNe9aeFirU/JbyN7Egia9oKH9KZUsodiM/pWAH00PCtoKJ9OBcSHMq8Rqa3KKoBcfkg1ZrgueffwRLws9yOcRWLb02sDOPzGIm/jEFicVYt2Hw1qdRE5xmTZ7AGG0UHs+unkGjpCVeJ+BEBn0JPLWVvDKHZAQMj6s5Bku35+d/MyATkpOPsGT/VTnsouxekDfikJD1f7A1ZpJbqDpkJnss3vQIDAQABox0wGzAMBgNVHRMBAf8EAjAAMAsGA1UdDwQEAwIGwDANBgkqhkiG9w0BAQsFAAOCAgEAFaUgj5PqgvJigNMgtrdXZnbPfVBbukAbW4OGnUhNrA7SRAAfv2BSGk16PI0nBOr7qF2mItmBnjgEwk+DTv8Zr7w5qp7vleC6dIsZFNJoa6ZndrE/f7KO1CYruLXr5gwEkIyGfJ9NwyIagvHHMszzyHiSZIA850fWtbqtythpAliJ2jF35M5pNS+YTkRB+T6L/c6m00ymN3q9lT1rB03YywxrLreRSFZOSrbwWfg34EJbHfbFXpCSVYdJRfiVdvHnewN0r5fUlPtR9stQHyuqewzdkyb5jTTw02D2cUfL57vlPStBj7SEi3uOWvLrsiDnnCIxRMYJ2UA2ktDKHk+zWnsDmaeleSzonv2CHW42yXYPCvWi88oE1DJNYLNkIjua7MxAnkNZbScNw01A6zbLsZ3y8G6eEYnxSTRfwjd8EP4kdiHNJftm7Z4iRU7HOVh79/lRWB+gd171s3d/mI9kte3MRy6V8MMEMCAnMboGpaooYwgAmwclI2XZCczNWXfhaWe0ZS5PmytD/GDpXzkX0oEgY9K/uYo5V77NdZbGAjmyi8cE2B2ogvyaN2XfIInrZPgEffJ4AB7kFA2mwesdLOCh0BLD9itmCve3A1FGR4+stO2ANUoiI3w3Tv2yQSg4bjeDlJ08lXaaFCLW2peEXMXjQUk7fmpb5MNuOUTW6BE="
+                  Exportacion="01"
+                  Fecha="2026-11-30T14:00:00"
+                  Folio="1"
+                  LugarExpedicion="42501"
+                  Moneda="XXX"
+                  NoCertificado="30001000000500003416"
+                  Sello="NwhkYQdGh3vGZe/sqrktCOkiuKUJbt4Vjez0tQ3pjw8rLwExCqG3y1bn9XpqySv6zfsd43yCA+zB0oaLn7O9XgBxlUv7Eu0UCUiuQz5mcM8PAVBh3RYOurdt2jrQVL9pdLB9v6e9OLpZnbl+Y9oqf4s7FE9zwxZsaq7V6BVzsFRMFjjRmMCoDblPktYd+F0r8mvArh/NedUV7zTaag7MsmRdoTy1gIouZ2lGQ6Sd4+AzxfxLnpoHLPFubnzQogblHr21Bv1o20oiaxfpi9rjx7ZohccMgxN/QDqUtzNsHxxMZTHSa2VkFgkVeXMXOW2feRopa2LCi7fxcYk5oOgeKA=="
+                  Serie="T"
+                  SubTotal="0"
+                  TipoDeComprobante="T"
+                  Total="0"
+                  Version="4.0"
+                  xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd http://www.sat.gob.mx/CartaPorte31 http://www.sat.gob.mx/sitio_internet/cfd/CartaPorte/CartaPorte31.xsd">
+   <cfdi:Emisor Nombre="ESCUELA KEMPER URGATE"
+                RegimenFiscal="601"
+                Rfc="EKU9003173C9"/>
+   <cfdi:Receptor DomicilioFiscalReceptor="42501"
+                  Nombre="ESCUELA KEMPER URGATE"
+                  RegimenFiscalReceptor="601"
+                  Rfc="EKU9003173C9"
+                  UsoCFDI="S01"/>
+   <cfdi:Conceptos>
+      <cfdi:Concepto Cantidad="10"
+                     ClaveProdServ="43211500"
+                     ClaveUnidad="H87"
+                     Descripcion="Computadoras para sucursal (dato de prueba)"
+                     Importe="1000.00"
+                     ObjetoImp="01"
+                     ValorUnitario="100.00"/>
+   </cfdi:Conceptos>
+   <cfdi:Complemento>
+      <cartaporte31:CartaPorte xmlns:cartaporte31="http://www.sat.gob.mx/CartaPorte31"
+                               IdCCP="CCC5A2B1-0C3D-4E5F-8A9B-0C1D2E3F4A5B"
+                               TranspInternac="No"
+                               Version="3.1">
+         <cartaporte31:Ubicaciones>
+            <cartaporte31:Ubicacion FechaHoraSalidaLlegada="2026-11-30T08:00:00"
+                                    IDUbicacion="OR000001"
+                                    NavegacionTrafico="Cabotaje"
+                                    NombreEstacion="Puerto de Veracruz"
+                                    NumEstacion="PM100"
+                                    RFCRemitenteDestinatario="EKU9003173C9"
+                                    TipoEstacion="01"
+                                    TipoUbicacion="Origen">
+               <cartaporte31:Domicilio Calle="Avenida de Prueba"
+                                       CodigoPostal="91700"
+                                       Estado="VER"
+                                       Municipio="193"
+                                       Pais="MEX"/>
+            </cartaporte31:Ubicacion>
+            <cartaporte31:Ubicacion FechaHoraSalidaLlegada="2026-11-30T11:00:00"
+                                    IDUbicacion="DE000001"
+                                    NavegacionTrafico="Cabotaje"
+                                    NombreEstacion="Puerto Tampico"
+                                    NumEstacion="PM097"
+                                    RFCRemitenteDestinatario="EKU9003173C9"
+                                    TipoEstacion="03"
+                                    TipoUbicacion="Destino">
+               <cartaporte31:Domicilio Calle="Calle de Prueba"
+                                       CodigoPostal="89000"
+                                       Estado="TAM"
+                                       Municipio="038"
+                                       Pais="MEX"/>
+            </cartaporte31:Ubicacion>
+         </cartaporte31:Ubicaciones>
+         <cartaporte31:Mercancias NumTotalMercancias="1"
+                                  PesoBrutoTotal="120.500"
+                                  PesoNetoTotal="100.000"
+                                  UnidadPeso="KGM">
+            <cartaporte31:Mercancia BienesTransp="43211500"
+                                    Cantidad="10"
+                                    ClaveUnidad="H87"
+                                    Descripcion="Computadoras (dato de prueba)"
+                                    PesoEnKg="120.500">
+               <cartaporte31:DetalleMercancia PesoBruto="120.500"
+                                              PesoNeto="100.000"
+                                              PesoTara="20.500"
+                                              UnidadPesoMerc="KGM"/>
+            </cartaporte31:Mercancia>
+            <cartaporte31:TransporteMaritimo Matricula="MAT-0001234"
+                                             NacionalidadEmbarc="MEX"
+                                             NombreAgenteNaviero="AGENTE NAVIERO DE PRUEBA"
+                                             NumAutorizacionNaviero="ANC001/2023"
+                                             NumeroOMI="IMO1234567"
+                                             TipoCarga="CGS"
+                                             TipoEmbarcacion="B01"
+                                             UnidadesDeArqBruto="1500.000">
+               <cartaporte31:Contenedor IdCCPRelacionado="CCC12345-1234-1234-1234-123456789ABC"
+                                        MatriculaContenedor="ABCU1234567"
+                                        NumPrecinto="PRE-00001"
+                                        TipoContenedor="CM005"/>
+            </cartaporte31:TransporteMaritimo>
+         </cartaporte31:Mercancias>
+         <cartaporte31:FiguraTransporte>
+            <cartaporte31:TiposFigura NombreFigura="INGRID XODAR JIMENEZ"
+                                      NumLicencia="LIC-123456"
+                                      RFCFigura="XOJI740919U48"
+                                      TipoFigura="01"/>
+         </cartaporte31:FiguraTransporte>
+      </cartaporte31:CartaPorte>
+   </cfdi:Complemento>
+</cfdi:Comprobante>
