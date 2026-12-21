@@ -46,6 +46,8 @@ Si usas Claude Desktop en una Mac con chip Apple, no necesitas Java ni la termin
 2. Ábrelo y acepta la instalación en Claude Desktop.
 3. Pídele, por ejemplo: *"Valida esta factura: /ruta/a/factura.xml"*.
 
+Al instalarlo puedes elegir tu **carpeta de facturas** (opcional). Con ella no necesitas escribir rutas: pídele *"¿qué facturas tengo?"* o *"valida la factura de marzo"*. Pedir una factura por nombre solo alcanza los `.xml` de esa carpeta (sin subcarpetas); si le das al agente una ruta a mano, esa ruta no se limita a la carpeta. Mejor que pegar o adjuntar el XML en el chat, porque el modelo puede alterar el texto al copiarlo y el sello deja de coincidir.
+
 El campo de la API key es opcional: déjalo vacío para validar sin enviar nada a internet. El paquete trae su propio Java, por eso pesa unos 45 MB. Para Windows y Mac con Intel todavía no hay paquete; en una Mac con Intel el paquete se instala pero no arranca.
 
 ## CLI
@@ -91,7 +93,7 @@ Si defines `ANTHROPIC_API_KEY`, la CLI agrega a cada hallazgo una explicación y
 
 ## Privacidad
 
-Sin API key la herramienta no abre conexiones a internet. **Ojo:** si la usas desde un agente (Claude Desktop, Claude Code, Codex…), el reporte que devuelve, con el RFC y el nombre del emisor y el receptor, llega al proveedor del modelo de ese agente, igual que cualquier otra herramienta que el agente use. Si eso no te sirve, usa la CLI. Con la IA de la herramienta encendida, a la API de Claude (Anthropic) se envía solo esto:
+Sin API key la herramienta no abre conexiones a internet. **Ojo:** si la usas desde un agente (Claude Desktop, Claude Code, Codex…), el reporte que devuelve, con el RFC y el nombre del emisor y el receptor, llega al proveedor del modelo de ese agente, igual que cualquier otra herramienta que el agente use. Lo mismo pasa con los **nombres de los archivos** que el agente lista de tu carpeta de facturas (a veces incluyen nombres de clientes). Si eso no te sirve, usa la CLI. Con la IA de la herramienta encendida, a la API de Claude (Anthropic) se envía solo esto:
 
 - Los hallazgos: código, mensaje, referencia y valores esperado y encontrado.
 - La etiqueta XML de cada nodo afectado, con sus atributos y sin sus hijos, `Sello` ni `Certificado`. Si el hallazgo es sobre el Receptor, por ejemplo, su etiqueta incluye el RFC y el nombre del receptor.
@@ -101,14 +103,17 @@ Sin API key la herramienta no abre conexiones a internet. **Ojo:** si la usas de
 
 ## Servidor MCP
 
-Servidor por stdio con dos herramientas de solo lectura:
+Servidor por stdio con tres herramientas de solo lectura:
 
 | Herramienta | Entrada | Devuelve |
 |---|---|---|
-| `validate_cfdi` | `xml` (texto) **o** `path` (archivo local), `lang` (`es` \| `en`) | El reporte JSON: `valido`, `hallazgos` y `datos` |
+| `validate_cfdi` | `xml` (texto), `path` (archivo local) **o** `name` (archivo de tu carpeta de facturas); `lang` (`es` \| `en`) | El reporte JSON: `valido`, `hallazgos` y `datos` |
+| `list_cfdi_files` | Ninguna | Los `.xml` de tu carpeta de facturas (nombre, tamaño y fecha; los 200 más recientes), sin su contenido |
 | `explain_code` | `code` (por ejemplo `TOTAL-004`), `lang` | Severidad, mensaje fijo y referencia del Anexo 20 |
 
 Usa rutas absolutas: el jar y los `path` se resuelven desde el directorio en que el cliente lanza el servidor.
+
+**Carpeta de facturas.** Define la variable de entorno `CFDI_FOLDER` con la carpeta donde guardas tus facturas (el paquete para Claude Desktop la pide al instalarlo). `validate_cfdi` con `path` o `xml` no se limita a ella. `list_cfdi_files` las enumera y `validate_cfdi` valida una por su `name`. Por nombre solo se ven los `.xml` que están directamente en esa carpeta; los nombres con ruta (`../`, subcarpetas) y los enlaces que salen de ella se rechazan. Sin la variable, ambas herramientas devuelven un error que explica cómo configurarla.
 
 La IA está **apagada** por omisión en el servidor, porque el agente que lo llama ya explica el reporte y así no se envía nada a la red. Para que `validate_cfdi` agregue `explicaciones` y `resumen`, arráncalo con `--ai` y con `ANTHROPIC_API_KEY` en su entorno. Aplica la misma política de privacidad que en la CLI.
 
@@ -200,7 +205,7 @@ Las specs están en [`docs/specs/`](docs/specs/) (v0.1 y v0.2) y en [`specs/`](s
 
 **Privacy.** Without a key nothing leaves your machine. With the AI on, only the findings, the XML tag of each affected node (attributes only, without children, `Sello` or `Certificado`; a finding about the receiver includes the receiver's tax ID and name) and, for the summary, type, date, currency, amounts and line items are sent to the Claude API. The full CFDI, seal, certificate and stamp are never sent. The CLI shows this notice on first use.
 
-**MCP server.** Tools: `validate_cfdi` (`xml` or `path`, `lang`) and `explain_code` (`code`, `lang`), both read-only. The AI is off by default; start the server with `--ai` and `ANTHROPIC_API_KEY` to add explanations. Add it to Claude Code with `claude mcp add cfdi -- java -jar /absolute/path/cfdi-mcp-server-<version>.jar`; the Claude Desktop and Codex settings above work the same way. A recorded demo is in [`docs/demo.md`](docs/demo.md).
+**MCP server.** Tools: `validate_cfdi` (`xml`, `path` or `name`, plus `lang`), `list_cfdi_files` and `explain_code` (`code`, `lang`), all read-only. Set `CFDI_FOLDER` to your invoice folder and the agent can list its `.xml` files and validate one by name, with no paths and nothing outside that folder (the Claude Desktop package asks for it at install time). The AI is off by default; start the server with `--ai` and `ANTHROPIC_API_KEY` to add explanations. Add it to Claude Code with `claude mcp add cfdi -- java -jar /absolute/path/cfdi-mcp-server-<version>.jar`; the Claude Desktop and Codex settings above work the same way. A recorded demo is in [`docs/demo.md`](docs/demo.md).
 
 **Install without a terminal.** On a Mac with Apple silicon, download `cfdi-assistant-<version>-macos-arm64.mcpb` from the latest release, open it and accept the install in Claude Desktop. It bundles its own Java; the API key field is optional. No Windows or Intel Mac package yet. Note that when an agent calls the tool, the report (including issuer and receiver tax IDs and names) reaches that agent's model provider; the CLI keeps everything local.
 
