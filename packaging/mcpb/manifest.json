@@ -13,14 +13,24 @@
     "mcp_config": {
       "command": "${__dirname}/server/runtime/bin/java",
       "args": ["-jar", "${__dirname}/server/cfdi-mcp-server.jar", "--ai"],
-      "env": { "ANTHROPIC_API_KEY": "${user_config.api_key}" }
+      "env": {
+        "ANTHROPIC_API_KEY": "${user_config.api_key}",
+        "CFDI_FOLDER": "${user_config.cfdi_folder}"
+      }
     }
   },
   "tools": [
     { "name": "validate_cfdi", "description": "Valida un CFDI 4.0 y devuelve el reporte." },
+    { "name": "list_cfdi_files", "description": "Lista las facturas XML de tu carpeta de facturas." },
     { "name": "explain_code", "description": "Describe un código de hallazgo." }
   ],
   "user_config": {
+    "cfdi_folder": {
+      "type": "directory",
+      "title": "Carpeta de facturas (opcional)",
+      "description": "La carpeta donde guardas tus facturas XML. Así puedes pedir \"valida la factura de marzo\" sin escribir rutas. Las herramientas por nombre solo ven los .xml de esa carpeta; si el agente pasa una ruta a mano, esa ruta no se limita a ella.",
+      "required": false
+    },
     "api_key": {
       "type": "string",
       "title": "API key de Anthropic (opcional)",

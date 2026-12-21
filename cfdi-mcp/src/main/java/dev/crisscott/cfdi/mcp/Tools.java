@@ -8,24 +8,28 @@ import dev.crisscott.cfdi.report.Language;
 import dev.crisscott.cfdi.report.Messages;
 import dev.crisscott.cfdi.report.Report;
 import dev.crisscott.cfdi.report.ReportJson;
+import dev.crisscott.cfdi.xml.ReadOptions;
 import io.modelcontextprotocol.json.McpJsonMapper;
 import io.modelcontextprotocol.server.McpServerFeatures.SyncToolSpecification;
 import io.modelcontextprotocol.spec.McpSchema;
 import io.modelcontextprotocol.spec.McpSchema.CallToolResult;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.ObjectNode;
 
-/** The two tools of the server. Input problems come back as tool errors, never as exceptions. */
+/** The tools of the server. Input problems come back as tool errors, never as exceptions. */
 final class Tools {
 
   private static final JsonMapper JSON = JsonMapper.builder().build();
@@ -43,8 +47,9 @@ final class Tools {
       {
         "type": "object",
         "properties": {
-          "xml": {"type": "string", "description": "The CFDI 4.0 XML as text. Use this or path."},
-          "path": {"type": "string", "description": "Path of a local CFDI XML file, absolute or relative to the server's working directory. Use this or xml."},
+          "xml": {"type": "string", "description": "The CFDI 4.0 XML as text. Use exactly one of xml, path or name. Prefer name or path: text copied through a chat can be altered and then fail the seal check."},
+          "path": {"type": "string", "description": "Path of a local CFDI XML file, absolute or relative to the server's working directory. Use exactly one of xml, path or name."},
+          "name": {"type": "string", "description": "File name of an invoice in the person's invoice folder, as listed by list_cfdi_files (no path). Use exactly one of xml, path or name."},
           "lang": {"type": "string", "enum": ["es", "en"], "description": "Language of the messages (default es)."}
         },
         "additionalProperties": false
@@ -64,16 +69,37 @@ final class Tools {
       }
       """;
 
+  private static final String LIST_SCHEMA =
+      """
+      {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+      """;
+
+  private static final String NO_FOLDER =
+      "No invoice folder is configured. Set the CFDI_FOLDER environment variable to the folder where"
+          + " the invoices are (in Claude Desktop: choose it in the extension's settings), or pass"
+          + " xml or path instead.";
+
   private final McpJsonMapper jsonMapper;
   private final CfdiValidator validator = new CfdiValidator();
   private final Optional<AiExplainer> explainer;
+  private final Optional<InvoiceFolder> folder;
+
+  Tools(McpJsonMapper jsonMapper, Optional<AiExplainer> explainer) {
+    this(jsonMapper, explainer, Optional.empty());
+  }
 
   /**
    * @param explainer present only when the server was started with {@code --ai} and an API key
+   * @param folder the person's invoice folder, when {@code CFDI_FOLDER} is set
    */
-  Tools(McpJsonMapper jsonMapper, Optional<AiExplainer> explainer) {
+  Tools(McpJsonMapper jsonMapper, Optional<AiExplainer> explainer, Optional<InvoiceFolder> folder) {
     this.jsonMapper = jsonMapper;
     this.explainer = explainer;
+    this.folder = folder;
   }
 
   SyncToolSpecification validateCfdi() {
@@ -103,6 +129,24 @@ final class Tools {
             + " finding), resumen, or avisoIa if that call failed.";
   }
 
+  SyncToolSpecification listCfdiFiles() {
+    McpSchema.Tool tool =
+        McpSchema.Tool.builder("list_cfdi_files", jsonMapper, LIST_SCHEMA)
+            .title("List the invoices of the invoice folder")
+            .description(
+                "Lists the .xml files of the person's invoice folder (name, size, modified date;"
+                    + " newest first, at most "
+                    + InvoiceFolder.MAX_LISTED
+                    + "), without their content. Use the names with validate_cfdi's name argument."
+                    + " Fails with instructions if no folder is configured (CFDI_FOLDER).")
+            .annotations(READ_ONLY)
+            .build();
+    return SyncToolSpecification.builder()
+        .tool(tool)
+        .callHandler((exchange, request) -> listFiles())
+        .build();
+  }
+
   SyncToolSpecification explainCode() {
     McpSchema.Tool tool =
         McpSchema.Tool.builder("explain_code", jsonMapper, EXPLAIN_SCHEMA)
@@ -128,12 +172,25 @@ final class Tools {
     }
     Object xml = arguments.get("xml");
     Object path = arguments.get("path");
-    if ((xml == null) == (path == null)) {
-      return error("Pass exactly one of xml or path.");
+    Object name = arguments.get("name");
+    if ((xml != null ? 1 : 0) + (path != null ? 1 : 0) + (name != null ? 1 : 0) != 1) {
+      return error("Pass exactly one of xml, path or name.");
     }
     byte[] bytes;
     if (xml != null) {
       bytes = String.valueOf(xml).getBytes(StandardCharsets.UTF_8);
+    } else if (name != null) {
+      if (folder.isEmpty()) {
+        return error(NO_FOLDER);
+      }
+      try (InputStream in = Files.newInputStream(folder.get().resolve(String.valueOf(name)))) {
+        // One byte over the limit is enough for the core to report XML-002.
+        bytes = in.readNBytes((int) ReadOptions.DEFAULT_MAX_BYTES + 1);
+      } catch (InvoiceFolder.FolderException e) {
+        return error(e.getMessage());
+      } catch (IOException e) {
+        return error("Could not read " + name + ": " + e.getMessage());
+      }
     } else {
       try {
         Path file = Path.of(String.valueOf(path));
@@ -153,6 +210,36 @@ final class Tools {
     return CallToolResult.builder()
         .addTextContent(JSON.writerWithDefaultPrettyPrinter().writeValueAsString(json))
         .structuredContent(JSON.convertValue(json, Map.class))
+        .isError(false)
+        .build();
+  }
+
+  CallToolResult listFiles() {
+    if (folder.isEmpty()) {
+      return error(NO_FOLDER);
+    }
+    InvoiceFolder.Listing listing;
+    try {
+      listing = folder.get().list();
+    } catch (InvoiceFolder.FolderException e) {
+      return error(e.getMessage());
+    }
+    List<Map<String, Object>> files = new ArrayList<>();
+    for (InvoiceFolder.Entry entry : listing.files()) {
+      Map<String, Object> item = new LinkedHashMap<>();
+      item.put("name", entry.name());
+      item.put("sizeBytes", entry.sizeBytes());
+      item.put("modified", entry.modified().toString());
+      files.add(item);
+    }
+    Map<String, Object> result = new LinkedHashMap<>();
+    result.put("carpeta", listing.folderName());
+    result.put("total", listing.total());
+    result.put("truncated", listing.truncated());
+    result.put("archivos", files);
+    return CallToolResult.builder()
+        .addTextContent(JSON.writerWithDefaultPrettyPrinter().writeValueAsString(result))
+        .structuredContent(result)
         .isError(false)
         .build();
   }

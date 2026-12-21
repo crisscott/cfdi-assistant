@@ -10,8 +10,9 @@ separadores o que sale de la carpeta; archivo que no es `.xml`.
 
 ## `list_cfdi_files` (nueva, solo lectura)
 
-Sin entradas. Devuelve `carpeta` y `archivos` (`name`, `sizeBytes`, `modified`), ordenados por
-fecha descendente, hasta 200. Sin carpeta configurada: error con instrucciones de configuración.
+Sin entradas. Devuelve `carpeta` (solo su nombre, no la ruta), `total`, `truncated` y `archivos`
+(`name`, `sizeBytes`, `modified`), ordenados por fecha descendente, hasta 200. Sin carpeta
+configurada: error con instrucciones de configuración.
 
 ## Variables de entorno
 

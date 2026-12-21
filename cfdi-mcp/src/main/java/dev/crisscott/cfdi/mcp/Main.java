@@ -34,9 +34,16 @@ public final class Main {
         System.err.println("--ai needs ANTHROPIC_API_KEY; starting without AI.");
       }
     }
+    if (InvoiceFolder.isSetButInvalid(System.getenv())) {
+      System.err.println(InvoiceFolder.VARIABLE + " is not a valid path; starting without an invoice folder.");
+    }
     CountDownLatch endOfInput = new CountDownLatch(1);
     McpSyncServer server =
-        CfdiMcpServer.start(new EndAware(System.in, endOfInput), System.out, explainer);
+        CfdiMcpServer.start(
+            new EndAware(System.in, endOfInput),
+            System.out,
+            explainer,
+            InvoiceFolder.fromEnvironment(System.getenv()));
     endOfInput.await();
     server.close();
     explainer.ifPresent(AiExplainer::close);

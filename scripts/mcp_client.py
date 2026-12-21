@@ -60,3 +60,13 @@ def check_report(report, expected):
         assert report["valido"] and not codes, codes
     else:
         assert codes == [expected], codes
+
+
+def check_folder(server, name, expected):
+    """The server was started with CFDI_FOLDER pointing at a folder that holds only `name`."""
+    listing = server.call("list_cfdi_files", {})
+    assert not listing.get("isError"), listing
+    files = [file["name"] for file in listing["structuredContent"]["archivos"]]
+    assert files == [name], files
+    check_report(server.call("validate_cfdi", {"name": name})["structuredContent"], expected)
+    assert server.call("validate_cfdi", {"name": "../" + name}).get("isError"), "path traversal accepted"

@@ -44,13 +44,13 @@ description: "Tareas de la spec 024: instaladores locales de un clic"
 
 **Independent Test**: [quickstart.md](quickstart.md) paso 4.
 
-- [ ] T011 [US2] Pruebas de `InvoiceFolder` en `cfdi-mcp/src/test/java/dev/crisscott/cfdi/mcp/InvoiceFolderTest.java`: sin carpeta, vacía, inexistente, solo `.xml` directos, orden por fecha, tope de 200, `..`, separadores, enlace simbólico que sale (campos de [data-model.md](data-model.md) `Entrada de lista.name`, `sizeBytes`, `modified`)
-- [ ] T012 [US2] Crear `cfdi-mcp/src/main/java/dev/crisscott/cfdi/mcp/InvoiceFolder.java` (record inmutable; `CFDI_FOLDER` vacía o con `${...}` cuenta como no configurada)
-- [ ] T013 [US2] En `cfdi-mcp/src/main/java/dev/crisscott/cfdi/mcp/Tools.java`: herramienta `list_cfdi_files` y parámetro `name` de `validate_cfdi` (exactamente uno de `xml`, `path`, `name`), según [contracts/mcp-tools.md](contracts/mcp-tools.md); registrarla en `CfdiMcpServer.java` y mencionarla en `INSTRUCTIONS`
-- [ ] T014 [P] [US2] Pruebas de `list_cfdi_files` y `name` (mismo reporte que con `path`; errores de herramienta) en `cfdi-mcp/src/test/java/dev/crisscott/cfdi/mcp/CfdiMcpServerTest.java`
-- [ ] T015 [US2] Campo `cfdi_folder` (`directory`, opcional) y `CFDI_FOLDER` en `packaging/mcpb/manifest.json`; actualizar las herramientas del manifiesto
-- [ ] T016 [P] [US2] Actualizar la lista de herramientas esperada en `scripts/mcp-smoke.py` y `scripts/mcpb-smoke.py`, y agregar una comprobación con `CFDI_FOLDER`
-- [ ] T017 [US2] Documentar la carpeta y `CFDI_FOLDER` en `README.md` (ES y EN) y avisar de que adjuntar el XML al chat puede alterarlo
+- [x] T011 [US2] Pruebas de `InvoiceFolder` en `cfdi-mcp/src/test/java/dev/crisscott/cfdi/mcp/InvoiceFolderTest.java`: sin carpeta, vacía, inexistente, solo `.xml` directos, orden por fecha, tope de 200, `..`, separadores, enlace simbólico que sale (campos de [data-model.md](data-model.md) `Entrada de lista.name`, `sizeBytes`, `modified`)
+- [x] T012 [US2] Crear `cfdi-mcp/src/main/java/dev/crisscott/cfdi/mcp/InvoiceFolder.java` (record inmutable; `CFDI_FOLDER` vacía o con `${...}` cuenta como no configurada)
+- [x] T013 [US2] En `cfdi-mcp/src/main/java/dev/crisscott/cfdi/mcp/Tools.java`: herramienta `list_cfdi_files` y parámetro `name` de `validate_cfdi` (exactamente uno de `xml`, `path`, `name`), según [contracts/mcp-tools.md](contracts/mcp-tools.md); registrarla en `CfdiMcpServer.java` y mencionarla en `INSTRUCTIONS`
+- [x] T014 [P] [US2] Pruebas de `list_cfdi_files` y `name` (mismo reporte que con `path`; errores de herramienta) en `cfdi-mcp/src/test/java/dev/crisscott/cfdi/mcp/ToolsFolderTest.java` (y la lista de herramientas en `CfdiMcpServerTest.java`)
+- [x] T015 [US2] Campo `cfdi_folder` (`directory`, opcional) y `CFDI_FOLDER` en `packaging/mcpb/manifest.json`; actualizar las herramientas del manifiesto
+- [x] T016 [P] [US2] Actualizar la lista de herramientas esperada en `scripts/mcp-smoke.py` y `scripts/mcpb-smoke.py`, y agregar una comprobación con `CFDI_FOLDER`
+- [x] T017 [US2] Documentar la carpeta y `CFDI_FOLDER` en `README.md` (ES y EN) y avisar de que adjuntar el XML al chat puede alterarlo
 
 ## Phase 5: US3 - Windows (P3)
 
