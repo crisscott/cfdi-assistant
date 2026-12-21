@@ -1,0 +1,34 @@
+{
+  "manifest_version": "0.3",
+  "name": "cfdi-assistant",
+  "display_name": "Asistente CFDI",
+  "version": "@VERSION@",
+  "description": "Valida facturas CFDI 4.0 del SAT en tu equipo y explica los errores. Solo para Mac con chip Apple (no funciona en Mac con Intel).",
+  "privacy_policies": ["https://github.com/crisscott/cfdi-assistant#privacidad"],
+  "author": { "name": "Cristopher Scott", "url": "https://github.com/crisscott/cfdi-assistant" },
+  "license": "MIT",
+  "server": {
+    "type": "binary",
+    "entry_point": "server/runtime/bin/java",
+    "mcp_config": {
+      "command": "${__dirname}/server/runtime/bin/java",
+      "args": ["-jar", "${__dirname}/server/cfdi-mcp-server.jar", "--ai"],
+      "env": { "ANTHROPIC_API_KEY": "${user_config.api_key}" }
+    }
+  },
+  "tools": [
+    { "name": "validate_cfdi", "description": "Valida un CFDI 4.0 y devuelve el reporte." },
+    { "name": "explain_code", "description": "Describe un código de hallazgo." }
+  ],
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "API key de Anthropic (opcional)",
+      "description": "Déjala vacía para validar sin conexiones a internet. Si la llenas, los hallazgos y los nodos afectados del CFDI (con RFC y nombres) se envían a la API de Claude para explicarlos.",
+      "sensitive": true,
+      "required": false,
+      "default": ""
+    }
+  },
+  "compatibility": { "platforms": ["darwin"] }
+}

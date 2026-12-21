@@ -44,3 +44,33 @@ jobs:
           JAR=$(ls cfdi-mcp/target/cfdi-mcp-server-[0-9]*.jar)
           python3 scripts/mcp-smoke.py "$JAR" "$FIX/valid/ingreso.xml" VALID
           python3 scripts/mcp-smoke.py "$JAR" "$FIX/imp-002/retencion.xml" IMP-002
+
+  paquete-macos:
+    # Arma y prueba el .mcpb en cada PR, para no descubrir un problema hasta el tag de la release.
+    runs-on: macos-latest
+    timeout-minutes: 20
+    env:
+      CFDI_REQUIRE_TEMURIN: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Jars
+        run: ./mvnw -B -ntp -DskipTests package
+      - name: Armar el paquete
+        run: |
+          JAR=$(ls cfdi-mcp/target/cfdi-mcp-server-[0-9]*.jar)
+          VERSION=${JAR##*/cfdi-mcp-server-}; VERSION=${VERSION%.jar}
+          echo "PACKAGE=$(scripts/build-mcpb.sh "$JAR" "$VERSION")" >> "$GITHUB_ENV"
+      - name: Pruebas de humo del paquete
+        run: |
+          FIX=$PWD/cfdi-core/src/test/resources/dev/crisscott/cfdi/fixtures/cfdi
+          python3 scripts/mcpb-smoke.py "$PACKAGE" "$FIX/valid/ingreso.xml" VALID --online
+          python3 scripts/mcpb-smoke.py "$PACKAGE" "$FIX/imp-002/retencion.xml" IMP-002
+      - name: Tamaño del paquete (60 MB como máximo)
+        run: scripts/jar-sizes.sh --max-mb 60 "$PACKAGE"
