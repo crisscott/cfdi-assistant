@@ -38,6 +38,16 @@ Requiere **Java 25** o posterior. Descarga los jars de la [última release](http
 
 Para no escribir `java -jar` cada vez, puedes crear un alias: `alias cfdi='java -jar /ruta/cfdi-<versión>.jar'`.
 
+### Instalar sin terminal (Claude Desktop en Mac)
+
+Si usas Claude Desktop en una Mac con chip Apple, no necesitas Java ni la terminal:
+
+1. Descarga `cfdi-assistant-<versión>-macos-arm64.mcpb` de la [última release](https://github.com/crisscott/cfdi-assistant/releases/latest).
+2. Ábrelo y acepta la instalación en Claude Desktop.
+3. Pídele, por ejemplo: *"Valida esta factura: /ruta/a/factura.xml"*.
+
+El campo de la API key es opcional: déjalo vacío para validar sin enviar nada a internet. El paquete trae su propio Java, por eso pesa unos 45 MB. Para Windows y Mac con Intel todavía no hay paquete; en una Mac con Intel el paquete se instala pero no arranca.
+
 ## CLI
 
 ```sh
@@ -81,7 +91,7 @@ Si defines `ANTHROPIC_API_KEY`, la CLI agrega a cada hallazgo una explicación y
 
 ## Privacidad
 
-Sin API key no sale nada de tu equipo. Con la IA encendida, a la API de Claude (Anthropic) se envía solo esto:
+Sin API key la herramienta no abre conexiones a internet. **Ojo:** si la usas desde un agente (Claude Desktop, Claude Code, Codex…), el reporte que devuelve, con el RFC y el nombre del emisor y el receptor, llega al proveedor del modelo de ese agente, igual que cualquier otra herramienta que el agente use. Si eso no te sirve, usa la CLI. Con la IA de la herramienta encendida, a la API de Claude (Anthropic) se envía solo esto:
 
 - Los hallazgos: código, mensaje, referencia y valores esperado y encontrado.
 - La etiqueta XML de cada nodo afectado, con sus atributos y sin sus hijos, `Sello` ni `Certificado`. Si el hallazgo es sobre el Receptor, por ejemplo, su etiqueta incluye el RFC y el nombre del receptor.
@@ -191,6 +201,8 @@ Las specs están en [`docs/specs/`](docs/specs/) (v0.1 y v0.2) y en [`specs/`](s
 **Privacy.** Without a key nothing leaves your machine. With the AI on, only the findings, the XML tag of each affected node (attributes only, without children, `Sello` or `Certificado`; a finding about the receiver includes the receiver's tax ID and name) and, for the summary, type, date, currency, amounts and line items are sent to the Claude API. The full CFDI, seal, certificate and stamp are never sent. The CLI shows this notice on first use.
 
 **MCP server.** Tools: `validate_cfdi` (`xml` or `path`, `lang`) and `explain_code` (`code`, `lang`), both read-only. The AI is off by default; start the server with `--ai` and `ANTHROPIC_API_KEY` to add explanations. Add it to Claude Code with `claude mcp add cfdi -- java -jar /absolute/path/cfdi-mcp-server-<version>.jar`; the Claude Desktop and Codex settings above work the same way. A recorded demo is in [`docs/demo.md`](docs/demo.md).
+
+**Install without a terminal.** On a Mac with Apple silicon, download `cfdi-assistant-<version>-macos-arm64.mcpb` from the latest release, open it and accept the install in Claude Desktop. It bundles its own Java; the API key field is optional. No Windows or Intel Mac package yet. Note that when an agent calls the tool, the report (including issuer and receiver tax IDs and names) reaches that agent's model provider; the CLI keeps everything local.
 
 **Out of scope.** It does not stamp invoices, talk to PACs or the SAT, or check an invoice's status, and it stores nothing. It only uses public SAT information and test data.
 

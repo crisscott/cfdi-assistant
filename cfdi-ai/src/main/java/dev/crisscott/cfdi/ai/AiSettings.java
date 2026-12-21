@@ -30,7 +30,8 @@ public record AiSettings(String apiKey, String model, Duration timeout) {
 
   static Optional<AiSettings> fromEnvironment(Map<String, String> env) {
     String key = env.get("ANTHROPIC_API_KEY");
-    if (key == null || key.isBlank()) {
+    // An installer may pass an unfilled optional field as its literal placeholder.
+    if (key == null || key.isBlank() || key.strip().startsWith("${")) {
       return Optional.empty();
     }
     String model = env.getOrDefault("CFDI_AI_MODEL", "").strip();

@@ -127,3 +127,9 @@ keys of its c_ClaveProdServCP sheet whose "Material Peligroso" column is 1 or
 "Remolque" column of its c_ConfigAutotransporte sheet and the "Contenedor"
 column of its c_TipoDeServicio sheet are copied in
 CartaPorteTransporteRules.java.
+
+The .mcpb packages for Claude Desktop (scripts/build-mcpb.sh) include a trimmed
+Java runtime built with jlink from Eclipse Temurin 25 (Eclipse Adoptium),
+licensed under GPL-2.0 with the Classpath Exception. Its license texts travel
+in each package, in server/runtime/legal/. The runtime is not part of this
+repository.
