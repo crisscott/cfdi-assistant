@@ -188,6 +188,8 @@ class AiExplainerTest {
   void withoutAnApiKeyThereIsNoClient() {
     assertThat(AiSettings.fromEnvironment(Map.of())).isEmpty();
     assertThat(AiSettings.fromEnvironment(Map.of("ANTHROPIC_API_KEY", "  "))).isEmpty();
+    assertThat(AiSettings.fromEnvironment(Map.of("ANTHROPIC_API_KEY", "${user_config.api_key}")))
+        .isEmpty();
     assertThat(AiSettings.fromEnvironment(Map.of("CFDI_AI_MODEL", "claude-opus-5-5"))).isEmpty();
   }
 
