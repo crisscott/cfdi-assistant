@@ -80,7 +80,8 @@ class CfdiMcpServerTest {
     assertThat(init.get("result").get("serverInfo").get("name").asString())
         .isEqualTo("cfdi-assistant");
     assertThat(init.get("result").get("capabilities").has("tools")).isTrue();
-    assertThat(init.get("result").get("instructions").asString()).contains("validate_cfdi");
+    assertThat(init.get("result").get("instructions").asString())
+        .contains("validate_cfdi", "list_cfdi_files");
     send(Map.of("jsonrpc", "2.0", "method", "notifications/initialized"));
   }
 
@@ -90,11 +91,13 @@ class CfdiMcpServerTest {
   }
 
   @Test
-  void listsTheTwoReadOnlyTools() throws IOException {
+  void listsTheThreeReadOnlyTools() throws IOException {
     JsonNode tools = request("tools/list", Map.of()).get("result").get("tools");
 
-    assertThat(tools).hasSize(2);
-    assertThat(tools.findValuesAsString("name")).containsExactlyInAnyOrder("validate_cfdi", "explain_code");
+    assertThat(tools).hasSize(3);
+    // Not findValuesAsString: validate_cfdi has an input property that is itself called "name".
+    assertThat(tools.valueStream().map(tool -> tool.get("name").asString()))
+        .containsExactlyInAnyOrder("validate_cfdi", "list_cfdi_files", "explain_code");
     for (JsonNode tool : tools) {
       assertThat(tool.get("annotations").get("readOnlyHint").asBoolean()).isTrue();
       assertThat(tool.get("inputSchema").get("type").asString()).isEqualTo("object");
