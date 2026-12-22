@@ -58,9 +58,9 @@ description: "Tareas de la spec 024: instaladores locales de un clic"
 
 **Independent Test**: repetir US1 y US2 en una Windows sin Java.
 
-- [ ] T018 [US3] `scripts/build-mcpb.sh` (o un equivalente `.ps1` si bash no basta) para Windows: runtime con `java.exe` y zip que conserve los archivos; decidir y anotar en `research.md`
-- [ ] T019 [P] [US3] Crear `packaging/mcpb/manifest-windows.json` (`platform_overrides`/`compatibility` para `win32`, `java.exe`)
-- [ ] T020 [US3] Agregar el runner de Windows a la matriz de `.github/workflows/release.yml` con su prueba de humo
+- [x] T018 [US3] `scripts/build-mcpb.sh` (o un equivalente `.ps1` si bash no basta) para Windows: runtime con `java.exe` y zip que conserve los archivos; decidir y anotar en `research.md`
+- [x] T019 [P] [US3] Crear `packaging/mcpb/manifest-windows.json` (`platform_overrides`/`compatibility` para `win32`, `java.exe`)
+- [x] T020 [US3] Agregar el runner de Windows a la matriz de `.github/workflows/release.yml` con su prueba de humo
 - [ ] T021 [US3] Probar a mano el paquete en una Windows sin Java y anotar el resultado en `research.md`; actualizar `README.md`
 
 ## Phase 6: Polish

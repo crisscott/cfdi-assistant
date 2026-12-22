@@ -12,7 +12,7 @@ class Server:
     def __init__(self, command, env=None):
         self.process = subprocess.Popen(
             command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-            text=True, env=env)
+            text=True, encoding="utf-8", env=env)
         self.next_id = 0
 
     def _send(self, message):

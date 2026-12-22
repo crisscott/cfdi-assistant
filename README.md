@@ -38,17 +38,17 @@ Requiere **Java 25** o posterior. Descarga los jars de la [última release](http
 
 Para no escribir `java -jar` cada vez, puedes crear un alias: `alias cfdi='java -jar /ruta/cfdi-<versión>.jar'`.
 
-### Instalar sin terminal (Claude Desktop en Mac)
+### Instalar sin terminal (Claude Desktop en Mac o Windows)
 
-Si usas Claude Desktop en una Mac con chip Apple, no necesitas Java ni la terminal:
+Si usas Claude Desktop en una Mac con chip Apple o en Windows de 64 bits, no necesitas Java ni la terminal:
 
-1. Descarga `cfdi-assistant-<versión>-macos-arm64.mcpb` de la [última release](https://github.com/crisscott/cfdi-assistant/releases/latest).
+1. Descarga `cfdi-assistant-<versión>-macos-arm64.mcpb` (Mac) o `cfdi-assistant-<versión>-windows-x64.mcpb` (Windows) de la [última release](https://github.com/crisscott/cfdi-assistant/releases/latest).
 2. Ábrelo y acepta la instalación en Claude Desktop.
 3. Pídele, por ejemplo: *"Valida esta factura: /ruta/a/factura.xml"*.
 
 Al instalarlo puedes elegir tu **carpeta de facturas** (opcional). Con ella no necesitas escribir rutas: pídele *"¿qué facturas tengo?"* o *"valida la factura de marzo"*. Pedir una factura por nombre solo alcanza los `.xml` de esa carpeta (sin subcarpetas); si le das al agente una ruta a mano, esa ruta no se limita a la carpeta. Mejor que pegar o adjuntar el XML en el chat, porque el modelo puede alterar el texto al copiarlo y el sello deja de coincidir.
 
-El campo de la API key es opcional: déjalo vacío para validar sin enviar nada a internet. El paquete trae su propio Java, por eso pesa unos 45 MB. Para Windows y Mac con Intel todavía no hay paquete; en una Mac con Intel el paquete se instala pero no arranca.
+El campo de la API key es opcional: déjalo vacío para validar sin enviar nada a internet. El paquete trae su propio Java, por eso pesa unos 45 MB. Para Mac con Intel todavía no hay paquete; en una Mac con Intel el paquete de Mac se instala pero no arranca. El paquete de Windows aún está en prueba: se publica en las versiones rc y se confirma cuando alguien lo prueba en una Windows sin Java.
 
 ## CLI
 
@@ -207,7 +207,7 @@ Las specs están en [`docs/specs/`](docs/specs/) (v0.1 y v0.2) y en [`specs/`](s
 
 **MCP server.** Tools: `validate_cfdi` (`xml`, `path` or `name`, plus `lang`), `list_cfdi_files` and `explain_code` (`code`, `lang`), all read-only. Set `CFDI_FOLDER` to your invoice folder and the agent can list its `.xml` files and validate one by name, with no paths and nothing outside that folder (the Claude Desktop package asks for it at install time). The AI is off by default; start the server with `--ai` and `ANTHROPIC_API_KEY` to add explanations. Add it to Claude Code with `claude mcp add cfdi -- java -jar /absolute/path/cfdi-mcp-server-<version>.jar`; the Claude Desktop and Codex settings above work the same way. A recorded demo is in [`docs/demo.md`](docs/demo.md).
 
-**Install without a terminal.** On a Mac with Apple silicon, download `cfdi-assistant-<version>-macos-arm64.mcpb` from the latest release, open it and accept the install in Claude Desktop. It bundles its own Java; the API key field is optional. No Windows or Intel Mac package yet. Note that when an agent calls the tool, the report (including issuer and receiver tax IDs and names) reaches that agent's model provider; the CLI keeps everything local.
+**Install without a terminal.** On a Mac with Apple silicon or 64-bit Windows, download `cfdi-assistant-<version>-macos-arm64.mcpb` or `cfdi-assistant-<version>-windows-x64.mcpb` from the latest release, open it and accept the install in Claude Desktop. It bundles its own Java; the API key field is optional. No Intel Mac package yet; the Windows package is still being tested on a machine without Java. Note that when an agent calls the tool, the report (including issuer and receiver tax IDs and names) reaches that agent's model provider; the CLI keeps everything local.
 
 **Out of scope.** It does not stamp invoices, talk to PACs or the SAT, or check an invoice's status, and it stores nothing. It only uses public SAT information and test data.
 

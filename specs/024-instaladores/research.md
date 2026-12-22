@@ -29,8 +29,12 @@
   argumentos, y el servidor ya lee su configuración del entorno.
 - **Descartado:** parámetro `path` relativo a la carpeta (ambiguo con el `path` actual); servicio en
   internet (spec: fuera de alcance).
-- **Abierto:** cómo se arma el zip en Windows conservando el `.exe` (se verifica al construir el
-  paquete); si Claude Desktop para Windows acepta `binary` con `java.exe`.
+- **Windows (decidido):** `scripts/build-mcpb.sh` también corre en Git Bash (runner `windows-latest`)
+  y arma `windows-x64` con `packaging/mcpb/manifest-windows.json` (`java.exe`, `win32`). Git Bash no
+  trae `zip`: se usa `scripts/zip_dir.py` (deflate, solo biblioteca estándar). Un `.exe` no necesita
+  bit de ejecución, así que el zip de Python basta. Solo x64 (en Windows ARM corre emulado).
+- **Abierto:** que el job de Windows pase en CI y que Claude Desktop para Windows acepte `binary`
+  con `java.exe` (T021, prueba manual en una Windows sin Java).
 
 # Revisión de código (2026-12-20)
 

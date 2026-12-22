@@ -116,6 +116,7 @@ record InvoiceFolder(Path configured) {
     if (name.isEmpty()
         || name.contains("/")
         || name.contains("\\")
+        || name.contains(":") // a Windows drive ("C:a.xml") or alternate data stream ("a.xml:s")
         || name.indexOf('\0') >= 0
         || !isXml(name)) {
       throw new FolderException(
