@@ -8,7 +8,8 @@ name: Release
 # runtime de Temurin recortado, lo prueba desempacado (sin el Java del sistema), revisa que pese
 # 60 MB o menos y lo sube con su línea en SHA256SUMS. Si ese job falla, la release ya está publicada
 # sin el paquete: se corrige y se vuelve a correr solo ese job ("Re-run failed jobs"), que descarga
-# el mismo jar de la release. El mismo armado y las mismas pruebas corren en cada PR (ci.yml).
+# el mismo jar de la release. Lo mismo hace el job de Windows, que corre después del de macOS para
+# no pisar la línea de SHA256SUMS. El mismo armado y las mismas pruebas corren en cada PR (ci.yml).
 
 on:
   push:
@@ -113,4 +114,45 @@ jobs:
         run: |
           gh release download "$GITHUB_REF_NAME" --pattern SHA256SUMS --dir dist
           (cd "$(dirname "$PACKAGE")" && shasum -a 256 "$(basename "$PACKAGE")") >> dist/SHA256SUMS
+          gh release upload "$GITHUB_REF_NAME" "$PACKAGE" dist/SHA256SUMS --clobber
+
+  paquete-windows:
+    # Espera al job de macOS: los dos agregan su línea a SHA256SUMS y no deben pisarse.
+    needs: [release, paquete-macos]
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CFDI_REQUIRE_TEMURIN: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Jar de la release
+        run: |
+          echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+          mkdir dist
+          gh release download "$GITHUB_REF_NAME" --pattern 'cfdi-mcp-server-*.jar' --dir dist
+      - name: Armar el paquete
+        run: |
+          package=$(scripts/build-mcpb.sh dist/cfdi-mcp-server-$VERSION.jar "$VERSION")
+          echo "PACKAGE=$package" >> "$GITHUB_ENV"
+      - name: Pruebas de humo del paquete
+        run: |
+          FIX=$GITHUB_WORKSPACE/cfdi-core/src/test/resources/dev/crisscott/cfdi/fixtures/cfdi
+          python scripts/mcpb-smoke.py "$PACKAGE" "$FIX/valid/ingreso.xml" VALID --online
+          python scripts/mcpb-smoke.py "$PACKAGE" "$FIX/imp-002/retencion.xml" IMP-002
+      - name: Tamaño del paquete (60 MB como máximo)
+        run: scripts/jar-sizes.sh --max-mb 60 "$PACKAGE"
+      - name: Subir el paquete
+        run: |
+          gh release download "$GITHUB_REF_NAME" --pattern SHA256SUMS --dir dist
+          (cd "$(dirname "$PACKAGE")" && sha256sum "$(basename "$PACKAGE")") >> dist/SHA256SUMS
           gh release upload "$GITHUB_REF_NAME" "$PACKAGE" dist/SHA256SUMS --clobber

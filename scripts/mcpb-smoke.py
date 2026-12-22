@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 
 from mcp_client import Server, check_folder, check_report
 
@@ -27,13 +28,20 @@ def start(root, config, user_config):
     def fill(text):
         text = text.replace("${__dirname}", root)
         return re.sub(r"\$\{user_config\.(\w+)\}", lambda m: user_config.get(m.group(1), ""), text)
-    env = {key: fill(value) for key, value in config.get("env", {}).items()}
+    # The manifest's variables go over the inherited environment: Windows needs SYSTEMROOT and the
+    # like for Java to start, and the manifest always sets the two variables this server reads.
+    # JVM option variables are dropped: they make Java print a notice to stderr.
+    inherited = {k: v for k, v in os.environ.items() if k not in ("JAVA_TOOL_OPTIONS", "JDK_JAVA_OPTIONS")}
+    env = {**inherited, **{key: fill(value) for key, value in config.get("env", {}).items()}}
     return Server([fill(config["command"]), *map(fill, config["args"])], env=env)
 
 
 with tempfile.TemporaryDirectory() as root, tempfile.TemporaryDirectory() as folder:
-    # unzip, not zipfile: it keeps the executable bit of the bundled runtime.
-    subprocess.run(["unzip", "-q", package, "-d", root], check=True)
+    if sys.platform == "win32":
+        zipfile.ZipFile(package).extractall(root)  # no executable bit to keep on Windows
+    else:
+        # unzip, not zipfile: it keeps the executable bit of the bundled runtime.
+        subprocess.run(["unzip", "-q", package, "-d", root], check=True)
     manifest = json.load(open(root + "/manifest.json"))
     config = manifest["server"]["mcp_config"]
     declared = sorted(tool["name"] for tool in manifest["tools"])

@@ -115,11 +115,20 @@ class InvoiceFolderTest {
     for (String name :
         new String[] {
           "", ".", "..", "../a.xml", "sub/b.xml", "sub\\b.xml", "/etc/passwd.xml", dir.resolve("a.xml").toString(),
-          "a.xml\0.txt", "notes.txt", ".xml", "folder.xml"
+          "a.xml\0.txt", "notes.txt", ".xml", "folder.xml", "C:a.xml", "a.xml:stream.xml"
         }) {
       assertThatThrownBy(() -> folder().resolve(name)).as("name %s", name.replace("\0", "\\0"))
           .isInstanceOf(InvoiceFolder.FolderException.class);
     }
+  }
+
+  @Test
+  void aColonIsAnOrdinaryCharacterOutsideWindows() throws Exception {
+    assumeTrue(java.io.File.separatorChar == '/');
+    write(dir.resolve("reporte 10:30.xml"), "<a/>", 1_000);
+
+    assertThat(folder().list().files()).extracting(InvoiceFolder.Entry::name).containsExactly("reporte 10:30.xml");
+    assertThat(folder().resolve("reporte 10:30.xml")).isRegularFile();
   }
 
   @Test
