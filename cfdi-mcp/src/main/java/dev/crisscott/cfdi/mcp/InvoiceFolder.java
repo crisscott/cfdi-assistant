@@ -29,6 +29,9 @@ record InvoiceFolder(Path configured) {
   /** Most files {@link #list()} returns, newest first. */
   static final int MAX_LISTED = 200;
 
+  /** A colon is only special on Windows; on macOS and Linux it is a normal file name character. */
+  private static final boolean WINDOWS = java.io.File.separatorChar == '\\';
+
   /** One invoice file; never its content. */
   record Entry(String name, long sizeBytes, Instant modified) {}
 
@@ -116,7 +119,7 @@ record InvoiceFolder(Path configured) {
     if (name.isEmpty()
         || name.contains("/")
         || name.contains("\\")
-        || name.contains(":") // a Windows drive ("C:a.xml") or alternate data stream ("a.xml:s")
+        || (WINDOWS && name.contains(":")) // a drive ("C:a.xml") or alternate data stream ("a.xml:s")
         || name.indexOf('\0') >= 0
         || !isXml(name)) {
       throw new FolderException(

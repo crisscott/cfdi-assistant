@@ -123,6 +123,15 @@ class InvoiceFolderTest {
   }
 
   @Test
+  void aColonIsAnOrdinaryCharacterOutsideWindows() throws Exception {
+    assumeTrue(java.io.File.separatorChar == '/');
+    write(dir.resolve("reporte 10:30.xml"), "<a/>", 1_000);
+
+    assertThat(folder().list().files()).extracting(InvoiceFolder.Entry::name).containsExactly("reporte 10:30.xml");
+    assertThat(folder().resolve("reporte 10:30.xml")).isRegularFile();
+  }
+
+  @Test
   void aMissingFileIsNamedInTheError() {
     assertThatThrownBy(() -> folder().resolve("missing.xml"))
         .isInstanceOf(InvoiceFolder.FolderException.class)

@@ -30,7 +30,9 @@ def start(root, config, user_config):
         return re.sub(r"\$\{user_config\.(\w+)\}", lambda m: user_config.get(m.group(1), ""), text)
     # The manifest's variables go over the inherited environment: Windows needs SYSTEMROOT and the
     # like for Java to start, and the manifest always sets the two variables this server reads.
-    env = {**os.environ, **{key: fill(value) for key, value in config.get("env", {}).items()}}
+    # JVM option variables are dropped: they make Java print a notice to stderr.
+    inherited = {k: v for k, v in os.environ.items() if k not in ("JAVA_TOOL_OPTIONS", "JDK_JAVA_OPTIONS")}
+    env = {**inherited, **{key: fill(value) for key, value in config.get("env", {}).items()}}
     return Server([fill(config["command"]), *map(fill, config["args"])], env=env)
 
 
