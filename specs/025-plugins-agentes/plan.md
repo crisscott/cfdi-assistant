@@ -29,7 +29,7 @@ parte depende de experimentos (S2, S3) antes de implementarse; ver [research.md]
 |---|---|---|
 | I. Determinista | Sí | `cfdi-core` no cambia; la skill indica explicar sin cambiar el veredicto |
 | II. Fuentes del SAT | Sí | Sin reglas nuevas |
-| III. Seguridad y privacidad | **Con excepción** | Sin API key el servidor no abre red al validar. La **descarga única del servidor** por el lanzador es acceso a red fuera de la API de Claude: ver Complexity Tracking. README aclara que el reporte llega al proveedor del modelo del agente |
+| III. Seguridad y privacidad | **Con excepción aprobada** | Sin API key el servidor no abre red al validar. La **descarga única del servidor** por el lanzador es acceso a red fuera de la API de Claude: ver Complexity Tracking. README aclara que el reporte llega al proveedor del modelo del agente |
 | IV. Hallazgo con prueba | Sí | Sin códigos nuevos; humo en CI para Linux; validación de plugins en CI |
 | V. Contratos estables | Sí | Solo aditivo: un archivo más en la release y archivos de plugin; reporte JSON igual |
 | Restricciones / flujo | Sí | Sin dependencias nuevas; rama, `/code-review` y PR; sin atribución de IA |
@@ -40,9 +40,11 @@ parte depende de experimentos (S2, S3) antes de implementarse; ver [research.md]
 |---|---|---|
 | Descarga única del servidor en el primer uso del plugin (desde la release del proyecto, con SHA-256) | Incluir los paquetes en el repo suma ~140 MB por versión al historial | Binarios en git (infla el repo); exigir Java 25 (contradice "sin Java") |
 
-La constitución (`.specify/memory/constitution.md`, principio sobre red en tiempo de ejecución)
-manda sobre este plan. Hay que decidir si la descarga del instalador cuenta como excepción
-documentada o si se enmienda la constitución; **no se implementa el lanzador hasta decidirlo**.
+**Decisión del dueño (2026-12-22):** la descarga única cuenta como excepción documentada, sin
+cambiar el texto de la constitución. Alcance de la excepción: solo el lanzador, solo la primera vez
+por versión, solo contra las releases de `crisscott/cfdi-assistant`, con SHA-256 verificado y sin
+enviar datos de la persona. El servidor ya instalado sigue sin red salvo la API de Claude con la IA
+activa. El README y la skill lo dicen, y el lanzador no hace ninguna otra conexión.
 
 ## Project Structure
 

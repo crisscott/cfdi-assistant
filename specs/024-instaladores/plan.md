@@ -39,7 +39,7 @@ packaging/mcpb/manifest.json, packaging/mcpb/manifest-windows.json (NUEVO)
 scripts/{build-mcpb.sh (hecho), mcpb-smoke.py (NUEVO)}
 .github/workflows/release.yml   (matriz macOS y Windows; límite de tamaño propio)
 README.md, NOTICE, docs/releases/v0.10.0.md
-specs/025-plugins-y-setup/   (después)
+specs/025-plugins-agentes/   (después)
 ```
 
 ## Decisions
