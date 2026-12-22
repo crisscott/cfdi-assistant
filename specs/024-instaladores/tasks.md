@@ -9,7 +9,7 @@ description: "Tareas de la spec 024: instaladores locales de un clic"
 
 **Tests**: obligatorias (constitución IV). `./mvnw verify` tras cada parte.
 
-**Alcance**: historias US1 a US3. US4 (plugins y `cfdi setup`) va en `specs/025-plugins-y-setup/`.
+**Alcance**: historias US1 a US3. US4 (plugins y `cfdi setup`) va en `specs/025-plugins-agentes/`.
 
 ## Format: `[ID] [P?] [Story] Descripción con ruta`
 
