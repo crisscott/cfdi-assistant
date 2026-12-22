@@ -16,7 +16,7 @@ description: "Tareas de la spec 025: plugins para Codex y Claude Code, y paquete
 ## Phase 1: Setup
 
 - [x] T001 Rama `feat/plugins` desde `main`; spec, plan, research, contratos y quickstart escritos
-- [ ] T002 [P] Corregir en `specs/024-instaladores/tasks.md` y `specs/024-instaladores/plan.md` la ruta de la spec de plugins: `specs/025-plugins-agentes/`
+- [x] T002 [P] Corregir en `specs/024-instaladores/tasks.md` y `specs/024-instaladores/plan.md` la ruta de la spec de plugins: `specs/025-plugins-agentes/`
 
 ## Phase 2: US5 - Paquete del servidor para Linux (P3, se hace primero)
 
