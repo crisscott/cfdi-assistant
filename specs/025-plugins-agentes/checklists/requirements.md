@@ -32,4 +32,5 @@
 ## Notes
 
 - Sin marcadores de aclaración: los tres puntos abiertos (sistemas cubiertos, cómo se obtiene el servidor, tiendas externas) tienen un valor por omisión en Assumptions. El mecanismo de obtención del servidor se decide en `/speckit-plan` con investigación de los formatos de plugin de cada herramienta.
+- Se agregó la historia 5 (paquete para Linux) a petición del dueño del proyecto; FR-014, FR-015 y SC-007 la cubren.
 - "Codex" y "Claude Code" son las herramientas del alcance, no detalles de implementación.

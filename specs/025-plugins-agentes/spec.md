@@ -71,6 +71,22 @@ Después de una validación, la persona pregunta qué significa un código de ha
 
 ---
 
+---
+
+### User Story 5 - Paquete del servidor para Linux (Priority: P3)
+
+Quien usa Claude Code o Codex en Linux obtiene el servidor autocontenido de la release, igual que en macOS y Windows, para que el plugin funcione sin instalar Java.
+
+**Why this priority**: sin él, el plugin no cubre Linux, donde se concentra buena parte de quienes usan estas herramientas; además es el mismo servidor que ya publican los paquetes de Mac y Windows, solo para otro sistema.
+
+**Independent Test**: en una Linux sin Java, descargar el paquete publicado, ejecutarlo y validar una factura de prueba; en CI, la release lo arma y lo prueba desempacado, sin el Java del sistema.
+
+**Acceptance Scenarios**:
+
+1. **Given** una Linux de 64 bits sin Java, **When** se ejecuta el servidor del paquete, **Then** valida una factura con el mismo veredicto y hallazgos que la CLI.
+2. **Given** una release, **When** termina el armado, **Then** el paquete de Linux aparece con su SHA-256 junto a los de Mac y Windows y pesa 60 MB o menos.
+3. **Given** el paquete desempacado, **When** corre la prueba de humo, **Then** usa el Java incluido y no el del sistema, con la carpeta de facturas y sin API key.
+
 ### Edge Cases
 
 - La persona adjunta el XML al chat en lugar de usar la carpeta o la ruta: el resultado puede diferir si el modelo altera el texto. Las instrucciones del plugin deben pedir la carpeta o la ruta.
@@ -99,6 +115,8 @@ Después de una validación, la persona pregunta qué significa un código de ha
 - **FR-011**: Instalar o actualizar el plugin MUST NOT modificar la configuración de otros servidores o plugins de la persona.
 - **FR-012**: En un sistema que el plugin no cubre, MUST mostrar un mensaje claro en español de México y remitir a la instalación manual.
 - **FR-013**: Cada release MUST verificar en CI que el contenido de los plugins es válido y coincide con la versión publicada.
+- **FR-014**: Cada release MUST publicar el servidor autocontenido para Linux de 64 bits, con su SHA-256, junto a los de macOS y Windows, y MUST probarlo desempacado sin el Java del sistema antes de publicarlo.
+- **FR-015**: El paquete de Linux MUST pesar 60 MB o menos y respetar la misma licencia y avisos (`NOTICE`) que los demás.
 
 ### Key Entities
 
@@ -117,11 +135,13 @@ Después de una validación, la persona pregunta qué significa un código de ha
 - **SC-004**: El 100 % de los intentos de leer fuera de la carpeta por nombre (`../`, enlaces simbólicos, rutas absolutas) se rechazan.
 - **SC-005**: El README permite a una persona que no conoce el proyecto instalar el plugin de su herramienta sin ayuda y le deja claro a quién llega el reporte.
 - **SC-006**: Cada release publica los plugins con la versión del servidor que corresponde, comprobado en CI antes de publicar.
+- **SC-007**: En una Linux de 64 bits sin Java, el servidor del paquete valida una factura de prueba con el mismo veredicto que la CLI, y la release lo publica con su SHA-256.
 
 ## Assumptions
 
 - Las herramientas cubiertas son Claude Code y Codex, con su mecanismo de plugins y catálogos; Antigravity CLI y el comando de configuración `cfdi setup` quedan fuera y se tratarán en otra spec.
-- Los sistemas cubiertos al inicio son los mismos que los paquetes de Claude Desktop (spec 024): macOS con chip Apple y Windows de 64 bits. Linux y Mac con Intel usan la instalación manual del README hasta que se agreguen.
+- Los sistemas cubiertos son macOS con chip Apple, Windows de 64 bits (paquetes de la spec 024) y Linux de 64 bits (historia 5, en esta spec). Mac con Intel y Linux ARM usan la instalación manual del README hasta que se agreguen.
+- El paquete de Linux es el mismo servidor con su Java recortado y no se instala en ninguna aplicación de escritorio: lo usan los plugins y quien lo ejecute a mano.
 - El plugin consigue el servidor autocontenido de la release del proyecto (el mismo que usan los paquetes de Claude Desktop), por lo que la persona no instala Java. El mecanismo exacto (incluido en el plugin o descargado en el primer uso, con su suma de verificación) se decide en el plan.
 - Si el servidor se descarga, esa descarga ocurre una sola vez y solo contra la release del proyecto; el servidor ya instalado sigue sin acceso a red salvo la API de Claude cuando la IA está activa.
 - Los plugins se distribuyen desde este repositorio; no se publica nada en tiendas externas en esta spec.
