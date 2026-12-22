@@ -10,4 +10,3 @@ with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as arch
         for name in sorted(files):
             path = os.path.join(directory, name)
             archive.write(path, os.path.relpath(path, folder).replace(os.sep, "/"))
-print(output)
