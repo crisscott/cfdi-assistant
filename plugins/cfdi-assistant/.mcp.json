@@ -12,7 +12,7 @@
         "CFDI_PLUGIN_API_KEY": "${user_config.api_key}",
         "CFDI_PLUGIN_FOLDER": "${user_config.cfdi_folder}"
       },
-      "env_vars": ["ANTHROPIC_API_KEY", "CFDI_FOLDER"]
+      "env_vars": ["CFDI_ASSISTANT_API_KEY", "CFDI_ASSISTANT_FOLDER"]
     }
   }
 }

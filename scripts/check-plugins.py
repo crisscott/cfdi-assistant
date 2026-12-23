@@ -57,8 +57,8 @@ elif "bin/cfdi-launch" not in args[1] or "plugins/cache" not in args[1]:
 if server.get("env") != {"CFDI_PLUGIN_API_KEY": "${user_config.api_key}",
                          "CFDI_PLUGIN_FOLDER": "${user_config.cfdi_folder}"}:
     problem(".mcp.json env must pass the two Claude Code settings")
-if server.get("env_vars") != ["ANTHROPIC_API_KEY", "CFDI_FOLDER"]:
-    problem(".mcp.json env_vars must forward ANTHROPIC_API_KEY and CFDI_FOLDER (Codex)")
+if server.get("env_vars") != ["CFDI_ASSISTANT_API_KEY", "CFDI_ASSISTANT_FOLDER"]:
+    problem(".mcp.json env_vars must forward CFDI_ASSISTANT_API_KEY and CFDI_ASSISTANT_FOLDER (Codex)")
 
 codex = load(os.path.join(PLUGIN, "plugin.json"))
 if codex.get("name") != name or codex.get("skills") != "./skills/":

@@ -104,9 +104,9 @@ implementar.
   la variable y el script usa esa carpeta; Codex la deja literal, y el script busca el lanzador en
   `$CODEX_HOME/plugins/cache/*/cfdi-assistant/*/` (por omisión `~/.codex`).
 - **Ajustes:** Claude Code los pasa como `CFDI_PLUGIN_API_KEY` y `CFDI_PLUGIN_FOLDER` (`env`); Codex
-  reenvía las variables propias de la persona, `ANTHROPIC_API_KEY` y `CFDI_FOLDER` (`env_vars`). El
-  lanzador usa la variable real si existe y, si no, el ajuste; un `${...}` sin sustituir cuenta como vacío.
-  Con nombres distintos, un `${user_config.*}` literal de Codex nunca pisa la variable real.
+  reenvía `CFDI_ASSISTANT_API_KEY` y `CFDI_ASSISTANT_FOLDER` (`env_vars`). El lanzador **ignora**
+  `ANTHROPIC_API_KEY` y `CFDI_FOLDER` heredadas del entorno (la revisión de código encontró que
+  encendían la IA sin que la persona lo decidiera); un `${...}` sin sustituir cuenta como vacío.
 - **Por qué un solo directorio:** Codex ignora el campo `mcpServers` del manifiesto y siempre lee
   `.mcp.json` de la raíz, y al instalar **no copia enlaces simbólicos**; un directorio aparte
   obligaba a duplicar el lanzador.

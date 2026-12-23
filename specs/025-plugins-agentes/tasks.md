@@ -72,7 +72,7 @@ description: "Tareas de la spec 025: plugins para Codex y Claude Code, y paquete
 **Independent Test**: en un perfil limpio de Codex sin Java, instalar desde el catálogo y validar una factura de prueba.
 
 - [x] T024 [US2] Crear `.agents/plugins/marketplace.json` y `plugins/cfdi-assistant/plugin.json` (o `.codex-plugin/plugin.json`) según el resultado de T011: Codex lanza el servidor pero no expande `${PLUGIN_ROOT}`, así que el `.mcp.json` compartido usa `command: sh` con `-c` que busca el lanzador en `$CODEX_HOME/plugins/cache/*/cfdi-assistant/*/` (decisión D6); documentar en `README.md` los comandos `codex plugin marketplace add` y `codex plugin add`
-- [x] T025 [US2] Conectar el lanzador al plugin de Codex (la API key y la carpeta se toman del entorno de la persona, sin `userConfig`; documentarlo) y añadirlo a `scripts/check-plugins.py`
+- [x] T025 [US2] Conectar el lanzador al plugin de Codex (la API key y la carpeta salen de `CFDI_ASSISTANT_API_KEY` y `CFDI_ASSISTANT_FOLDER`, sin `userConfig`; documentarlo) y añadirlo a `scripts/check-plugins.py`
 - [ ] T026 [US2] Probar a mano en un perfil limpio de Codex y anotar el resultado en `research.md`
 
 ## Phase 7: Polish

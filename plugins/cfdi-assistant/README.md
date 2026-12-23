@@ -18,8 +18,9 @@ codex plugin marketplace add crisscott/cfdi-assistant
 codex plugin add cfdi-assistant@cfdi-assistant
 ```
 
-Codex no pide ajustes: el plugin toma la API key de la variable `ANTHROPIC_API_KEY` y la carpeta de
-facturas de `CFDI_FOLDER`, si las tienes definidas.
+Codex no pide ajustes: el plugin toma la API key de la variable `CFDI_ASSISTANT_API_KEY` y la carpeta de
+facturas de `CFDI_ASSISTANT_FOLDER`, si las tienes definidas. Ignora `ANTHROPIC_API_KEY` a propósito,
+para que una key que ya usas en otra cosa no encienda la IA sin que lo decidas.
 
 Los ajustes de Claude Code (carpeta de facturas y API key de Anthropic) son opcionales. Sin API key no se abre
 ninguna conexión a internet al validar. Más información en el README del proyecto.

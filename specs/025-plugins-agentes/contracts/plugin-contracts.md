@@ -17,8 +17,9 @@
    y escribe `ok`. Cualquier fallo termina con un mensaje en español de México por stderr y
    código distinto de cero, sin dejar un servidor a medias.
 3. Ejecuta `${DATA}/<versión>/server/runtime/bin/java -jar …/cfdi-mcp-server.jar [--ai]` con las
-   variables `ANTHROPIC_API_KEY` y `CFDI_FOLDER`. Toma la variable real si existe; si no, el ajuste
-   del plugin (`CFDI_PLUGIN_API_KEY`, `CFDI_PLUGIN_FOLDER`). Vacío o `${...}` sin sustituir cuenta como
+   variables `ANTHROPIC_API_KEY` y `CFDI_FOLDER`. Toma solo las variables propias del plugin (`CFDI_PLUGIN_API_KEY` y
+   `CFDI_PLUGIN_FOLDER` en Claude Code; `CFDI_ASSISTANT_API_KEY` y `CFDI_ASSISTANT_FOLDER` en Codex) e
+   ignora `ANTHROPIC_API_KEY` y `CFDI_FOLDER` del entorno. Vacío o `${...}` sin sustituir cuenta como
    no configurado. Sin API key no pasa `--ai`.
 4. En un sistema no cubierto, termina con un mensaje que remite a la instalación manual del README.
 

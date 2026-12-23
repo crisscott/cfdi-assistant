@@ -38,7 +38,7 @@ launch=$plugin/bin/cfdi-launch
 
 export CLAUDE_PLUGIN_DATA=$work/data
 export CFDI_RELEASE_BASE=file://$work/rel
-unset ANTHROPIC_API_KEY CFDI_FOLDER || true
+unset ANTHROPIC_API_KEY CFDI_FOLDER CFDI_PLUGIN_API_KEY CFDI_PLUGIN_FOLDER CFDI_ASSISTANT_API_KEY CFDI_ASSISTANT_FOLDER || true
 
 run() { rm -f "$work/ran.txt"; "$launch" 2> "$work/err.txt" > "$work/out.txt"; }
 
@@ -56,11 +56,11 @@ CFDI_RELEASE_BASE=file:///no/existe run || { cat "$work/err.txt"; fail "second r
 [ -s "$work/ran.txt" ] || fail "the server did not start"
 
 echo "3. a real key turns AI on; an unfilled placeholder and an empty folder do not"
-ANTHROPIC_API_KEY=sk-ant-prueba CFDI_FOLDER=/tmp/facturas run
+CFDI_ASSISTANT_API_KEY=sk-ant-prueba CFDI_ASSISTANT_FOLDER=/tmp/facturas run
 grep -q 'args: -jar .* --ai$' "$work/ran.txt" || fail "--ai missing"
 grep -q 'key=\[sk-ant-prueba\]' "$work/ran.txt" || fail "key not passed"
 grep -q 'folder=\[/tmp/facturas\]' "$work/ran.txt" || fail "folder not passed"
-ANTHROPIC_API_KEY='${user_config.api_key}' CFDI_FOLDER='${user_config.cfdi_folder}' run
+CFDI_PLUGIN_API_KEY='${user_config.api_key}' CFDI_PLUGIN_FOLDER='${user_config.cfdi_folder}' run
 grep -q -- '--ai' "$work/ran.txt" && fail "--ai with an unfilled placeholder"
 grep -q 'key=\[unset\]' "$work/ran.txt" || fail "placeholder key leaked in"
 grep -q 'folder=\[unset\]' "$work/ran.txt" || fail "placeholder folder leaked in"
@@ -95,14 +95,15 @@ echo "7. an invalid VERSION is refused"
 echo '../../x' > "$plugin/VERSION"
 if run; then fail "accepted a bad VERSION"; fi
 
-echo "8. Claude Code passes its settings as CFDI_PLUGIN_*; a real variable wins over them"
+echo "8. Claude Code passes its settings as CFDI_PLUGIN_*; inherited ANTHROPIC_API_KEY and CFDI_FOLDER are ignored"
 echo "$version" > "$plugin/VERSION"
 rm -rf "$work/data"
 CFDI_PLUGIN_API_KEY=sk-ant-ajuste CFDI_PLUGIN_FOLDER=/tmp/ajuste run
 grep -q 'args: -jar .* --ai$' "$work/ran.txt" && grep -q 'key=\[sk-ant-ajuste\]' "$work/ran.txt" || fail "plugin setting key"
 grep -q 'folder=\[/tmp/ajuste\]' "$work/ran.txt" || fail "plugin setting folder"
-ANTHROPIC_API_KEY=sk-ant-real CFDI_PLUGIN_API_KEY=sk-ant-ajuste run
-grep -q 'key=\[sk-ant-real\]' "$work/ran.txt" || fail "the real variable did not win"
+ANTHROPIC_API_KEY=sk-ant-heredada CFDI_FOLDER=/tmp/heredada run
+grep -q -- '--ai' "$work/ran.txt" && fail "an inherited ANTHROPIC_API_KEY turned the AI on"
+grep -q 'key=\[unset\]' "$work/ran.txt" && grep -q 'folder=\[unset\]' "$work/ran.txt" || fail "inherited variables reached the server"
 CFDI_PLUGIN_API_KEY='${user_config.api_key}' CFDI_PLUGIN_FOLDER='${user_config.cfdi_folder}' run
 grep -q -- '--ai' "$work/ran.txt" && fail "--ai with an unfilled plugin setting"
 grep -q 'folder=\[unset\]' "$work/ran.txt" || fail "unfilled folder setting leaked in"
