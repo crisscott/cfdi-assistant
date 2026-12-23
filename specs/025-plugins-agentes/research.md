@@ -97,6 +97,18 @@ implementar.
 - **Por qué:** el hash no se conoce hasta que la release se arma; apuntar a la anterior evita el
   huevo y la gallina.
 
+### D6. Codex: el `.mcp.json` busca el lanzador (decidido 2026-12-22)
+
+- **Decisión:** el `.mcp.json` del plugin de Codex usa `command: sh` con `-c`, que ejecuta el primer
+  `${CODEX_HOME:-$HOME/.codex}/plugins/cache/*/cfdi-assistant/*/bin/cfdi-launch` que encuentre. La
+  API key y la carpeta salen del entorno de la persona (Codex no pide ajustes ni expande variables
+  del plugin). El README da los comandos `codex plugin marketplace add` y `codex plugin add`.
+- **Por qué:** es el único camino con un plugin instalable sin editar `config.toml` a mano y con el
+  mismo lanzador que Claude Code (S2 y S3, abajo).
+- **Riesgos:** depende de la estructura de la caché de Codex (versión 0.162.1) y no cubre Windows
+  hasta resolver S4. Si falla en la prueba manual (T026), la historia 2 baja a "solo documentación"
+  con `codex mcp add`.
+
 ## Experimentos antes de implementar (spikes)
 
 | # | Pregunta | Se prueba con | Si falla |
@@ -108,3 +120,48 @@ implementar.
 | S5 | ¿El perfil "limpio" se logra con `CODEX_HOME` / `--plugin-dir` sin plugins previos? | Prueba local | Directorio de usuario temporal |
 
 S1 se puede correr hoy en esta Mac; S2 y S3 necesitan Codex instalado; S4 necesita Windows.
+
+## Resultados de los experimentos (2026-12-22, macOS arm64)
+
+Herramientas: Claude Code 2.1.332 y codex-cli 0.162.1. Plugins de prueba en el directorio temporal
+de la sesión, no versionados.
+
+### S1 y S5 (Claude Code): resuelto
+
+- `claude plugin validate` pasa un plugin con `userConfig` (`string` sensible y `directory`, ambos
+  opcionales) y `.mcp.json` stdio. Solo avisa de README, LICENSE e icono (el catálogo oficial los
+  pide; no bloquean).
+- Con `claude --plugin-dir`, el servidor stdio **se ejecuta directo** desde `${CLAUDE_PLUGIN_ROOT}/bin/…`:
+  conserva el bit de ejecución. `${CLAUDE_PLUGIN_ROOT}` es la ruta del plugin y `${CLAUDE_PLUGIN_DATA}`
+  es `~/.claude/plugins/data/<nombre>-inline/` (con `--plugin-dir`; instalado cambia el sufijo).
+- Campos opcionales sin valor llegan al proceso como **cadena vacía** (`ANTHROPIC_API_KEY=""`,
+  `CFDI_FOLDER=""`), sin pedir nada y sin error. Con valores puestos (por `pluginConfigs` en los
+  ajustes) llegan completos, incluso con espacios en la ruta.
+- Perfil limpio: `CLAUDE_CONFIG_DIR=<carpeta vacía>` arranca sin plugins del usuario (solo los
+  incluidos). Sirve para T021. No se probó una sesión completa en ese perfil (pediría iniciar sesión).
+- **Decisión:** el lanzador puede ser un script ejecutable invocado directo (sin `sh <ruta>`). `AiSettings`
+  ya trata la cadena vacía como "sin IA", así que `.mcp.json` pasa las dos variables
+  siempre.
+
+### S2, S3 y S5 (Codex): parcial, falta una sesión con sesión iniciada
+
+- **Hallazgo que corrige lo documentado:** sí hay instalación sin interfaz:
+  `codex plugin marketplace add <ruta|owner/repo>` y `codex plugin add <plugin>@<catálogo>`
+  (también `codex plugin list` y `remove`). El README puede dar comandos de terminal, además de `/plugins`.
+- Un catálogo `.agents/plugins/marketplace.json` con `source: { "source": "local", "path": … }`
+  se acepta y el plugin se instala en `$CODEX_HOME/plugins/cache/<catálogo>/<plugin>/local/`.
+  **Conserva el bit de ejecución** y copia `.mcp.json` y `plugin.json` (Codex añade `.codex-plugin/`).
+- El `.mcp.json` del plugin **se registra como servidor** (`codex mcp list`: stdio, habilitado).
+- **Con sesión iniciada (perfil temporal con copia de `auth.json`, borrada al terminar):** `codex exec`
+  **sí lanza** el servidor del plugin, pero:
+  - `${PLUGIN_ROOT}` y `${user_config.*}` **no se expanden**: llegan literales (`root=${PLUGIN_ROOT}`,
+    `CFDI_FOLDER=${user_config.cfdi_folder}`).
+  - No existe variable de entorno con la carpeta del plugin (`PLUGIN_ROOT` y `CODEX_PLUGIN_ROOT`
+    vacías; ninguna otra con "plugin" en el nombre).
+  - El `cwd` es el de la sesión de Codex, no el del plugin, así que `./bin/…` no se encuentra.
+  - No hay forma de pedir API key ni carpeta: solo el entorno de la persona.
+- **Consecuencia (D3/D4):** el lanzador compartido no se puede invocar con una ruta del plugin en
+  Codex. Opciones: (a) `command: sh` con `-c` que busque el lanzador en
+  `${CODEX_HOME:-$HOME/.codex}/plugins/cache/*/cfdi-assistant/*/bin/cfdi-launch` (frágil; en Windows
+  habría que repetirlo en PowerShell); (b) que la historia 2 quede como instrucciones del README
+  (`codex mcp add` con la ruta del servidor descargado por el lanzador). La decisión se tomó (D6).
