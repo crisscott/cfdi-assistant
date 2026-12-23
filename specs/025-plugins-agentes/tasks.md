@@ -35,8 +35,8 @@ description: "Tareas de la spec 025: plugins para Codex y Claude Code, y paquete
 
 **Purpose**: resolver lo que la documentación no dice (research.md, S1 a S5). Cada resultado se anota en `research.md` con la fecha y la versión de la herramienta.
 
-- [ ] T009 Spike S1 en esta Mac: plugin mínimo con `claude --plugin-dir` y `claude plugin validate`; comprobar bit de ejecución, `${CLAUDE_PLUGIN_ROOT}` y `${user_config.*}` en un `.mcp.json` stdio
-- [ ] T010 [P] Spike S5: comprobar que `claude --plugin-dir` sin plugins instalados sirve de perfil limpio, y cómo aislar uno en Codex (`CODEX_HOME`)
+- [x] T009 Spike S1 en esta Mac: plugin mínimo con `claude --plugin-dir` y `claude plugin validate`; comprobar bit de ejecución, `${CLAUDE_PLUGIN_ROOT}` y `${user_config.*}` en un `.mcp.json` stdio
+- [x] T010 [P] Spike S5: comprobar que `claude --plugin-dir` sin plugins instalados sirve de perfil limpio, y cómo aislar uno en Codex (`CODEX_HOME`)
 - [ ] T011 [P] Spike S2 y S3 (requiere Codex instalado): servidor stdio local en un plugin, variable de su carpeta y forma de pedir API key y carpeta; decidir si la historia 2 va por plugin o por la configuración manual del README
 - [ ] T012 Spike S4: elegir cómo se escoge el lanzador por sistema (`sh` o PowerShell) y anotar la decisión; confirmar en Windows con el dueño
 

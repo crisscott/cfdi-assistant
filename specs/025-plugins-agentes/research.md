@@ -108,3 +108,43 @@ implementar.
 | S5 | ¿El perfil "limpio" se logra con `CODEX_HOME` / `--plugin-dir` sin plugins previos? | Prueba local | Directorio de usuario temporal |
 
 S1 se puede correr hoy en esta Mac; S2 y S3 necesitan Codex instalado; S4 necesita Windows.
+
+## Resultados de los experimentos (2026-12-22, macOS arm64)
+
+Herramientas: Claude Code 2.1.332 y codex-cli 0.162.1. Plugins de prueba en el directorio temporal
+de la sesión, no versionados.
+
+### S1 y S5 (Claude Code): resuelto
+
+- `claude plugin validate` pasa un plugin con `userConfig` (`string` sensible y `directory`, ambos
+  opcionales) y `.mcp.json` stdio. Solo avisa de README, LICENSE e icono (el catálogo oficial los
+  pide; no bloquean).
+- Con `claude --plugin-dir`, el servidor stdio **se ejecuta directo** desde `${CLAUDE_PLUGIN_ROOT}/bin/…`:
+  conserva el bit de ejecución. `${CLAUDE_PLUGIN_ROOT}` es la ruta del plugin y `${CLAUDE_PLUGIN_DATA}`
+  es `~/.claude/plugins/data/<nombre>-inline/` (con `--plugin-dir`; instalado cambia el sufijo).
+- Campos opcionales sin valor llegan al proceso como **cadena vacía** (`ANTHROPIC_API_KEY=""`,
+  `CFDI_FOLDER=""`), sin pedir nada y sin error. Con valores puestos (por `pluginConfigs` en los
+  ajustes) llegan completos, incluso con espacios en la ruta.
+- Perfil limpio: `CLAUDE_CONFIG_DIR=<carpeta vacía>` arranca sin plugins del usuario (solo los
+  incluidos). Sirve para T021. No se probó una sesión completa en ese perfil (pediría iniciar sesión).
+- **Decisión:** el lanzador puede ser un script ejecutable invocado directo (sin `sh <ruta>`). `AiSettings`
+  ya trata la cadena vacía como "sin IA", así que `.mcp.json` pasa las dos variables
+  siempre.
+
+### S2, S3 y S5 (Codex): parcial, falta una sesión con sesión iniciada
+
+- **Hallazgo que corrige lo documentado:** sí hay instalación sin interfaz:
+  `codex plugin marketplace add <ruta|owner/repo>` y `codex plugin add <plugin>@<catálogo>`
+  (también `codex plugin list` y `remove`). El README puede dar comandos de terminal, además de `/plugins`.
+- Un catálogo `.agents/plugins/marketplace.json` con `source: { "source": "local", "path": … }`
+  se acepta y el plugin se instala en `$CODEX_HOME/plugins/cache/<catálogo>/<plugin>/local/`.
+  **Conserva el bit de ejecución** y copia `.mcp.json` y `plugin.json` (Codex añade `.codex-plugin/`).
+- El `.mcp.json` del plugin **se registra como servidor** (`codex mcp list`: stdio, habilitado).
+- `${PLUGIN_ROOT}` y `${user_config.*}` **se muestran sin expandir** en `codex mcp get`, y el
+  `cwd` queda vacío. No se sabe si se expanden al arrancar el servidor: arrancarlo exige sesión
+  iniciada (`codex exec` sin credenciales no llega a lanzar el servidor).
+- `CODEX_HOME=<carpeta vacía>` aísla por completo el perfil (config, catálogos y caché): sirve
+  como perfil limpio (T026).
+- **Pendiente:** confirmar con sesión iniciada si el servidor arranca, desde qué `cwd` y si
+  `${PLUGIN_ROOT}` se expande; si no, el lanzador debe ubicarse por sí mismo (`$0`). No hay forma
+  documentada de pedir API key ni carpeta: se tomarían del entorno.
