@@ -9,6 +9,7 @@
 # stdout belongs to the MCP protocol: every message goes to stderr.
 #
 # Environment: ANTHROPIC_API_KEY (optional; empty or "${...}" means no AI), CFDI_FOLDER (optional),
+# CFDI_PLUGIN_API_KEY and CFDI_PLUGIN_FOLDER (the same two, from the Claude Code plugin settings),
 # CLAUDE_PLUGIN_DATA (where the server is unpacked; falls back to ~/.cfdi-assistant) and
 # CFDI_RELEASE_BASE (tests only: where the releases live).
 set -eu
@@ -92,13 +93,17 @@ install() {
 
 [ -f "$dir/ok" ] || install
 
-case ${ANTHROPIC_API_KEY:-} in
-  ''|'${'*) unset ANTHROPIC_API_KEY; ai= ;;
-  *) ai=--ai ;;
-esac
-case ${CFDI_FOLDER:-} in
-  ''|'${'*) unset CFDI_FOLDER ;;
-esac
+# Settings come from the environment (Codex forwards the person's own variables) or, in Claude Code,
+# from the plugin's settings. An unfilled "${...}" placeholder counts as not set.
+set_or() { # set_or <real value> <plugin setting>: prints the real value, else the setting, else nothing
+  case $1 in ''|'${'*) case $2 in ''|'${'*) ;; *) printf '%s' "$2" ;; esac ;; *) printf '%s' "$1" ;; esac
+}
+key=$(set_or "${ANTHROPIC_API_KEY:-}" "${CFDI_PLUGIN_API_KEY:-}")
+folder=$(set_or "${CFDI_FOLDER:-}" "${CFDI_PLUGIN_FOLDER:-}")
+unset ANTHROPIC_API_KEY CFDI_FOLDER CFDI_PLUGIN_API_KEY CFDI_PLUGIN_FOLDER
+ai=
+if [ -n "$key" ]; then export ANTHROPIC_API_KEY=$key; ai=--ai; fi
+if [ -n "$folder" ]; then export CFDI_FOLDER=$folder; fi
 
 java=$dir/server/runtime/bin/java
 jar=$dir/server/cfdi-mcp-server.jar

@@ -97,17 +97,25 @@ implementar.
 - **Por qué:** el hash no se conoce hasta que la release se arma; apuntar a la anterior evita el
   huevo y la gallina.
 
-### D6. Codex: el `.mcp.json` busca el lanzador (decidido 2026-12-22)
+### D6. Codex: un solo `.mcp.json` que busca el lanzador (decidido 2026-12-22, ajustado al construirlo)
 
-- **Decisión:** el `.mcp.json` del plugin de Codex usa `command: sh` con `-c`, que ejecuta el primer
-  `${CODEX_HOME:-$HOME/.codex}/plugins/cache/*/cfdi-assistant/*/bin/cfdi-launch` que encuentre. La
-  API key y la carpeta salen del entorno de la persona (Codex no pide ajustes ni expande variables
-  del plugin). El README da los comandos `codex plugin marketplace add` y `codex plugin add`.
-- **Por qué:** es el único camino con un plugin instalable sin editar `config.toml` a mano y con el
-  mismo lanzador que Claude Code (S2 y S3, abajo).
-- **Riesgos:** depende de la estructura de la caché de Codex (versión 0.162.1) y no cubre Windows
-  hasta resolver S4. Si falla en la prueba manual (T026), la historia 2 baja a "solo documentación"
-  con `codex mcp add`.
+- **Decisión:** el plugin es uno solo (`plugins/cfdi-assistant/`) y su `.mcp.json` sirve a las dos
+  herramientas con `command: sh` y `-c <script> sh ${CLAUDE_PLUGIN_ROOT}`. Claude Code sustituye
+  la variable y el script usa esa carpeta; Codex la deja literal, y el script busca el lanzador en
+  `$CODEX_HOME/plugins/cache/*/cfdi-assistant/*/` (por omisión `~/.codex`).
+- **Ajustes:** Claude Code los pasa como `CFDI_PLUGIN_API_KEY` y `CFDI_PLUGIN_FOLDER` (`env`); Codex
+  reenvía las variables propias de la persona, `ANTHROPIC_API_KEY` y `CFDI_FOLDER` (`env_vars`). El
+  lanzador usa la variable real si existe y, si no, el ajuste; un `${...}` sin sustituir cuenta como vacío.
+  Con nombres distintos, un `${user_config.*}` literal de Codex nunca pisa la variable real.
+- **Por qué un solo directorio:** Codex ignora el campo `mcpServers` del manifiesto y siempre lee
+  `.mcp.json` de la raíz, y al instalar **no copia enlaces simbólicos**; un directorio aparte
+  obligaba a duplicar el lanzador.
+- **Comprobado sin sesión de Codex:** `codex plugin marketplace add` y `codex plugin add` instalan el
+  plugin (con el bit de ejecución), `codex mcp get` lo muestra con `env_vars`, y el script encuentra el
+  lanzador en la caché instalada (`scripts/test-launcher.sh`, prueba 9). **Sin comprobar:** que
+  Codex arranque el servidor con ese `env`/`env_vars`, y que le pase `HOME`: lo cubre T026.
+- **Riesgos:** depende de la estructura de la caché de Codex (0.162.1) y no cubre Windows hasta
+  resolver S4. Si falla T026, la historia 2 baja a "solo documentación" con `codex mcp add`.
 
 ## Experimentos antes de implementar (spikes)
 

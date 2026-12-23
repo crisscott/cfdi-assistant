@@ -1,11 +1,18 @@
 {
   "mcpServers": {
     "cfdi-assistant": {
-      "command": "${CLAUDE_PLUGIN_ROOT}/bin/cfdi-launch",
+      "command": "sh",
+      "args": [
+        "-c",
+        "r=$1; case $r in ''|'$'*) d=$CODEX_HOME; [ -n \"$d\" ] || d=$HOME/.codex; r=$(ls -d \"$d\"/plugins/cache/*/cfdi-assistant/*/ 2>/dev/null | tail -n 1);; esac; [ -x \"$r/bin/cfdi-launch\" ] || { echo 'Asistente CFDI: no encontré el plugin instalado. Vuelve a instalarlo.' >&2; exit 1; }; exec \"$r/bin/cfdi-launch\"",
+        "sh",
+        "${CLAUDE_PLUGIN_ROOT}"
+      ],
       "env": {
-        "ANTHROPIC_API_KEY": "${user_config.api_key}",
-        "CFDI_FOLDER": "${user_config.cfdi_folder}"
-      }
+        "CFDI_PLUGIN_API_KEY": "${user_config.api_key}",
+        "CFDI_PLUGIN_FOLDER": "${user_config.cfdi_folder}"
+      },
+      "env_vars": ["ANTHROPIC_API_KEY", "CFDI_FOLDER"]
     }
   }
 }

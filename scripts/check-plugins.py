@@ -47,11 +47,31 @@ for key, kind, sensitive in (("api_key", "string", True), ("cfdi_folder", "direc
         problem(f"userConfig.{key}: sensitive must be {sensitive}")
 
 server = next(iter(mcp.get("mcpServers", {}).values()), {})
-if server.get("command") != "${CLAUDE_PLUGIN_ROOT}/bin/cfdi-launch":
-    problem(".mcp.json must start ${CLAUDE_PLUGIN_ROOT}/bin/cfdi-launch")
-if server.get("env") != {"ANTHROPIC_API_KEY": "${user_config.api_key}",
-                         "CFDI_FOLDER": "${user_config.cfdi_folder}"}:
-    problem(".mcp.json env must pass the two user settings")
+args = server.get("args", [])
+# One .mcp.json serves both tools: Claude Code fills ${CLAUDE_PLUGIN_ROOT} and ${user_config.*};
+# Codex leaves them as they are, so the script finds the launcher itself (research D6).
+if server.get("command") != "sh" or len(args) != 4 or args[0] != "-c" or args[3] != "${CLAUDE_PLUGIN_ROOT}":
+    problem(".mcp.json must run `sh -c <script> sh ${CLAUDE_PLUGIN_ROOT}`")
+elif "bin/cfdi-launch" not in args[1] or "plugins/cache" not in args[1]:
+    problem(".mcp.json script must start bin/cfdi-launch, also from the Codex cache")
+if server.get("env") != {"CFDI_PLUGIN_API_KEY": "${user_config.api_key}",
+                         "CFDI_PLUGIN_FOLDER": "${user_config.cfdi_folder}"}:
+    problem(".mcp.json env must pass the two Claude Code settings")
+if server.get("env_vars") != ["ANTHROPIC_API_KEY", "CFDI_FOLDER"]:
+    problem(".mcp.json env_vars must forward ANTHROPIC_API_KEY and CFDI_FOLDER (Codex)")
+
+codex = load(os.path.join(PLUGIN, "plugin.json"))
+if codex.get("name") != name or codex.get("skills") != "./skills/":
+    problem("plugin.json (Codex) needs the same name as the Claude Code manifest and skills ./skills/")
+codex_catalog = load(os.path.join(ROOT, ".agents", "plugins", "marketplace.json"))
+codex_entries = codex_catalog.get("plugins", [])
+if not codex_catalog.get("name") or [e.get("name") for e in codex_entries] != [name]:
+    problem(".agents/plugins/marketplace.json must list exactly the plugin")
+for entry in codex_entries:
+    source = entry.get("source", {})
+    if source.get("source") != "local" or \
+            os.path.normpath(os.path.join(ROOT, source.get("path", ""))) != PLUGIN:
+        problem("Codex marketplace source must be local ./plugins/cfdi-assistant")
 
 entries = catalog.get("plugins", [])
 if not catalog.get("name") or not catalog.get("owner", {}).get("name"):

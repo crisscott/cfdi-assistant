@@ -1,0 +1,11 @@
+{
+  "name": "cfdi-assistant",
+  "plugins": [
+    {
+      "name": "cfdi-assistant",
+      "source": { "source": "local", "path": "./plugins/cfdi-assistant" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

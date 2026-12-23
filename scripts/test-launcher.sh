@@ -94,4 +94,32 @@ grep -q 'README' "$work/err.txt" || fail "no README pointer"
 echo "7. an invalid VERSION is refused"
 echo '../../x' > "$plugin/VERSION"
 if run; then fail "accepted a bad VERSION"; fi
+
+echo "8. Claude Code passes its settings as CFDI_PLUGIN_*; a real variable wins over them"
+echo "$version" > "$plugin/VERSION"
+rm -rf "$work/data"
+CFDI_PLUGIN_API_KEY=sk-ant-ajuste CFDI_PLUGIN_FOLDER=/tmp/ajuste run
+grep -q 'args: -jar .* --ai$' "$work/ran.txt" && grep -q 'key=\[sk-ant-ajuste\]' "$work/ran.txt" || fail "plugin setting key"
+grep -q 'folder=\[/tmp/ajuste\]' "$work/ran.txt" || fail "plugin setting folder"
+ANTHROPIC_API_KEY=sk-ant-real CFDI_PLUGIN_API_KEY=sk-ant-ajuste run
+grep -q 'key=\[sk-ant-real\]' "$work/ran.txt" || fail "the real variable did not win"
+CFDI_PLUGIN_API_KEY='${user_config.api_key}' CFDI_PLUGIN_FOLDER='${user_config.cfdi_folder}' run
+grep -q -- '--ai' "$work/ran.txt" && fail "--ai with an unfilled plugin setting"
+grep -q 'folder=\[unset\]' "$work/ran.txt" || fail "unfilled folder setting leaked in"
+
+echo "9. the plugin's .mcp.json finds the launcher in Claude Code and in Codex"
+script=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["mcpServers"]["cfdi-assistant"]["args"][1])' "$root/plugins/cfdi-assistant/.mcp.json")
+placeholder=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["mcpServers"]["cfdi-assistant"]["args"][3])' "$root/plugins/cfdi-assistant/.mcp.json")
+[ "$placeholder" = '${CLAUDE_PLUGIN_ROOT}' ] || fail "unexpected plugin root placeholder: $placeholder"
+rm -rf "$work/data"; rm -f "$work/ran.txt"
+sh -c "$script" sh "$plugin" 2> "$work/err.txt" > /dev/null || { cat "$work/err.txt"; fail "Claude Code mode"; }
+[ -s "$work/ran.txt" ] || fail "Claude Code mode did not start the server"
+rm -rf "$work/data" "$work/ran.txt"
+mkdir -p "$work/codex/plugins/cache/mercado/cfdi-assistant/local"
+cp -R "$plugin/bin" "$plugin/VERSION" "$work/codex/plugins/cache/mercado/cfdi-assistant/local/"
+CODEX_HOME=$work/codex sh -c "$script" sh "$placeholder" 2> "$work/err.txt" > /dev/null || { cat "$work/err.txt"; fail "Codex mode"; }
+[ -s "$work/ran.txt" ] || fail "Codex mode did not start the server"
+rm -f "$work/ran.txt"; mkdir "$work/vacio"
+if CODEX_HOME=$work/vacio sh -c "$script" sh "$placeholder" 2> "$work/err.txt" > /dev/null; then fail "ran without the plugin installed"; fi
+grep -q 'no encontré el plugin' "$work/err.txt" || fail "no helpful message"
 echo ok
