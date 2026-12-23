@@ -1,0 +1,11 @@
+{
+  "name": "cfdi-assistant",
+  "version": "0.1.0",
+  "description": "Valida facturas CFDI 4.0 del SAT en tu equipo y explica los errores en lenguaje claro. No necesitas instalar Java.",
+  "author": { "name": "Cristopher Scott", "url": "https://github.com/crisscott/cfdi-assistant" },
+  "homepage": "https://github.com/crisscott/cfdi-assistant",
+  "repository": "https://github.com/crisscott/cfdi-assistant",
+  "license": "MIT",
+  "keywords": ["cfdi", "sat", "factura", "mexico", "mcp"],
+  "skills": "./skills/"
+}

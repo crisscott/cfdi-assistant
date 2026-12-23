@@ -8,9 +8,10 @@
 #
 # stdout belongs to the MCP protocol: every message goes to stderr.
 #
-# Environment: ANTHROPIC_API_KEY (optional; empty or "${...}" means no AI), CFDI_FOLDER (optional),
-# CLAUDE_PLUGIN_DATA (where the server is unpacked; falls back to ~/.cfdi-assistant) and
-# CFDI_RELEASE_BASE (tests only: where the releases live).
+# Environment: CFDI_PLUGIN_API_KEY and CFDI_PLUGIN_FOLDER (the plugin settings in Claude Code),
+# CFDI_ASSISTANT_API_KEY and CFDI_ASSISTANT_FOLDER (what Codex forwards), all optional; empty or
+# "${...}" means not set, and without a key the AI stays off. CLAUDE_PLUGIN_DATA is where the server
+# is unpacked (falls back to ~/.cfdi-assistant); CFDI_RELEASE_BASE is for tests only.
 set -eu
 
 say() { printf '%s\n' "$*" >&2; }
@@ -92,13 +93,22 @@ install() {
 
 [ -f "$dir/ok" ] || install
 
-case ${ANTHROPIC_API_KEY:-} in
-  ''|'${'*) unset ANTHROPIC_API_KEY; ai= ;;
-  *) ai=--ai ;;
-esac
-case ${CFDI_FOLDER:-} in
-  ''|'${'*) unset CFDI_FOLDER ;;
-esac
+# The key and the folder come only from the plugin's own settings (CFDI_PLUGIN_*, Claude Code) or
+# variables named for it (CFDI_ASSISTANT_*, Codex). An ANTHROPIC_API_KEY or CFDI_FOLDER inherited
+# from the person's shell is ignored: it must not turn the AI on by surprise. An unfilled "${...}"
+# placeholder counts as not set.
+set_or() { # set_or <plugin setting> <Codex variable>: the first one that is really set
+  for value in "$1" "$2"; do
+    case $value in ''|'${'*) ;; *) printf '%s' "$value"; return ;; esac
+  done
+}
+key=$(set_or "${CFDI_PLUGIN_API_KEY:-}" "${CFDI_ASSISTANT_API_KEY:-}")
+folder=$(set_or "${CFDI_PLUGIN_FOLDER:-}" "${CFDI_ASSISTANT_FOLDER:-}")
+unset ANTHROPIC_API_KEY CFDI_FOLDER CFDI_PLUGIN_API_KEY CFDI_PLUGIN_FOLDER \
+  CFDI_ASSISTANT_API_KEY CFDI_ASSISTANT_FOLDER
+ai=
+if [ -n "$key" ]; then export ANTHROPIC_API_KEY=$key; ai=--ai; fi
+if [ -n "$folder" ]; then export CFDI_FOLDER=$folder; fi
 
 java=$dir/server/runtime/bin/java
 jar=$dir/server/cfdi-mcp-server.jar
