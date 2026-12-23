@@ -11,6 +11,31 @@ description: "Tareas de la spec 025: plugins para Codex y Claude Code, y paquete
 
 **Orden**: Linux primero (no depende de nada desconocido), luego los experimentos S1 a S5, luego Claude Code, la carpeta y la explicación, Codex y el cierre. La excepción de red del lanzador ya está aprobada (plan, Complexity Tracking).
 
+## Estado al 2026-12-22 (para retomar en otro equipo)
+
+**En `main`:** paquete de Linux (US5, PR 70), experimentos S1 a S3 y S5 con la decisión D6 (PR 72),
+plugin de Claude Code (PR 73) y plugin de Codex (PR 74). Todo está fusionado y subido; no hay ramas
+con trabajo sin fusionar (las ramas `feat/*` y `docs/*` ya fusionadas se pueden borrar).
+
+**Pendiente, en este orden:**
+
+1. **T021 y T026 (manuales, del dueño):** probar la instalación en un Claude Code y un Codex limpios
+   y sin Java. T026 decide si Codex arranca el servidor con el `env`/`env_vars` del `.mcp.json`; si
+   falla, la historia 2 baja a "solo documentación" (`codex mcp add`).
+2. **T008 (manual):** el paquete de Linux en una máquina sin Java. El plugin en Linux solo funciona
+   cuando `VERSION` apunte a una release que publique `linux-x64`; hoy apunta a `0.10.0`, que no la trae.
+3. **T012 y T016 (Windows):** hoy el lanzador es `sh`; en Windows el plugin no funciona. Falta S4:
+   cómo elige Claude Code el comando por sistema (o si basta `sh` de Git Bash) y el lanzador PowerShell.
+4. **T023:** comprobar `explain_code` desde el plugin (T022 ya se comprobó a mano con `list_cfdi_files`
+   y `validate_cfdi` por `name`).
+5. **T027 a T030:** README final, `docs/releases/v0.11.0.md`, verificación, `/code-review` y PR.
+
+**Notas:** `paquete-macos` se cancela seguido por falta de runner de GitHub (no es un fallo del
+código); los PR 69, 70 y 74 se fusionaron con ese check cancelado a petición del dueño. Para
+probar a mano sin tocar tu configuración: `CLAUDE_CONFIG_DIR=<carpeta vacía>` y `CODEX_HOME=<carpeta
+vacía>` dan un perfil limpio (resultados en `research.md`). Una release nueva (rc o v0.11) la publica
+el dueño con una etiqueta; después se actualiza `plugins/cfdi-assistant/VERSION`.
+
 ## Format: `[ID] [P?] [Story] Descripción con ruta`
 
 ## Phase 1: Setup
@@ -62,7 +87,7 @@ description: "Tareas de la spec 025: plugins para Codex y Claude Code, y paquete
 
 **Independent Test**: con la carpeta de pruebas configurada, "¿qué facturas tengo?" y "valida `ingreso.xml`"; "¿qué significa `TOTAL-004`?".
 
-- [ ] T022 [US3] Comprobar con el plugin de T013 a T019 que `list_cfdi_files` y `validate_cfdi` por `name` funcionan y rechazan `../`, rutas absolutas y enlaces que salen de la carpeta; ajustar el lanzador si no pasa `CFDI_FOLDER`
+- [x] T022 [US3] Comprobar con el plugin de T013 a T019 que `list_cfdi_files` y `validate_cfdi` por `name` funcionan y rechazan `../`, rutas absolutas y enlaces que salen de la carpeta; ajustar el lanzador si no pasa `CFDI_FOLDER`
 - [ ] T023 [P] [US4] Comprobar `explain_code` con un código conocido desde el plugin y reforzar la skill de T019 si el agente no lo usa
 
 ## Phase 6: US2 - Codex (P2, según S2 y S3)
