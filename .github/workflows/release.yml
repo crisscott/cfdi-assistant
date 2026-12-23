@@ -4,12 +4,13 @@ name: Release
 # corre las pruebas y las pruebas de humo, y publica los dos jars ejecutables con sus SHA-256
 # en una GitHub Release, con las notas de docs/releases/ (si existen) y el tamaño de cada jar
 # (falla si alguno pasa de 20 MB). Los tags con guion (rc) salen como prerelease.
-# Después, un job en macOS arma el paquete .mcpb para Claude Desktop con el jar de la release y un
-# runtime de Temurin recortado, lo prueba desempacado (sin el Java del sistema), revisa que pese
-# 60 MB o menos y lo sube con su línea en SHA256SUMS. Si ese job falla, la release ya está publicada
-# sin el paquete: se corrige y se vuelve a correr solo ese job ("Re-run failed jobs"), que descarga
-# el mismo jar de la release. Lo mismo hace el job de Windows, que corre después del de macOS para
-# no pisar la línea de SHA256SUMS, y el de Linux va al final por lo mismo. El mismo armado y las mismas pruebas corren en cada PR (ci.yml).
+# Después, tres jobs arman el paquete .mcpb de cada sistema (Linux, Windows y macOS) con el jar de la
+# release y un runtime de Temurin recortado, lo prueban desempacado (sin el Java del sistema), revisan
+# que pese 60 MB o menos y lo suben con su línea en SHA256SUMS. Corren en cadena (Linux, Windows y al
+# final macOS) para no pisar esa línea; macOS va al final porque es el runner que más veces se
+# cancela por falta de capacidad. Si un job falla, la release ya está publicada sin ese paquete: se
+# corrige y se vuelve a correr ("Re-run failed jobs"), que descarga el mismo jar de la release. El
+# mismo armado y las mismas pruebas corren en cada PR (ci.yml).
 
 on:
   push:
@@ -79,7 +80,8 @@ jobs:
             "${prerelease[@]}"
 
   paquete-macos:
-    needs: release
+    # Va al final de la cadena: los tres agregan su línea a SHA256SUMS y no deben pisarse.
+    needs: [release, paquete-windows]
     runs-on: macos-latest
     timeout-minutes: 20
     env:
@@ -117,8 +119,8 @@ jobs:
           gh release upload "$GITHUB_REF_NAME" "$PACKAGE" dist/SHA256SUMS --clobber
 
   paquete-windows:
-    # Espera al job de macOS: los dos agregan su línea a SHA256SUMS y no deben pisarse.
-    needs: [release, paquete-macos]
+    # Espera al de Linux: los tres agregan su línea a SHA256SUMS y no deben pisarse.
+    needs: [release, paquete-linux]
     runs-on: windows-latest
     timeout-minutes: 25
     defaults:
@@ -158,8 +160,8 @@ jobs:
           gh release upload "$GITHUB_REF_NAME" "$PACKAGE" dist/SHA256SUMS --clobber
 
   paquete-linux:
-    # Espera al job de Windows: los tres agregan su línea a SHA256SUMS y no deben pisarse.
-    needs: [release, paquete-windows]
+    # Primero de la cadena: es el runner más estable.
+    needs: release
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
