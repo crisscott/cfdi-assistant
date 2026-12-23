@@ -10,6 +10,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -82,10 +83,13 @@ if "--online" in sys.argv[1:] and not problems:
     try:
         with urllib.request.urlopen(url, timeout=30) as response:
             listed = {line.split()[-1].lstrip("*") for line in response.read().decode().splitlines() if line.strip()}
-    except OSError as error:
-        problem(f"cannot read {url}: {error}")
-        listed = set()
-    for system in ("macos-arm64", "windows-x64"):
+    except urllib.error.HTTPError as error:
+        problem(f"release v{version} has no SHA256SUMS ({url}): {error}")
+        listed = None
+    except OSError as error:  # no network: a warning, not a reason to fail unrelated changes
+        print(f"WARN: cannot reach GitHub, release not checked: {error}", file=sys.stderr)
+        listed = None
+    for system in ("macos-arm64", "windows-x64") if listed is not None else ():
         if f"cfdi-assistant-{version}-{system}.mcpb" not in listed:
             problem(f"release v{version} does not publish the {system} package")
 

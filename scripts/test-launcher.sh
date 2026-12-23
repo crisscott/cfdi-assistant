@@ -73,6 +73,13 @@ grep -q 'SHA-256' "$work/err.txt" || fail "no SHA-256 message"
 [ ! -e "$work/data/$version" ] || fail "left a half-installed server"
 [ -z "$(ls -A "$work/data")" ] || fail "temporary files left behind"
 
+echo "4b. a stale folder is replaced (no nesting) and older versions are removed"
+rm -rf "$work/data"; mkdir -p "$work/data/$version/basura" "$work/data/0.0.1"; : > "$work/data/0.0.1/ok"
+echo "$(digest "$work/rel/v$version/$file")  $file" > "$work/rel/v$version/SHA256SUMS"
+run || { cat "$work/err.txt"; fail "stale folder"; }
+[ ! -e "$work/data/$version/pkg" ] && [ ! -e "$work/data/$version/basura" ] || fail "nested or stale content"
+[ ! -e "$work/data/0.0.1" ] || fail "older version kept"
+
 echo "5. no network on the first run explains what to do"
 rm -rf "$work/data"
 if CFDI_RELEASE_BASE=file:///no/existe run; then fail "started without a download"; fi

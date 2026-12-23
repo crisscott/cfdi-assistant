@@ -27,6 +27,7 @@ las reglas del SAT, no de ti. Tu trabajo es elegir la herramienta correcta y exp
 
 ## Privacidad
 
-El reporte (RFC, nombres y montos incluidos) llega al proveedor del modelo con el que hablas. Si la
-persona se preocupa por eso, dile que solo lo que el servidor devuelve pasa por ahí y que el
-servidor no abre conexiones a internet salvo que haya puesto una API key.
+El reporte (RFC, nombres y montos incluidos), los nombres de los archivos que listas y el XML que
+se pegue en el chat llegan al proveedor del modelo con el que hablas. Dile a la persona que la
+validación en sí no sale de su equipo: el servidor no abre conexiones a internet salvo que haya
+puesto una API key.
