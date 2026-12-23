@@ -46,14 +46,14 @@ description: "Tareas de la spec 025: plugins para Codex y Claude Code, y paquete
 
 **Independent Test**: en un perfil limpio de Claude Code sin Java, `claude plugin marketplace add` e instalar, y validar una factura de prueba con el mismo veredicto que la CLI.
 
-- [ ] T013 [US1] Crear `plugins/cfdi-assistant/.claude-plugin/plugin.json` con `userConfig` (`api_key` sensible y opcional, `cfdi_folder` de tipo carpeta y opcional) y `plugins/cfdi-assistant/VERSION` apuntando a la release `v0.10.0`
-- [ ] T014 [US1] Crear `plugins/cfdi-assistant/bin/cfdi-launch` (macOS y Linux) según `contracts/plugin-contracts.md`: descarga única, SHA-256, desempaque, `exec`; mensajes en español de México; sin otras conexiones
-- [ ] T015 [US1] Prueba del lanzador en `scripts/test-launcher.sh`: release falsa local con un paquete mínimo, SHA-256 bueno y malo, sistema no cubierto, sin red, segunda ejecución sin descarga; correrla en CI
+- [x] T013 [US1] Crear `plugins/cfdi-assistant/.claude-plugin/plugin.json` con `userConfig` (`api_key` sensible y opcional, `cfdi_folder` de tipo carpeta y opcional) y `plugins/cfdi-assistant/VERSION` apuntando a la release `v0.10.0`
+- [x] T014 [US1] Crear `plugins/cfdi-assistant/bin/cfdi-launch` (macOS y Linux) según `contracts/plugin-contracts.md`: descarga única, SHA-256, desempaque, `exec`; mensajes en español de México; sin otras conexiones
+- [x] T015 [US1] Prueba del lanzador en `scripts/test-launcher.sh`: release falsa local con un paquete mínimo, SHA-256 bueno y malo, sistema no cubierto, sin red, segunda ejecución sin descarga; correrla en CI
 - [ ] T016 [P] [US1] Crear `plugins/cfdi-assistant/bin/cfdi-launch.ps1` (Windows) con el mismo contrato y sus pruebas en un job de Windows de `ci.yml`
-- [ ] T017 [US1] Crear `plugins/cfdi-assistant/.mcp.json` que arranque el lanzador y pase `ANTHROPIC_API_KEY` y `CFDI_FOLDER` (vacío o `${...}`: sin IA y sin carpeta)
-- [ ] T018 [P] [US1] Crear `.claude-plugin/marketplace.json` en la raíz (`name`, `owner`, `plugins[]` con `source: "./plugins/cfdi-assistant"`)
-- [ ] T019 [P] [US1] Crear `plugins/cfdi-assistant/skills/validar-cfdi/SKILL.md`: preferir carpeta o ruta a pegar el XML, explicar sin cambiar el veredicto, qué hacer en cada hallazgo
-- [ ] T020 [US1] Crear `scripts/check-plugins.py` (biblioteca estándar): JSON válido, `VERSION` apunta a una release publicada con sus archivos y `SHA256SUMS`, nombres y variables coherentes; agregarlo a `ci.yml` junto con `claude plugin validate --strict` si hay CLI disponible
+- [x] T017 [US1] Crear `plugins/cfdi-assistant/.mcp.json` que arranque el lanzador y pase `ANTHROPIC_API_KEY` y `CFDI_FOLDER` (vacío o `${...}`: sin IA y sin carpeta)
+- [x] T018 [P] [US1] Crear `.claude-plugin/marketplace.json` en la raíz (`name`, `owner`, `plugins[]` con `source: "./plugins/cfdi-assistant"`)
+- [x] T019 [P] [US1] Crear `plugins/cfdi-assistant/skills/validar-cfdi/SKILL.md`: preferir carpeta o ruta a pegar el XML, explicar sin cambiar el veredicto, qué hacer en cada hallazgo
+- [x] T020 [US1] Crear `scripts/check-plugins.py` (biblioteca estándar): JSON válido, `VERSION` apunta a una release publicada con sus archivos y `SHA256SUMS`, nombres y variables coherentes; agregarlo a `ci.yml` junto con `claude plugin validate --strict` si hay CLI disponible
 - [ ] T021 [US1] Probar a mano en un perfil limpio de Claude Code sin Java (instalación real desde el catálogo) y anotar el resultado en `research.md`
 
 ## Phase 5: US3 y US4 - Carpeta y explicación (P3 y P4)

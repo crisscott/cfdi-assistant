@@ -13,6 +13,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  plugins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Manifiestos y catálogo del plugin
+        run: python3 scripts/check-plugins.py --online
+      - name: Prueba del lanzador contra una release falsa
+        run: scripts/test-launcher.sh
+
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 15

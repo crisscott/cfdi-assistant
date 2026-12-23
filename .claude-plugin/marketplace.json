@@ -1,0 +1,15 @@
+{
+  "name": "cfdi-assistant",
+  "description": "Valida facturas CFDI 4.0 del SAT en tu equipo y explica los errores en lenguaje claro.",
+  "owner": {
+    "name": "Cristopher Scott",
+    "url": "https://github.com/crisscott/cfdi-assistant"
+  },
+  "plugins": [
+    {
+      "name": "cfdi-assistant",
+      "source": "./plugins/cfdi-assistant",
+      "description": "Valida facturas CFDI 4.0 del SAT en tu equipo y explica los errores en lenguaje claro."
+    }
+  ]
+}

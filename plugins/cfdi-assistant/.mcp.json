@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "cfdi-assistant": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/bin/cfdi-launch",
+      "env": {
+        "ANTHROPIC_API_KEY": "${user_config.api_key}",
+        "CFDI_FOLDER": "${user_config.cfdi_folder}"
+      }
+    }
+  }
+}

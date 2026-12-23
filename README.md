@@ -50,6 +50,17 @@ Al instalarlo puedes elegir tu **carpeta de facturas** (opcional). Con ella no n
 
 El campo de la API key es opcional: déjalo vacío para validar sin enviar nada a internet. El paquete trae su propio Java, por eso pesa unos 45 MB. Para Mac con Intel todavía no hay paquete; en una Mac con Intel el paquete de Mac se instala pero no arranca. Para Linux de 64 bits la release trae `cfdi-assistant-<versión>-linux-x64.mcpb`: es el mismo servidor con su Java incluido, no una extensión de escritorio (Claude Desktop no existe en Linux); se desempaca con `unzip` y se ejecuta `server/runtime/bin/java -jar server/cfdi-mcp-server.jar`, y lo usarán los plugins de Codex y Claude Code. El paquete de Windows aún está en prueba: se publica en las versiones rc y se confirma cuando alguien lo prueba en una Windows sin Java.
 
+### Plugin para Claude Code (Mac con chip Apple)
+
+Si usas Claude Code, instálalo desde su propio menú, sin Java ni editar archivos:
+
+```
+/plugin marketplace add crisscott/cfdi-assistant
+/plugin install cfdi-assistant@cfdi-assistant
+```
+
+Claude Code te pregunta, de forma opcional, tu carpeta de facturas y tu API key. La primera vez que arranca, el plugin **descarga el servidor** de la release del proyecto (unos 47 MB), comprueba su SHA-256 contra `SHA256SUMS` y lo guarda en la carpeta de datos del plugin; esa descarga es la única conexión a internet que hace, además de la API de Claude si pones una API key. Para Linux de 64 bits funcionará desde la primera release que publique su paquete; para Windows el plugin aún no está listo (usa el `.mcpb` de arriba o la CLI).
+
 ## CLI
 
 ```sh
@@ -208,6 +219,8 @@ Las specs están en [`docs/specs/`](docs/specs/) (v0.1 y v0.2) y en [`specs/`](s
 **MCP server.** Tools: `validate_cfdi` (`xml`, `path` or `name`, plus `lang`), `list_cfdi_files` and `explain_code` (`code`, `lang`), all read-only. Set `CFDI_FOLDER` to your invoice folder and the agent can list its `.xml` files and validate one by name, with no paths and nothing outside that folder (the Claude Desktop package asks for it at install time). The AI is off by default; start the server with `--ai` and `ANTHROPIC_API_KEY` to add explanations. Add it to Claude Code with `claude mcp add cfdi -- java -jar /absolute/path/cfdi-mcp-server-<version>.jar`; the Claude Desktop and Codex settings above work the same way. A recorded demo is in [`docs/demo.md`](docs/demo.md).
 
 **Install without a terminal.** On a Mac with Apple silicon or 64-bit Windows, download `cfdi-assistant-<version>-macos-arm64.mcpb` or `cfdi-assistant-<version>-windows-x64.mcpb` from the latest release, open it and accept the install in Claude Desktop. It bundles its own Java; the API key field is optional. On 64-bit Linux the release ships `cfdi-assistant-<version>-linux-x64.mcpb`, the same server with its own Java (not a desktop extension; unzip it and run `server/runtime/bin/java -jar server/cfdi-mcp-server.jar`). No Intel Mac package yet; the Windows package is still being tested on a machine without Java. Note that when an agent calls the tool, the report (including issuer and receiver tax IDs and names) reaches that agent's model provider; the CLI keeps everything local.
+
+**Claude Code plugin (Mac with Apple silicon).** In Claude Code, run `/plugin marketplace add crisscott/cfdi-assistant` and `/plugin install cfdi-assistant@cfdi-assistant`. The folder and API key settings are optional. On first start the plugin downloads the server from the project's release (about 47 MB), checks its SHA-256 against `SHA256SUMS` and keeps it in the plugin's data folder; that download is its only network access besides the Claude API when a key is set. Linux (64-bit) will work from the first release that ships its package; the Windows plugin is not ready yet.
 
 **Out of scope.** It does not stamp invoices, talk to PACs or the SAT, or check an invoice's status, and it stores nothing. It only uses public SAT information and test data.
 
