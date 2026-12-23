@@ -140,11 +140,17 @@ de la sesión, no versionados.
   se acepta y el plugin se instala en `$CODEX_HOME/plugins/cache/<catálogo>/<plugin>/local/`.
   **Conserva el bit de ejecución** y copia `.mcp.json` y `plugin.json` (Codex añade `.codex-plugin/`).
 - El `.mcp.json` del plugin **se registra como servidor** (`codex mcp list`: stdio, habilitado).
-- `${PLUGIN_ROOT}` y `${user_config.*}` **se muestran sin expandir** en `codex mcp get`, y el
-  `cwd` queda vacío. No se sabe si se expanden al arrancar el servidor: arrancarlo exige sesión
-  iniciada (`codex exec` sin credenciales no llega a lanzar el servidor).
-- `CODEX_HOME=<carpeta vacía>` aísla por completo el perfil (config, catálogos y caché): sirve
-  como perfil limpio (T026).
-- **Pendiente:** confirmar con sesión iniciada si el servidor arranca, desde qué `cwd` y si
-  `${PLUGIN_ROOT}` se expande; si no, el lanzador debe ubicarse por sí mismo (`$0`). No hay forma
-  documentada de pedir API key ni carpeta: se tomarían del entorno.
+- **Con sesión iniciada (perfil temporal con copia de `auth.json`, borrada al terminar):** `codex exec`
+  **sí lanza** el servidor del plugin, pero:
+  - `${PLUGIN_ROOT}` y `${user_config.*}` **no se expanden**: llegan literales (`root=${PLUGIN_ROOT}`,
+    `CFDI_FOLDER=${user_config.cfdi_folder}`).
+  - No existe variable de entorno con la carpeta del plugin (`PLUGIN_ROOT` y `CODEX_PLUGIN_ROOT`
+    vacías; ninguna otra con "plugin" en el nombre).
+  - El `cwd` es el de la sesión de Codex, no el del plugin, así que `./bin/…` no se encuentra.
+  - No hay forma de pedir API key ni carpeta: solo el entorno de la persona.
+- **Consecuencia (D3/D4):** el lanzador compartido no se puede invocar con una ruta del plugin en
+  Codex. Opciones: (a) `command: sh` con `-c` que busque el lanzador en
+  `${CODEX_HOME:-$HOME/.codex}/plugins/cache/*/cfdi-assistant/*/bin/cfdi-launch` (frágil; en Windows
+  habría que repetirlo en PowerShell); (b) que la historia 2 quede como instrucciones del README
+  (`codex mcp add` con la ruta del servidor descargado por el lanzador). La decisión queda para
+  T011 con el dueño.
