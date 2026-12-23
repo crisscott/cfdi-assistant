@@ -24,11 +24,11 @@ description: "Tareas de la spec 025: plugins para Codex y Claude Code, y paquete
 
 **Independent Test**: en CI, el job `paquete-linux` arma el paquete, pasa la prueba de humo con y sin API key y la de la carpeta, y pesa ≤ 60 MB; en una Linux sin Java, el servidor valida una factura de prueba.
 
-- [ ] T003 [US5] Agregar la rama `Linux` (`platform=linux-x64`, exige `x86_64`, `manifest-linux.json`, mismo `zip`) a `scripts/build-mcpb.sh` y actualizar su encabezado
-- [ ] T004 [P] [US5] Crear `packaging/mcpb/manifest-linux.json` (copia de `manifest.json` con la descripción "Solo para Linux de 64 bits" y `compatibility.platforms: ["linux"]`)
-- [ ] T005 [US5] Agregar el job `paquete-linux` (`ubuntu-latest`, Temurin 25, humo con `--online`, 60 MB) a `.github/workflows/ci.yml`
-- [ ] T006 [US5] Agregar `paquete-linux` a `.github/workflows/release.yml` después del de Windows (`needs: [release, paquete-windows]`, para no pisar `SHA256SUMS`) y actualizar el comentario del encabezado
-- [ ] T007 [US5] Verificar `NOTICE` (Temurin sigue siendo el runtime) y documentar el paquete de Linux en `README.md` (ES y EN)
+- [x] T003 [US5] Agregar la rama `Linux` (`platform=linux-x64`, exige `x86_64`, `manifest-linux.json`, mismo `zip`) a `scripts/build-mcpb.sh` y actualizar su encabezado
+- [x] T004 [P] [US5] Crear `packaging/mcpb/manifest-linux.json` (copia de `manifest.json` con la descripción "Solo para Linux de 64 bits" y `compatibility.platforms: ["linux"]`)
+- [x] T005 [US5] Agregar el job `paquete-linux` (`ubuntu-latest`, Temurin 25, humo con `--online`, 60 MB) a `.github/workflows/ci.yml`
+- [x] T006 [US5] Agregar `paquete-linux` a `.github/workflows/release.yml` primero en la cadena (`needs: release`; Windows y macOS van después, para no pisar `SHA256SUMS` y dejar al final el runner que más se cancela) y actualizar el comentario del encabezado
+- [x] T007 [US5] Verificar `NOTICE` (Temurin sigue siendo el runtime) y documentar el paquete de Linux en `README.md` (ES y EN)
 - [ ] T008 [US5] Probar el paquete en una Linux sin Java (contenedor o máquina del dueño) y anotar el resultado en `research.md`
 
 ## Phase 3: Foundational - experimentos (bloquean las historias de plugin)
