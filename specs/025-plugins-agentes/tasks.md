@@ -37,7 +37,7 @@ description: "Tareas de la spec 025: plugins para Codex y Claude Code, y paquete
 
 - [x] T009 Spike S1 en esta Mac: plugin mínimo con `claude --plugin-dir` y `claude plugin validate`; comprobar bit de ejecución, `${CLAUDE_PLUGIN_ROOT}` y `${user_config.*}` en un `.mcp.json` stdio
 - [x] T010 [P] Spike S5: comprobar que `claude --plugin-dir` sin plugins instalados sirve de perfil limpio, y cómo aislar uno en Codex (`CODEX_HOME`)
-- [ ] T011 [P] Spike S2 y S3 (requiere Codex instalado): servidor stdio local en un plugin, variable de su carpeta y forma de pedir API key y carpeta; decidir si la historia 2 va por plugin o por la configuración manual del README
+- [x] T011 [P] Spike S2 y S3 (requiere Codex instalado): servidor stdio local en un plugin, variable de su carpeta y forma de pedir API key y carpeta; decidir si la historia 2 va por plugin o por la configuración manual del README
 - [ ] T012 Spike S4: elegir cómo se escoge el lanzador por sistema (`sh` o PowerShell) y anotar la decisión; confirmar en Windows con el dueño
 
 ## Phase 4: US1 - Claude Code (P1) 🎯 MVP
@@ -71,8 +71,8 @@ description: "Tareas de la spec 025: plugins para Codex y Claude Code, y paquete
 
 **Independent Test**: en un perfil limpio de Codex sin Java, instalar desde el catálogo y validar una factura de prueba.
 
-- [ ] T024 [US2] Crear `.agents/plugins/marketplace.json` y `plugins/cfdi-assistant/plugin.json` (o `.codex-plugin/plugin.json`) según el resultado de T011; si Codex no admite un servidor stdio local, documentar la configuración manual en `README.md` y marcar esta historia como "solo documentación"
-- [ ] T025 [US2] Conectar el lanzador y los ajustes de la persona al plugin de Codex y añadirlo a `scripts/check-plugins.py`
+- [ ] T024 [US2] Crear `.agents/plugins/marketplace.json` y `plugins/cfdi-assistant/plugin.json` (o `.codex-plugin/plugin.json`) según el resultado de T011: Codex lanza el servidor pero no expande `${PLUGIN_ROOT}`, así que su `.mcp.json` usa `command: sh` con `-c` que busca el lanzador en `${CODEX_HOME:-$HOME/.codex}/plugins/cache/*/cfdi-assistant/*/bin/cfdi-launch` (decisión D6); documentar en `README.md` los comandos `codex plugin marketplace add` y `codex plugin add`
+- [ ] T025 [US2] Conectar el lanzador al plugin de Codex (la API key y la carpeta se toman del entorno de la persona, sin `userConfig`; documentarlo) y añadirlo a `scripts/check-plugins.py`
 - [ ] T026 [US2] Probar a mano en un perfil limpio de Codex y anotar el resultado en `research.md`
 
 ## Phase 7: Polish

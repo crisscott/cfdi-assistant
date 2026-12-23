@@ -71,5 +71,5 @@ README.md, NOTICE, docs/releases/               (instalación por plugin, privac
 2. **Spikes S1, S4 y S5 en esta Mac** (Claude Code); **S2 y S3** cuando haya Codex.
 3. **Claude Code (historia 1):** manifiesto, lanzador, skill, validación y prueba en perfil limpio.
 4. **Carpeta y explicación (historias 3 y 4):** ya vienen del servidor; solo ajustes y skill.
-5. **Codex (historia 2):** según S2 y S3; si no se puede, se documenta la configuración manual.
+5. **Codex (historia 2):** `.mcp.json` que busca el lanzador en la caché de Codex (research D6); si falla la prueba manual, se documenta la configuración manual.
 6. **Windows en el plugin:** según S4, con prueba manual del dueño.

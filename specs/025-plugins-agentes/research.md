@@ -97,6 +97,18 @@ implementar.
 - **Por qué:** el hash no se conoce hasta que la release se arma; apuntar a la anterior evita el
   huevo y la gallina.
 
+### D6. Codex: el `.mcp.json` busca el lanzador (decidido 2026-12-22)
+
+- **Decisión:** el `.mcp.json` del plugin de Codex usa `command: sh` con `-c`, que ejecuta el primer
+  `${CODEX_HOME:-$HOME/.codex}/plugins/cache/*/cfdi-assistant/*/bin/cfdi-launch` que encuentre. La
+  API key y la carpeta salen del entorno de la persona (Codex no pide ajustes ni expande variables
+  del plugin). El README da los comandos `codex plugin marketplace add` y `codex plugin add`.
+- **Por qué:** es el único camino con un plugin instalable sin editar `config.toml` a mano y con el
+  mismo lanzador que Claude Code (S2 y S3, abajo).
+- **Riesgos:** depende de la estructura de la caché de Codex (versión 0.162.1) y no cubre Windows
+  hasta resolver S4. Si falla en la prueba manual (T026), la historia 2 baja a "solo documentación"
+  con `codex mcp add`.
+
 ## Experimentos antes de implementar (spikes)
 
 | # | Pregunta | Se prueba con | Si falla |
@@ -152,5 +164,4 @@ de la sesión, no versionados.
   Codex. Opciones: (a) `command: sh` con `-c` que busque el lanzador en
   `${CODEX_HOME:-$HOME/.codex}/plugins/cache/*/cfdi-assistant/*/bin/cfdi-launch` (frágil; en Windows
   habría que repetirlo en PowerShell); (b) que la historia 2 quede como instrucciones del README
-  (`codex mcp add` con la ruta del servidor descargado por el lanzador). La decisión queda para
-  T011 con el dueño.
+  (`codex mcp add` con la ruta del servidor descargado por el lanzador). La decisión se tomó (D6).
