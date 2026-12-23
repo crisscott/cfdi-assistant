@@ -1,0 +1,105 @@
+#!/bin/sh
+# Starts the Asistente CFDI MCP server for the Claude Code and Codex plugins (macOS and Linux).
+#
+# The first run downloads the server package from the project's GitHub release (the version in
+# ../VERSION), checks its SHA-256 against the release's SHA256SUMS and unpacks it. Later runs start
+# the bundled Java straight away. This download is the only network access besides the Claude API
+# (see specs/025-plugins-agentes/plan.md, Complexity Tracking).
+#
+# stdout belongs to the MCP protocol: every message goes to stderr.
+#
+# Environment: ANTHROPIC_API_KEY (optional; empty or "${...}" means no AI), CFDI_FOLDER (optional),
+# CLAUDE_PLUGIN_DATA (where the server is unpacked; falls back to ~/.cfdi-assistant) and
+# CFDI_RELEASE_BASE (tests only: where the releases live).
+set -eu
+
+say() { printf '%s\n' "$*" >&2; }
+die() { say "Asistente CFDI: $*"; exit 1; }
+
+here=$(cd "$(dirname "$0")" && pwd)
+version=$(tr -d ' \t\r\n' < "$here/../VERSION" 2>/dev/null || true)
+case $version in
+  ''|*[!0-9A-Za-z.-]*|.*|*..*) die "el archivo VERSION del plugin no es válido." ;;
+esac
+
+case "$(uname -s)/$(uname -m)" in
+  Darwin/arm64) platform=macos-arm64 ;;
+  Linux/x86_64) platform=linux-x64 ;;
+  *) die "este sistema no está cubierto por el plugin (solo Mac con chip Apple y Linux de 64 bits aquí). Instala el servidor a mano; las instrucciones están en el README del proyecto: https://github.com/crisscott/cfdi-assistant" ;;
+esac
+
+data=${CLAUDE_PLUGIN_DATA:-${CFDI_ASSISTANT_HOME:-${HOME:?}/.cfdi-assistant}}
+dir=$data/$version
+file=cfdi-assistant-$version-$platform.mcpb
+base=${CFDI_RELEASE_BASE:-https://github.com/crisscott/cfdi-assistant/releases/download}/v$version
+
+sha256() {
+  if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | cut -d' ' -f1
+  elif command -v shasum >/dev/null 2>&1; then shasum -a 256 "$1" | cut -d' ' -f1
+  else die "no encontré sha256sum ni shasum para verificar la descarga."
+  fi
+}
+
+unpack() { # unpack <archive> <destination>
+  if command -v unzip >/dev/null 2>&1; then unzip -q "$1" -d "$2"
+  elif command -v python3 >/dev/null 2>&1; then
+    python3 -I - "$1" "$2" <<'PY'
+import os, stat, sys, zipfile
+with zipfile.ZipFile(sys.argv[1]) as z:
+    for info in z.infolist():
+        target = z.extract(info, sys.argv[2])
+        mode = info.external_attr >> 16
+        if mode:
+            os.chmod(target, stat.S_IMODE(mode))
+PY
+  else die "no encontré unzip ni python3 para desempacar el servidor. Instala unzip y vuelve a intentar."
+  fi
+}
+
+install() {
+  command -v curl >/dev/null 2>&1 || die "no encontré curl para descargar el servidor."
+  mkdir -p "$data"
+  tmp=$(mktemp -d "$data/.descarga.XXXXXX")
+  trap 'rm -rf "$tmp"' EXIT
+  say "Asistente CFDI: descargando el servidor $version (solo la primera vez, unos 50 MB)..."
+  curl -fsSL --retry 2 -o "$tmp/$file" "$base/$file" ||
+    die "no pude descargar $file. Revisa tu conexión a internet y vuelve a abrir Claude Code o Codex."
+  curl -fsSL --retry 2 -o "$tmp/SHA256SUMS" "$base/SHA256SUMS" ||
+    die "no pude descargar SHA256SUMS de la release. Revisa tu conexión a internet y vuelve a intentar."
+  expected=$(awk -v f="$file" '{ n = $2; sub(/^\*/, "", n); if (n == f) print $1 }' "$tmp/SHA256SUMS")
+  [ -n "$expected" ] || die "la release v$version no publica $file; no hay servidor para este sistema."
+  [ "$(sha256 "$tmp/$file")" = "$expected" ] ||
+    die "la descarga no coincide con su SHA-256. No la usé; vuelve a intentar más tarde."
+  mkdir "$tmp/pkg"
+  unpack "$tmp/$file" "$tmp/pkg"
+  [ -f "$tmp/pkg/server/runtime/bin/java" ] || die "el paquete descargado no trae el servidor esperado."
+  chmod +x "$tmp/pkg/server/runtime/bin/"* 2>/dev/null || true
+  : > "$tmp/pkg/ok"
+  # Another instance may have finished first: its copy is as good as ours. Never mv onto an
+  # existing directory: it would nest the package inside it.
+  if [ ! -f "$dir/ok" ]; then
+    rm -rf "$dir"
+    mv "$tmp/pkg" "$dir" 2>/dev/null || [ -f "$dir/ok" ] || die "no pude guardar el servidor en $data."
+  fi
+  # Older versions are no longer needed once this one is in place.
+  for old in "$data"/*/; do
+    [ "${old%/}" = "$dir" ] || { [ ! -f "${old}ok" ] || rm -rf "$old"; }
+  done
+  # exec below skips the EXIT trap, so clean the download (about 50 MB) here.
+  rm -rf "$tmp"
+  trap - EXIT
+}
+
+[ -f "$dir/ok" ] || install
+
+case ${ANTHROPIC_API_KEY:-} in
+  ''|'${'*) unset ANTHROPIC_API_KEY; ai= ;;
+  *) ai=--ai ;;
+esac
+case ${CFDI_FOLDER:-} in
+  ''|'${'*) unset CFDI_FOLDER ;;
+esac
+
+java=$dir/server/runtime/bin/java
+jar=$dir/server/cfdi-mcp-server.jar
+if [ -n "$ai" ]; then exec "$java" -jar "$jar" --ai; else exec "$java" -jar "$jar"; fi

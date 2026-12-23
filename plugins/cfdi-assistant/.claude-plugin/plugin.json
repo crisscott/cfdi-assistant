@@ -1,0 +1,24 @@
+{
+  "name": "cfdi-assistant",
+  "description": "Valida facturas CFDI 4.0 del SAT en tu equipo y explica los errores en lenguaje claro. No necesitas instalar Java.",
+  "author": { "name": "Cristopher Scott", "url": "https://github.com/crisscott/cfdi-assistant" },
+  "homepage": "https://github.com/crisscott/cfdi-assistant",
+  "repository": "https://github.com/crisscott/cfdi-assistant",
+  "license": "MIT",
+  "keywords": ["cfdi", "sat", "factura", "mexico", "mcp"],
+  "userConfig": {
+    "cfdi_folder": {
+      "type": "directory",
+      "title": "Carpeta de facturas (opcional)",
+      "description": "La carpeta donde guardas tus facturas XML. Así puedes pedir \"valida la factura de marzo\" sin escribir rutas. Las herramientas por nombre solo ven los .xml de esa carpeta; si el agente pasa una ruta a mano, esa ruta no se limita a ella.",
+      "required": false
+    },
+    "api_key": {
+      "type": "string",
+      "title": "API key de Anthropic (opcional)",
+      "description": "Déjala vacía para validar sin conexiones a internet. Si la llenas, los hallazgos y los nodos afectados del CFDI (con RFC y nombres) se envían a la API de Claude para explicarlos.",
+      "sensitive": true,
+      "required": false
+    }
+  }
+}
