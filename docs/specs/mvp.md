@@ -122,6 +122,7 @@ cfdi validate <archivo.xml> [--lang es|en] [--format text|json] [--no-ai]
 - SDK oficial de MCP para Java y picocli. (El SDK de Anthropic para Java se usó en v0.1; desde v0.2 la API de Claude se llama con `java.net.http`, ver `v0.2.md` §3.1.)
 - Pruebas: JUnit (Jupiter) y AssertJ.
 - Licencia MIT. Los XSD y XSLT del SAT incluidos son documentos públicos del SAT; se registra su origen y fecha de descarga en `NOTICE`.
+- Publicar `cfdi-core` en Maven Central (desde v0.11, ver `specs/026-maven-central/`): `maven-source-plugin`, `maven-javadoc-plugin`, `maven-gpg-plugin` y `central-publishing-maven-plugin`. Solo se usan con el perfil `maven-central`.
 
 Cualquier dependencia fuera de esta lista se pregunta antes de agregarla.
 

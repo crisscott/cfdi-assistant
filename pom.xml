@@ -20,6 +20,22 @@
     </license>
   </licenses>
 
+  <developers>
+    <developer>
+      <id>crisscott</id>
+      <name>Cristopher Scott</name>
+      <url>https://crisscott.dev</url>
+    </developer>
+  </developers>
+
+  <scm child.scm.connection.inherit.append.path="false"
+       child.scm.developerConnection.inherit.append.path="false"
+       child.scm.url.inherit.append.path="false">
+    <connection>scm:git:https://github.com/crisscott/cfdi-assistant.git</connection>
+    <developerConnection>scm:git:https://github.com/crisscott/cfdi-assistant.git</developerConnection>
+    <url>https://github.com/crisscott/cfdi-assistant</url>
+  </scm>
+
   <modules>
     <module>cfdi-core</module>
     <module>cfdi-ai</module>
@@ -170,4 +186,48 @@
       </plugins>
     </pluginManagement>
   </build>
+
+  <profiles>
+    <!-- Publishes cfdi-core (and this parent POM) to Maven Central. Only release.yml uses it:
+         ./mvnw -Pmaven-central -pl cfdi-core -am deploy. See docs/maven-central.md. -->
+    <profile>
+      <id>maven-central</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-gpg-plugin</artifactId>
+            <version>3.2.8</version>
+            <executions>
+              <execution>
+                <id>sign</id>
+                <phase>verify</phase>
+                <goals>
+                  <goal>sign</goal>
+                </goals>
+                <configuration>
+                  <!-- Pure Java signer: reads MAVEN_GPG_KEY and MAVEN_GPG_PASSPHRASE, no keyring. -->
+                  <signer>bc</signer>
+                  <bestPractices>true</bestPractices>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.sonatype.central</groupId>
+            <artifactId>central-publishing-maven-plugin</artifactId>
+            <version>0.12.0</version>
+            <extensions>true</extensions>
+            <configuration>
+              <publishingServerId>central</publishingServerId>
+              <deploymentName>cfdi-core ${project.version}</deploymentName>
+              <!-- A published version is permanent: the maintainer presses Publish in the portal. -->
+              <autoPublish>false</autoPublish>
+              <waitUntil>validated</waitUntil>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>

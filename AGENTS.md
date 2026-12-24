@@ -23,6 +23,7 @@ Habla con Cristopher en español. El código, los nombres de clases y los coment
 
 - `./mvnw verify`: compila (con `-Werror`) y corre las pruebas. Es la verificación mínima antes de cualquier commit.
 - `./mvnw -pl cfdi-core test`: pruebas de un solo módulo.
+- `scripts/test-central-bundle.sh`: arma y prueba el paquete de `cfdi-core` para Maven Central sin subirlo. Córrelo si cambias un `pom.xml`. Ver `docs/maven-central.md`.
 
 ## Dependencias
 
