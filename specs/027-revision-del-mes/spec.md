@@ -39,7 +39,7 @@ La misma persona ve qué complementos contradicen a su factura o a los pagos ant
 
 **Why this priority**: sin esto, un saldo calculado con complementos equivocados parecería correcto.
 
-**Independent Test**: una carpeta ficticia por cada código de la tabla de hallazgos provoca ese código y ningún otro.
+**Independent Test**: una carpeta ficticia por cada código de la tabla de hallazgos provoca ese código y solo los que se derivan de él. `MES-004` siempre llega con `MES-002` o `MES-003`, porque pagar de más exige un saldo alterado o una parcialidad repetida.
 
 **Acceptance Scenarios**:
 
@@ -61,7 +61,7 @@ La persona ve qué complementos se emitieron después del plazo, que es el quint
 **Acceptance Scenarios**:
 
 1. **Given** un pago del 28 de septiembre y un complemento del 5 de octubre, **When** se revisa el mes, **Then** no hay hallazgo.
-2. **Given** el mismo pago y un complemento del 6 de octubre, **When** se revisa el mes, **Then** aparece `MES-007` con la fecha límite.
+2. **Given** el mismo pago y un complemento del 6 de octubre, **When** se revisa el mes, **Then** aparece `MES-006` con la fecha límite.
 3. **Given** un complemento con pagos de varias fechas, **When** se revisa el mes, **Then** cada pago se compara con su propio plazo.
 
 ---
@@ -82,14 +82,16 @@ Quien usa Claude o Codex pide "revisa mis facturas de noviembre" y recibe la mis
 ### Edge Cases
 
 - **Archivos que no se pueden usar**: un XML dañado, con esquema inválido, sin timbre o que no es CFDI 4.0 no detiene la revisión. Se lista como "no revisado", con su motivo.
-- **Copias**: el mismo comprobante en dos archivos cuenta una vez. Si dos archivos tienen el mismo folio fiscal y distinto contenido, no se usa ninguno y aparece `MES-008`.
-- **Sustituciones**: si un comprobante de la carpeta sustituye a otro (relación 04), el sustituido no cuenta en los saldos y se indica cuál lo reemplazó.
+- **Copias**: el mismo comprobante en dos archivos cuenta una vez. Si dos archivos tienen el mismo folio fiscal y distinto contenido, no se usa ninguno y ambos se listan como no revisados.
+- **Sustituciones**: si un comprobante de la carpeta sustituye a otro (relación 04), el sustituido no cuenta en los saldos y se indica cuál lo reemplazó. Esto aplica aunque el sustituto sea de un mes posterior, porque el original ya no debe usarse.
 - **Canceladas**: sin conexión no se puede saber si un comprobante está cancelado. El reporte lo advierte siempre.
 - **Notas de crédito**: si una nota de crédito de la carpeta se relaciona con una factura con saldo, se muestra junto a ella. No se resta, porque puede ya estar reflejada en los pagos.
 - **Otra moneda**: el saldo se calcula en la moneda de la factura. Los totales se dan por moneda y no se convierten.
 - **Documento sin folio fiscal**: el complemento puede citar un número de operación en lugar de un folio fiscal. Se lista como no relacionado, sin contarlo como error.
 - **Pagos previos fuera de la carpeta**: si la primera parcialidad disponible no es la número 1, se parte de su saldo anterior y se avisa que faltan complementos, sin `MES-002`.
 - **Varios contribuyentes**: si no se indica el RFC y no hay uno solo presente en todos los comprobantes, se pide indicarlo. No se adivina.
+- **Comprobantes ajenos**: los que no tienen al contribuyente como emisor ni receptor se listan como no revisados.
+- **Listas muy largas**: a un agente se le entregan como máximo 200 pendientes y 200 hallazgos, con un aviso y los totales completos. La terminal los muestra todos.
 - **Carpeta vacía, sin permisos o inexistente**: mensaje claro, sin reporte.
 
 ## Requirements *(mandatory)*
@@ -119,11 +121,10 @@ Quien usa Claude o Codex pide "revisa mis facturas de noviembre" y recibe la mis
 | `MES-003` | error | Una parcialidad está repetida en dos pagos distintos | Pagos 2.0, `NumParcialidad` |
 | `MES-004` | error | Los pagos suman más que el total de la factura | Pagos 2.0, `ImpSaldoAnt` e `ImpPagado` |
 | `MES-005` | error | La moneda del documento en el complemento no es la de la factura | Pagos 2.0, `MonedaDR` |
-| `MES-006` | aviso | El emisor o el receptor del complemento no son los de la factura | Por confirmar |
-| `MES-007` | aviso | El complemento se emitió después del plazo | RMF, regla 2.7.1.32 |
-| `MES-008` | error | Dos archivos tienen el mismo folio fiscal y distinto contenido | Por confirmar |
+| `MES-006` | aviso | El complemento se emitió después del plazo | RMF, regla 2.7.1.32 |
 
-- **FR-008**: Cada regla MUST tener su fragmento oficial en el repo antes de implementarse. Las que siguen "Por confirmar" y no lo consigan salen del alcance.
+- **FR-008**: Cada regla MUST tener su fragmento oficial en el repo antes de implementarse. Sin él, sale del alcance.
+- **FR-008a**: `MES-001` y `MES-006` MUST aparecer solo para pagos con fecha de pago en el mes revisado. Los demás, solo para facturas con saldo al cierre o con un pago en ese mes, para no repetir problemas viejos ya cerrados.
 - **FR-009**: Los códigos `MES-*` MUST NOT cambiar el veredicto ni los hallazgos de cada factura por separado.
 
 **Reporte**
@@ -153,13 +154,13 @@ Quien usa Claude o Codex pide "revisa mis facturas de noviembre" y recibe la mis
 - **SC-001**: En las carpetas de prueba, el 100 % de los saldos coincide al centavo con el calculado a mano.
 - **SC-002**: Cada código `MES-*` se detecta en su caso de prueba, y una carpeta correcta no produce ninguno.
 - **SC-003**: Una carpeta de 1,000 comprobantes se revisa en menos de 1 minuto en una computadora con 4 núcleos.
-- **SC-004**: La terminal y el agente dan el mismo resultado en el 100 % de los casos de prueba.
+- **SC-004**: La terminal y el agente dan el mismo resultado en el 100 % de los casos de prueba dentro del límite de 200.
 - **SC-005**: Los reportes de una sola factura no cambian: todas las pruebas existentes siguen pasando.
 - **SC-006**: Al menos dos contadores que vean un reporte ficticio identifican, sin ayuda, qué factura está pendiente y a quién pedirle qué.
 
 ## Dependencies
 
-- **Enmienda a la constitución**: el principio II solo admite el Anexo 20 como respaldo. `MES-007` se apoya en la Resolución Miscelánea Fiscal (RMF), así que necesita una enmienda aprobada en su propio PR. Las historias 1 y 2 no dependen de ella, salvo las reglas "Por confirmar".
+- **Enmienda a la constitución**: el principio II solo admite el Anexo 20 como respaldo. `MES-006` se apoya en la Resolución Miscelánea Fiscal (RMF), así que necesita una enmienda aprobada en su propio PR. Las historias 1, 2 y 4 no dependen de ella.
 - **Texto oficial de la regla 2.7.1.32**: falta copiar el fragmento desde el DOF, y revisar que la RMF 2027 la conserve igual.
 
 ## Assumptions
@@ -173,5 +174,6 @@ Quien usa Claude o Codex pide "revisa mis facturas de noviembre" y recibe la mis
 
 - IVA del mes, requisitos para deducir y lista 69-B: van en la siguiente spec.
 - Consulta de cancelaciones al SAT, conciliación con el banco y contabilidad.
+- Avisar que el emisor o el receptor del complemento no son los de la factura: no se encontró respaldo oficial, y con factoraje puede ser correcto.
 - Exportar a Excel y revisar varios contribuyentes a la vez.
 - Redactar mensajes al proveedor con IA.

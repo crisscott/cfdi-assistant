@@ -31,6 +31,6 @@
 
 ## Notes
 
-- `MES-006` y `MES-008` no tienen aún respaldo oficial; el plan los confirma o los retira (FR-008).
-- `MES-007` espera la enmienda a la constitución y el fragmento de la regla 2.7.1.32.
+- `MES-006` (complemento tardío) espera la enmienda a la constitución y el fragmento de la regla 2.7.1.32.
+- Al planear se retiró la regla de emisor y receptor distintos, y las copias con distinto contenido pasaron a "no revisadas".
 - Los nombres de campos del SAT se conservan porque son el vocabulario del dominio, no detalles de implementación.
