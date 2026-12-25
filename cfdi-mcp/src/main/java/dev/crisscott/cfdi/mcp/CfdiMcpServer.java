@@ -13,8 +13,8 @@ import java.io.OutputStream;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
- * The {@code cfdi-assistant} MCP server: tools {@code validate_cfdi}, {@code list_cfdi_files} and
- * {@code explain_code} over stdio. The validation is the deterministic one of {@code cfdi-core}. By default the server adds
+ * The {@code cfdi-assistant} MCP server: tools {@code validate_cfdi}, {@code list_cfdi_files},
+ * {@code review_month} and {@code explain_code} over stdio. The validation is the deterministic one of {@code cfdi-core}. By default the server adds
  * no AI, so the agent that calls it explains the report itself; started with {@code --ai} and an
  * API key, it adds the explanations of {@code cfdi-ai}.
  */
@@ -29,7 +29,9 @@ public final class CfdiMcpServer {
       verdict ("valido") and the findings are deterministic, so report them as they are and \
       explain them to the user. When the person names an invoice, use list_cfdi_files to find it in \
       their invoice folder and validate it with validate_cfdi's name argument; do not copy the XML \
-      into the call, because altered text can fail the seal check. Use explain_code to describe a \
+      into the call, because altered text can fail the seal check. When the person asks to review a month, or which \
+      invoices are unpaid or lack a payment complement, use review_month. Use explain_code to \
+      describe a \
       finding code such as TOTAL-004.\
       """;
 
@@ -59,7 +61,7 @@ public final class CfdiMcpServer {
         .instructions(INSTRUCTIONS)
         .capabilities(McpSchema.ServerCapabilities.builder().tools(false).build())
         .jsonMapper(jsonMapper)
-        .tools(tools.validateCfdi(), tools.listCfdiFiles(), tools.explainCode())
+        .tools(tools.validateCfdi(), tools.listCfdiFiles(), tools.reviewMonth(), tools.explainCode())
         .build();
   }
 

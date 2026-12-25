@@ -24,7 +24,7 @@ Herramienta `review_month`, de solo lectura.
 | `rfc` | No | RFC del contribuyente |
 | `lang` | No | `es` o `en` |
 
-Usa la carpeta configurada y no acepta rutas. Entrega hasta 200 pendientes y 200 hallazgos; si hay más, `truncado` es `true` y los totales siguen completos.
+Usa la carpeta configurada y no acepta rutas. Entrega hasta 200 pendientes y 200 hallazgos; si hay más, `truncado` es `true`, los errores van antes que los avisos y `archivos`, `totales` y `saldos` siguen completos.
 
 `explain_code` también acepta los códigos `MES-*`.
 
@@ -36,8 +36,9 @@ Usa la carpeta configurada y no acepta rutas. Entrega hasta 200 pendientes y 200
   "idioma": "es",
   "mes": "2026-11",
   "contribuyente": "EKU9003173C9",
-  "advertencias": ["No se consultó al SAT si hay comprobantes cancelados."],
-  "archivos": {"leidos": 4, "revisados": 3},
+  "advertencias": ["…"],
+  "archivos": {"leidos": 4, "revisados": 3, "copias": 0, "noRevisados": 1},
+  "totales": {"errores": 1, "avisos": 0, "sustituidos": 0, "documentosSinFolio": 0},
   "noRevisados": [{"archivo": "notas.xml", "motivo": "No es un CFDI 4.0"}],
   "sustituidos": [],
   "documentosSinFolio": [],
@@ -85,4 +86,4 @@ Usa la carpeta configurada y no acepta rutas. Entrega hasta 200 pendientes y 200
 }
 ```
 
-El ejemplo muestra la forma de cada campo; el hallazgo no corresponde a los pagos de arriba. Las listas vacías se incluyen. `esperado` y `encontrado` se omiten si no aplican.
+El ejemplo muestra la forma de cada campo; el hallazgo no corresponde a los pagos de arriba. `leidos` es la suma de `revisados`, `copias` y `noRevisados`. Cada elemento de `sustituidos` trae `uuid`, `sustituidoPor` y `complementosSinAplicar`; cada uno de `documentosSinFolio`, `complemento` y `documento`. Las listas vacías se incluyen. `esperado` y `encontrado` se omiten si no aplican.

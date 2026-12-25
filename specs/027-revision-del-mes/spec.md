@@ -85,7 +85,7 @@ Quien usa Claude o Codex pide "revisa mis facturas de noviembre" y recibe la mis
 - **Copias**: el mismo comprobante en dos archivos cuenta una vez. Si dos archivos tienen el mismo folio fiscal y distinto contenido, no se usa ninguno y ambos se listan como no revisados.
 - **Sustituciones**: si un comprobante de la carpeta sustituye a otro (relación 04), el sustituido no cuenta en los saldos y se indica cuál lo reemplazó. Esto aplica aunque el sustituto sea de un mes posterior, porque el original ya no debe usarse.
 - **Canceladas**: sin conexión no se puede saber si un comprobante está cancelado. El reporte lo advierte siempre.
-- **Notas de crédito**: si una nota de crédito de la carpeta se relaciona con una factura con saldo, se muestra junto a ella. No se resta, porque puede ya estar reflejada en los pagos.
+- **Notas de crédito**: si una nota de crédito de la carpeta se relaciona con una factura con saldo, se muestra junto a ella. Solo se resta si los complementos ya la reflejan, es decir, si un saldo anterior baja justo por esa nota o por menos. En ese caso no aparece `MES-002`.
 - **Otra moneda**: el saldo se calcula en la moneda de la factura. Los totales se dan por moneda y no se convierten.
 - **Documento sin folio fiscal**: el complemento puede citar un número de operación en lugar de un folio fiscal. Se lista como no relacionado, sin contarlo como error.
 - **Pagos previos fuera de la carpeta**: si la primera parcialidad disponible no es la número 1, se parte de su saldo anterior y se avisa que faltan complementos, sin `MES-002`.

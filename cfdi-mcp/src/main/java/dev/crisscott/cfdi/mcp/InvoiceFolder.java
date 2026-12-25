@@ -1,11 +1,10 @@
 package dev.crisscott.cfdi.mcp;
 
+import dev.crisscott.cfdi.month.InvoiceFiles;
 import java.io.IOException;
-import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
-import java.nio.file.attribute.BasicFileAttributes;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -88,23 +87,9 @@ record InvoiceFolder(Path configured) {
   Listing list() throws FolderException {
     Path root = root();
     List<Entry> found = new ArrayList<>();
-    try (DirectoryStream<Path> stream = Files.newDirectoryStream(root)) {
-      for (Path path : stream) {
-        String name = path.getFileName().toString();
-        if (!isXml(name)) {
-          continue;
-        }
-        Path real;
-        try {
-          real = path.toRealPath();
-        } catch (IOException e) {
-          continue; // a broken link
-        }
-        if (!real.startsWith(root) || !Files.isRegularFile(real)) {
-          continue;
-        }
-        BasicFileAttributes attributes = Files.readAttributes(real, BasicFileAttributes.class);
-        found.add(new Entry(name, attributes.size(), attributes.lastModifiedTime().toInstant()));
+    try {
+      for (InvoiceFiles.InvoiceFile file : InvoiceFiles.list(root)) {
+        found.add(new Entry(file.name(), file.sizeBytes(), file.modified()));
       }
     } catch (IOException e) {
       throw new FolderException("Cannot read the invoice folder " + folderName() + ".");
@@ -121,7 +106,7 @@ record InvoiceFolder(Path configured) {
         || name.contains("\\")
         || (WINDOWS && name.contains(":")) // a drive ("C:a.xml") or alternate data stream ("a.xml:s")
         || name.indexOf('\0') >= 0
-        || !isXml(name)) {
+        || !InvoiceFiles.isXml(name)) {
       throw new FolderException(
           "Invalid file name. Pass a name from list_cfdi_files: a .xml file of the invoice folder, without a path.");
     }
@@ -138,7 +123,8 @@ record InvoiceFolder(Path configured) {
     return real;
   }
 
-  private Path root() throws FolderException {
+  /** The real path of the folder. */
+  Path root() throws FolderException {
     try {
       Path real = configured.toRealPath();
       if (!Files.isDirectory(real)) {
@@ -149,9 +135,5 @@ record InvoiceFolder(Path configured) {
       throw new FolderException(
           "Cannot open the invoice folder " + folderName() + ": it does not exist or is not readable.");
     }
-  }
-
-  private static boolean isXml(String name) {
-    return name.length() > ".xml".length() && name.toLowerCase(java.util.Locale.ROOT).endsWith(".xml");
   }
 }
