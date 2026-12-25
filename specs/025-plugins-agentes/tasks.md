@@ -103,7 +103,7 @@ el dueño con una etiqueta; después se actualiza `plugins/cfdi-assistant/VERSIO
 ## Phase 7: Polish
 
 - [ ] T027 [P] `README.md` (ES y EN): instalar por plugin en cada herramienta, el paquete de Linux, la excepción de la descarga única y que el reporte llega al proveedor del modelo del agente
-- [ ] T028 [P] Notas `docs/releases/v0.11.0.md` con los archivos nuevos de la release y los plugins
+- [x] T028 [P] Notas `docs/releases/v0.11.0.md` con los archivos nuevos de la release y los plugins
 - [ ] T029 `./mvnw verify` y `./mvnw -B package -DskipTests` limpios; ejecutar `quickstart.md`
 - [ ] T030 `/code-review` del diff, corregir y abrir el PR (sin atribución de IA)
 
