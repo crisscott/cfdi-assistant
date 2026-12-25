@@ -61,6 +61,27 @@ Si usas Claude Code, instálalo desde su propio menú, sin Java ni editar archiv
 
 Claude Code te pregunta, de forma opcional, tu carpeta de facturas y tu API key. En Codex se instala desde la terminal con `codex plugin marketplace add crisscott/cfdi-assistant` y `codex plugin add cfdi-assistant@cfdi-assistant`; Codex no pide ajustes, así que el plugin lee las variables de entorno `CFDI_ASSISTANT_API_KEY` (opcional) y `CFDI_ASSISTANT_FOLDER` (opcional, tu carpeta de facturas) si las tienes definidas. Ignora `ANTHROPIC_API_KEY` a propósito, para que una key que ya usas en otra cosa no encienda la IA sin que lo decidas. La primera vez que arranca, el plugin **descarga el servidor** de la release del proyecto (unos 47 MB), comprueba su SHA-256 contra `SHA256SUMS` y lo guarda en la carpeta de datos del plugin; esa descarga es la única conexión a internet que hace, además de la API de Claude si pones una API key. Para Linux de 64 bits funcionará desde la primera release que publique su paquete; para Windows el plugin aún no está listo (usa el `.mcpb` de arriba o la CLI).
 
+### Usar como librería de Java
+
+La parte que valida está en [Maven Central](https://central.sonatype.com/artifact/dev.crisscott.cfdi/cfdi-core). Requiere Java 25 o posterior, no incluye la IA y no se conecta a internet:
+
+```xml
+<dependency>
+  <groupId>dev.crisscott.cfdi</groupId>
+  <artifactId>cfdi-core</artifactId>
+  <version>0.11.0</version>
+</dependency>
+```
+
+```java
+Report report = new CfdiValidator().validate(Files.readAllBytes(Path.of("factura.xml")));
+for (Finding finding : report.findings()) {
+  System.out.println(finding.code().code() + ": " + Messages.message(finding, Language.ES));
+}
+```
+
+Un `CfdiValidator` se puede compartir entre hilos. [cfdi-api](https://github.com/crisscott/cfdi-api) es un ejemplo completo.
+
 ## CLI
 
 ```sh
@@ -211,6 +232,8 @@ Las specs están en [`docs/specs/`](docs/specs/) (v0.1 y v0.2) y en [`specs/`](s
 **Download.** Java 25 or later. Get `cfdi-<version>.jar` (CLI) and `cfdi-mcp-server-<version>.jar` (MCP server) from the [latest release](https://github.com/crisscott/cfdi-assistant/releases/latest) and check them with `SHA256SUMS`.
 
 **CLI.** `java -jar cfdi-<version>.jar validate invoice.xml --lang en [--format json] [--no-ai]`. Exit codes: `0` valid, `1` invalid, `2` usage or read error. The JSON report has `valido`, `hallazgos` (code, severity, path, message, Annex 20 reference, expected and found values) and `datos`. Finding codes cover XML safety (`XML-*`), schema (`XSD-*`), seal (`SELLO-*`), totals (`TOTAL-*`), taxes (`IMP-*`), catalogs (`CAT-*`), comprobante type (`TIPO-*`), currency and exchange rate (`MONEDA-*`), foreign receivers and exports (`EXT-*`), customs numbers (`ADUANA-*`), third parties (`TERC-*`), product keys (`PROD-*`), global invoices (`GLOBAL-*`), the payments complement (`PAGO-*`), the payroll complement (`NOM-*`), the foreign trade complement (`CCE-*`) and the Carta Porte complement (`CCP-*`).
+
+**Java library.** The validator is on [Maven Central](https://central.sonatype.com/artifact/dev.crisscott.cfdi/cfdi-core) as `dev.crisscott.cfdi:cfdi-core:0.11.0` (Java 25 or later, no AI, no network). Call `new CfdiValidator().validate(xmlBytes)` and read `report.findings()`; `Messages.message(finding, Language.EN)` gives the text in English.
 
 **Optional AI.** With `ANTHROPIC_API_KEY` set, the CLI adds a Claude explanation and fix suggestion per finding plus a short summary (`explicaciones`, `resumen`). `--no-ai` turns it off; `CFDI_AI_MODEL` (default `claude-sonnet-5-5`) and `CFDI_AI_TIMEOUT_SECONDS` (default 30) tune it. If the API fails, the report is still printed with the fixed messages and a warning.
 
