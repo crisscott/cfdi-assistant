@@ -11,6 +11,9 @@ name: Release
 # cancela por falta de capacidad. Si un job falla, la release ya está publicada sin ese paquete: se
 # corrige y se vuelve a correr ("Re-run failed jobs"), que descarga el mismo jar de la release. El
 # mismo armado y las mismas pruebas corren en cada PR (ci.yml).
+# Otro job sube cfdi-core a Maven Central, firmado, y ahí espera: no se publica hasta que el dueño
+# presiona "Publish" en central.sonatype.com. Los rc no se suben, y sin los secretos configurados el
+# job avisa y termina. Ver docs/maven-central.md.
 
 on:
   push:
@@ -158,6 +161,41 @@ jobs:
           gh release download "$GITHUB_REF_NAME" --pattern SHA256SUMS --dir dist
           (cd "$(dirname "$PACKAGE")" && sha256sum "$(basename "$PACKAGE")") >> dist/SHA256SUMS
           gh release upload "$GITHUB_REF_NAME" "$PACKAGE" dist/SHA256SUMS --clobber
+
+  maven-central:
+    needs: release
+    # Una versión publicada ahí no se puede borrar ni cambiar: los rc (tags con guion) se quedan fuera.
+    if: ${{ !contains(github.ref_name, '-') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Subir cfdi-core para revisión
+        # Las pruebas ya pasaron en el job release, con el mismo commit.
+        env:
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
+          MAVEN_GPG_KEY: ${{ secrets.MAVEN_GPG_KEY }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
+        run: |
+          for name in CENTRAL_USERNAME CENTRAL_PASSWORD MAVEN_GPG_KEY MAVEN_GPG_PASSPHRASE; do
+            if [[ -z "${!name}" ]]; then
+              echo "::notice::Falta el secreto $name: cfdi-core no se subió a Maven Central (docs/maven-central.md)"
+              exit 0
+            fi
+          done
+          version=$(scripts/set-release-version.sh "$GITHUB_REF_NAME")
+          ./mvnw -B -ntp -s scripts/central-settings.xml -Pmaven-central -pl cfdi-core -am -DskipTests deploy
+          echo "cfdi-core $version está subido y revisado. Falta presionar **Publish** en https://central.sonatype.com/publishing/deployments" >> "$GITHUB_STEP_SUMMARY"
 
   paquete-linux:
     # Primero de la cadena: es el runner más estable.

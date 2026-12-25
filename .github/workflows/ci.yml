@@ -57,6 +57,22 @@ jobs:
           python3 scripts/mcp-smoke.py "$JAR" "$FIX/valid/ingreso.xml" VALID
           python3 scripts/mcp-smoke.py "$JAR" "$FIX/imp-002/retencion.xml" IMP-002
 
+  maven-central:
+    # Arma el paquete de cfdi-core como en la release, con una llave desechable. No sube nada.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Paquete para Maven Central
+        run: scripts/test-central-bundle.sh
+
   paquete-macos:
     # Arma y prueba el .mcpb en cada PR, para no descubrir un problema hasta el tag de la release.
     runs-on: macos-latest

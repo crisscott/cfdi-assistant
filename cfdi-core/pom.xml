@@ -11,7 +11,9 @@
   </parent>
 
   <artifactId>cfdi-core</artifactId>
+  <name>Asistente CFDI: validador</name>
   <description>Validación determinista de CFDI 4.0: XSD, cadena original, sello y reglas de negocio.</description>
+  <url>https://github.com/crisscott/cfdi-assistant</url>
 
   <dependencies>
     <dependency>
@@ -42,6 +44,7 @@
         <artifactId>maven-jar-plugin</artifactId>
         <executions>
           <execution>
+            <id>test-fixtures</id>
             <goals>
               <goal>test-jar</goal>
             </goals>
@@ -50,4 +53,65 @@
       </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <profile>
+      <id>maven-central</id>
+      <build>
+        <resources>
+          <resource>
+            <directory>src/main/resources</directory>
+          </resource>
+          <!-- The jar carries the SAT files, so it also carries their notice. -->
+          <resource>
+            <directory>${project.basedir}/..</directory>
+            <includes>
+              <include>LICENSE</include>
+              <include>NOTICE</include>
+            </includes>
+            <targetPath>META-INF</targetPath>
+          </resource>
+        </resources>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-jar-plugin</artifactId>
+            <executions>
+              <execution>
+                <!-- The fixtures (and the SAT test CSD) are not published. -->
+                <id>test-fixtures</id>
+                <phase>none</phase>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-source-plugin</artifactId>
+            <version>3.4.0</version>
+            <executions>
+              <execution>
+                <id>attach-sources</id>
+                <goals>
+                  <goal>jar-no-fork</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-javadoc-plugin</artifactId>
+            <version>3.12.0</version>
+            <executions>
+              <execution>
+                <id>attach-javadocs</id>
+                <goals>
+                  <goal>jar</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>
