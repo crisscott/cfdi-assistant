@@ -23,5 +23,5 @@
 - [x] T008 `./mvnw verify` y revisión del diff
 - [x] T009 CI en verde en el PR (`paquete-macos` se canceló por falta de runner)
 - [x] T010 (dueño) Cuenta, dominio, llave y secretos
-- [ ] T011 (dueño) Publicar la primera versión desde el portal, con la release v0.11.0
-- [ ] T012 Después de T011: "Usar como librería" en el README, en español e inglés
+- [x] T011 (dueño) Publicar la primera versión desde el portal, con la release v0.11.0
+- [x] T012 Después de T011: "Usar como librería" en el README, en español e inglés
