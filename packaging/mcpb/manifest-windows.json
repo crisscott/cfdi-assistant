@@ -22,6 +22,7 @@
   "tools": [
     { "name": "validate_cfdi", "description": "Valida un CFDI 4.0 y devuelve el reporte." },
     { "name": "list_cfdi_files", "description": "Lista las facturas XML de tu carpeta de facturas." },
+    { "name": "review_month", "description": "Revisa qué facturas PPD de un mes siguen con saldo y qué complementos de pago no cuadran." },
     { "name": "explain_code", "description": "Describe un código de hallazgo." }
   ],
   "user_config": {

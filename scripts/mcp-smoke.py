@@ -11,7 +11,7 @@ import tempfile
 
 from mcp_client import Server, check_folder, check_report
 
-TOOLS = ["explain_code", "list_cfdi_files", "validate_cfdi"]
+TOOLS = ["explain_code", "list_cfdi_files", "review_month", "validate_cfdi"]
 
 jar, fixture, expected = sys.argv[1:4]
 clean_env = {k: v for k, v in os.environ.items() if k != "CFDI_FOLDER"}

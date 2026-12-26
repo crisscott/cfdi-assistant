@@ -3,11 +3,18 @@ package dev.crisscott.cfdi.mcp;
 import dev.crisscott.cfdi.CfdiValidator;
 import dev.crisscott.cfdi.ai.AiExplainer;
 import dev.crisscott.cfdi.ai.AiReportJson;
+import dev.crisscott.cfdi.month.MonthCode;
+import dev.crisscott.cfdi.month.MonthMessages;
+import dev.crisscott.cfdi.month.MonthReview;
+import dev.crisscott.cfdi.month.MonthReviewException;
+import dev.crisscott.cfdi.month.MonthReviewJson;
+import dev.crisscott.cfdi.month.MonthReviewer;
 import dev.crisscott.cfdi.report.FindingCode;
 import dev.crisscott.cfdi.report.Language;
 import dev.crisscott.cfdi.report.Messages;
 import dev.crisscott.cfdi.report.Report;
 import dev.crisscott.cfdi.report.ReportJson;
+import dev.crisscott.cfdi.report.Severity;
 import dev.crisscott.cfdi.xml.ReadOptions;
 import io.modelcontextprotocol.json.McpJsonMapper;
 import io.modelcontextprotocol.server.McpServerFeatures.SyncToolSpecification;
@@ -19,6 +26,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
+import java.time.YearMonth;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
@@ -26,6 +35,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.ObjectNode;
 
@@ -69,6 +79,23 @@ final class Tools {
       }
       """;
 
+  private static final String REVIEW_SCHEMA =
+      """
+      {
+        "type": "object",
+        "properties": {
+          "month": {"type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$", "description": "Month to review, as YYYY-MM."},
+          "rfc": {"type": "string", "description": "RFC of the taxpayer. Only needed when the invoices do not point to a single one; ask the person, do not guess."},
+          "lang": {"type": "string", "enum": ["es", "en"], "description": "Language of the messages (default es)."}
+        },
+        "required": ["month"],
+        "additionalProperties": false
+      }
+      """;
+
+  /** Most pending invoices, and most entries of any other list, that review_month returns. */
+  static final int MAX_REVIEWED = 200;
+
   private static final String LIST_SCHEMA =
       """
       {
@@ -82,6 +109,10 @@ final class Tools {
       "No invoice folder is configured. Set the CFDI_FOLDER environment variable to the folder where"
           + " the invoices are (in Claude Desktop: choose it in the extension's settings), or pass"
           + " xml or path instead.";
+
+  private static final String NO_FOLDER_TO_REVIEW =
+      "No invoice folder is configured. Set the CFDI_FOLDER environment variable to the folder where"
+          + " the invoices are (in Claude Desktop: choose it in the extension's settings).";
 
   private final McpJsonMapper jsonMapper;
   private final CfdiValidator validator = new CfdiValidator();
@@ -147,13 +178,34 @@ final class Tools {
         .build();
   }
 
+  SyncToolSpecification reviewMonth() {
+    McpSchema.Tool tool =
+        McpSchema.Tool.builder("review_month", jsonMapper, REVIEW_SCHEMA)
+            .title("Review a month of invoices")
+            .description(
+                "Matches the PPD invoices of the person's invoice folder with their payment"
+                    + " complements, as of the end of a month. Returns the invoices with a balance"
+                    + " (emitidas and recibidas), the complements that do not match (hallazgos,"
+                    + " codes MES-*) and the files left out. Offline and deterministic; no AI. A"
+                    + " pending invoice is not an error: it may just be unpaid. Cancelled invoices"
+                    + " cannot be detected, so pass on advertencias. Lists hold at most "
+                    + MAX_REVIEWED
+                    + " entries; truncado says if any was cut.")
+            .annotations(READ_ONLY)
+            .build();
+    return SyncToolSpecification.builder()
+        .tool(tool)
+        .callHandler((exchange, request) -> review(request.arguments()))
+        .build();
+  }
+
   SyncToolSpecification explainCode() {
     McpSchema.Tool tool =
         McpSchema.Tool.builder("explain_code", jsonMapper, EXPLAIN_SCHEMA)
             .title("Explain a finding code")
             .description(
-                "Describes a finding code of validate_cfdi: severity, fixed message (with the"
-                    + " placeholders {ruta}, {esperado} and {encontrado}) and its Annex 20"
+                "Describes a finding code of validate_cfdi or review_month: severity, fixed message"
+                    + " (with its placeholders in braces, such as {esperado}) and its official"
                     + " reference.")
             .annotations(READ_ONLY)
             .build();
@@ -244,6 +296,43 @@ final class Tools {
         .build();
   }
 
+  CallToolResult review(Map<String, Object> arguments) {
+    Language language;
+    try {
+      language = language(arguments);
+    } catch (IllegalArgumentException e) {
+      return error(e.getMessage());
+    }
+    YearMonth month;
+    try {
+      month = YearMonth.parse(String.valueOf(arguments.get("month")));
+    } catch (DateTimeParseException e) {
+      return error("Pass month as YYYY-MM, such as 2026-11.");
+    }
+    if (folder.isEmpty()) {
+      return error(NO_FOLDER_TO_REVIEW);
+    }
+    Object rfc = arguments.get("rfc");
+    MonthReview review;
+    try {
+      review =
+          new MonthReviewer()
+              .review(folder.get().root(), month, rfc == null ? null : String.valueOf(rfc));
+    } catch (InvoiceFolder.FolderException e) {
+      return error(e.getMessage());
+    } catch (IOException e) {
+      return error("Cannot read the invoice folder " + folder.get().folderName() + ".");
+    } catch (MonthReviewException e) {
+      return error(MonthMessages.error(e, language));
+    }
+    ObjectNode json = MonthReviewJson.toTree(review, language, MAX_REVIEWED);
+    return CallToolResult.builder()
+        .addTextContent(JSON.writerWithDefaultPrettyPrinter().writeValueAsString(json))
+        .structuredContent(JSON.convertValue(json, Map.class))
+        .isError(false)
+        .build();
+  }
+
   CallToolResult explain(Map<String, Object> arguments) {
     Language language;
     try {
@@ -253,17 +342,39 @@ final class Tools {
     }
     String requested = String.valueOf(arguments.get("code"));
     var code = FindingCode.fromCode(requested);
-    if (code.isEmpty()) {
-      String known =
-          Arrays.stream(FindingCode.values()).map(FindingCode::code).collect(Collectors.joining(", "));
-      return error("Unknown code " + requested + ". Known codes: " + known);
+    if (code.isPresent()) {
+      return description(
+          code.get().code(),
+          code.get().severity(),
+          Messages.template(code.get(), language),
+          Messages.reference(code.get(), language),
+          language);
     }
+    var monthCode = MonthCode.fromCode(requested);
+    if (monthCode.isPresent()) {
+      return description(
+          monthCode.get().code(),
+          monthCode.get().severity(),
+          MonthMessages.template(monthCode.get(), language),
+          MonthMessages.reference(monthCode.get(), language),
+          language);
+    }
+    String known =
+        Stream.concat(
+                Arrays.stream(FindingCode.values()).map(FindingCode::code),
+                Arrays.stream(MonthCode.values()).map(MonthCode::code))
+            .collect(Collectors.joining(", "));
+    return error("Unknown code " + requested + ". Known codes: " + known);
+  }
+
+  private static CallToolResult description(
+      String code, Severity severity, String message, String reference, Language language) {
     Map<String, Object> description = new LinkedHashMap<>();
-    description.put("codigo", code.get().code());
-    description.put("severidad", code.get().severity().jsonValue());
+    description.put("codigo", code);
+    description.put("severidad", severity.jsonValue());
     description.put("idioma", language.code());
-    description.put("mensaje", Messages.template(code.get(), language));
-    description.put("referencia", Messages.reference(code.get(), language));
+    description.put("mensaje", message);
+    description.put("referencia", reference);
     return CallToolResult.builder()
         .addTextContent(JSON.writerWithDefaultPrettyPrinter().writeValueAsString(description))
         .structuredContent(description)

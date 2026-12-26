@@ -115,6 +115,37 @@ java -jar cfdi-<versión>.jar validate factura.xml [--lang es|en] [--format text
 
 El reporte JSON trae `valido`, `hallazgos` (código, severidad, ruta, mensaje, referencia, valores esperado y encontrado) y `datos` (emisor, receptor, totales, impuestos, conceptos y timbre). El detalle está en la [spec](docs/specs/mvp.md#42-reporte).
 
+### Revisar un mes completo
+
+`cfdi month` cruza las facturas PPD de una carpeta con sus complementos de pago y dice cuáles seguían con saldo al cierre del mes, separadas en emitidas y recibidas:
+
+```sh
+java -jar cfdi-<versión>.jar month carpeta --month 2026-11 [--rfc RFC] [--lang es|en] [--format text|json]
+```
+
+```text
+Emitidas: 2 facturas PPD, 1 pagada, 1 con saldo
+  Saldo pendiente: 650.00 MXN
+
+1 hallazgo
+  [error] MES-002
+    El complemento … parte de un saldo anterior de 700.00, pero la factura … debía 660.00.
+```
+
+| Código | Severidad | Qué detecta |
+|---|---|---|
+| `MES-001` | aviso | La factura que paga un complemento no está entre los comprobantes revisados |
+| `MES-002` | error | El saldo anterior no es el que tenía la factura |
+| `MES-003` | error | Una parcialidad está repetida |
+| `MES-004` | error | Los pagos suman más de lo que se debía |
+| `MES-005` | error | El complemento registra la factura en otra moneda |
+
+- Lee los `.xml` que están directamente en la carpeta. Incluye también las facturas de meses anteriores que sigan abiertas y sus complementos.
+- Una factura con saldo no es un error, porque quizá aún no se paga. Sale con `0` si todo cuadra, `1` si hay errores y `2` si no se pudo revisar.
+- `--rfc` solo hace falta si no se puede deducir de quién son las facturas.
+- **No consulta al SAT**, así que no detecta comprobantes cancelados. Tampoco revisa el sello ni las reglas de cada factura: para eso está `cfdi validate`.
+- No usa internet ni IA.
+
 ### Explicaciones con IA (opcional)
 
 Si defines `ANTHROPIC_API_KEY`, la CLI agrega a cada hallazgo una explicación y una sugerencia escritas por Claude, más un resumen del comprobante (en JSON: `explicaciones` y `resumen`). El veredicto, los hallazgos y el código de salida son los mismos con o sin IA.
@@ -125,7 +156,7 @@ Si defines `ANTHROPIC_API_KEY`, la CLI agrega a cada hallazgo una explicación y
 
 ## Privacidad
 
-Sin API key la herramienta no abre conexiones a internet. **Ojo:** si la usas desde un agente (Claude Desktop, Claude Code, Codex…), el reporte que devuelve, con el RFC y el nombre del emisor y el receptor, llega al proveedor del modelo de ese agente, igual que cualquier otra herramienta que el agente use. Lo mismo pasa con los **nombres de los archivos** que el agente lista de tu carpeta de facturas (a veces incluyen nombres de clientes). Si eso no te sirve, usa la CLI. Con la IA de la herramienta encendida, a la API de Claude (Anthropic) se envía solo esto:
+Sin API key la herramienta no abre conexiones a internet. **Ojo:** si la usas desde un agente (Claude Desktop, Claude Code, Codex…), el reporte que devuelve, con el RFC y el nombre del emisor y el receptor, llega al proveedor del modelo de ese agente, igual que cualquier otra herramienta que el agente use. Lo mismo pasa con los **nombres de los archivos** que el agente lista de tu carpeta de facturas (a veces incluyen nombres de clientes), y con la revisión de un mes, que trae los RFC, nombres y saldos de todas las facturas pendientes de la carpeta. Si eso no te sirve, usa la CLI. Con la IA de la herramienta encendida, a la API de Claude (Anthropic) se envía solo esto:
 
 - Los hallazgos: código, mensaje, referencia y valores esperado y encontrado.
 - La etiqueta XML de cada nodo afectado, con sus atributos y sin sus hijos, `Sello` ni `Certificado`. Si el hallazgo es sobre el Receptor, por ejemplo, su etiqueta incluye el RFC y el nombre del receptor.
@@ -135,13 +166,14 @@ Sin API key la herramienta no abre conexiones a internet. **Ojo:** si la usas de
 
 ## Servidor MCP
 
-Servidor por stdio con tres herramientas de solo lectura:
+Servidor por stdio con cuatro herramientas de solo lectura:
 
 | Herramienta | Entrada | Devuelve |
 |---|---|---|
 | `validate_cfdi` | `xml` (texto), `path` (archivo local) **o** `name` (archivo de tu carpeta de facturas); `lang` (`es` \| `en`) | El reporte JSON: `valido`, `hallazgos` y `datos` |
 | `list_cfdi_files` | Ninguna | Los `.xml` de tu carpeta de facturas (nombre, tamaño y fecha; los 200 más recientes), sin su contenido |
-| `explain_code` | `code` (por ejemplo `TOTAL-004`), `lang` | Severidad, mensaje fijo y referencia del Anexo 20 |
+| `review_month` | `month` (`AAAA-MM`), `rfc` (opcional), `lang` | La [revisión del mes](#revisar-un-mes-completo) de tu carpeta de facturas, con 200 pendientes como máximo |
+| `explain_code` | `code` (por ejemplo `TOTAL-004` o `MES-002`), `lang` | Severidad, mensaje fijo y referencia oficial |
 
 Usa rutas absolutas: el jar y los `path` se resuelven desde el directorio en que el cliente lanza el servidor.
 
@@ -196,9 +228,10 @@ cfdi-core   Validación determinista. Sin red ni IA.
   rules/      Totales, impuestos, catálogos y comprobante global del Anexo 20
   extract/    Datos clave del comprobante
   report/     Hallazgos, mensajes ES/EN y reporte JSON
+  month/      Revisión del mes: facturas PPD contra sus complementos de pago
   sat/        XSD y XSLT oficiales del SAT, empaquetados
 cfdi-ai     Explicaciones opcionales con Claude (API de Messages por HTTP, sin SDK), detrás de una interfaz
-cfdi-cli    Comando `cfdi validate` (picocli)
+cfdi-cli    Comandos `cfdi validate` y `cfdi month` (picocli)
 cfdi-mcp    Servidor MCP por stdio (SDK oficial de MCP para Java)
 ```
 
@@ -208,7 +241,7 @@ Las reglas se verificaron contra fuentes públicas del SAT: el Anexo 20 publicad
 
 ## Fuera de alcance
 
-No timbra, no se conecta a PACs ni al SAT, no consulta el estado de un CFDI y no guarda CFDIs. Solo usa información pública del SAT y datos de prueba.
+No timbra, no se conecta a PACs ni al SAT, no consulta si un CFDI está cancelado y no guarda CFDIs. Solo usa información pública del SAT y datos de prueba.
 
 ## Compilar desde el código
 
@@ -233,15 +266,17 @@ Las specs están en [`docs/specs/`](docs/specs/) (v0.1 y v0.2) y en [`specs/`](s
 
 **CLI.** `java -jar cfdi-<version>.jar validate invoice.xml --lang en [--format json] [--no-ai]`. Exit codes: `0` valid, `1` invalid, `2` usage or read error. The JSON report has `valido`, `hallazgos` (code, severity, path, message, Annex 20 reference, expected and found values) and `datos`. Finding codes cover XML safety (`XML-*`), schema (`XSD-*`), seal (`SELLO-*`), totals (`TOTAL-*`), taxes (`IMP-*`), catalogs (`CAT-*`), comprobante type (`TIPO-*`), currency and exchange rate (`MONEDA-*`), foreign receivers and exports (`EXT-*`), customs numbers (`ADUANA-*`), third parties (`TERC-*`), product keys (`PROD-*`), global invoices (`GLOBAL-*`), the payments complement (`PAGO-*`), the payroll complement (`NOM-*`), the foreign trade complement (`CCE-*`) and the Carta Porte complement (`CCP-*`).
 
+**Month review.** `java -jar cfdi-<version>.jar month folder --month 2026-11 [--rfc RFC] [--lang en]` matches the PPD invoices of a folder with their payment complements and lists the ones with a balance at the end of the month, issued and received apart. Codes `MES-001` to `MES-005` flag complements that do not match: a missing invoice, a wrong previous balance, a repeated installment, payments above the balance or another currency. A pending invoice is not an error. It uses no network or AI, so it cannot tell whether an invoice was cancelled.
+
 **Java library.** The validator is on [Maven Central](https://central.sonatype.com/artifact/dev.crisscott.cfdi/cfdi-core) as `dev.crisscott.cfdi:cfdi-core:0.11.0` (Java 25 or later, no AI, no network). Call `new CfdiValidator().validate(xmlBytes)` and read `report.findings()`; `Messages.message(finding, Language.EN)` gives the text in English.
 
 **Optional AI.** With `ANTHROPIC_API_KEY` set, the CLI adds a Claude explanation and fix suggestion per finding plus a short summary (`explicaciones`, `resumen`). `--no-ai` turns it off; `CFDI_AI_MODEL` (default `claude-sonnet-5-5`) and `CFDI_AI_TIMEOUT_SECONDS` (default 30) tune it. If the API fails, the report is still printed with the fixed messages and a warning.
 
 **Privacy.** Without a key nothing leaves your machine. With the AI on, only the findings, the XML tag of each affected node (attributes only, without children, `Sello` or `Certificado`; a finding about the receiver includes the receiver's tax ID and name) and, for the summary, type, date, currency, amounts and line items are sent to the Claude API. The full CFDI, seal, certificate and stamp are never sent. The CLI shows this notice on first use.
 
-**MCP server.** Tools: `validate_cfdi` (`xml`, `path` or `name`, plus `lang`), `list_cfdi_files` and `explain_code` (`code`, `lang`), all read-only. Set `CFDI_FOLDER` to your invoice folder and the agent can list its `.xml` files and validate one by name, with no paths and nothing outside that folder (the Claude Desktop package asks for it at install time). The AI is off by default; start the server with `--ai` and `ANTHROPIC_API_KEY` to add explanations. Add it to Claude Code with `claude mcp add cfdi -- java -jar /absolute/path/cfdi-mcp-server-<version>.jar`; the Claude Desktop and Codex settings above work the same way. A recorded demo is in [`docs/demo.md`](docs/demo.md).
+**MCP server.** Tools: `validate_cfdi` (`xml`, `path` or `name`, plus `lang`), `list_cfdi_files`, `review_month` (`month`, `rfc`, `lang`; works on the invoice folder) and `explain_code` (`code`, `lang`), all read-only. Set `CFDI_FOLDER` to your invoice folder and the agent can list its `.xml` files and validate one by name, with no paths and nothing outside that folder (the Claude Desktop package asks for it at install time). The AI is off by default; start the server with `--ai` and `ANTHROPIC_API_KEY` to add explanations. Add it to Claude Code with `claude mcp add cfdi -- java -jar /absolute/path/cfdi-mcp-server-<version>.jar`; the Claude Desktop and Codex settings above work the same way. A recorded demo is in [`docs/demo.md`](docs/demo.md).
 
-**Install without a terminal.** On a Mac with Apple silicon or 64-bit Windows, download `cfdi-assistant-<version>-macos-arm64.mcpb` or `cfdi-assistant-<version>-windows-x64.mcpb` from the latest release, open it and accept the install in Claude Desktop. It bundles its own Java; the API key field is optional. On 64-bit Linux the release ships `cfdi-assistant-<version>-linux-x64.mcpb`, the same server with its own Java (not a desktop extension; unzip it and run `server/runtime/bin/java -jar server/cfdi-mcp-server.jar`). No Intel Mac package yet; the Windows package is still being tested on a machine without Java. Note that when an agent calls the tool, the report (including issuer and receiver tax IDs and names) reaches that agent's model provider; the CLI keeps everything local.
+**Install without a terminal.** On a Mac with Apple silicon or 64-bit Windows, download `cfdi-assistant-<version>-macos-arm64.mcpb` or `cfdi-assistant-<version>-windows-x64.mcpb` from the latest release, open it and accept the install in Claude Desktop. It bundles its own Java; the API key field is optional. On 64-bit Linux the release ships `cfdi-assistant-<version>-linux-x64.mcpb`, the same server with its own Java (not a desktop extension; unzip it and run `server/runtime/bin/java -jar server/cfdi-mcp-server.jar`). No Intel Mac package yet; the Windows package is still being tested on a machine without Java. Note that when an agent calls the tool, the report (including issuer and receiver tax IDs and names; for a month review, those of every pending invoice in the folder) reaches that agent's model provider; the CLI keeps everything local.
 
 **Claude Code and Codex plugin (Mac with Apple silicon).** In Codex, run `codex plugin marketplace add crisscott/cfdi-assistant` and `codex plugin add cfdi-assistant@cfdi-assistant`; Codex asks for no settings, so the plugin reads the optional `CFDI_ASSISTANT_API_KEY` and `CFDI_ASSISTANT_FOLDER` environment variables (it deliberately ignores `ANTHROPIC_API_KEY`, so a key you use elsewhere never turns the AI on by surprise). In Claude Code, run `/plugin marketplace add crisscott/cfdi-assistant` and `/plugin install cfdi-assistant@cfdi-assistant`. The folder and API key settings are optional. On first start the plugin downloads the server from the project's release (about 47 MB), checks its SHA-256 against `SHA256SUMS` and keeps it in the plugin's data folder; that download is its only network access besides the Claude API when a key is set. Linux (64-bit) will work from the first release that ships its package; the Windows plugin is not ready yet.
 

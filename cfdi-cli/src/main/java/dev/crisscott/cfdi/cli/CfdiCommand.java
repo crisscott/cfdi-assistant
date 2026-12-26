@@ -10,7 +10,7 @@ import picocli.CommandLine.Spec;
     mixinStandardHelpOptions = true,
     versionProvider = Cli.Version.class,
     description = "Valida CFDI 4.0 y explica los errores. / Validates CFDI 4.0 and explains the errors.",
-    subcommands = ValidateCommand.class)
+    subcommands = {ValidateCommand.class, MonthCommand.class})
 final class CfdiCommand implements Callable<Integer> {
 
   @Spec private CommandSpec spec;

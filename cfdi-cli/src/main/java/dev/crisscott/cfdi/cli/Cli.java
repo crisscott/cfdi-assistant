@@ -1,6 +1,8 @@
 package dev.crisscott.cfdi.cli;
 
 import dev.crisscott.cfdi.report.Language;
+import java.time.YearMonth;
+import java.time.format.DateTimeParseException;
 import java.util.Locale;
 import picocli.CommandLine;
 
@@ -29,6 +31,7 @@ public final class Cli {
         };
     CommandLine commandLine = new CommandLine(new CfdiCommand(), factory);
     commandLine.registerConverter(Language.class, Cli::language);
+    commandLine.registerConverter(YearMonth.class, Cli::month);
     commandLine.setCaseInsensitiveEnumValuesAllowed(true);
     // picocli already exits with 2 (ExitCode.USAGE) on invalid input; an unexpected failure while
     // running is reported and mapped to 2 as well, so 1 always means "the CFDI is invalid".
@@ -46,6 +49,14 @@ public final class Cli {
       case "en" -> Language.EN;
       default -> throw new CommandLine.TypeConversionException("usa es o en / use es or en");
     };
+  }
+
+  static YearMonth month(String value) {
+    try {
+      return YearMonth.parse(value);
+    } catch (DateTimeParseException e) {
+      throw new CommandLine.TypeConversionException("usa AAAA-MM / use YYYY-MM");
+    }
   }
 
   /** Version of the jar, from its manifest; {@code dev} when running from the classes. */

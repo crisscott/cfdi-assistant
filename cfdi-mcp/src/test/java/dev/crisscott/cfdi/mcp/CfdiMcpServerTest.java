@@ -91,13 +91,13 @@ class CfdiMcpServerTest {
   }
 
   @Test
-  void listsTheThreeReadOnlyTools() throws IOException {
+  void listsTheFourReadOnlyTools() throws IOException {
     JsonNode tools = request("tools/list", Map.of()).get("result").get("tools");
 
-    assertThat(tools).hasSize(3);
+    assertThat(tools).hasSize(4);
     // Not findValuesAsString: validate_cfdi has an input property that is itself called "name".
     assertThat(tools.valueStream().map(tool -> tool.get("name").asString()))
-        .containsExactlyInAnyOrder("validate_cfdi", "list_cfdi_files", "explain_code");
+        .containsExactlyInAnyOrder("validate_cfdi", "list_cfdi_files", "review_month", "explain_code");
     for (JsonNode tool : tools) {
       assertThat(tool.get("annotations").get("readOnlyHint").asBoolean()).isTrue();
       assertThat(tool.get("inputSchema").get("type").asString()).isEqualTo("object");
