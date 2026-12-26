@@ -177,7 +177,7 @@ Servidor por stdio con cuatro herramientas de solo lectura:
 
 Usa rutas absolutas: el jar y los `path` se resuelven desde el directorio en que el cliente lanza el servidor.
 
-**Carpeta de facturas.** Define la variable de entorno `CFDI_FOLDER` con la carpeta donde guardas tus facturas (el paquete para Claude Desktop la pide al instalarlo). `validate_cfdi` con `path` o `xml` no se limita a ella. `list_cfdi_files` las enumera y `validate_cfdi` valida una por su `name`. Por nombre solo se ven los `.xml` que están directamente en esa carpeta; los nombres con ruta (`../`, subcarpetas) y los enlaces que salen de ella se rechazan. Sin la variable, ambas herramientas devuelven un error que explica cómo configurarla.
+**Carpeta de facturas.** Define la variable de entorno `CFDI_FOLDER` con la carpeta donde guardas tus facturas (el paquete para Claude Desktop la pide al instalarlo). `validate_cfdi` con `path` o `xml` no se limita a ella. `list_cfdi_files` las enumera, `validate_cfdi` valida una por su `name` y `review_month` revisa un mes completo. Por nombre solo se ven los `.xml` que están directamente en esa carpeta; los nombres con ruta (`../`, subcarpetas) y los enlaces que salen de ella se rechazan. Sin la variable, las tres devuelven un error que explica cómo configurarla.
 
 La IA está **apagada** por omisión en el servidor, porque el agente que lo llama ya explica el reporte y así no se envía nada a la red. Para que `validate_cfdi` agregue `explicaciones` y `resumen`, arráncalo con `--ai` y con `ANTHROPIC_API_KEY` en su entorno. Aplica la misma política de privacidad que en la CLI.
 
