@@ -23,7 +23,7 @@ con trabajo sin fusionar (las ramas `feat/*` y `docs/*` ya fusionadas se pueden 
    y sin Java. T026 decide si Codex arranca el servidor con el `env`/`env_vars` del `.mcp.json`; si
    falla, la historia 2 baja a "solo documentación" (`codex mcp add`).
 2. **T008 (manual):** el paquete de Linux en una máquina sin Java. El plugin en Linux solo funciona
-   cuando `VERSION` apunte a una release que publique `linux-x64`; hoy apunta a `0.10.0`, que no la trae.
+   cuando `VERSION` apunte a una release que publique `linux-x64`; desde el 2026-12-26 apunta a `0.12.0`, que sí la trae.
 3. **T012 y T016 (Windows):** hoy el lanzador es `sh`; en Windows el plugin no funciona. Falta S4:
    cómo elige Claude Code el comando por sistema (o si basta `sh` de Git Bash) y el lanzador PowerShell.
 4. **T023:** comprobar `explain_code` desde el plugin (T022 ya se comprobó a mano con `list_cfdi_files`
