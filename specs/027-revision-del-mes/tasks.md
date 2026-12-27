@@ -41,7 +41,7 @@ description: "Tareas de la revisión del mes (MES-001 a MES-006)"
 - [X] T016 Medir 1,000 comprobantes y anotar el resultado (SC-003): 7 segundos en 4 núcleos, el 2026-12-25
 - [X] T017 README en ES y EN, con la advertencia de privacidad y la de canceladas
 - [X] T018 Quickstart, `./mvnw verify` y `/code-review`
-- [ ] T018a Al subir `plugins/cfdi-assistant/VERSION` a una release con `review_month`, explicar la herramienta en la skill `validar-cfdi`. Antes no, porque el plugin descarga la release fijada
+- [X] T018a Al subir `plugins/cfdi-assistant/VERSION` a una release con `review_month`, explicar la herramienta en la skill `validar-cfdi`. Antes no, porque el plugin descarga la release fijada
 - [ ] T019 Mostrar un reporte ficticio a dos contadores (SC-006, lo hace Cristopher)
 
 ## Phase 6: User Story 3 - Complementos tardíos (P2, bloqueada)
