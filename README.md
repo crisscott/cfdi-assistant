@@ -69,7 +69,7 @@ La parte que valida está en [Maven Central](https://central.sonatype.com/artifa
 <dependency>
   <groupId>dev.crisscott.cfdi</groupId>
   <artifactId>cfdi-core</artifactId>
-  <version>0.11.0</version>
+  <version>0.12.0</version>
 </dependency>
 ```
 
@@ -268,7 +268,7 @@ Las specs están en [`docs/specs/`](docs/specs/) (v0.1 y v0.2) y en [`specs/`](s
 
 **Month review.** `java -jar cfdi-<version>.jar month folder --month 2026-11 [--rfc RFC] [--lang en]` matches the PPD invoices of a folder with their payment complements and lists the ones with a balance at the end of the month, issued and received apart. Codes `MES-001` to `MES-005` flag complements that do not match: a missing invoice, a wrong previous balance, a repeated installment, payments above the balance or another currency. A pending invoice is not an error. It uses no network or AI, so it cannot tell whether an invoice was cancelled.
 
-**Java library.** The validator is on [Maven Central](https://central.sonatype.com/artifact/dev.crisscott.cfdi/cfdi-core) as `dev.crisscott.cfdi:cfdi-core:0.11.0` (Java 25 or later, no AI, no network). Call `new CfdiValidator().validate(xmlBytes)` and read `report.findings()`; `Messages.message(finding, Language.EN)` gives the text in English.
+**Java library.** The validator is on [Maven Central](https://central.sonatype.com/artifact/dev.crisscott.cfdi/cfdi-core) as `dev.crisscott.cfdi:cfdi-core:0.12.0` (Java 25 or later, no AI, no network). Call `new CfdiValidator().validate(xmlBytes)` and read `report.findings()`; `Messages.message(finding, Language.EN)` gives the text in English.
 
 **Optional AI.** With `ANTHROPIC_API_KEY` set, the CLI adds a Claude explanation and fix suggestion per finding plus a short summary (`explicaciones`, `resumen`). `--no-ai` turns it off; `CFDI_AI_MODEL` (default `claude-sonnet-5-5`) and `CFDI_AI_TIMEOUT_SECONDS` (default 30) tune it. If the API fails, the report is still printed with the fixed messages and a warning.
 
